@@ -1,0 +1,178 @@
+{
+  "moduleId": "chir",
+  "className": "ExprTypeConverter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "virtual TypeConverter",
+    "ExprTypeFunctor<void(Expression& n)>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VisitExprDefaultImpl",
+      "signature": "void VisitExprDefaultImpl(Expression& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Allocate& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(AllocateWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(InstanceOf& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(RawArrayAllocate& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(RawArrayAllocateWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Apply& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(ApplyWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Invoke& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(InvokeWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(InvokeStatic& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(InvokeStaticWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Constant& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Intrinsic& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(IntrinsicWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(GetInstantiateValue& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(Lambda& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(GetRTTIStatic& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 215
+}

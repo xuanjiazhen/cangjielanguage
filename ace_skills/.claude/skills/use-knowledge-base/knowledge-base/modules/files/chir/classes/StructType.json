@@ -1,0 +1,53 @@
+{
+  "moduleId": "chir",
+  "className": "StructType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomType"
+  ],
+  "nestedTypes": [
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "GetStructDef",
+      "signature": "StructDef* GetStructDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 812,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 814,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StructType",
+      "signature": "explicit StructType(StructDef* structDef, const std::vector<Type*>& genericArgs = {})",
+      "description": "",
+      "visibility": "private",
+      "line": 817,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StructType",
+      "signature": "~StructType() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 818,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 809
+}

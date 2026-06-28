@@ -1,0 +1,510 @@
+{
+  "moduleId": "sema",
+  "className": "JavaDesugarManager",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "decl"
+  ],
+  "methods": [
+    {
+      "name": "GenerateInMirrors",
+      "signature": "void GenerateInMirrors(File& file, bool doStub)",
+      "description": "Stage 1-2: constructors generation and javaref field insertion. The first step: generate members in `JObject` and insert empty constructor in other mirrors. ([doStub] = `false`) The second step: fill pregenerated bodies ([doStub] = `false`)",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInMirror",
+      "signature": "void GenerateInMirror(ClassDecl& classDecl, bool doStub)",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInSynthetic",
+      "signature": "void GenerateInSynthetic(ClassDecl& cd)",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarMirrors",
+      "signature": "void DesugarMirrors(File& file)",
+      "description": "Stage 3: desugar constructors, methods, etc",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInJavaImpls",
+      "signature": "void GenerateInJavaImpls(File& file)",
+      "description": "Stage 4: generate constructors and native init/deinit/method call functions (callable from java) for",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarInJavaImpls",
+      "signature": "void DesugarInJavaImpls(File& file)",
+      "description": "Stage 5: desugar in",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarTypechecks",
+      "signature": "void DesugarTypechecks(File& file)",
+      "description": "Stage 6: desugar `as`, `is` where type operand is Java class",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaMirror",
+      "signature": "void DesugarJavaMirror(ClassDecl& mirror)",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaMirror",
+      "signature": "void DesugarJavaMirror(InterfaceDecl& mirror)",
+      "description": "",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaImpl",
+      "signature": "void DesugarJavaImpl(ClassDecl& jimpl)",
+      "description": "",
+      "visibility": "public",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessJavaMirrorImplStage",
+      "signature": "void ProcessJavaMirrorImplStage(DesugarJavaMirrorImplStage stage, File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessCJImplStage",
+      "signature": "void ProcessCJImplStage(DesugarCJImplStage stage, File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTuplesGlueCode",
+      "signature": "void GenerateTuplesGlueCode(Package& pkg)",
+      "description": "Generates glue code for CJMapping tuples:  (Int32, Int32) is configured after:",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFwdClassInCJMapping",
+      "signature": "void GenerateFwdClassInCJMapping(File& file)",
+      "description": "Stage 2: generate forward class for CJMapping data structure",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInCJMapping",
+      "signature": "void GenerateInCJMapping(File& file)",
+      "description": "Stage 3: generate constructors and native init/deinit/method call functions (callable from java) for CJMapping data structure",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarInCJMapping",
+      "signature": "void DesugarInCJMapping(File& file)",
+      "description": "Stage 4: desugar in CJMapping data structure",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaRefVarDecl",
+      "signature": "void InsertJavaRefVarDecl(ClassDecl& decl)",
+      "description": "Inserts javaref decl to the class decl:  let javaref: Java_CFFI_JavaEntity",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertArrayJavaEntityGet",
+      "signature": "void InsertArrayJavaEntityGet(ClassDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertArrayJavaEntitySet",
+      "signature": "void InsertArrayJavaEntitySet(ClassDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaMirrorCtor",
+      "signature": "void InsertJavaMirrorCtor(ClassDecl& decl, bool doStub)",
+      "description": "Generates and inserts constructor in java mirror:  public init($ref: Java_CFFI_JavaEntity) { this.javaref = ref // for JObject // super($ref) // for other mirrors }",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaMirrorHasInited",
+      "signature": "void InsertJavaMirrorHasInited(ClassDecl& mirror)",
+      "description": "var $hasInited: Bool = false",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaMirrorFinalizer",
+      "signature": "void InsertJavaMirrorFinalizer(ClassDecl& mirror)",
+      "description": "~init() { Java_CFFI_deleteGlobalReference(this.javaref) }",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertAbstractJavaRefGetter",
+      "signature": "void InsertAbstractJavaRefGetter(ClassLikeDecl& decl)",
+      "description": "Generates and inserts javaref getter as javaref field will be in synthetic class that implements current interface.  abstract getter public func $getJavaRef(): Java_CFFI_JavaEntity",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaRefGetterWithBody",
+      "signature": "void InsertJavaRefGetterWithBody(ClassDecl& decl)",
+      "description": "public override func $getJavaRef(): Java_CFFI_JavaEntity { return $javaref }",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaMirrorConstructor",
+      "signature": "void DesugarJavaMirrorConstructor(FuncDecl& ctor, FuncDecl& generatedCtor)",
+      "description": "before [ctor]: init(a1: A, a2: B, ..., an: N) { // empty body generated on the previous compilation steps } -------- after: init(a1: A, a2: B, ..., an: N) { this({ let jniEnv = Java_CFFI_get_env() Java_CFFI_newJavaObject(jniEnv, typeSignature, \"(<argsSignature>)V\", [ Java_CFFI_JavaEntity(a1), Java_CFFI_JavaEntity(a2), ..., Java_CFFI_JavaEntity(an)]) }) }",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaImplConstructor",
+      "signature": "void DesugarJavaImplConstructor(FuncDecl& ctor, FuncDecl& parentCtor)",
+      "description": "This constructor could be called from cangjie before [ctor]: init(a1: A, a2: B, ..., an: N) { <super(...)> // optional ...body... } -------------------------------- after: init(a1: A, a2: B, ..., an: N) { super({ let jniEnv = Java_CFFI_get_env() Java_CFFI_newGlobalReference( jniEnv, Java_CFFI_newJavaObject(jniEnv, typeSignature, \"(<argsSignature>)V\", [ Java_CFFI_JavaEntity(a1), Java_CFFI_JavaEntity(a2), ..., Java_CFFI_JavaEntity(an), Java_CFFI_JavaEntity(null) // mark argument for generated java constructor // of Type $$NativeConstructorMarker ]), true // isWeak ) }) //",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnwrapRefExpr",
+      "signature": "OwnedPtr<Expr> UnwrapRefExpr(OwnedPtr<RefExpr> ref, Ptr<Ty> targetTy, const ClassLikeDecl& decl)",
+      "description": "Unwrap a refExpr of native func param into Cangjie type. ref: jobject -> @JavaMirror/",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaImplSuperCall",
+      "signature": "OwnedPtr<CallExpr> DesugarJavaImplSuperCall(const FuncDecl& ctor, Decl& jniEnvVar)",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateJavaImplConstructor",
+      "signature": "OwnedPtr<FuncDecl> GenerateJavaImplConstructor(FuncDecl& sampleCtor, ClassLikeDecl& parent)",
+      "description": "This contructor could be called from java for constructor [sampleCtor]: init(a1: A, a2: B, ..., an: N) { // or primary constructor <super(...)> // optional ...body... }  the following will be generated: init(obj: Java_CFFI_JavaEntity, a1: A, a2: B, ..., an: N) { super(obj) ...body... }",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushEnvParams",
+      "signature": "void PushEnvParams(std::vector<OwnedPtr<FuncParam>>& params, std::string name = \"env\")",
+      "description": "",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushObjParams",
+      "signature": "void PushObjParams(std::vector<OwnedPtr<FuncParam>>& params, std::string name = \"obj\")",
+      "description": "",
+      "visibility": "private",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushSelfParams",
+      "signature": "void PushSelfParams(std::vector<OwnedPtr<FuncParam>>& params, std::string name = \"self\")",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFwdClassInstance",
+      "signature": "OwnedPtr<CallExpr> GetFwdClassInstance(OwnedPtr<RefExpr> paramRef, Decl& fwdClassDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniMethodName",
+      "signature": "std::string GetJniMethodName(const FuncDecl& method, const std::string* genericActualName = nullptr)",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniTupleItemName",
+      "signature": "std::string GetJniTupleItemName(const Ptr<TupleTy>& tupleTy, Package& pkg, size_t index)",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniSuperArgFuncName",
+      "signature": "std::string GetJniSuperArgFuncName(const ClassLikeDecl& outer, const std::string& id) const",
+      "description": "",
+      "visibility": "private",
+      "line": 339,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniInitCjObjectFuncName",
+      "signature": "std::string GetJniInitCjObjectFuncName(const Ptr<TupleTy>& tupleTy, Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniInitCjObjectFuncNameForVarDecl",
+      "signature": "std::string GetJniInitCjObjectFuncNameForVarDecl(const VarDecl& ctor) const",
+      "description": "",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniDeleteCjObjectFuncName",
+      "signature": "std::string GetJniDeleteCjObjectFuncName(const Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniDetachCjObjectFuncName",
+      "signature": "std::string GetJniDetachCjObjectFuncName(const Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNativeDeleteCjObjectFunc",
+      "signature": "OwnedPtr<Decl> GenerateNativeDeleteCjObjectFunc(ClassLikeDecl& javaImpl, VarDecl& javaWeakRefField)",
+      "description": "",
+      "visibility": "private",
+      "line": 356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCJMappingNativeDeleteCjObjectFunc",
+      "signature": "OwnedPtr<Decl> GenerateCJMappingNativeDeleteCjObjectFunc(Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCJMappingNativeDetachCjObjectFunc",
+      "signature": "OwnedPtr<Decl> GenerateCJMappingNativeDetachCjObjectFunc(ClassDecl& fwdDecl, ClassDecl& classDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 367,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNativeInitCJObjectEnumCtor",
+      "signature": "void GenerateNativeInitCJObjectEnumCtor(AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 370,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNativeInitCjObjectFuncForEnumCtorNoParams",
+      "signature": "OwnedPtr<Decl> GenerateNativeInitCjObjectFuncForEnumCtorNoParams(AST::EnumDecl& enumDecl, AST::VarDecl& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNativeInitCjObjectFunc",
+      "signature": "OwnedPtr<Decl> GenerateNativeInitCjObjectFunc(const Ptr<TupleTy>& tuple, Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaMirrorMethod",
+      "signature": "void DesugarJavaMirrorMethod(FuncDecl& fun, ClassLikeDecl& mirror, GenericConfigInfo *config = nullptr)",
+      "description": "for func [fun]: func foo(args): Ret  the following will be generated: func foo(args): Ret {  UnwrapJavaEntity ( Java_CFFI_callMethod_raw( Java_CFFI_get_env(), this.javaref, // or getJavaref if mirror is an interface typeSignature, \"foo\", \"(<argsSignature>)Ret\", [Java_CFFI_JavaEntity(args[0]), ... Java_CFFI_JavaEntity(args[n])] ) }  where UnwrapJavaEntity - generated unwrapper for Ret type value.",
+      "visibility": "private",
+      "line": 419,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddJavaMirrorMethodBody",
+      "signature": "void AddJavaMirrorMethodBody(ClassLikeDecl& mirror, FuncDecl& fun, OwnedPtr<Expr> javaRefCall, GenericConfigInfo *config = nullptr)",
+      "description": "used in DesugarJavaMirrorMethod for method's body generation",
+      "visibility": "private",
+      "line": 425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJavaMirrorProp",
+      "signature": "void DesugarJavaMirrorProp(PropDecl& prop)",
+      "description": "for prop [prop]: mut prop p: Ret  the following will be generated: mut prop p: Ret { get() {  UnwrapJavaEntity ( Java_CFFI_getField_raw( Java_CFFI_get_env(), this.javaref, typeSignature, \"p\", \"Ret\" )) } set(v) { Java_CFFI_setField_raw( Java_CFFI_get_env(), this.javaref, typeSignature, \"p\", \"Ret\", Java_CFFI_JavaEntity(v) ) } }",
+      "visibility": "private",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaMirrorPropGetter",
+      "signature": "void InsertJavaMirrorPropGetter(PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertJavaMirrorPropSetter",
+      "signature": "void InsertJavaMirrorPropSetter(PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJNITy",
+      "signature": "Ptr<Ty> GetJNITy(Ptr<Ty> ty)",
+      "description": "For CType ty, ty is returned. For mirrors, impls and CJMapping jobject is returned",
+      "visibility": "private",
+      "line": 455,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateIsInstanceCall",
+      "signature": "OwnedPtr<Expr> CreateIsInstanceCall(Ptr<VarDecl> jObjectVar, Ptr<Ty> classTy, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarIsExpression",
+      "signature": "void DesugarIsExpression(IsExpr& ie)",
+      "description": "Transforms `x is T` expressions, where T is Java class into and x is class or interface:  match (x) { case x : JObject => Java_CFFI_isInstanceOf(Java_CFFI_get_env(), x.javaref, [Name of T Java class]) case _ => false }",
+      "visibility": "private",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJObjectCast",
+      "signature": "OwnedPtr<Expr> CreateJObjectCast(Ptr<VarDecl> jObjectVar, Ptr<ClassLikeDecl> castDecl, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 470,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 43
+}

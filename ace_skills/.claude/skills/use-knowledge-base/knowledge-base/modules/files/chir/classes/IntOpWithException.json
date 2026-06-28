@@ -1,0 +1,91 @@
+{
+  "moduleId": "chir",
+  "className": "IntOpWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Unary` or `Binary` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "CHIRDeserializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetOpKind",
+      "signature": "ExprKind GetOpKind() const",
+      "description": "Retrieves the operation kind",
+      "visibility": "public",
+      "line": 553,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOpKindName",
+      "signature": "std::string GetOpKindName() const",
+      "description": "Retrieves the operation kind name",
+      "visibility": "public",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLHSOperand",
+      "signature": "Value* GetLHSOperand() const",
+      "description": "Retrieves the left-hand side operand",
+      "visibility": "public",
+      "line": 567,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRHSOperand",
+      "signature": "Value* GetRHSOperand() const",
+      "description": "Retrieves the right-hand side operand",
+      "visibility": "public",
+      "line": 574,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "Retrieves the overflow strategy",
+      "visibility": "public",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 586,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IntOpWithException",
+      "signature": "~IntOpWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "IntOpWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 595,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 540
+}

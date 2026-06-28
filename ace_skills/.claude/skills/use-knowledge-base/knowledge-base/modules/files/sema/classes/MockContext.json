@@ -1,0 +1,40 @@
+{
+  "moduleId": "sema",
+  "className": "MockContext",
+  "type": "class",
+  "headerFile": "src/Sema/Test/MockContext.h",
+  "implFiles": [],
+  "description": "Class to store dependencies needed for mocking transformations",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MockContext",
+      "signature": "MockContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareManglerContext",
+      "signature": "void PrepareManglerContext(Ptr<AST::Package> pkg)",
+      "description": "Creates MangerContext and manages its lifetime. Needed for mangling declarations inside of extends",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~MockContext",
+      "signature": "~MockContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analysis - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / Analysis</div>
+<h1>Analysis</h1><div class="desc-badge">CHIR 分析 pass，包括调用图、别名分析、逃逸分析等</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">38</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">60</div><div class="l">类</div></div>
+<div class="stat"><div class="n">113</div><div class="l">函数</div></div>
+</div><h2>类 (60)</h2><div class="card">
+<h3><a href="../../class/chir/AbstractObject.html">AbstractObject</a></h3>
+<div class="desc">abstract object to store domain of CHIR value</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Analysis/ValueDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/ActiveStateNode.html">ActiveStateNode</a></h3>
+<div class="desc">Doubly-linked node used by ActiveStatePool to track insertion order</div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Analysis/ActiveStatePool.h</div></div><div class="card">
+<h3><a href="../../class/chir/ActiveStatePool.html">ActiveStatePool</a></h3>
+<div class="desc"></div>
+<div class="meta">10 方法 · include/cangjie/CHIR/Analysis/ActiveStatePool.h</div></div><div class="card">
+<h3><a href="../../class/chir/Analysis.html">Analysis</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/Analysis/Analysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/AnalysisWrapper.html">AnalysisWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · include/cangjie/CHIR/Analysis/AnalysisWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/BoolDomain.html">BoolDomain</a></h3>
+<div class="desc">Represents all possible values of a CHIRNode that has Ty bool.</div>
+<div class="meta">19 方法 · include/cangjie/CHIR/Analysis/BoolDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/BoolRange.html">BoolRange</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRArithmeticBinopArgs.html">CHIRArithmeticBinopArgs</a></h3>
+<div class="desc">arithmetic operation info collector</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRRelIntBinopArgs.html">CHIRRelIntBinopArgs</a></h3>
+<div class="desc">relation operation info collector, such as &lt;</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/CallGraph.html">CallGraph</a></h3>
+<div class="desc">调用图，记录函数间的调用关系用于过程间分析</div>
+<div class="meta">19 方法 · include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/CallGraphAnalysis.html">CallGraphAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstAnalysis.html">ConstAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">78 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstAnalysisWrapper.html">ConstAnalysisWrapper</a></h3>
+<div class="desc">wrapper class of constant analysis pass, using to do parallel or check works</div>
+<div class="meta">12 方法 · include/cangjie/CHIR/Analysis/ConstAnalysisWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstBoolVal.html">ConstBoolVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstFloatVal.html">ConstFloatVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstIntVal.html">ConstIntVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstMemberVarCollector.html">ConstMemberVarCollector</a></h3>
+<div class="desc">收集器</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/Analysis/ConstMemberVarCollector.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstRuneVal.html">ConstRuneVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstStrVal.html">ConstStrVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstUIntVal.html">ConstUIntVal</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstValue.html">ConstValue</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/ConstAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstantRange.html">ConstantRange</a></h3>
+<div class="desc">A constant range represents a set of integer values between an interval. It consists of two values of type SInt, representing the lower and upper bounds of the interval. It is to be noted that the bounds may  wrap around   the end of the numeric range.  e.g. for a set {0,1,2,3},  [0, 0) = {}          = Empty set [0, 1) = {0} [0, 2) = {0, 1} [0, 3) = {0, 1, 2}  [1, 1) = illegal [1, 2) = {1} [1, 3) = {1, 2} [1, 0) = {1, 2, 3}  [2, 2) = illegal [2, 3) = {2} [2, 0) = {2, 3} [2, 1) = {2, 3, 0}  [3, 3) = {3, 0, 1, 2} = Full set [3, 0) = {3} [3, 1) = {3, 0} [3, 2) = {3, 0, 1}  Note that ConstantRange can be used to represent either signed or unsigned ranges</div>
+<div class="meta">67 方法 · include/cangjie/CHIR/Analysis/ConstantRange.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstantRangeFormatterLock.html">ConstantRangeFormatterLock</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/Analysis/ConstantRange.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/ConstructorInitInfo.html">ConstructorInitInfo</a></h3>
+<div class="desc">info for analysing init functions</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/DevirtualizationInfo.html">DevirtualizationInfo</a></h3>
+<div class="desc">collect info for devirtualization pass, such as return map, subtype map</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Analysis/DevirtualizationInfo.h</div></div><div class="card">
+<h3><a href="../../class/chir/Edge.html">Edge</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/Engine.html">Engine</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/Engine.h</div></div><div class="card">
+<h3><a href="../../class/chir/Formatter.html">Formatter</a></h3>
+<div class="desc">print sint fomat</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/ConstantRange.h</div></div><div class="card">
+<h3><a href="../../class/chir/Formatter.html">Formatter</a></h3>
+<div class="desc">beauty printer for SInt</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/SInt.h</div></div><div class="card">
+<h3><a href="../../class/chir/Formatter.html">Formatter</a></h3>
+<div class="desc">beauty print formatter for SIntDomain</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/FullStatePool.html">FullStatePool</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/ActiveStatePool.h</div></div><div class="card">
+<h3><a href="../../class/chir/GenKillAnalysis.html">GenKillAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/Analysis/GenKillAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetOrThrowResultAnalysis.html">GetOrThrowResultAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetOrThrowResultDomain.html">GetOrThrowResultDomain</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/InheritanceInfo.html">InheritanceInfo</a></h3>
+<div class="desc">subType map inheritance info</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/DevirtualizationInfo.h</div></div><div class="card">
+<h3><a href="../../class/chir/MaybeInitAnalysis.html">MaybeInitAnalysis</a></h3>
+<div class="desc">may be init analysis, analyse a status which values whether have been init</div>
+<div class="meta">10 方法 · include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/MaybeInitDomain.html">MaybeInitDomain</a></h3>
+<div class="desc">maybe init domain, indicate a state whether values have been init</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/MaybeUninitAnalysis.html">MaybeUninitAnalysis</a></h3>
+<div class="desc">maybe init analysis, analyse a status which values whether have not been init</div>
+<div class="meta">10 方法 · include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/MaybeUninitDomain.html">MaybeUninitDomain</a></h3>
+<div class="desc">maybe not init domain, indicate a status which values whether have not been init</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/MemberInfo.html">MemberInfo</a></h3>
+<div class="desc">mark member info containing its original type and its derived class</div>
+<div class="meta">1 方法 · include/cangjie/CHIR/Analysis/ConstMemberVarCollector.h</div></div><div class="card">
+<h3><a href="../../class/chir/Node.html">Node</a></h3>
+<div class="desc">A node in the call graph for a package. Typically represents a function in the call graph. There are also special &quot;null&quot; nodes used to represent theoretical entries in the call graph.</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/RangeAnalysis.html">RangeAnalysis</a></h3>
+<div class="desc">range analysis for CHIR IR</div>
+<div class="meta">16 方法 · include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ReachingDefinitionAnalysis.html">ReachingDefinitionAnalysis</a></h3>
+<div class="desc">reaching definition analysis, analyse allocate is reachable</div>
+<div class="meta">11 方法 · include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ReachingDefinitionDomain.html">ReachingDefinitionDomain</a></h3>
+<div class="desc">reaching definition domain, indicate a state whether values is unreachable</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/Ref.html">Ref</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Analysis/ValueDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/Results.html">Results</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · include/cangjie/CHIR/Analysis/Results.h</div></div><div class="card">
+<h3><a href="../../class/chir/SInt.html">SInt</a></h3>
+<div class="desc">SInt number to unify unsigned and signed number and its operator</div>
+<div class="meta">139 方法 · include/cangjie/CHIR/Analysis/SInt.h</div></div><div class="card">
+<h3><a href="../../class/chir/SIntDomain.html">SIntDomain</a></h3>
+<div class="desc">domain structure of SInt, using as value to const analysis</div>
+<div class="meta">31 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/SIntDomainMergeImpl.html">SIntDomainMergeImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · src/CHIR/Analysis/SIntDomain.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/SIntFormatterBase.html">SIntFormatterBase</a></h3>
+<div class="desc">base formatter struct, to print SInt with selected signess and radix</div>
+<div class="meta">1 方法 · include/cangjie/CHIR/Analysis/SInt.h</div></div><div class="card">
+<h3><a href="../../class/chir/SIntRange.html">SIntRange</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/StackElement.html">StackElement</a></h3>
+<div class="desc">Element of VisitStack during DFS.</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/State.html">State</a></h3>
+<div class="desc"></div>
+<div class="meta">35 方法 · include/cangjie/CHIR/Analysis/ValueAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/SymbolicBoundsMapIterator.html">SymbolicBoundsMapIterator</a></h3>
+<div class="desc">Symbolic bounds map iterate helper</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/SymbolicFormatter.html">SymbolicFormatter</a></h3>
+<div class="desc">beauty print formatter for SIntDomain symbol</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Analysis/SIntDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeAnalysis.html">TypeAnalysis</a></h3>
+<div class="desc">constant type analysis for CHIR IR to devirt invoke call</div>
+<div class="meta">19 方法 · include/cangjie/CHIR/Analysis/TypeAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeValue.html">TypeValue</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Analysis/TypeAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ValueAnalysis.html">ValueAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">64 方法 · include/cangjie/CHIR/Analysis/ValueAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/ValueDomain.html">ValueDomain</a></h3>
+<div class="desc"></div>
+<div class="meta">14 方法 · include/cangjie/CHIR/Analysis/ValueDomain.h</div></div><div class="card">
+<h3><a href="../../class/chir/ValueRange.html">ValueRange</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h</div></div><h2>函数 (113)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ArgIdxMap.html">ArgIdxMap</a></span>
+<div class="desc"></div>
+<div class="sig"> ArgIdxMap(ArgIdxMap)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CanAnalyse.html">CanAnalyse</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanAnalyse(const Ptr&lt;Type&gt;&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckDivZero.html">CheckDivZero</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt;
+bool CheckDivZero(ExprKind exprKind, const Ptr&lt;const BinaryExpression&gt;&amp; binary, T rVal, DiagAdapte</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckMemberDefineInWhichParent.html">CheckMemberDefineInWhichParent</a></span>
+<div class="desc"></div>
+<div class="sig">static const CustomTypeDef* CheckMemberDefineInWhichParent(CustomType&amp; type, size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckSingleValueOverflow.html">CheckSingleValueOverflow</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain CheckSingleValueOverflow(const CHIRArithmeticBinopArgs&amp; args, const Ptr&lt;const BinaryExpression&gt;&amp; expr, ExprKi</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Clo.html">Clo</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; size_t Clo(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Clz.html">Clz</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; size_t Clz(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Compare.html">Compare</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Compare(RelationalOperation compare, const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeAdd.html">ComputeAdd</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeAdd(const CHIRArithmeticBinopArgs&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeArithmeticBinop.html">ComputeArithmeticBinop</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeArithmeticBinop(CHIRArithmeticBinopArgs&amp;&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeDiv.html">ComputeDiv</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeDiv(const CHIRArithmeticBinopArgs&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeMod.html">ComputeMod</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeMod(const CHIRArithmeticBinopArgs&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeMul.html">ComputeMul</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeMul(const CHIRArithmeticBinopArgs&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeSub.html">ComputeSub</a></span>
+<div class="desc"></div>
+<div class="sig">SIntDomain ComputeSub(const CHIRArithmeticBinopArgs&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ComputeTypeCastNumericBound.html">ComputeTypeCastNumericBound</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange ComputeTypeCastNumericBound(const SIntDomain&amp; v, IntWidth dstSize, bool dstUnsigned, Cangjie::OverflowStra</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static inline size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static inline size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static unsigned Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Count.html">Count</a></span>
+<div class="desc"></div>
+<div class="sig">static unsigned Count(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Cto.html">Cto</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; size_t Cto(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Ctz.html">Ctz</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; size_t Ctz(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CutOffHighBits.html">CutOffHighBits</a></span>
+<div class="desc">cut from long type value to small type with high bits cut off. @tparam T type to cut</div>
+<div class="sig">template &lt;typename T&gt; T CutOffHighBits(T srcNum, Type::TypeKind destTypeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/From.html">From</a></span>
+<div class="desc"></div>
+<div class="sig">static RelationalOperation From(const ExprKind&amp; op)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FromUnsigned.html">FromUnsigned</a></span>
+<div class="desc">Build an IntWidth from bitness \p v</div>
+<div class="sig">constexpr IntWidth FromUnsigned(unsigned v)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FromUnsigned.html">FromUnsigned</a></span>
+<div class="desc">get width of template type t.</div>
+<div class="sig">template &lt;class T&gt; constexpr IntWidth FromUnsigned()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Ge.html">Ge</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Ge(const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Gen.html">Gen</a></span>
+<div class="desc">set state of input index to generate.</div>
+<div class="sig">inline void Gen(const size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GenAll.html">GenAll</a></span>
+<div class="desc">set all states to generate.</div>
+<div class="sig">void GenAll()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GenerateTypeRangePrompt.html">GenerateTypeRangePrompt</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GenerateTypeRangePrompt(const Ptr&lt;Type&gt;&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAllFathers.html">GetAllFathers</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;ClassType*&gt; GetAllFathers(ClassType* clsTy, CHIRBuilder* builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetDefaultIntCache.html">GetDefaultIntCache</a></span>
+<div class="desc"></div>
+<div class="sig">const SIntDomain&amp; GetDefaultIntCache(const Ptr&lt;Type&gt;&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetDigit.html">GetDigit</a></span>
+<div class="desc"></div>
+<div class="sig">static unsigned GetDigit(char d, Radix radix)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetElem.html">GetElem</a></span>
+<div class="desc">get elem value</div>
+<div class="sig">std::optional&lt;T&gt; GetElem()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInnerTypeFromMemberAccess.html">GetInnerTypeFromMemberAccess</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;class MemberAccess&gt;
+static Type* GetInnerTypeFromMemberAccess(const MemberAccess&amp; ma, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetLambdaCapturedVarsRecursively.html">GetLambdaCapturedVarsRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">std::unordered_set&lt;Value*&gt; GetLambdaCapturedVarsRecursively(const Lambda&amp; lambda)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetObjChildName.html">GetObjChildName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetObjChildName(std::string parentName, size_t fieldIdx)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetObjName.html">GetObjName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetObjName(size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetPreferredRange.html">GetPreferredRange</a></span>
+<div class="desc"></div>
+<div class="sig">static ConstantRange GetPreferredRange(const ConstantRange&amp; a, const ConstantRange&amp; b, PreferredRangeType type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRealGenericRetType.html">GetRealGenericRetType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetRealGenericRetType(const Apply&amp; apply, Type&amp; genericType, const Func* calleeFunc, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRefName.html">GetRefName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetRefName(size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRuntimeTypeFromFunc.html">GetRuntimeTypeFromFunc</a></span>
+<div class="desc"></div>
+<div class="sig">static Type* GetRuntimeTypeFromFunc(const Value* retVal, bool isInLambda = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRuntimeTypeFromLambda.html">GetRuntimeTypeFromLambda</a></span>
+<div class="desc"></div>
+<div class="sig">static Type* GetRuntimeTypeFromLambda(const Apply&amp; apply, Type* type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Gt.html">Gt</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Gt(const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HandleNonNullLiteralValue.html">HandleNonNullLiteralValue</a></span>
+<div class="desc">handle literal value of CHIR IR. @tparam TDomain specific value domain</div>
+<div class="sig">template &lt;typename TDomain&gt; inline TDomain HandleNonNullLiteralValue(const LiteralValue* /* literal */)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsApplyToLambda.html">IsApplyToLambda</a></span>
+<div class="desc"></div>
+<div class="sig">const Lambda* IsApplyToLambda(const Expression* expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsBasicBinaryExpr.html">IsBasicBinaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsBasicBinaryExpr(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsBottom.html">IsBottom</a></span>
+<div class="desc">whether abstract domain is bottom</div>
+<div class="sig">virtual bool IsBottom()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsGetOrThrowFunction.html">IsGetOrThrowFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsGetOrThrowFunction(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInitialisingMemberVar.html">IsInitialisingMemberVar</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;size_t&gt; IsInitialisingMemberVar(const Func&amp; func, const StoreElementRef&amp; store)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsPowerOf2.html">IsPowerOf2</a></span>
+<div class="desc">whether a value is power of 2.</div>
+<div class="sig">template &lt;typename T&gt;
+bool IsPowerOf2(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsRefEnum.html">IsRefEnum</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsRefEnum(const Ptr&lt;Type&gt;&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSaturating.html">IsSaturating</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsSaturating(Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsStructEnum.html">IsStructEnum</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStructEnum(const Ptr&lt;Type&gt;&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsTop.html">IsTop</a></span>
+<div class="desc">judge whether abstract domain is top.</div>
+<div class="sig">bool IsTop()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsTrackedGV.html">IsTrackedGV</a></span>
+<div class="desc">check if global var need analyse. @tparam TDomain specific value domain</div>
+<div class="sig">template &lt;typename TDomain&gt; inline bool IsTrackedGV(const GlobalVar&amp; /* gv */)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsTrueAt.html">IsTrueAt</a></span>
+<div class="desc">check whether state of input index is generate.</div>
+<div class="sig">inline bool IsTrueAt(const size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsUnsignedArithmetic.html">IsUnsignedArithmetic</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUnsignedArithmetic(const BinaryExpression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsUnsignedCompareToZero.html">IsUnsignedCompareToZero</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUnsignedCompareToZero(const ConstantRange&amp; a)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Join.html">Join</a></span>
+<div class="desc">merge two abstract domain</div>
+<div class="sig">virtual bool Join(const Domain&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Kill.html">Kill</a></span>
+<div class="desc">set state of input index to kill.</div>
+<div class="sig">inline void Kill(const size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/KillAll.html">KillAll</a></span>
+<div class="desc">set all states to kill.</div>
+<div class="sig">void KillAll()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LambdaState.html">LambdaState</a></span>
+<div class="desc">move constructor of lambda state</div>
+<div class="sig"> LambdaState(LambdaState&amp;&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Le.html">Le</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Le(const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LeastCommonSuperClass.html">LeastCommonSuperClass</a></span>
+<div class="desc"></div>
+<div class="sig">ClassType* LeastCommonSuperClass(ClassType* ty1, ClassType* ty2, CHIRBuilder* builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LogicalAnd.html">LogicalAnd</a></span>
+<div class="desc"></div>
+<div class="sig">BoolDomain LogicalAnd(const BoolDomain&amp; a, const BoolDomain&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LogicalOr.html">LogicalOr</a></span>
+<div class="desc"></div>
+<div class="sig">BoolDomain LogicalOr(const BoolDomain&amp; a, const BoolDomain&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Lt.html">Lt</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Lt(const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MapJoin.html">MapJoin</a></span>
+<div class="desc"></div>
+<div class="sig">bool MapJoin(FullStatePool&lt;Domain&gt;&amp; lhs, const FullStatePool&lt;Domain&gt;&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MapJoin.html">MapJoin</a></span>
+<div class="desc"></div>
+<div class="sig">bool MapJoin(ActiveStatePool&lt;Domain&gt;&amp; lhs, const ActiveStatePool&lt;Domain&gt;&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MapJoin.html">MapJoin</a></span>
+<div class="desc"></div>
+<div class="sig">bool MapJoin(std::unordered_map&lt;T, Domain&gt;&amp; lhs, const std::unordered_map&lt;T, Domain&gt;&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NCS2UInnerExtend.html">NCS2UInnerExtend</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NCS2UInnerExtend(const ConstantRange&amp; src, IntWidth dstSize, Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NCS2UInnerTrunc.html">NCS2UInnerTrunc</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NCS2UInnerTrunc(const ConstantRange&amp; src, IntWidth dstSize, Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NCSameSignessInner.html">NCSameSignessInner</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NCSameSignessInner(const ConstantRange&amp; src, IntWidth dstSize, bool isUnsigned, Cangjie::OverflowStrategy </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NCU2SInner.html">NCU2SInner</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NCU2SInner(const ConstantRange&amp; src, IntWidth dstSize, Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Neg.html">Neg</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Neg(CompareResult a)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Neg.html">Neg</a></span>
+<div class="desc"></div>
+<div class="sig">RelationalOperation Neg(RelationalOperation a)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericBoundToSignedSymbolicBound.html">NumericBoundToSignedSymbolicBound</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;ConstantRange&gt; NumericBoundToSignedSymbolicBound(const ConstantRange&amp; origin, bool isUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericConversion.html">NumericConversion</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NumericConversion(const ConstantRange&amp; src, IntWidth dstSize, bool srcUnsigned, bool dstUnsigned, Cangjie:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericConversionS2U.html">NumericConversionS2U</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NumericConversionS2U(const ConstantRange&amp; src, IntWidth dstSize, Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericConversionU2S.html">NumericConversionU2S</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NumericConversionU2S(const ConstantRange&amp; src, IntWidth dstSize, Cangjie::OverflowStrategy ov)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericConversionU2SSameWidth.html">NumericConversionU2SSameWidth</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NumericConversionU2SSameWidth(const ConstantRange&amp; src)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NumericConversionWithSameSigness.html">NumericConversionWithSameSigness</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange NumericConversionWithSameSigness(const ConstantRange&amp; src, IntWidth dstSize, bool isUnsigned, Cangjie::Ove</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PartialCompare.html">PartialCompare</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult PartialCompare(RelationalOperation compare, const ConstantRange&amp; a, const ConstantRange&amp; b, bool isUnsigne</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Popcnt.html">Popcnt</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; unsigned Popcnt(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PreferFromBool.html">PreferFromBool</a></span>
+<div class="desc"></div>
+<div class="sig">PreferredRangeType PreferFromBool(bool useUnsigned)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PropagateFrom.html">PropagateFrom</a></span>
+<div class="desc">propagate state from index from to index to.</div>
+<div class="sig">inline void PropagateFrom(const size_t from, const size_t to)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RaiseArithmeticOverflowError.html">RaiseArithmeticOverflowError</a></span>
+<div class="desc"></div>
+<div class="sig">void RaiseArithmeticOverflowError(const TBinary* expr, ExprKind kind, T leftVal, T rightVal, DiagAdapter&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SaveAllocateMap.html">SaveAllocateMap</a></span>
+<div class="desc"></div>
+<div class="sig">void SaveAllocateMap(const BlockGroup&amp; body, size_t&amp; allocateIdx, std::unordered_map&lt;const Value*, size_t&gt;&amp; allocateIdxM</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetToBound.html">SetToBound</a></span>
+<div class="desc">set to top or bottom</div>
+<div class="sig">void SetToBound(bool isTop)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SignExtend64.html">SignExtend64</a></span>
+<div class="desc">Sign extend \p val to a new width \p width</div>
+<div class="sig">template &lt;class T&gt;
+int64_t SignExtend64(T val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SignExtend64.html">SignExtend64</a></span>
+<div class="desc">Sign extend \p val to a new width \p width</div>
+<div class="sig">int64_t SignExtend64(uint64_t val, unsigned srcWidth)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SymbolicNeg.html">SymbolicNeg</a></span>
+<div class="desc"></div>
+<div class="sig">RelationalOperation SymbolicNeg(RelationalOperation a)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToBool.html">ToBool</a></span>
+<div class="desc"></div>
+<div class="sig">bool ToBool(CompareResult r)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToPosInfo.html">ToPosInfo</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ToPosInfo(const DebugLocation&amp; loc, bool isPrintFileName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToPosition.html">ToPosition</a></span>
+<div class="desc"></div>
+<div class="sig">Cangjie::Position ToPosition(const DebugLocation&amp; loc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToRange.html">ToRange</a></span>
+<div class="desc">from cangjie position to range</div>
+<div class="sig">template &lt;typename T&gt; Cangjie::Range ToRange(const T&amp; loc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToString.html">ToString</a></span>
+<div class="desc">create string from this abstract domain</div>
+<div class="sig">virtual std::string ToString()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ToWidth.html">ToWidth</a></span>
+<div class="desc"></div>
+<div class="sig">IntWidth ToWidth(const Type&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TrueOnSameSymbol.html">TrueOnSameSymbol</a></span>
+<div class="desc"></div>
+<div class="sig">bool TrueOnSameSymbol(ExprKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TruncWithUpperWrapped.html">TruncWithUpperWrapped</a></span>
+<div class="desc"></div>
+<div class="sig">ConstantRange TruncWithUpperWrapped(const ConstantRange&amp; src, bool dstUnsigned, IntWidth dstSize)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryGetInstanceVarInitFromApply.html">TryGetInstanceVarInitFromApply</a></span>
+<div class="desc"></div>
+<div class="sig">Func* TryGetInstanceVarInitFromApply(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Unless.html">Unless</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult Unless(bool exp)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/UnlessBothUnordered.html">UnlessBothUnordered</a></span>
+<div class="desc"></div>
+<div class="sig">CompareResult UnlessBothUnordered(CompareResult a, CompareResult b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/UpdateElem.html">UpdateElem</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateElem(T ele)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VectorJoin.html">VectorJoin</a></span>
+<div class="desc"></div>
+<div class="sig">bool VectorJoin(std::vector&lt;Domain&gt;&amp; lhs, const std::vector&lt;Domain&gt;&amp; rhs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/allocateIdxMap.html">allocateIdxMap</a></span>
+<div class="desc"></div>
+<div class="sig"> allocateIdxMap(allocateIdxMap)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;GetElementRef, TMemberAccess&gt;)</div></div><h2>源文件 (38)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/Analysis/ActiveStatePool.h</div><div class="fi">include/cangjie/CHIR/Analysis/Analysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/AnalysisWrapper.h</div><div class="fi">include/cangjie/CHIR/Analysis/Arithmetic.h</div><div class="fi">include/cangjie/CHIR/Analysis/BoolDomain.h</div><div class="fi">include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/ConstAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/ConstAnalysisWrapper.h</div><div class="fi">include/cangjie/CHIR/Analysis/ConstMemberVarCollector.h</div><div class="fi">include/cangjie/CHIR/Analysis/ConstantRange.h</div><div class="fi">include/cangjie/CHIR/Analysis/DevirtualizationInfo.h</div><div class="fi">include/cangjie/CHIR/Analysis/Engine.h</div><div class="fi">include/cangjie/CHIR/Analysis/FlatSet.h</div><div class="fi">include/cangjie/CHIR/Analysis/GenKillAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/Results.h</div><div class="fi">include/cangjie/CHIR/Analysis/SInt.h</div><div class="fi">include/cangjie/CHIR/Analysis/SIntDomain.h</div><div class="fi">include/cangjie/CHIR/Analysis/TypeAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/Utils.h</div><div class="fi">include/cangjie/CHIR/Analysis/ValueAnalysis.h</div><div class="fi">include/cangjie/CHIR/Analysis/ValueDomain.h</div><div class="fi">include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h</div><div class="fi">src/CHIR/Analysis/Arithmetic.cpp</div><div class="fi">src/CHIR/Analysis/BoolDomain.cpp</div><div class="fi">src/CHIR/Analysis/ConstantRange.cpp</div><div class="fi">src/CHIR/Analysis/DevirtualizationInfo.cpp</div><div class="fi">src/CHIR/Analysis/GetOrThrowResultAnalysis.cpp</div><div class="fi">src/CHIR/Analysis/MaybeUninitAnalysis.cpp</div><div class="fi">src/CHIR/Analysis/ReachingDefinitionAnalysis.cpp</div><div class="fi">src/CHIR/Analysis/SInt.cpp</div><div class="fi">src/CHIR/Analysis/SIntDomain.cpp</div><div class="fi">src/CHIR/Analysis/TypeAnalysis.cpp</div><div class="fi">src/CHIR/Analysis/Utils.cpp</div><div class="fi">src/CHIR/Analysis/ValueRangeAnalysis.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "moduleId": "driver",
+  "className": "WindowsProcessFuture",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/ToolFuture.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ToolFuture"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "WindowsProcessFuture",
+      "signature": "explicit WindowsProcessFuture(PROCESS_INFORMATION pi) : pi(pi)",
+      "description": "The constructor of class WindowsProcessFuture",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetState",
+      "signature": "State GetState() override",
+      "description": "Get status of the asynchronous operation indicated by 'WindowsProcessFuture'",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 90
+}

@@ -1,0 +1,61 @@
+{
+  "moduleId": "sema",
+  "className": "DesugarImpls",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Desugars all members of every",
+  "baseClasses": [
+    "Handler<DesugarImpls",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Desugar",
+      "signature": "void Desugar(InteropContext& ctx, AST::ClassDecl& impl, AST::FuncDecl& method)",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Desugar",
+      "signature": "void Desugar(InteropContext& ctx, AST::ClassDecl& impl, AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarCallExpr",
+      "signature": "void DesugarCallExpr(InteropContext& ctx, AST::ClassDecl& impl, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarGetForPropDecl",
+      "signature": "void DesugarGetForPropDecl(InteropContext& ctx, AST::ClassDecl& impl, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 298
+}

@@ -1,0 +1,1084 @@
+{
+  "moduleId": "macro",
+  "className": "NodeWriter",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/NodeSerialization.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ExportNode",
+      "signature": "uint8_t* ExportNode()",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlatPosCreateHelper",
+      "signature": "NodeFormat::Position FlatPosCreateHelper(const Position& pos) const",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeNodeBase",
+      "signature": "flatbuffers::Offset<NodeFormat::NodeBase> SerializeNodeBase(AstNode node)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeConstPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeConstPattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeWildcardPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeWildcardPattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVarPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeVarPattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeExceptTypePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeExceptTypePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeCommandTypePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeCommandTypePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeResumptionTypePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeResumptionTypePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTypePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeTypePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeEnumPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeEnumPattern(const AST::Pattern* pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMultiEnumPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeMultiEnumPattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVarOrEnumPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeVarOrEnumPattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTuplePattern",
+      "signature": "flatbuffers::Offset<NodeFormat::Pattern> SerializeTuplePattern(AstPattern pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeEnumPattern",
+      "signature": "flatbuffers::Offset<NodeFormat::EnumPattern> SerializeEnumPattern(const AST::EnumPattern* enumPattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMatchCase",
+      "signature": "flatbuffers::Offset<NodeFormat::MatchCase> SerializeMatchCase(AstMatchCase matchcase)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMatchCaseOther",
+      "signature": "flatbuffers::Offset<NodeFormat::MatchCaseOther> SerializeMatchCaseOther(AstMatchCaseOther matchcaseother)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeWildcardExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeWildcardExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeBinaryExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeBinaryExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeIsExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeIsExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeAsExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeAsExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeLitConstExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeLitConstExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeUnaryExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeUnaryExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeParenExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeParenExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeCallExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeCallExpr(const AST::Expr* expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeRefExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeRefExpr(const AST::Expr* expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeReturnExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeReturnExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeAssignExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeAssignExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMemberAccess",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeMemberAccess(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeLambdaExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeLambdaExpr(const AST::Expr* expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTrailingClosureExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeTrailingClosureExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTypeConvExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeTypeConvExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTryExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeTryExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMatchExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeMatchExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTokenPart",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeTokenPart(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeQuoteExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeQuoteExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeThrowExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeThrowExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePerformExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializePerformExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeResumeExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeResumeExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeForInExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeForInExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeIfExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeIfExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeLetPatternDestructor",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeLetPatternDestructor(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeBlockExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeBlockExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeWhileExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeWhileExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeDoWhileExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeDoWhileExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeJumpExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeJumpExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeIncOrDecExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeIncOrDecExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePrimitiveTypeExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializePrimitiveTypeExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeSpawnExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeSpawnExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeSynchronizedExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeSynchronizedExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeArrayLit",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeArrayLit(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTupleLit",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeTupleLit(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeSubscriptExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeSubscriptExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeRangeExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeRangeExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeCallExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::CallExpr> SerializeCallExpr(const AST::CallExpr* callExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeLambdaExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::LambdaExpr> SerializeLambdaExpr(const AST::LambdaExpr* lambdaExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeBlock",
+      "signature": "flatbuffers::Offset<NodeFormat::Block> SerializeBlock(AstBlock block)",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncArg",
+      "signature": "flatbuffers::Offset<NodeFormat::FuncArg> SerializeFuncArg(AstFuncArg funcArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeRefExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::RefExpr> SerializeRefExpr(const AST::RefExpr* refExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeOptionalExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeOptionalExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeOptionalChainExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeOptionalChainExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroExpandExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeMacroExpandExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeArrayExpr",
+      "signature": "flatbuffers::Offset<NodeFormat::Expr> SerializeArrayExpr(AstExpr expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTypeBase",
+      "signature": "flatbuffers::Offset<NodeFormat::TypeBase> SerializeTypeBase(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeRefType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeRefType(const AST::Type* type)",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePrimitiveType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializePrimitiveType(const AST::Type* type)",
+      "description": "",
+      "visibility": "private",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeArrayType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeArrayType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeFuncType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeThisType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeThisType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeParenType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeParenType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeQualifiedType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeQualifiedType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeOptionType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeOptionType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTupleType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeTupleType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeRefType",
+      "signature": "flatbuffers::Offset<NodeFormat::RefType> SerializeRefType(const AST::RefType* refType)",
+      "description": "",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePrimitiveType",
+      "signature": "flatbuffers::Offset<NodeFormat::PrimitiveType> SerializePrimitiveType(const AST::PrimitiveType* primitiveType)",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVArrayType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeVArrayType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeConstantType",
+      "signature": "flatbuffers::Offset<NodeFormat::Type> SerializeConstantType(AstType type)",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeAnnotation",
+      "signature": "flatbuffers::Offset<NodeFormat::Annotation> SerializeAnnotation(AstAnnotation annotation)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeModifier",
+      "signature": "flatbuffers::Offset<NodeFormat::Modifier> SerializeModifier(AstModifier modifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeDeclBase",
+      "signature": "flatbuffers::Offset<NodeFormat::DeclBase> SerializeDeclBase(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVarWithPatternDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeVarWithPatternDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVarDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeVarDecl(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMainDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeMainDecl(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeFuncDecl(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeMacroDecl(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroExpandDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeMacroExpandDecl(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeStructDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeStructDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePropDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializePropDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeTypeAliasDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeTypeAliasDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeExtendDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeExtendDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeClassDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeClassDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeInterfaceDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeInterfaceDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeEnumDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeEnumDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePrimaryCtorDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializePrimaryCtorDecl(AstDecl decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVarDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::VarDecl> SerializeVarDecl(const AST::VarDecl* varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMainDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::MainDecl> SerializeMainDecl(const AST::MainDecl* mainDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::FuncDecl> SerializeFuncDecl(const AST::FuncDecl* funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::MacroDecl> SerializeMacroDecl(const AST::MacroDecl* macroDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeDeclOfFuncParam",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeDeclOfFuncParam(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeDeclOfMacroExpandParam",
+      "signature": "flatbuffers::Offset<NodeFormat::Decl> SerializeDeclOfMacroExpandParam(const AST::Decl* decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncBody",
+      "signature": "flatbuffers::Offset<NodeFormat::FuncBody> SerializeFuncBody(AstFuncBody funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFuncParam",
+      "signature": "flatbuffers::Offset<NodeFormat::FuncParam> SerializeFuncParam(AstFuncParam funcParam)",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroExpandParam",
+      "signature": "flatbuffers::Offset<NodeFormat::FuncParam> SerializeMacroExpandParam(AstMacroExpandParam mep)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeStructBody",
+      "signature": "flatbuffers::Offset<NodeFormat::StructBody> SerializeStructBody(AstStructBody structBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeInterfaceBody",
+      "signature": "flatbuffers::Offset<NodeFormat::InterfaceBody> SerializeInterfaceBody(AstInterfaceBody interfaceBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeClassBody",
+      "signature": "flatbuffers::Offset<NodeFormat::ClassBody> SerializeClassBody(AstClassBody classBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeGeneric",
+      "signature": "flatbuffers::Offset<NodeFormat::Generic> SerializeGeneric(AstGeneric generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeGenericParamDecl",
+      "signature": "flatbuffers::Offset<NodeFormat::GenericParamDecl> SerializeGenericParamDecl(AstGenericParamDecl genericParamDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFile",
+      "signature": "flatbuffers::Offset<NodeFormat::File> SerializeFile(AstFile file)",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeImportSpec",
+      "signature": "flatbuffers::Offset<NodeFormat::ImportSpec> SerializeImportSpec(AstImportSpec importSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeImportContent",
+      "signature": "flatbuffers::Offset<NodeFormat::ImportContent> SerializeImportContent(const AST::ImportContent& content)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializePackageSpec",
+      "signature": "flatbuffers::Offset<NodeFormat::PackageSpec> SerializePackageSpec(AstPackageSpec packageSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFeaturesDirective",
+      "signature": "flatbuffers::Offset<NodeFormat::FeaturesDirective> SerializeFeaturesDirective(AstFeaturesDirective featureDirective)",
+      "description": "",
+      "visibility": "private",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFeaturesSet",
+      "signature": "flatbuffers::Offset<NodeFormat::FeaturesSet> SerializeFeaturesSet(const AST::FeaturesSet& fSet)",
+      "description": "",
+      "visibility": "private",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeFeatureId",
+      "signature": "flatbuffers::Offset<NodeFormat::FeatureId> SerializeFeatureId(const AST::FeatureId& featureId)",
+      "description": "",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 70
+}

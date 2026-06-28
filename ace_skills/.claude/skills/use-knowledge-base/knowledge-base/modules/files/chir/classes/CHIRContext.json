@@ -1,0 +1,193 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRContext",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/CHIRContext.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CHIRContext",
+      "signature": "explicit CHIRContext(std::unordered_map<unsigned int, std::string>* fnMap = nullptr, size_t threadsNum = 1)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CHIRContext",
+      "signature": "~CHIRContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurPackage",
+      "signature": "Package* GetCurPackage() const",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCurPackage",
+      "signature": "void SetCurPackage(Package* pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RegisterSourceFileName",
+      "signature": "void RegisterSourceFileName(unsigned fileId, const std::string& fileName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceFileName",
+      "signature": "const std::string& GetSourceFileName(unsigned fileId) const",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileNameMap",
+      "signature": "const std::unordered_map<unsigned int, std::string>* GetFileNameMap() const",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeTypes",
+      "signature": "void MergeTypes()",
+      "description": "Move the dynamicAllocatedTys in CHIRContext into constAllocatedTys of CHIRContext in this",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "checkTy",
+      "signature": "TType checkTy(std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "lock",
+      "signature": "std::unique_lock<std::mutex> lock(CHIRContext::dynamicAllocatedTysMtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStringTy",
+      "signature": "StructType* GetStringTy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(objectTy != nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(anyTy != nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSelectorType",
+      "signature": "Type* ToSelectorType(Type::TypeKind kind) const",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteAllocatedInstance",
+      "signature": "void DeleteAllocatedInstance(std::vector<size_t>& idxs)",
+      "description": "",
+      "visibility": "public",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteAllocatedTys",
+      "signature": "void DeleteAllocatedTys()",
+      "description": "",
+      "visibility": "public",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeAllocatedPtrInFuncOrLambda",
+      "signature": "void MergeAllocatedPtrInFuncOrLambda(std::unordered_map<BlockGroup*, std::vector<Base*>>& input)",
+      "description": "",
+      "visibility": "public",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreeMemoryInFunc",
+      "signature": "void FreeMemoryInFunc(BlockGroup& funcBody)",
+      "description": "",
+      "visibility": "public",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreeWholePackage",
+      "signature": "void FreeWholePackage()",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CHIRContext",
+      "signature": "CHIRContext(const CHIRContext&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 40
+}

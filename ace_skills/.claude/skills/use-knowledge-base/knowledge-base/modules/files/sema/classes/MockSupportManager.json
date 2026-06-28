@@ -1,0 +1,411 @@
+{
+  "moduleId": "sema",
+  "className": "MockSupportManager",
+  "type": "class",
+  "headerFile": "src/Sema/Test/MockSupportManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DeclsToPrepare"
+  ],
+  "methods": [
+    {
+      "name": "MockSupportManager",
+      "signature": "explicit MockSupportManager(TypeManager& typeManager, const Ptr<MockUtils> mockUtils)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeclOpenToMock",
+      "signature": "static bool IsDeclOpenToMock(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DoesClassLikeSupportMocking",
+      "signature": "static bool DoesClassLikeSupportMocking(AST::ClassLikeDecl& classLikeToCheck)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedToSearchCallsToReplaceWithAccessors",
+      "signature": "static bool NeedToSearchCallsToReplaceWithAccessors(AST::Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSpyCallMarker",
+      "signature": "void GenerateSpyCallMarker(AST::Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAccessors",
+      "signature": "void GenerateAccessors(AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceInterfaceDefaultFunc",
+      "signature": "void ReplaceInterfaceDefaultFunc(AST::Expr& originalExpr, Ptr<AST::Ty> outerTy, bool isInMockAnnotatedLambda)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceInterfaceDefaultFuncInCall",
+      "signature": "void ReplaceInterfaceDefaultFuncInCall(AST::Node& node, Ptr<AST::Ty> outerty, bool isInMockAnnotatedLambda)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkNodeMockSupportedIfNeeded",
+      "signature": "static void MarkNodeMockSupportedIfNeeded(AST::Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteGeneratedMockDecls",
+      "signature": "void WriteGeneratedMockDecls()",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareToSpy",
+      "signature": "void PrepareToSpy(AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDecls",
+      "signature": "void PrepareDecls(DeclsToPrepare&& decls)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsToPrepare",
+      "signature": "void CollectDeclsToPrepare(AST::Decl& decl, DeclsToPrepare& decls)",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteUsedInternalDecl",
+      "signature": "void WriteUsedInternalDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasDefaultInterfaceAccessor",
+      "signature": "bool HasDefaultInterfaceAccessor(Ptr<AST::Ty> declTy, Ptr<AST::Ty> accessorInterfaceDeclTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeOpenToMockIfNeeded",
+      "signature": "static void MakeOpenToMockIfNeeded(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkMockAccessorWithAttributes",
+      "signature": "static void MarkMockAccessorWithAttributes(AST::Decl& decl, AST::AccessLevel accessLevel)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMemberAccessOnThis",
+      "signature": "bool IsMemberAccessOnThis(const AST::MemberAccess& memberAccess) const",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateErasedFuncAccessor",
+      "signature": "OwnedPtr<AST::FuncDecl> GenerateErasedFuncAccessor(AST::FuncDecl& methodDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFuncAccessor",
+      "signature": "OwnedPtr<AST::FuncDecl> GenerateFuncAccessor(AST::FuncDecl& methodDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePropAccessor",
+      "signature": "OwnedPtr<AST::PropDecl> GeneratePropAccessor(AST::PropDecl& propDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateForeignFunctionAccessorDecl",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateForeignFunctionAccessorDecl(AST::FuncDecl& funcDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateVarDeclAccessor",
+      "signature": "OwnedPtr<AST::FuncDecl> GenerateVarDeclAccessor(AST::VarDecl& fieldDecl, AccessorKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAccessorCallForField",
+      "signature": "OwnedPtr<AST::CallExpr> GenerateAccessorCallForField(const AST::MemberAccess& memberAccess, AccessorKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceFieldGetWithAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceFieldGetWithAccessor(AST::MemberAccess& memberAccess, bool isInConstructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceFieldSetWithAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceFieldSetWithAccessor(AST::AssignExpr& assignExpr, bool isInConstructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceMemberAccessWithAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceMemberAccessWithAccessor(AST::MemberAccess& memberAccess, bool isInConstructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceMemberAccess",
+      "signature": "Ptr<AST::Expr> ReplaceMemberAccess(AST::MemberAccess& member, bool isInConstructor, bool isSubMemberAccess)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceAssignment",
+      "signature": "Ptr<AST::Expr> ReplaceAssignment(AST::AssignExpr& assignment, bool isInConstructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceRefExpr",
+      "signature": "Ptr<AST::Expr> ReplaceRefExpr(AST::RefExpr& refExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceCallExpr",
+      "signature": "Ptr<AST::Expr> ReplaceCallExpr(AST::CallExpr& callExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceStaticRefExprWithGetAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceStaticRefExprWithGetAccessor(AST::RefExpr& refExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceInoutFuncArgWithAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceInoutFuncArgWithAccessor(AST::CallExpr& callExpr)",
+      "description": "Example of desugaring: foreign func times2(x: CPointer<Int64>): Unit  public var x: Int64 = 10 unsafe { times2(inout x) } |->  var $tmp1: Int64 = x$get() times2(inout tmp1) x = x$set($tmp1)",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDesugarFuncArg",
+      "signature": "Ptr<AST::FuncArg> GenerateDesugarFuncArg(Ptr<AST::FuncArg> funcArg, Ptr<AST::VarDecl> varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindGeneratedGlobalDecl",
+      "signature": "template <typename T> Ptr<T> FindGeneratedGlobalDecl(Ptr<AST::File> file, const std::string& identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindDefaultAccessorImplementation",
+      "signature": "Ptr<AST::FuncDecl> FindDefaultAccessorImplementation(Ptr<AST::Ty> baseTy, Ptr<AST::FuncDecl> accessorDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceTopLevelVariableGetWithAccessor",
+      "signature": "Ptr<AST::Expr> ReplaceTopLevelVariableGetWithAccessor(AST::RefExpr& refExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAccessorCallForTopLevelVariable",
+      "signature": "OwnedPtr<AST::CallExpr> GenerateAccessorCallForTopLevelVariable(const AST::RefExpr& refExpr, AccessorKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateVarDeclAccessors",
+      "signature": "void GenerateVarDeclAccessors(AST::VarDecl& fieldDecl, AccessorKind getterKind, AccessorKind setterKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareStaticDecl",
+      "signature": "void PrepareStaticDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSpiedObjectVar",
+      "signature": "Ptr<AST::Decl> GenerateSpiedObjectVar(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSpyCallHandler",
+      "signature": "void GenerateSpyCallHandler(AST::FuncDecl& funcDecl, AST::Decl& spiedObjectDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareInterfaceDecl",
+      "signature": "void PrepareInterfaceDecl(AST::InterfaceDecl& interfaceDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedEraseAccessorTypes",
+      "signature": "bool NeedEraseAccessorTypes(AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

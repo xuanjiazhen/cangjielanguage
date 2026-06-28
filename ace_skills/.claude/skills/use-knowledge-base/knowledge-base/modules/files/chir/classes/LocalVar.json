@@ -1,0 +1,129 @@
+{
+  "moduleId": "chir",
+  "className": "LocalVar",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder",
+    "Expression",
+    "Func",
+    "Lambda",
+    "CHIRDeserializer"
+  ],
+  "methods": [
+    {
+      "name": "GetExpr",
+      "signature": "Expression* GetExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSrcCodeIdentifier",
+      "signature": "void SetSrcCodeIdentifier(const std::string& newName)",
+      "description": "",
+      "visibility": "public",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDebugLocation",
+      "signature": "const DebugLocation& GetDebugLocation() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRetValue",
+      "signature": "bool IsRetValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOwnerBlockGroup",
+      "signature": "BlockGroup* GetOwnerBlockGroup() const",
+      "description": "",
+      "visibility": "public",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDebugExpr",
+      "signature": "Debug* GetDebugExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LocalVar",
+      "signature": "explicit LocalVar(Type* ty, std::string indexStr, Expression* expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~LocalVar",
+      "signature": "~LocalVar() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetRetValue",
+      "signature": "void SetRetValue(bool flag)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 232
+}

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parse (语法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html" class="active">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Parse (语法分析)</div>
+
+<h1>Parse (语法分析)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">23</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">19</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">856</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">87</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="option.html">Option (编译选项)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>子目录 (1)</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></h3>
+<div class="desc">原生 FFI 语法解析，处理外部函数声明的语法</div>
+<div class="meta"><span>4 文件</span><span>3 类</span><span>2 函数</span></div>
+<div style="font-size:11px;margin-top:4px">子目录: <a href="../subdir/parse/NativeFFI_Java.html">Java</a>, <a href="../subdir/parse/NativeFFI_ObjC.html">ObjC</a></div></div></div><h2>类 (12)</h2><div class="card">
+<h3><a href="../class/parse/CNodeWalker.html">CNodeWalker</a></h3>
+<div class="desc">遍历器</div>
+<div class="meta">444 方法 (0 public) · src/Parse/AttachComment.cpp</div></div><div class="card">
+<h3><a href="../class/parse/ParserImpl.html">ParserImpl</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">233 方法 (23 public) · src/Parse/ParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/ASTHasherImpl.html">ASTHasherImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">40 方法 (0 public) · src/Parse/ASTHasher.cpp</div></div><div class="card">
+<h3><a href="../class/parse/Parser.html">Parser</a></h3>
+<div class="desc">The main class used for parsing.</div>
+<div class="meta">40 方法 (28 public) · include/cangjie/Parse/Parser.h</div></div><div class="card">
+<h3><a href="../class/parse/OCFFIParserImpl.html">OCFFIParserImpl</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">38 方法 (26 public) · src/Parse/NativeFFI/ObjC/OCFFIParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/JFFIParserImpl.html">JFFIParserImpl</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">19 方法 (15 public) · src/Parse/NativeFFI/Java/JFFIParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/FFIParserImpl.html">FFIParserImpl</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">14 方法 (10 public) · src/Parse/NativeFFI/FFIParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/MPParserImpl.html">MPParserImpl</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">11 方法 (6 public) · src/Parse/MPParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/ASTHasher.html">ASTHasher</a></h3>
+<div class="desc"></div>
+<div class="meta">10 方法 (10 public) · include/cangjie/Parse/ASTHasher.h</div></div><div class="card">
+<h3><a href="../class/parse/ASTChecker.html">ASTChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">6 方法 (4 public) · include/cangjie/Parse/ASTChecker.h</div></div><div class="card">
+<h3><a href="../class/parse/ParserScope.html">ParserScope</a></h3>
+<div class="desc">语法解析</div>
+<div class="meta">1 方法 (1 public) · src/Parse/ParserImpl.h</div></div><div class="card">
+<h3><a href="../class/parse/CommentGroupsLocInfo.html">CommentGroupsLocInfo</a></h3>
+<div class="desc">all comment groups in the token stream and location-related information</div>
+<div class="meta">0 方法 (0 public) · src/Parse/AttachComment.cpp</div></div><h2>自由函数 (87)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/parse/AddComment.html">AddComment</a></span>
+<div class="desc"></div>
+<div class="sig">void AddComment(Node&amp; node, CommentGroup&amp; cg, CommentPlace place)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AddCommentToBackGroup.html">AddCommentToBackGroup</a></span>
+<div class="desc"></div>
+<div class="sig">void AddCommentToBackGroup(const Comment&amp; comment, std::vector&lt;CommentGroup&gt;&amp; cgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AddInnerComment.html">AddInnerComment</a></span>
+<div class="desc"></div>
+<div class="sig">void AddInnerComment(Node&amp; node, CommentGroup&amp; cg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AddLeadingComment.html">AddLeadingComment</a></span>
+<div class="desc"></div>
+<div class="sig">void AddLeadingComment(Node&amp; node, CommentGroup&amp; cg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AddTrailingComment.html">AddTrailingComment</a></span>
+<div class="desc"></div>
+<div class="sig">void AddTrailingComment(Node&amp; node, CommentGroup&amp; cg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AnnotationKindToString.html">AnnotationKindToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string AnnotationKindToString(AnnotationKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AppendCommentGroup.html">AppendCommentGroup</a></span>
+<div class="desc"></div>
+<div class="sig">void AppendCommentGroup(const Comment&amp; comment, std::vector&lt;CommentGroup&gt;&amp; cgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AttachCommentToNode.html">AttachCommentToNode</a></span>
+<div class="desc">Attach comment groups to node The control flow jump behavior of this loop: If the comment is before the node, continue. If both the comment and the next node are within range of the node, push the node to the stack and break. If only the comment are within range of the node, continue. If the comment is beyond the current outer node, attch comment to outer node and break If the comment and the node are not closely connected then break. If rule 1 is satisfied, continue. If the comment is beyond the current node and rule 1 is not satisfied and there is a next node in the range of the outer node then break. If the comment is beyond the current node and rule 1 is not satisfied and there is no next node in the range of the outer node then attach the subsequent comments in the range of the outer node and continue</div>
+<div class="sig">size_t AttachCommentToNode(const std::vector&lt;CNode&gt;&amp; nodes, size_t curNodeIdx,
+    CommentGroupsLocInfo&amp; cgInfo, size_t </div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AttachCommentToOuterNode.html">AttachCommentToOuterNode</a></span>
+<div class="desc"></div>
+<div class="sig">size_t AttachCommentToOuterNode(const std::vector&lt;CNode&gt;&amp; nodes,
+    CommentGroupsLocInfo&amp; cgInfo, size_t cgIdx, std::st</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/AttachCommentToSortedNodes.html">AttachCommentToSortedNodes</a></span>
+<div class="desc">Attach comment group to the ast nodes(sorted by range) \param cgIdx: attach comment, start from index cgIdx</div>
+<div class="sig">void AttachCommentToSortedNodes(std::vector&lt;CNode&gt;&amp; nodes, CommentGroupsLocInfo&amp; cgInfo, size_t cgIdx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/Begin.html">Begin</a></span>
+<div class="desc"></div>
+<div class="sig">const Position Begin(CNode node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CNodeToString.html">CNodeToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CNodeToString(CNode node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CheckGenericDeclFrozen.html">CheckGenericDeclFrozen</a></span>
+<div class="desc"></div>
+<div class="sig">static bool CheckGenericDeclFrozen(const AST::Decl&amp; decl, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CheckIfSeeingDecl.html">CheckIfSeeingDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckIfSeeingDecl(const ScopeKind&amp; scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CollectCommentGroups.html">CollectCommentGroups</a></span>
+<div class="desc">Collect comment groups from token stream</div>
+<div class="sig">CommentGroupsLocInfo CollectCommentGroups(const std::set&lt;Token&gt;&amp; tokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CollectFileCG.html">CollectFileCG</a></span>
+<div class="desc">Return the index of the next comment group needs to be attached</div>
+<div class="sig">size_t CollectFileCG(const std::vector&lt;CNode&gt;&amp; nodes, CommentGroupsLocInfo&amp; cgInfo, Ptr&lt;File&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CollectPtrsOfASTNodes.html">CollectPtrsOfASTNodes</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;CNode&gt; CollectPtrsOfASTNodes(Ptr&lt;File&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ConsumeUntilAny.html">ConsumeUntilAny</a></span>
+<div class="desc"></div>
+<div class="sig"> ConsumeUntilAny([this]()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ConsumeUntilAny.html">ConsumeUntilAny</a></span>
+<div class="desc"></div>
+<div class="sig"> ConsumeUntilAny([this]()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ConvertToken.html">ConvertToken</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertToken(const Token&amp; t)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/CreateLambdaFromBlock.html">CreateLambdaFromBlock</a></span>
+<div class="desc">创建</div>
+<div class="sig">static OwnedPtr&lt;LambdaExpr&gt; CreateLambdaFromBlock(OwnedPtr&lt;Block&gt; block, const Expr&amp; expr, OwnedPtr&lt;FuncParamList&gt; param</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/DesugarTry.html">DesugarTry</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">static void DesugarTry(const OwnedPtr&lt;TryExpr&gt;&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/DiagConflictingAnnos.html">DiagConflictingAnnos</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagConflictingAnnos(DiagnosticEngine &amp;diag, Annotation &amp;first, Annotation &amp;second)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/DumpPos.html">DumpPos</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpPos(File&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/End.html">End</a></span>
+<div class="desc"></div>
+<div class="sig">const Position End(CNode node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/FindConflictRule.html">FindConflictRule</a></span>
+<div class="desc"></div>
+<div class="sig">const ConflictRule* FindConflictRule(const ConflictRule* rules, size_t count, TokenKind modifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/FindScopeEntry.html">FindScopeEntry</a></span>
+<div class="desc"></div>
+<div class="sig">const ScopeRuleEntry* FindScopeEntry(const DefRuleEntry* defs, size_t defCount, DefKind defKind, ScopeKind scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/FindScopeInDef.html">FindScopeInDef</a></span>
+<div class="desc"></div>
+<div class="sig">const ScopeRuleEntry* FindScopeInDef(const ScopeRuleEntry* scopes, size_t count, ScopeKind scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GenerateTokenPart.html">GenerateTokenPart</a></span>
+<div class="desc"></div>
+<div class="sig">static void GenerateTokenPart(QuoteExpr&amp; qe, std::vector&lt;Token&gt;&amp; tokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetAttributeByModifier.html">GetAttributeByModifier</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;AST::Attribute&gt; GetAttributeByModifier(TokenKind tokenKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetCommentKind.html">GetCommentKind</a></span>
+<div class="desc"></div>
+<div class="sig">CommentKind GetCommentKind(const Token&amp; token)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetConflictingModifiers.html">GetConflictingModifiers</a></span>
+<div class="desc"></div>
+<div class="sig">ConflictArray GetConflictingModifiers(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetDiagKind.html">GetDiagKind</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetDiagKind(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetEscapeTokenKinds.html">GetEscapeTokenKinds</a></span>
+<div class="desc"></div>
+<div class="sig">const std::vector&lt;TokenKind&gt;&amp; GetEscapeTokenKinds()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetFuncBody.html">GetFuncBody</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;FuncBody&gt; GetFuncBody(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetMemberAccessEndPos.html">GetMemberAccessEndPos</a></span>
+<div class="desc"></div>
+<div class="sig">static void GetMemberAccessEndPos(const OwnedPtr&lt;MemberAccess&gt;&amp; ma)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetTrimmedPath.html">GetTrimmedPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTrimmedPath(AST::File* file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetTypeFirst.html">GetTypeFirst</a></span>
+<div class="desc"></div>
+<div class="sig">const std::vector&lt;TokenKind&gt;&amp; GetTypeFirst()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetVisibleAPIs.html">GetVisibleAPIs</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Ptr&lt;const Decl&gt;&gt; GetVisibleAPIs(const std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; allMembers)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/GetWarningConflicts.html">GetWarningConflicts</a></span>
+<div class="desc"></div>
+<div class="sig">ConflictArray GetWarningConflicts(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/HasDefault.html">HasDefault</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasDefault(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/HasScopeRules.html">HasScopeRules</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasScopeRules(DefKind defKind, ScopeKind scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/HasWarningRules.html">HasWarningRules</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasWarningRules(DefKind defKind, ScopeKind scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsBuiltinAnnotation.html">IsBuiltinAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsBuiltinAnnotation(const std::string&amp; moduleName, const std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsBuiltinMacro.html">IsBuiltinMacro</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsBuiltinMacro(const std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsCompoundAssign.html">IsCompoundAssign</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsCompoundAssign(TokenKind token)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsCondition.html">IsCondition</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCondition(const Expr&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsIdentifierOrContextualKeyword.html">IsIdentifierOrContextualKeyword</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsIdentifierOrContextualKeyword(const TokenKind&amp; kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsKeyWord.html">IsKeyWord</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsKeyWord(const Token&amp; t)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsLitString.html">IsLitString</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLitString(Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsModifierAllowed.html">IsModifierAllowed</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsModifierAllowed(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsScopeRulesEmpty.html">IsScopeRulesEmpty</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsScopeRulesEmpty(DefKind defKind, ScopeKind scopeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsTrailCommentsInRuleOne.html">IsTrailCommentsInRuleOne</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsTrailCommentsInRuleOne(const CommentGroup cg, size_t cgIdx, Ptr&lt;Node&gt; node,
+    std::unordered_map&lt;size_t, size_t</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/IsVisibleAPI.html">IsVisibleAPI</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsVisibleAPI(const Decl&amp; member)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/LevenshteinDistance.html">LevenshteinDistance</a></span>
+<div class="desc">case1: LevenshteinDistance(&quot;lassB&quot;, &quot;classB&quot;) =&gt; 1 case2: LevenshteinDistance(&quot;main&quot;, &quot;intmian&quot;) =&gt; 5</div>
+<div class="sig">unsigned LevenshteinDistance(const std::string&amp; source, const std::string&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/LookupMatchingCloseBracket.html">LookupMatchingCloseBracket</a></span>
+<div class="desc"></div>
+<div class="sig">TokenKind LookupMatchingCloseBracket(TokenKind left)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/LookupMatchingOpenBracket.html">LookupMatchingOpenBracket</a></span>
+<div class="desc"></div>
+<div class="sig">TokenKind LookupMatchingOpenBracket(TokenKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/LookupPrimitiveTypeKind.html">LookupPrimitiveTypeKind</a></span>
+<div class="desc"></div>
+<div class="sig">inline AST::TypeKind LookupPrimitiveTypeKind(TokenKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseDiagnoseRefactor.html">ParseDiagnoseRefactor</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">DiagnosticBuilder ParseDiagnoseRefactor(DiagKindRefactor kind, const Position pos, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseDiagnoseRefactor.html">ParseDiagnoseRefactor</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">DiagnosticBuilder ParseDiagnoseRefactor(DiagKindRefactor kind, const Range range, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseDiagnoseRefactor.html">ParseDiagnoseRefactor</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">DiagnosticBuilder ParseDiagnoseRefactor(DiagKindRefactor kind, const Token&amp; token, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseDiagnoseRefactor.html">ParseDiagnoseRefactor</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">DiagnosticBuilder ParseDiagnoseRefactor(DiagKindRefactor kind, const AST::Node&amp; node, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseInterplationString2OriginPosMap.html">ParseInterplationString2OriginPosMap</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">static void ParseInterplationString2OriginPosMap(Token &amp;strToken, MacroInvocation&amp; pMacroInvocation, DiagnosticEngine &amp;d</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseOneOrMoreSepTrailing.html">ParseOneOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseOneOrMoreSepTrailing([&amp;ret](const Position commaPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseOneOrMoreSepTrailing.html">ParseOneOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseOneOrMoreSepTrailing([&amp;ret](const Position commaPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseOneOrMoreWithSeparator.html">ParseOneOrMoreWithSeparator</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseOneOrMoreWithSeparator(TokenKind::COMMA, ret-&gt;commaPosVector, [this, &amp;ret]()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseOneOrMoreWithSeparator.html">ParseOneOrMoreWithSeparator</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseOneOrMoreWithSeparator(TokenKind::COMMA,
+        [&amp;funcParamList](
+            const Position commaPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;ret](const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;paramList](const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;ret](const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;ret](const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;ret](const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/ParseZeroOrMoreSepTrailing.html">ParseZeroOrMoreSepTrailing</a></span>
+<div class="desc">语法解析</div>
+<div class="sig"> ParseZeroOrMoreSepTrailing([&amp;types](const Position commaPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/PrepareExpectNoModifierArg.html">PrepareExpectNoModifierArg</a></span>
+<div class="desc"></div>
+<div class="sig">void PrepareExpectNoModifierArg(const Node&amp; node, std::string&amp; arg, Range&amp; range)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/RemoveParsingIfCondExpr.html">RemoveParsingIfCondExpr</a></span>
+<div class="desc"></div>
+<div class="sig">static ExprKind RemoveParsingIfCondExpr(ExprKind ek)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/RevertPrimaryDecl.html">RevertPrimaryDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void RevertPrimaryDecl()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/SetCJMPAttrs.html">SetCJMPAttrs</a></span>
+<div class="desc"></div>
+<div class="sig">void SetCJMPAttrs(AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/SkipSemi.html">SkipSemi</a></span>
+<div class="desc"></div>
+<div class="sig">void SkipSemi()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/SortNodesByRange.html">SortNodesByRange</a></span>
+<div class="desc"></div>
+<div class="sig">void SortNodesByRange(std::vector&lt;CNode&gt;&amp; nodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/SortParentTypes.html">SortParentTypes</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Ptr&lt;Type&gt;&gt; SortParentTypes(const InheritableDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/TraceBackNode.html">TraceBackNode</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;Node&gt; TraceBackNode(std::vector&lt;Ptr&lt;Node&gt;&gt;&amp; chainAST, std::vector&lt;ASTKind&gt; kinds)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/TrimPackagePath.html">TrimPackagePath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string TrimPackagePath(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/UpdateCommentGroups.html">UpdateCommentGroups</a></span>
+<div class="desc"></div>
+<div class="sig">bool UpdateCommentGroups(const Token&amp; tk, const Token&amp; preTokenIgnoreNL,
+    const std::optional&lt;size_t&gt;&amp; preTkIdxIgnTri</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/UpdateFollowInfoAndAppendCommentGroup.html">UpdateFollowInfoAndAppendCommentGroup</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateFollowInfoAndAppendCommentGroup(const std::optional&lt;size_t&gt;&amp; preTkIdxIgnTrivialStuff, const Comment&amp; comment,</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(hasHash##NODE##Value&lt;T, v&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(hasHash##NODE##Value&lt;T, v&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/parse/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;T, MacroExpandDecl&gt; || std::is_same_v&lt;T, MacroExpandParam&gt;)</div></div></div><h2>源文件 (23)</h2><div class="fl"><div class="fi">include/cangjie/Parse/ASTChecker.h</div><div class="fi">include/cangjie/Parse/ASTHasher.h</div><div class="fi">include/cangjie/Parse/ParseModifiersRules.h</div><div class="fi">include/cangjie/Parse/Parser.h</div><div class="fi">src/Parse/ASTHasher.cpp</div><div class="fi">src/Parse/AttachComment.cpp</div><div class="fi">src/Parse/MPParserImpl.h</div><div class="fi">src/Parse/NativeFFI/FFIParserImpl.cpp</div><div class="fi">src/Parse/NativeFFI/FFIParserImpl.h</div><div class="fi">src/Parse/NativeFFI/Java/JFFIParserImpl.h</div><div class="fi">src/Parse/NativeFFI/ObjC/OCFFIParserImpl.h</div><div class="fi">src/Parse/ParseAnnotations.cpp</div><div class="fi">src/Parse/ParseAtom.cpp</div><div class="fi">src/Parse/ParseCJMPDecl.cpp</div><div class="fi">src/Parse/ParseDecl.cpp</div><div class="fi">src/Parse/ParseExpr.cpp</div><div class="fi">src/Parse/ParseMacro.cpp</div><div class="fi">src/Parse/ParseQuote.cpp</div><div class="fi">src/Parse/ParseType.cpp</div><div class="fi">src/Parse/ParserDiag.cpp</div><div class="fi">src/Parse/ParserImpl.h</div><div class="fi">src/Parse/ParserModifierRules.cpp</div><div class="fi">src/Parse/ParserUtils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

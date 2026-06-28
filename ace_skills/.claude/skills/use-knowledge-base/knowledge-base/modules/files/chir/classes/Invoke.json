@@ -1,0 +1,102 @@
+{
+  "moduleId": "chir",
+  "className": "Invoke",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression for virtual instance member method call  Cangjie Code: interface I { func foo() {} } class A <: I { public func foo() {} } var x: I = A() x.foo() // `foo` is a virtual instance member method, which means `foo` can be overrided by class A",
+  "baseClasses": [
+    "DynamicDispatch"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "PrivateTypeConverterNoInvokeOriginal",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "ReplaceOperand",
+      "signature": "void ReplaceOperand(size_t idx, Value* newOperand) final",
+      "description": "Replace old operand in specified position",
+      "visibility": "public",
+      "line": 1013,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceOperand",
+      "signature": "void ReplaceOperand(Value* oldOperand, Value* newOperand) final",
+      "description": "Replace old operand with the new one, if there are many old operands in same expression, then replace them all",
+      "visibility": "public",
+      "line": 1022,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObject",
+      "signature": "Value* GetObject() const",
+      "description": "Retrieves the object of this Invoke operation. Object's type doesn't always equal to ThisType, maybe we use an object from sub type to call a virtual func from super type, then in order to func param type matched, this object need to be casted to super type, but ThisType is still the sub type",
+      "visibility": "public",
+      "line": 1032,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves the call arguments of this Invoke operation",
+      "visibility": "public",
+      "line": 1039,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1044,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Invoke",
+      "signature": "~Invoke() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 1047,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Invoke",
+      "signature": "explicit Invoke(const InvokeCallContext& callContext, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1050,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Invoke* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1052,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateThisType",
+      "signature": "void UpdateThisType()",
+      "description": "",
+      "visibility": "private",
+      "line": 1054,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 997
+}

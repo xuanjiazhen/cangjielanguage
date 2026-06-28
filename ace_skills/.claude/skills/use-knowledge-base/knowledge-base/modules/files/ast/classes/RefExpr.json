@@ -1,0 +1,33 @@
+{
+  "moduleId": "ast",
+  "className": "RefExpr",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "RefExpr represents an expression of reference.",
+  "baseClasses": [
+    "NameReferenceExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2712,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifierPos",
+      "signature": "Position GetIdentifierPos() const",
+      "description": "Get the identifier Position of the RefExpr.",
+      "visibility": "private",
+      "line": 2718,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2695
+}

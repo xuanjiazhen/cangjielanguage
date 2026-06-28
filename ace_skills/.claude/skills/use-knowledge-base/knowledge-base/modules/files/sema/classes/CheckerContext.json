@@ -1,0 +1,40 @@
+{
+  "moduleId": "sema",
+  "className": "CheckerContext",
+  "type": "struct",
+  "headerFile": "src/Sema/TypeCheckerImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Ctx",
+      "signature": "ASTContext& Ctx() const",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthPos",
+      "signature": "SynPos SynthPos() const",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "With",
+      "signature": "CheckerContext With(SynPos newPos) const",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 111
+}

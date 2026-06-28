@@ -1,0 +1,78 @@
+{
+  "moduleId": "codegen",
+  "className": "WindowsAmd64CJNativeCGCFFI",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeCGCFFI.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "LinuxCJNativeCGCFFI"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetCFuncType",
+      "signature": "llvm::FunctionType* GetCFuncType(const CHIR::FuncType& chirFuncTy) override",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessParam",
+      "signature": "void ProcessParam(CHIR::Type& chirParamTy, LLVMFuncArgIt& arg, llvm::Value* place, IRBuilder2& builder) override",
+      "description": "",
+      "visibility": "public",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessRetValue",
+      "signature": "llvm::Value* ProcessRetValue(const llvm::Type& retType, llvm::Value& val, IRBuilder2& builder) override",
+      "description": "",
+      "visibility": "public",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFunctionAttr",
+      "signature": "void AddFunctionAttr(const CHIR::FuncType& chirFuncTy, llvm::Function& llvmFunc) override",
+      "description": "",
+      "visibility": "public",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructReturnType",
+      "signature": "llvm::Type* GetStructReturnType(CHIR::StructType& chirTy, std::vector<llvm::Type*>& params) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamType",
+      "signature": "ProcessKind GetParamType(CHIR::Type& chirTy, std::vector<llvm::Type*>& params)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMappingArgInfo",
+      "signature": "ABIArgInfo GetMappingArgInfo(CHIR::StructType& chirTy, bool isArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 243
+}

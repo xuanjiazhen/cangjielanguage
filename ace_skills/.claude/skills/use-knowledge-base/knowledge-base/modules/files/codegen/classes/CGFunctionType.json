@@ -1,0 +1,117 @@
+{
+  "moduleId": "codegen",
+  "className": "CGFunctionType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGFunctionType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr",
+    "CGFunction"
+  ],
+  "methods": [
+    {
+      "name": "GetLLVMFunctionType",
+      "signature": "llvm::FunctionType* GetLLVMFunctionType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(idx + 1 < tmp.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(GetOriginal() .IsFunc())",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(hasBasePtr ? allowBasePtr : true)",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGFunctionType",
+      "signature": "CGFunctionType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "llvm::Constant* GenSourceGenericOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

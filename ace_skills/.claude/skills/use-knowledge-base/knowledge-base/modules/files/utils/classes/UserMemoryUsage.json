@@ -1,0 +1,71 @@
+{
+  "moduleId": "utils",
+  "className": "UserMemoryUsage",
+  "type": "class",
+  "headerFile": "src/Utils/UserMemoryUsage.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "UserBase"
+  ],
+  "nestedTypes": [
+    "Info"
+  ],
+  "methods": [
+    {
+      "name": "UserMemoryUsage",
+      "signature": "UserMemoryUsage() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OutputResult",
+      "signature": "OutputResult()",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Start",
+      "signature": "void Start(const std::string& title, const std::string& subtitle, const std::string& desc)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Stop",
+      "signature": "void Stop(const std::string& title, const std::string& subtitle, const std::string& desc)",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJson",
+      "signature": "std::string GetJson() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sampling",
+      "signature": "static float Sampling()",
+      "description": "get current process(cjc)'s memory usage at callsite",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

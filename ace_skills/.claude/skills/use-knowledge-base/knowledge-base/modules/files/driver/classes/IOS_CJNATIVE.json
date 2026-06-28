@@ -1,0 +1,60 @@
+{
+  "moduleId": "driver",
+  "className": "IOS_CJNATIVE",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/CJNATIVE/IOS_CJNATIVE.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Darwin_CJNATIVE"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Darwin_CJNATIVE",
+      "signature": ": Darwin_CJNATIVE(driver, driverOptions, backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IOS_CJNATIVE",
+      "signature": "~IOS_CJNATIVE() override",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSystemLibraryPaths",
+      "signature": "void AddSystemLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptions",
+      "signature": "void GenerateLinkOptions(Tool& tool) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClangRTProfileLibraryName",
+      "signature": "std::string GetClangRTProfileLibraryName() const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

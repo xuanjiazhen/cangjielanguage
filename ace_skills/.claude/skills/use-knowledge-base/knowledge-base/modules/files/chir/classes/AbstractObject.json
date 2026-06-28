@@ -1,0 +1,51 @@
+{
+  "moduleId": "chir",
+  "className": "AbstractObject",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueDomain.h",
+  "implFiles": [],
+  "description": "abstract object to store domain of CHIR value",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "AbstractObject",
+      "signature": "explicit AbstractObject(std::string identifier)",
+      "description": "create an abstract object from identifier created by analysis pass.",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopObjInstance",
+      "signature": "static AbstractObject* GetTopObjInstance()",
+      "description": "get static top object.",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTopObjInstance",
+      "signature": "bool IsTopObjInstance() const",
+      "description": "if this object is top object.",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 40
+}

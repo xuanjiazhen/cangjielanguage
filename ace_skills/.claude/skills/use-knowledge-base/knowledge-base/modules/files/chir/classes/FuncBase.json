@@ -1,0 +1,401 @@
+{
+  "moduleId": "chir",
+  "className": "FuncBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "virtual Value"
+  ],
+  "nestedTypes": [
+    "TypeConverterForCC",
+    "ValueTypeConverter",
+    "CustomTypeDef",
+    "ImportedFunc",
+    "VirtualMethodInfo",
+    "Func",
+    "A"
+  ],
+  "methods": [
+    {
+      "name": "IsConstructor",
+      "signature": "bool IsConstructor() const",
+      "description": "",
+      "visibility": "public",
+      "line": 662,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFinalizer",
+      "signature": "bool IsFinalizer() const",
+      "description": "",
+      "visibility": "public",
+      "line": 663,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGVInit",
+      "signature": "bool IsGVInit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 664,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLambda",
+      "signature": "bool IsLambda() const",
+      "description": "",
+      "visibility": "public",
+      "line": 665,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimalConstructor",
+      "signature": "bool IsPrimalConstructor() const",
+      "description": "",
+      "visibility": "public",
+      "line": 666,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInstanceVarInit",
+      "signature": "bool IsInstanceVarInit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 667,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStaticInit",
+      "signature": "bool IsStaticInit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncKind",
+      "signature": "FuncKind GetFuncKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 669,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFuncKind",
+      "signature": "void SetFuncKind(FuncKind kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageName",
+      "signature": "const std::string& GetPackageName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRawMangledName",
+      "signature": "const std::string& GetRawMangledName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetRawMangledName",
+      "signature": "void SetRawMangledName(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 677,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericDecl",
+      "signature": "FuncBase* GetGenericDecl() const",
+      "description": "",
+      "visibility": "public",
+      "line": 679,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGenericDecl",
+      "signature": "void SetGenericDecl(FuncBase& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 680,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFastNative",
+      "signature": "bool IsFastNative() const",
+      "description": "",
+      "visibility": "public",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFastNative",
+      "signature": "void SetFastNative(bool fastNative)",
+      "description": "",
+      "visibility": "public",
+      "line": 683,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCFFIWrapper",
+      "signature": "bool IsCFFIWrapper() const",
+      "description": "",
+      "visibility": "public",
+      "line": 685,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCFFIWrapper",
+      "signature": "void SetCFFIWrapper(bool isWrapper)",
+      "description": "",
+      "visibility": "public",
+      "line": 686,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamDftValHostFunc",
+      "signature": "FuncBase* GetParamDftValHostFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 688,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetParamDftValHostFunc",
+      "signature": "void SetParamDftValHostFunc(FuncBase& hostFunc)",
+      "description": "",
+      "visibility": "public",
+      "line": 689,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearParamDftValHostFunc",
+      "signature": "void ClearParamDftValHostFunc()",
+      "description": "",
+      "visibility": "public",
+      "line": 690,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOriginalLambdaInfo",
+      "signature": "void SetOriginalLambdaInfo(const FuncSigInfo& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 695,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOriginalLambdaType",
+      "signature": "FuncType* GetOriginalLambdaType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 696,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOriginalGenericTypeParams",
+      "signature": "std::vector<GenericType*> GetOriginalGenericTypeParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 697,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumOfParams",
+      "signature": "size_t GetNumOfParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 699,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncType",
+      "signature": "FuncType* GetFuncType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 700,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnType",
+      "signature": "Type* GetReturnType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "const std::vector<GenericType*>& GetGenericTypeParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 703,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentCustomTypeDef",
+      "signature": "CustomTypeDef* GetParentCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 708,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentCustomTypeOrExtendedType",
+      "signature": "Type* GetParentCustomTypeOrExtendedType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 710,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOuterDeclaredOrExtendedDef",
+      "signature": "CustomTypeDef* GetOuterDeclaredOrExtendedDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 712,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMemberFunc",
+      "signature": "bool IsMemberFunc() const",
+      "description": "a function in class, struct, enum or extend",
+      "visibility": "public",
+      "line": 717,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassMethod",
+      "signature": "bool IsClassMethod() const",
+      "description": "a method declared in class, including in extend class",
+      "visibility": "public",
+      "line": 722,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStructMethod",
+      "signature": "bool IsStructMethod() const",
+      "description": "a method declared in struct, including in extend struct",
+      "visibility": "public",
+      "line": 727,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnumMethod",
+      "signature": "bool IsEnumMethod() const",
+      "description": "a method declared in enum, including in extend enum",
+      "visibility": "public",
+      "line": 732,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInExtend",
+      "signature": "bool IsInExtend() const",
+      "description": "a method defined within `Extend` scope",
+      "visibility": "public",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInGenericContext",
+      "signature": "bool IsInGenericContext() const",
+      "description": "there are two cases: 1. func is generic, that means `TestAttr(Attribute::GENERIC)` is true 2. func has parent CustomTypeDef, and its parent is generic",
+      "visibility": "public",
+      "line": 747,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCFunc",
+      "signature": "bool IsCFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 749,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsVirtualFunc",
+      "signature": "bool IsVirtualFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 751,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DestroySelf",
+      "signature": "virtual void DestroySelf()",
+      "description": "",
+      "visibility": "public",
+      "line": 756,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ReplaceReturnValue",
+      "signature": "virtual void ReplaceReturnValue(LocalVar* newRet, CHIRBuilder& builder)",
+      "description": "Replace the return value of this function and update the function type accordingly.  This method updates the function's return type based on the new return value: - If `newRet` is nullptr, the function's return type is changed to Void. - If `newRet` is not nullptr, the function's return type is set to the base type extracted from `newRet`'s RefType.  Note: This is a base class implementation that only updates the function type. The derived class `Func` overrides this to also update the function body's return value",
+      "visibility": "public",
+      "line": 775,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 649
+}

@@ -1,0 +1,148 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "HashedASTWriter",
+  "type": "class",
+  "headerFile": "src/IncrementalCompilation/CompilationCacheSerialization.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HashedASTWriter",
+      "signature": "HashedASTWriter() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~HashedASTWriter",
+      "signature": "~HashedASTWriter() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportSpecs",
+      "signature": "void SetImportSpecs(const AST::Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetLambdaCounter",
+      "signature": "void SetLambdaCounter(uint64_t counter)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEnvClassCounter",
+      "signature": "void SetEnvClassCounter(uint64_t counter)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetStringLiteralCounter",
+      "signature": "void SetStringLiteralCounter(uint64_t counter)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompileArgs",
+      "signature": "void SetCompileArgs(const std::vector<std::string>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCHIROptInfo",
+      "signature": "void SetCHIROptInfo(const OptEffectStrMap& optInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVirtualFuncDep",
+      "signature": "void SetVirtualFuncDep(const VirtualWrapperDepMap& depMap)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVarInitDep",
+      "signature": "void SetVarInitDep(const VarInitDepMap& depMap)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCCOutFuncs",
+      "signature": "void SetCCOutFuncs(const std::set<std::string>& funcs)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBitcodeFilesName",
+      "signature": "void SetBitcodeFilesName(const std::vector<std::string>& bitcodeFiles)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSemanticInfo",
+      "signature": "void SetSemanticInfo(const SemanticInfo& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteAllDecls",
+      "signature": "void WriteAllDecls(ASTCache&& ast, ASTCache&& imports, std::vector<const AST::Decl*>&& order)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AST2FB",
+      "signature": "std::vector<uint8_t> AST2FB(const std::string& pkgName)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 27
+}

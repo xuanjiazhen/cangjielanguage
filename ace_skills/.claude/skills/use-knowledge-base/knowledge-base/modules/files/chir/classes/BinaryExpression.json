@@ -1,0 +1,90 @@
+{
+  "moduleId": "chir",
+  "className": "BinaryExpression",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Binary expression, including: 1. mathematical operator, such as `add`, `sub`, `mul`, `div`, `mod` and `exp` 2. bit operator, such as `<<`, `>>`, `&`, `|` and `^` 3. comparison operator, such as `<`, `>`, `<=`, `>=`, `==` and `!=` 4. logical operator, such as `&&` and `||`  Cangjie Code: var x = 1 + 2 // kind is Add, `1` is left-hand side op, `2` is right-hand side op",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetLHSOperand",
+      "signature": "Value* GetLHSOperand() const",
+      "description": "Retrieves the left-hand side operand",
+      "visibility": "public",
+      "line": 389,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRHSOperand",
+      "signature": "Value* GetRHSOperand() const",
+      "description": "Retrieves the right-hand side operand",
+      "visibility": "public",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 398,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~BinaryExpression",
+      "signature": "~BinaryExpression() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinaryExpression",
+      "signature": "explicit BinaryExpression(ExprKind kind, Value* lhs, Value* rhs, OverflowStrategy ofs, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 409,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinaryExpression",
+      "signature": "explicit BinaryExpression(ExprKind kind, Value* lhs, Value* rhs, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 410,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "BinaryExpression* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 412,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 376
+}

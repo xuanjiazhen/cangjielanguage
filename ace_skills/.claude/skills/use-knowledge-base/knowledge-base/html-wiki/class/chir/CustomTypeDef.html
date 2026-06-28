@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CustomTypeDef - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Type.html">Type</a> / CustomTypeDef</div>
+<h1>CustomTypeDef</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Type/CustomTypeDef.h</div><h2>继承</h2><p><a href="../../class/chir/Base.html">Base</a></p><h2>嵌套类型</h2><p>GlobalVarBase, FuncBase, CustomType, CustomDefTypeConverter, CHIRDeserializer</p><h2>Public 方法 (55)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddExtend">
+<span class="nm">AddExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddExtend(ExtendDef&amp; extend)</div>
+
+</div><div class="mi pub" id="AddImplementedInterfaceTy">
+<span class="nm">AddImplementedInterfaceTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImplementedInterfaceTy(ClassType&amp; interfaceTy)</div>
+
+</div><div class="mi pub" id="AddInstanceVar">
+<span class="nm">AddInstanceVar</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Add member into non-static members</div>
+<div class="sig">void AddInstanceVar(MemberVarInfo variable)</div>
+
+</div><div class="mi pub" id="AddMethod">
+<span class="nm">AddMethod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual void AddMethod(class FuncBase* method, bool recordOrder = true)</div>
+
+</div><div class="mi pub" id="AddStaticMemberVar">
+<span class="nm">AddStaticMemberVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddStaticMemberVar(class GlobalVarBase* variable)</div>
+
+</div><div class="mi pub" id="AddVtableItem">
+<span class="nm">AddVtableItem</span> <span class="tag tag-pub">public</span>
+<div class='desc'>add virtual function to vtable</div>
+<div class="sig">void AddVtableItem(ClassType&amp; srcClassTy, VirtualMethodInfo&amp;&amp; info)</div>
+
+</div><div class="mi pub" id="AppendAttributeInfo">
+<span class="nm">AppendAttributeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AppendAttributeInfo(const AttributeInfo&amp; info)</div>
+
+</div><div class="mi pub" id="CanBeInherited">
+<span class="nm">CanBeInherited</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool CanBeInherited() const</div>
+
+</div><div class="mi pub" id="DisableAttr">
+<span class="nm">DisableAttr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DisableAttr(Attribute attr)</div>
+
+</div><div class="mi pub" id="Dump">
+<span class="nm">Dump</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Dump() const</div>
+
+</div><div class="mi pub" id="EnableAttr">
+<span class="nm">EnableAttr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EnableAttr(Attribute attr)</div>
+
+</div><div class="mi pub" id="GetAllInstanceVarNum">
+<span class="nm">GetAllInstanceVarNum</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get instance member var quantity</div>
+<div class="sig">size_t GetAllInstanceVarNum() const</div>
+
+</div><div class="mi pub" id="GetAllInstanceVars">
+<span class="nm">GetAllInstanceVars</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get all instance member vars</div>
+<div class="sig">std::vector&lt;MemberVarInfo&gt; GetAllInstanceVars() const</div>
+
+</div><div class="mi pub" id="GetAnnoInfo">
+<span class="nm">GetAnnoInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AnnoInfo GetAnnoInfo() const</div>
+
+</div><div class="mi pub" id="GetAttributeInfo">
+<span class="nm">GetAttributeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AttributeInfo GetAttributeInfo() const</div>
+
+</div><div class="mi pub" id="GetCustomKind">
+<span class="nm">GetCustomKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CustomDefKind GetCustomKind() const</div>
+
+</div><div class="mi pub" id="GetDefVTable">
+<span class="nm">GetDefVTable</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const VTableInDef&amp; GetDefVTable() const</div>
+
+</div><div class="mi pub" id="GetDirectInstanceVar">
+<span class="nm">GetDirectInstanceVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">MemberVarInfo GetDirectInstanceVar(size_t index) const</div>
+
+</div><div class="mi pub" id="GetDirectInstanceVarNum">
+<span class="nm">GetDirectInstanceVarNum</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get instance member var quantity</div>
+<div class="sig">size_t GetDirectInstanceVarNum() const</div>
+
+</div><div class="mi pub" id="GetDirectInstanceVars">
+<span class="nm">GetDirectInstanceVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;MemberVarInfo&gt; GetDirectInstanceVars() const</div>
+
+</div><div class="mi pub" id="GetExtends">
+<span class="nm">GetExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;ExtendDef*&gt;&amp; GetExtends() const</div>
+
+</div><div class="mi pub" id="GetGenericDecl">
+<span class="nm">GetGenericDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>if current def is instantiated decl, we store its generic decl</div>
+<div class="sig">CustomTypeDef* GetGenericDecl() const</div>
+
+</div><div class="mi pub" id="GetGenericTypeParams">
+<span class="nm">GetGenericTypeParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual std::vector&lt;GenericType*&gt; GetGenericTypeParams() const</div>
+
+</div><div class="mi pub" id="GetIdentifier">
+<span class="nm">GetIdentifier</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetIdentifier() const</div>
+
+</div><div class="mi pub" id="GetIdentifierWithoutPrefix">
+<span class="nm">GetIdentifierWithoutPrefix</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetIdentifierWithoutPrefix() const</div>
+
+</div><div class="mi pub" id="GetImplementedInterfaceDefs">
+<span class="nm">GetImplementedInterfaceDefs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassDef*&gt; GetImplementedInterfaceDefs() const</div>
+
+</div><div class="mi pub" id="GetImplementedInterfaceTys">
+<span class="nm">GetImplementedInterfaceTys</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassType*&gt; GetImplementedInterfaceTys() const</div>
+
+</div><div class="mi pub" id="GetImplementedInterfacesNum">
+<span class="nm">GetImplementedInterfacesNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetImplementedInterfacesNum() const</div>
+
+</div><div class="mi pub" id="GetInstanceVar">
+<span class="nm">GetInstanceVar</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get instance member var</div>
+<div class="sig">MemberVarInfo GetInstanceVar(size_t index) const</div>
+
+</div><div class="mi pub" id="GetMethods">
+<span class="nm">GetMethods</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;FuncBase*&gt; GetMethods() const</div>
+
+</div><div class="mi pub" id="GetModifiableDefVTable">
+<span class="nm">GetModifiableDefVTable</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">VTableInDef&amp; GetModifiableDefVTable()</div>
+
+</div><div class="mi pub" id="GetPackageName">
+<span class="nm">GetPackageName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetPackageName() const</div>
+
+</div><div class="mi pub" id="GetSrcCodeIdentifier">
+<span class="nm">GetSrcCodeIdentifier</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetSrcCodeIdentifier() const</div>
+
+</div><div class="mi pub" id="GetStaticMemberVars">
+<span class="nm">GetStaticMemberVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;GlobalVarBase*&gt; GetStaticMemberVars() const</div>
+
+</div><div class="mi pub" id="GetSuperTypesInCurDef">
+<span class="nm">GetSuperTypesInCurDef</span> <span class="tag tag-pub">public</span>
+<div class='desc'>super types in current def, including class and interface, excluding super types&#x27; super types e.g. class A &lt;: C &amp; I1 {}; class C &lt;: I2 {} then super types in class A are C and I1, not including I2</div>
+<div class="sig">std::vector&lt;ClassType*&gt; GetSuperTypesInCurDef() const</div>
+
+</div><div class="mi pub" id="GetSuperTypesRecusively">
+<span class="nm">GetSuperTypesRecusively</span> <span class="tag tag-pub">public</span>
+<div class='desc'>visit super def and super def&#x27;s all extend defs which meet the condition, and get their super classes or interfaces recursively, not including current def&#x27;s extend defs  interface I1 {} interface I2 &lt;: I1 {} class C1 &lt;: I2  interface I3 {} interface I4 &lt;: I3 {} extend C1 &lt;: I4  interface I5 {} class C2 &lt;: C1 &amp; I5  interface I6 {} extend C2 &lt;: I6 {}  so the result of `C2.GetSuperTypesRecusively()` is {I1 ~ I5, C1}, not including I6</div>
+<div class="sig">std::vector&lt;ClassType*&gt; GetSuperTypesRecusively(CHIRBuilder&amp; builder) const</div>
+
+</div><div class="mi pub" id="GetType">
+<span class="nm">GetType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual Type* GetType() const</div>
+
+</div><div class="mi pub" id="GetVarInitializationFunc">
+<span class="nm">GetVarInitializationFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncBase* GetVarInitializationFunc() const</div>
+
+</div><div class="mi pub" id="IsClass">
+<span class="nm">IsClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsClass() const</div>
+
+</div><div class="mi pub" id="IsClassLike">
+<span class="nm">IsClassLike</span> <span class="tag tag-pub">public</span>
+<div class='desc'>is class or interface</div>
+<div class="sig">bool IsClassLike() const</div>
+
+</div><div class="mi pub" id="IsEnum">
+<span class="nm">IsEnum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsEnum() const</div>
+
+</div><div class="mi pub" id="IsExtend">
+<span class="nm">IsExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsExtend() const</div>
+
+</div><div class="mi pub" id="IsGenericDef">
+<span class="nm">IsGenericDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGenericDef() const</div>
+
+</div><div class="mi pub" id="IsInterface">
+<span class="nm">IsInterface</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInterface() const</div>
+
+</div><div class="mi pub" id="IsStruct">
+<span class="nm">IsStruct</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsStruct() const</div>
+
+</div><div class="mi pub" id="SetAnnoInfo">
+<span class="nm">SetAnnoInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetAnnoInfo(const AnnoInfo&amp; info)</div>
+
+</div><div class="mi pub" id="SetDirectInstanceVars">
+<span class="nm">SetDirectInstanceVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetDirectInstanceVars(const std::vector&lt;MemberVarInfo&gt;&amp; vars)</div>
+
+</div><div class="mi pub" id="SetGenericDecl">
+<span class="nm">SetGenericDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetGenericDecl(CustomTypeDef&amp; decl)</div>
+
+</div><div class="mi pub" id="SetMethods">
+<span class="nm">SetMethods</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetMethods(const std::vector&lt;FuncBase*&gt;&amp; items)</div>
+
+</div><div class="mi pub" id="SetStaticMemberVars">
+<span class="nm">SetStaticMemberVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetStaticMemberVars(const std::vector&lt;GlobalVarBase*&gt;&amp; vars)</div>
+
+</div><div class="mi pub" id="SetType">
+<span class="nm">SetType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual void SetType(CustomType&amp; ty) = 0</div>
+
+</div><div class="mi pub" id="SetVTable">
+<span class="nm">SetVTable</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetVTable(VTableInDef&amp;&amp; table)</div>
+
+</div><div class="mi pub" id="SetVarInitializationFunc">
+<span class="nm">SetVarInitializationFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetVarInitializationFunc(FuncBase* func)</div>
+
+</div><div class="mi pub" id="TestAttr">
+<span class="nm">TestAttr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool TestAttr(Attribute attr) const</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual std::string ToString() const</div>
+
+</div></div><h2>Protected 方法 (9)</h2><div class="mi prot" id="GenericDefArgsToString">
+<span class="nm">GenericDefArgsToString</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string GenericDefArgsToString() const</div>
+
+</div><div class="mi prot" id="GenericInsArgsToString">
+<span class="nm">GenericInsArgsToString</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string GenericInsArgsToString(const CustomType&amp; ty) const</div>
+
+</div><div class="mi prot" id="PrintAttrAndTitle">
+<span class="nm">PrintAttrAndTitle</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual void PrintAttrAndTitle(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintComment">
+<span class="nm">PrintComment</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual void PrintComment(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintLocalVar">
+<span class="nm">PrintLocalVar</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintLocalVar(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintMethod">
+<span class="nm">PrintMethod</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintMethod(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintParent">
+<span class="nm">PrintParent</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintParent(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintStaticVar">
+<span class="nm">PrintStaticVar</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintStaticVar(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi prot" id="PrintVTable">
+<span class="nm">PrintVTable</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintVTable(std::stringstream&amp; ss) const</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

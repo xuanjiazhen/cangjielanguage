@@ -1,0 +1,94 @@
+{
+  "moduleId": "chir",
+  "className": "VTableInType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/UserDefinedType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VTableInType",
+      "signature": "VTableInType()",
+      "description": "Default constructor, creates an empty virtual function table",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VTableInType",
+      "signature": "explicit VTableInType(ClassType& p)",
+      "description": "Constructor, creates a virtual function table for the specified parent type",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VTableInType",
+      "signature": "VTableInType(ClassType& p, std::vector<VirtualMethodInfo>&& methods)",
+      "description": "Constructor, creates a virtual function table for the specified parent type and initializes method list",
+      "visibility": "public",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodNum",
+      "signature": "size_t GetMethodNum() const",
+      "description": "Get the number of virtual methods",
+      "visibility": "public",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetModifiableVirtualMethods",
+      "signature": "std::vector<VirtualMethodInfo>& GetModifiableVirtualMethods()",
+      "description": "Get modifiable virtual methods list (non-const reference)",
+      "visibility": "public",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcParentType",
+      "signature": "ClassType* GetSrcParentType() const",
+      "description": "Get source parent type pointer",
+      "visibility": "public",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethods",
+      "signature": "const std::vector<VirtualMethodInfo>& GetVirtualMethods() const",
+      "description": "Get virtual methods list (const reference)",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendNewMethod",
+      "signature": "void AppendNewMethod(VirtualMethodInfo&& newMethod)",
+      "description": "Append a new virtual method to the virtual function table",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEmpty",
+      "signature": "bool IsEmpty() const",
+      "description": "Check if the virtual function table is empty (i.e., srcParentType is nullptr)",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 144
+}

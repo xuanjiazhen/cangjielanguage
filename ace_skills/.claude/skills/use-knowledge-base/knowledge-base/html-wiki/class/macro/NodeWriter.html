@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NodeWriter - Macro (宏展开) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html" class="active">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/macro.html">Macro (宏展开)</a> / NodeWriter</div>
+<h1>NodeWriter</h1><div class="meta">模块: <a href="../../module/macro.html">Macro (宏展开)</a> · 文件: include/cangjie/Macro/NodeSerialization.h</div><h2>Public 方法 (1)</h2><div class="mi pub" id="ExportNode">
+<span class="nm">ExportNode</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint8_t* ExportNode()</div>
+
+</div><h2>Private 方法 (118)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="FlatPosCreateHelper">
+<span class="nm">FlatPosCreateHelper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">NodeFormat::Position FlatPosCreateHelper(const Position&amp; pos) const</div>
+
+</div><div class="mi priv" id="SerializeAnnotation">
+<span class="nm">SerializeAnnotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Annotation&gt; SerializeAnnotation(AstAnnotation annotation)</div>
+
+</div><div class="mi priv" id="SerializeArrayExpr">
+<span class="nm">SerializeArrayExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeArrayExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeArrayLit">
+<span class="nm">SerializeArrayLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeArrayLit(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeArrayType">
+<span class="nm">SerializeArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeArrayType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeAsExpr">
+<span class="nm">SerializeAsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeAsExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeAssignExpr">
+<span class="nm">SerializeAssignExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeAssignExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeBinaryExpr">
+<span class="nm">SerializeBinaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeBinaryExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeBlock">
+<span class="nm">SerializeBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Block&gt; SerializeBlock(AstBlock block)</div>
+
+</div><div class="mi priv" id="SerializeBlockExpr">
+<span class="nm">SerializeBlockExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeBlockExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeCallExpr">
+<span class="nm">SerializeCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeCallExpr(const AST::Expr* expr)</div>
+
+</div><div class="mi priv" id="SerializeCallExpr">
+<span class="nm">SerializeCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::CallExpr&gt; SerializeCallExpr(const AST::CallExpr* callExpr)</div>
+
+</div><div class="mi priv" id="SerializeClassBody">
+<span class="nm">SerializeClassBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::ClassBody&gt; SerializeClassBody(AstClassBody classBody)</div>
+
+</div><div class="mi priv" id="SerializeClassDecl">
+<span class="nm">SerializeClassDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeClassDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeCommandTypePattern">
+<span class="nm">SerializeCommandTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeCommandTypePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeConstPattern">
+<span class="nm">SerializeConstPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeConstPattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeConstantType">
+<span class="nm">SerializeConstantType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeConstantType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeDecl">
+<span class="nm">SerializeDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeDeclBase">
+<span class="nm">SerializeDeclBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::DeclBase&gt; SerializeDeclBase(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeDeclOfFuncParam">
+<span class="nm">SerializeDeclOfFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeDeclOfFuncParam(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeDeclOfMacroExpandParam">
+<span class="nm">SerializeDeclOfMacroExpandParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeDeclOfMacroExpandParam(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeDoWhileExpr">
+<span class="nm">SerializeDoWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeDoWhileExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeEnumDecl">
+<span class="nm">SerializeEnumDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeEnumDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeEnumPattern">
+<span class="nm">SerializeEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeEnumPattern(const AST::Pattern* pattern)</div>
+
+</div><div class="mi priv" id="SerializeEnumPattern">
+<span class="nm">SerializeEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::EnumPattern&gt; SerializeEnumPattern(const AST::EnumPattern* enumPattern)</div>
+
+</div><div class="mi priv" id="SerializeExceptTypePattern">
+<span class="nm">SerializeExceptTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeExceptTypePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeExpr">
+<span class="nm">SerializeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeExtendDecl">
+<span class="nm">SerializeExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeExtendDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeFeatureId">
+<span class="nm">SerializeFeatureId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FeatureId&gt; SerializeFeatureId(const AST::FeatureId&amp; featureId)</div>
+
+</div><div class="mi priv" id="SerializeFeaturesDirective">
+<span class="nm">SerializeFeaturesDirective</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FeaturesDirective&gt; SerializeFeaturesDirective(AstFeaturesDirective featureDirective)</div>
+
+</div><div class="mi priv" id="SerializeFeaturesSet">
+<span class="nm">SerializeFeaturesSet</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FeaturesSet&gt; SerializeFeaturesSet(const AST::FeaturesSet&amp; fSet)</div>
+
+</div><div class="mi priv" id="SerializeFile">
+<span class="nm">SerializeFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::File&gt; SerializeFile(AstFile file)</div>
+
+</div><div class="mi priv" id="SerializeForInExpr">
+<span class="nm">SerializeForInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeForInExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeFuncArg">
+<span class="nm">SerializeFuncArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FuncArg&gt; SerializeFuncArg(AstFuncArg funcArg)</div>
+
+</div><div class="mi priv" id="SerializeFuncBody">
+<span class="nm">SerializeFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FuncBody&gt; SerializeFuncBody(AstFuncBody funcBody)</div>
+
+</div><div class="mi priv" id="SerializeFuncDecl">
+<span class="nm">SerializeFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeFuncDecl(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeFuncDecl">
+<span class="nm">SerializeFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FuncDecl&gt; SerializeFuncDecl(const AST::FuncDecl* funcDecl)</div>
+
+</div><div class="mi priv" id="SerializeFuncParam">
+<span class="nm">SerializeFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FuncParam&gt; SerializeFuncParam(AstFuncParam funcParam)</div>
+
+</div><div class="mi priv" id="SerializeFuncType">
+<span class="nm">SerializeFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeFuncType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeGeneric">
+<span class="nm">SerializeGeneric</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Generic&gt; SerializeGeneric(AstGeneric generic)</div>
+
+</div><div class="mi priv" id="SerializeGenericParamDecl">
+<span class="nm">SerializeGenericParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::GenericParamDecl&gt; SerializeGenericParamDecl(AstGenericParamDecl genericParamDecl)</div>
+
+</div><div class="mi priv" id="SerializeIfExpr">
+<span class="nm">SerializeIfExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeIfExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeImportContent">
+<span class="nm">SerializeImportContent</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::ImportContent&gt; SerializeImportContent(const AST::ImportContent&amp; content)</div>
+
+</div><div class="mi priv" id="SerializeImportSpec">
+<span class="nm">SerializeImportSpec</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::ImportSpec&gt; SerializeImportSpec(AstImportSpec importSpec)</div>
+
+</div><div class="mi priv" id="SerializeIncOrDecExpr">
+<span class="nm">SerializeIncOrDecExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeIncOrDecExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeInterfaceBody">
+<span class="nm">SerializeInterfaceBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::InterfaceBody&gt; SerializeInterfaceBody(AstInterfaceBody interfaceBody)</div>
+
+</div><div class="mi priv" id="SerializeInterfaceDecl">
+<span class="nm">SerializeInterfaceDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeInterfaceDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeIsExpr">
+<span class="nm">SerializeIsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeIsExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeJumpExpr">
+<span class="nm">SerializeJumpExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeJumpExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeLambdaExpr">
+<span class="nm">SerializeLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeLambdaExpr(const AST::Expr* expr)</div>
+
+</div><div class="mi priv" id="SerializeLambdaExpr">
+<span class="nm">SerializeLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::LambdaExpr&gt; SerializeLambdaExpr(const AST::LambdaExpr* lambdaExpr)</div>
+
+</div><div class="mi priv" id="SerializeLetPatternDestructor">
+<span class="nm">SerializeLetPatternDestructor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeLetPatternDestructor(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeLitConstExpr">
+<span class="nm">SerializeLitConstExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeLitConstExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeMacroDecl">
+<span class="nm">SerializeMacroDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeMacroDecl(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeMacroDecl">
+<span class="nm">SerializeMacroDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::MacroDecl&gt; SerializeMacroDecl(const AST::MacroDecl* macroDecl)</div>
+
+</div><div class="mi priv" id="SerializeMacroExpandDecl">
+<span class="nm">SerializeMacroExpandDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeMacroExpandDecl(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeMacroExpandExpr">
+<span class="nm">SerializeMacroExpandExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeMacroExpandExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeMacroExpandParam">
+<span class="nm">SerializeMacroExpandParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::FuncParam&gt; SerializeMacroExpandParam(AstMacroExpandParam mep)</div>
+
+</div><div class="mi priv" id="SerializeMainDecl">
+<span class="nm">SerializeMainDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeMainDecl(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeMainDecl">
+<span class="nm">SerializeMainDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::MainDecl&gt; SerializeMainDecl(const AST::MainDecl* mainDecl)</div>
+
+</div><div class="mi priv" id="SerializeMatchCase">
+<span class="nm">SerializeMatchCase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::MatchCase&gt; SerializeMatchCase(AstMatchCase matchcase)</div>
+
+</div><div class="mi priv" id="SerializeMatchCaseOther">
+<span class="nm">SerializeMatchCaseOther</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::MatchCaseOther&gt; SerializeMatchCaseOther(AstMatchCaseOther matchcaseother)</div>
+
+</div><div class="mi priv" id="SerializeMatchExpr">
+<span class="nm">SerializeMatchExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeMatchExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeMemberAccess">
+<span class="nm">SerializeMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeMemberAccess(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeModifier">
+<span class="nm">SerializeModifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Modifier&gt; SerializeModifier(AstModifier modifier)</div>
+
+</div><div class="mi priv" id="SerializeMultiEnumPattern">
+<span class="nm">SerializeMultiEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeMultiEnumPattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeNodeBase">
+<span class="nm">SerializeNodeBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::NodeBase&gt; SerializeNodeBase(AstNode node)</div>
+
+</div><div class="mi priv" id="SerializeOptionType">
+<span class="nm">SerializeOptionType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeOptionType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeOptionalChainExpr">
+<span class="nm">SerializeOptionalChainExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeOptionalChainExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeOptionalExpr">
+<span class="nm">SerializeOptionalExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeOptionalExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializePackageSpec">
+<span class="nm">SerializePackageSpec</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::PackageSpec&gt; SerializePackageSpec(AstPackageSpec packageSpec)</div>
+
+</div><div class="mi priv" id="SerializeParenExpr">
+<span class="nm">SerializeParenExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeParenExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeParenType">
+<span class="nm">SerializeParenType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeParenType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializePattern">
+<span class="nm">SerializePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializePerformExpr">
+<span class="nm">SerializePerformExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializePerformExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializePrimaryCtorDecl">
+<span class="nm">SerializePrimaryCtorDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializePrimaryCtorDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializePrimitiveType">
+<span class="nm">SerializePrimitiveType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializePrimitiveType(const AST::Type* type)</div>
+
+</div><div class="mi priv" id="SerializePrimitiveType">
+<span class="nm">SerializePrimitiveType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::PrimitiveType&gt; SerializePrimitiveType(const AST::PrimitiveType* primitiveType)</div>
+
+</div><div class="mi priv" id="SerializePrimitiveTypeExpr">
+<span class="nm">SerializePrimitiveTypeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializePrimitiveTypeExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializePropDecl">
+<span class="nm">SerializePropDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializePropDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeQualifiedType">
+<span class="nm">SerializeQualifiedType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeQualifiedType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeQuoteExpr">
+<span class="nm">SerializeQuoteExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeQuoteExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeRangeExpr">
+<span class="nm">SerializeRangeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeRangeExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeRefExpr">
+<span class="nm">SerializeRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeRefExpr(const AST::Expr* expr)</div>
+
+</div><div class="mi priv" id="SerializeRefExpr">
+<span class="nm">SerializeRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::RefExpr&gt; SerializeRefExpr(const AST::RefExpr* refExpr)</div>
+
+</div><div class="mi priv" id="SerializeRefType">
+<span class="nm">SerializeRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeRefType(const AST::Type* type)</div>
+
+</div><div class="mi priv" id="SerializeRefType">
+<span class="nm">SerializeRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::RefType&gt; SerializeRefType(const AST::RefType* refType)</div>
+
+</div><div class="mi priv" id="SerializeResumeExpr">
+<span class="nm">SerializeResumeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeResumeExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeResumptionTypePattern">
+<span class="nm">SerializeResumptionTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeResumptionTypePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeReturnExpr">
+<span class="nm">SerializeReturnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeReturnExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeSpawnExpr">
+<span class="nm">SerializeSpawnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeSpawnExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeStructBody">
+<span class="nm">SerializeStructBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::StructBody&gt; SerializeStructBody(AstStructBody structBody)</div>
+
+</div><div class="mi priv" id="SerializeStructDecl">
+<span class="nm">SerializeStructDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeStructDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeSubscriptExpr">
+<span class="nm">SerializeSubscriptExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeSubscriptExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeSynchronizedExpr">
+<span class="nm">SerializeSynchronizedExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeSynchronizedExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeThisType">
+<span class="nm">SerializeThisType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeThisType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeThrowExpr">
+<span class="nm">SerializeThrowExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeThrowExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTokenPart">
+<span class="nm">SerializeTokenPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeTokenPart(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTrailingClosureExpr">
+<span class="nm">SerializeTrailingClosureExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeTrailingClosureExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTryExpr">
+<span class="nm">SerializeTryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeTryExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTupleLit">
+<span class="nm">SerializeTupleLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeTupleLit(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTuplePattern">
+<span class="nm">SerializeTuplePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeTuplePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeTupleType">
+<span class="nm">SerializeTupleType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeTupleType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeType">
+<span class="nm">SerializeType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeTypeAliasDecl">
+<span class="nm">SerializeTypeAliasDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeTypeAliasDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeTypeBase">
+<span class="nm">SerializeTypeBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::TypeBase&gt; SerializeTypeBase(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeTypeConvExpr">
+<span class="nm">SerializeTypeConvExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeTypeConvExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeTypePattern">
+<span class="nm">SerializeTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeTypePattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeUnaryExpr">
+<span class="nm">SerializeUnaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeUnaryExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeVArrayType">
+<span class="nm">SerializeVArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Type&gt; SerializeVArrayType(AstType type)</div>
+
+</div><div class="mi priv" id="SerializeVarDecl">
+<span class="nm">SerializeVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeVarDecl(const AST::Decl* decl)</div>
+
+</div><div class="mi priv" id="SerializeVarDecl">
+<span class="nm">SerializeVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::VarDecl&gt; SerializeVarDecl(const AST::VarDecl* varDecl)</div>
+
+</div><div class="mi priv" id="SerializeVarOrEnumPattern">
+<span class="nm">SerializeVarOrEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeVarOrEnumPattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeVarPattern">
+<span class="nm">SerializeVarPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeVarPattern(AstPattern pattern)</div>
+
+</div><div class="mi priv" id="SerializeVarWithPatternDecl">
+<span class="nm">SerializeVarWithPatternDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Decl&gt; SerializeVarWithPatternDecl(AstDecl decl)</div>
+
+</div><div class="mi priv" id="SerializeWhileExpr">
+<span class="nm">SerializeWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeWhileExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeWildcardExpr">
+<span class="nm">SerializeWildcardExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Expr&gt; SerializeWildcardExpr(AstExpr expr)</div>
+
+</div><div class="mi priv" id="SerializeWildcardPattern">
+<span class="nm">SerializeWildcardPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">flatbuffers::Offset&lt;NodeFormat::Pattern&gt; SerializeWildcardPattern(AstPattern pattern)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

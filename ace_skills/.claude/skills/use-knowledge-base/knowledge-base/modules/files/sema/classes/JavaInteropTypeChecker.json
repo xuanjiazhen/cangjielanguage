@@ -1,0 +1,96 @@
+{
+  "moduleId": "sema",
+  "className": "JavaInteropTypeChecker",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IsMirror",
+      "signature": "return IsMirror(*StaticCast<ClassLikeTy&>(ty) .commonDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsJavaCompatible",
+      "signature": "return IsJavaCompatible(*ty.typeArgs[0])",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsJavaCompatible",
+      "signature": "return IsJavaCompatible(*ty.typeArgs[0])",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaCompatibleParamTypes",
+      "signature": "CheckJavaCompatibleParamTypes(fd, DiagKindRefactor::sema_java_mirror_method_arg_must_be_java_mirror)",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaCompatibleParamTypes",
+      "signature": "CheckJavaCompatibleParamTypes(ctor, DiagKindRefactor::sema_java_mirror_ctor_arg_must_be_java_mirror)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaMirrorConstructorTypes",
+      "signature": "CheckJavaMirrorConstructorTypes(*StaticAs<ASTKind::FUNC_DECL>(member.get() ))",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaMirrorMethodTypes",
+      "signature": "CheckJavaMirrorMethodTypes(*StaticAs<ASTKind::FUNC_DECL>(member.get() ))",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaMirrorPropType",
+      "signature": "CheckJavaMirrorPropType(*StaticAs<ASTKind::PROP_DECL>(member.get() ))",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMappingCompatibleParamTypes",
+      "signature": "CheckCJMappingCompatibleParamTypes(fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 61
+}

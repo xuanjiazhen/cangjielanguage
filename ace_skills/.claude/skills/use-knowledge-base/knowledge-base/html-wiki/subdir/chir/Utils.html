@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utils - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / Utils</div>
+<h1>Utils</h1><div class="desc-badge">CHIR 工具函数，包括遍历器、打印器等辅助设施</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">9</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">13</div><div class="l">类</div></div>
+<div class="stat"><div class="n">169</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="Utils_Visitor.html">Visitor</a></h3>
+<div class="desc">CHIR 访问者模式实现，用于遍历 CHIR 结构</div>
+<div class="meta"><span>2 文件</span><span>2 类</span></div></div></div><h2>类 (13)</h2><div class="card">
+<h3><a href="../../class/chir/CHIRPrinter.html">CHIRPrinter</a></h3>
+<div class="desc">CHIR 打印器，将 CHIR 输出为可读的文本格式</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Utils/CHIRPrinter.h</div></div><div class="card">
+<h3><a href="../../class/chir/DiagAdapter.html">DiagAdapter</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Utils/DiagAdapter.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncCallType.html">FuncCallType</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncInfo.html">FuncInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Utils/Utils.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncSigInfo.html">FuncSigInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/GenericTypeConvertor.html">GenericTypeConvertor</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Utils/Utils.h</div></div><div class="card">
+<h3><a href="../../class/chir/StaticInitInfo.html">StaticInitInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Utils/Utils.h</div></div><div class="card">
+<h3><a href="../../class/chir/StringWrapper.html">StringWrapper</a></h3>
+<div class="desc">Extend api for std::string</div>
+<div class="meta">7 方法 · include/cangjie/CHIR/Utils/StringWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/VTableInDef.html">VTableInDef</a></h3>
+<div class="desc">虚函数表</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/VTableInType.html">VTableInType</a></h3>
+<div class="desc">虚函数表</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/VTableSearchRes.html">VTableSearchRes</a></h3>
+<div class="desc">虚函数表</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/VirtualMethodInfo.html">VirtualMethodInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 · include/cangjie/CHIR/Utils/UserDefinedType.h</div></div><div class="card">
+<h3><a href="../../class/chir/VisitStackElem.html">VisitStackElem</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/Utils/Utils.cpp</div></div><h2>函数 (169)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddCommaOrNot.html">AddCommaOrNot</a></span>
+<div class="desc"></div>
+<div class="sig">void AddCommaOrNot(std::stringstream&amp; ss)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddDep.html">AddDep</a></span>
+<div class="desc"></div>
+<div class="sig">void AddDep(const T&amp; root, const T&amp; dep)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddDeps.html">AddDeps</a></span>
+<div class="desc"></div>
+<div class="sig">void AddDeps(const T&amp; root, const std::vector&lt;T&gt;&amp; deps)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddElement.html">AddElement</a></span>
+<div class="desc"></div>
+<div class="sig">void AddElement(const T&amp; element)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddElements.html">AddElements</a></span>
+<div class="desc"></div>
+<div class="sig">void AddElements(const std::vector&lt;T&gt;&amp; elements)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddExpressionsToGlobalInitFunc.html">AddExpressionsToGlobalInitFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void AddExpressionsToGlobalInitFunc(const Func&amp; initFunc, const std::vector&lt;Expression*&gt;&amp; insertExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BoolToString.html">BoolToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string BoolToString(bool flag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BoxIfNeeded.html">BoxIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Value&gt; BoxIfNeeded(Value&amp; val, Type&amp; expectedTy, CHIRBuilder&amp; builder, Block&amp; parentBlock, const DebugLocation&amp; loc,</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckCustomTypeDefIsExpected.html">CheckCustomTypeDefIsExpected</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCustomTypeDefIsExpected(const CustomTypeDef&amp; def, const std::string&amp; packageName, const std::string&amp; defSrcCod</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckFuncName.html">CheckFuncName</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckFuncName(const FuncBase&amp; func, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckParametersTy.html">CheckParametersTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckParametersTy(const FuncBase&amp; funcBase, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckParentTy.html">CheckParentTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckParentTy(const FuncBase&amp; func, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckPkgName.html">CheckPkgName</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckPkgName(const FuncBase&amp; func, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckReturnTy.html">CheckReturnTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckReturnTy(const FuncBase&amp; func, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectNonExtendParentDefs.html">CollectNonExtendParentDefs</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectNonExtendParentDefs(ClassDef&amp; cur, std::unordered_set&lt;const ClassDef*&gt;&amp; allParents)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ConvertFuncParamsAndRetType.html">ConvertFuncParamsAndRetType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* ConvertFuncParamsAndRetType(FuncType&amp; input, ConvertTypeFunc&amp; convertor, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ConvertRealFuncTypeToVirtualFuncType.html">ConvertRealFuncTypeToVirtualFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* ConvertRealFuncTypeToVirtualFuncType(const FuncType&amp; type, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateBoxRefTypeIfNeed.html">CreateBoxRefTypeIfNeed</a></span>
+<div class="desc">创建</div>
+<div class="sig">Type* CreateBoxRefTypeIfNeed(Type&amp; baseType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateBoxTypeRef.html">CreateBoxTypeRef</a></span>
+<div class="desc">创建</div>
+<div class="sig">Type* CreateBoxTypeRef(Type&amp; baseTy, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateNewTypeWithArgs.html">CreateNewTypeWithArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig">Type* CreateNewTypeWithArgs(Type&amp; oldType, const std::vector&lt;Type*&gt;&amp; newArgs, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CustomTypeKindToString.html">CustomTypeKindToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CustomTypeKindToString(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ExprOperandsToString.html">ExprOperandsToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ExprOperandsToString(const std::vector&lt;Value*&gt;&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ExprWithExceptionOperandsToString.html">ExprWithExceptionOperandsToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ExprWithExceptionOperandsToString(const std::vector&lt;Value*&gt;&amp; args, const std::vector&lt;Block*&gt;&amp; successors)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncSymbolStr.html">FuncSymbolStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string FuncSymbolStr(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAllInstantiatedParentType.html">GetAllInstantiatedParentType</a></span>
+<div class="desc"></div>
+<div class="sig">void GetAllInstantiatedParentType(ClassType&amp; cur, CHIRBuilder&amp; builder, std::vector&lt;ClassType*&gt;&amp; parents,
+    std::set&lt;s</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBlockGroupStr.html">GetBlockGroupStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetBlockGroupStr(const BlockGroup&amp; blockGroup, size_t indent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBlockStr.html">GetBlockStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetBlockStr(const Block&amp; block, size_t indent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBuiltinTypeWithVTable.html">GetBuiltinTypeWithVTable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">BuiltinType* GetBuiltinTypeWithVTable(BuiltinType&amp; type, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetCastOriginalTarget.html">GetCastOriginalTarget</a></span>
+<div class="desc"></div>
+<div class="sig">Value* GetCastOriginalTarget(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetDep.html">GetDep</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;T&gt; GetDep(const T&amp; root)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetExceptionsStr.html">GetExceptionsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetExceptionsStr(const std::vector&lt;ClassType*&gt;&amp; exceptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetExpectedInstType.html">GetExpectedInstType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetExpectedInstType(const GenericType&amp; gType, const Type&amp; extendedType, Type&amp; instType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetExtendedInterfaceDefs.html">GetExtendedInterfaceDefs</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;ClassDef*&gt; GetExtendedInterfaceDefs(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncIndexInVTable.html">GetFuncIndexInVTable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">std::vector&lt;VTableSearchRes&gt; GetFuncIndexInVTable(Type&amp; root, const FuncCallType&amp; funcCallType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncKindFromAST.html">GetFuncKindFromAST</a></span>
+<div class="desc"></div>
+<div class="sig">FuncKind GetFuncKindFromAST(const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncParams.html">GetFuncParams</a></span>
+<div class="desc"></div>
+<div class="sig">const std::vector&lt;Parameter*&gt;&amp; GetFuncParams(const BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncStr.html">GetFuncStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFuncStr(const Func&amp; func, size_t indent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncType.html">GetFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* GetFuncType(const BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGenericConstaintsStr.html">GetGenericConstaintsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetGenericConstaintsStr(const std::vector&lt;GenericType*&gt;&amp; genericTypeParams)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGenericTypeParamsConstraintsStr.html">GetGenericTypeParamsConstraintsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetGenericTypeParamsConstraintsStr(const std::vector&lt;GenericType*&gt;&amp; genericTypeParams)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGenericTypeParamsStr.html">GetGenericTypeParamsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetGenericTypeParamsStr(const std::vector&lt;GenericType*&gt;&amp; genericTypeParams)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetImportedFuncStr.html">GetImportedFuncStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetImportedFuncStr(const ImportedFunc&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetImportedValueStr.html">GetImportedValueStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetImportedValueStr(const ImportedValue&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstMapFromCustomDefAndParent.html">GetInstMapFromCustomDefAndParent</a></span>
+<div class="desc"></div>
+<div class="sig">void GetInstMapFromCustomDefAndParent(const CustomTypeDef&amp; def, std::unordered_map&lt;const GenericType*, CHIR::Type*&gt;&amp; ins</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstParentCustomTyOfCallee.html">GetInstParentCustomTyOfCallee</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstParentCustomTyOfCallee(const Value&amp; value, const std::vector&lt;Value*&gt;&amp; args, const Type* thisType, CHIRBuild</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstParentCustomTypeForApplyCallee.html">GetInstParentCustomTypeForApplyCallee</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstParentCustomTypeForApplyCallee(const Apply&amp; expr, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstParentCustomTypeForAweCallee.html">GetInstParentCustomTypeForAweCallee</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstParentCustomTypeForAweCallee(const ApplyWithException&amp; expr, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstParentType.html">GetInstParentType</a></span>
+<div class="desc"></div>
+<div class="sig">ClassType* GetInstParentType(const std::vector&lt;ClassType*&gt;&amp; candidate,
+    const FuncBase&amp; callee, const std::vector&lt;Val</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstParentType.html">GetInstParentType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstParentType(Type&amp; instSubType, Type&amp; genericParentType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstSubType.html">GetInstSubType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstSubType(Type&amp; genericSubType, const ClassType&amp; instParentType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetLambdaStr.html">GetLambdaStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetLambdaStr(const Lambda&amp; lambda, size_t indent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetMethodIdxInAutoEnvObject.html">GetMethodIdxInAutoEnvObject</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetMethodIdxInAutoEnvObject(const std::string&amp; methodName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetNonDebugUsers.html">GetNonDebugUsers</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Expression*&gt; GetNonDebugUsers(const Value&amp; val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetNonStaticMemberVars.html">GetNonStaticMemberVars</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::VarDecl&gt;&gt; GetNonStaticMemberVars(const AST::InheritableDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetNonStaticSuperMemberVars.html">GetNonStaticSuperMemberVars</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::VarDecl&gt;&gt; GetNonStaticSuperMemberVars(const AST::ClassLikeDecl&amp; classLikeDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetOutDefDeclaredTypes.html">GetOutDefDeclaredTypes</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Type*&gt; GetOutDefDeclaredTypes(const Value&amp; innerDef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetOutputPath.html">GetOutputPath</a></span>
+<div class="desc">Constructs the output path based on the output directory and package name</div>
+<div class="sig">inline std::string GetOutputPath(const std::string&amp; output, const std::string&amp; fullPkgName, const std::string suffix = &quot;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRefDims.html">GetRefDims</a></span>
+<div class="desc"></div>
+<div class="sig">uint64_t GetRefDims(const Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetReturnValue.html">GetReturnValue</a></span>
+<div class="desc"></div>
+<div class="sig">LocalVar* GetReturnValue(const BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetSelectorType.html">GetSelectorType</a></span>
+<div class="desc"></div>
+<div class="sig">Type::TypeKind GetSelectorType(const AST::EnumDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetSelectorType.html">GetSelectorType</a></span>
+<div class="desc"></div>
+<div class="sig">Type::TypeKind GetSelectorType(const EnumDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetStaticMemberVars.html">GetStaticMemberVars</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::VarDecl&gt;&gt; GetStaticMemberVars(const AST::InheritableDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetSuperTypesRecusively.html">GetSuperTypesRecusively</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;ClassType*&gt; GetSuperTypesRecusively(Type&amp; subType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetTopLevelFunc.html">GetTopLevelFunc</a></span>
+<div class="desc"></div>
+<div class="sig">Func* GetTopLevelFunc(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void GetVisiableGenericTypes(const FuncBase&amp; value, std::vector&lt;GenericType*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void GetVisiableGenericTypes(const LocalVar&amp; value, std::vector&lt;GenericType*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void GetVisiableGenericTypes(const Parameter&amp; value, std::vector&lt;GenericType*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void GetVisiableGenericTypes(const BlockGroup&amp; value, std::vector&lt;GenericType*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void GetVisiableGenericTypes(const Block&amp; value, std::vector&lt;GenericType*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVisiableGenericTypes.html">GetVisiableGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;GenericType*&gt; GetVisiableGenericTypes(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasElement.html">HasElement</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasElement(const T&amp; element)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasGenericInNonFuncScope.html">HasGenericInNonFuncScope</a></span>
+<div class="desc"></div>
+<div class="sig">static bool HasGenericInNonFuncScope(const Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasNothingType.html">HasNothingType</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasNothingType(Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InitDeps.html">InitDeps</a></span>
+<div class="desc"></div>
+<div class="sig">void InitDeps(const T&amp; root)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InstTypeArgsToString.html">InstTypeArgsToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string InstTypeArgsToString(const std::vector&lt;Type*&gt;&amp; instTypeArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCapturedClass.html">IsCapturedClass</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCapturedClass(const ClassDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsClosureConversionEnvClass.html">IsClosureConversionEnvClass</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsClosureConversionEnvClass(const ClassDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsConstructor.html">IsConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsConstructor(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCoreAny.html">IsCoreAny</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCoreAny(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCoreFuture.html">IsCoreFuture</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCoreFuture(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCoreObject.html">IsCoreObject</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCoreObject(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCoreOption.html">IsCoreOption</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCoreOption(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCrossPackage.html">IsCrossPackage</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCrossPackage(const Cangjie::Position&amp; pos, const std::string&amp; currentPackage, DiagAdapter&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsEnumOption.html">IsEnumOption</a></span>
+<div class="desc">Checks if an enum declaration is an enum option</div>
+<div class="sig">inline bool IsEnumOption(const AST::EnumDecl&amp; enumDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsEnumSelectorType.html">IsEnumSelectorType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsEnumSelectorType(const Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsExpectedFunction.html">IsExpectedFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsExpectedFunction(const FuncBase&amp; func, const FuncInfo&amp; funcInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Type&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsInstanceOf(const CHIR::Expression&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const CHIR::CustomTypeDef&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInstanceVarInit.html">IsInstanceVarInit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInstanceVarInit(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInterfaceStaticMethod.html">IsInterfaceStaticMethod</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInterfaceStaticMethod(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsNestedBlockOf.html">IsNestedBlockOf</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsNestedBlockOf(const BlockGroup* blockGroup, const BlockGroup* scope)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOptionLike.html">IsOptionLike</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsOptionLike(const AST::EnumDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOptionLike.html">IsOptionLike</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsOptionLike(const EnumDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSTDFunction.html">IsSTDFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSTDFunction(const FuncBase&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSemanticAbstractInstance.html">IsSemanticAbstractInstance</a></span>
+<div class="desc">Checks if a function is semantically abstract and an instance</div>
+<div class="sig">inline bool IsSemanticAbstractInstance(const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsStaticInit.html">IsStaticInit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStaticInit(const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsStaticInit.html">IsStaticInit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStaticInit(const FuncBase&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsStructOrExtendMethod.html">IsStructOrExtendMethod</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStructOrExtendMethod(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSuperOrThisCall.html">IsSuperOrThisCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSuperOrThisCall(const AST::CallExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsVirtualFunction.html">IsVirtualFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsVirtualFunction(const FuncBase&amp; funcDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LeftTypeIsBoxOfRightType.html">LeftTypeIsBoxOfRightType</a></span>
+<div class="desc"></div>
+<div class="sig">bool LeftTypeIsBoxOfRightType(const Type&amp; left, const Type&amp; right)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MeetAutoEnvBase.html">MeetAutoEnvBase</a></span>
+<div class="desc"></div>
+<div class="sig">bool MeetAutoEnvBase(const Type&amp; subType, const Type&amp; superType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MergeEffectMap.html">MergeEffectMap</a></span>
+<div class="desc"></div>
+<div class="sig">inline void MergeEffectMap(const OptEffectCHIRMap&amp; from, OptEffectCHIRMap&amp; to)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/OverflowToString.html">OverflowToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string OverflowToString(Cangjie::OverflowStrategy ofStrategy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PackageAccessLevelToString.html">PackageAccessLevelToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string PackageAccessLevelToString(const Package::AccessLevel&amp; level)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ParamTypeIsEquivalent.html">ParamTypeIsEquivalent</a></span>
+<div class="desc"></div>
+<div class="sig">bool ParamTypeIsEquivalent(const Type&amp; paramType, const Type&amp; argType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ParentDefIsFromExtend.html">ParentDefIsFromExtend</a></span>
+<div class="desc"></div>
+<div class="sig">bool ParentDefIsFromExtend(const CustomTypeDef&amp; cur, const ClassDef&amp; parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintIndent.html">PrintIndent</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIndent(std::ostream&amp; stream, size_t indent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintOptInfo.html">PrintOptInfo</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintOptInfo(const Expression&amp; e, bool debug, const std::string&amp; optName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RemoveBoxTypeShellIfNeed.html">RemoveBoxTypeShellIfNeed</a></span>
+<div class="desc"></div>
+<div class="sig">Type* RemoveBoxTypeShellIfNeed(Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceAll.html">ReplaceAll</a></span>
+<div class="desc"></div>
+<div class="sig">static void ReplaceAll(std::string&amp; str, const std::string&amp; o, const std::string&amp; n)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceRawGenericArgType.html">ReplaceRawGenericArgType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* ReplaceRawGenericArgType(Type&amp; type, const std::unordered_map&lt;const GenericType*, Type*&gt;&amp; replaceTable, CHIRBuilde</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceThisTypeToConcreteType.html">ReplaceThisTypeToConcreteType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* ReplaceThisTypeToConcreteType(Type&amp; type, Type&amp; concreteType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceUsesWithWrapper.html">ReplaceUsesWithWrapper</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceUsesWithWrapper(Value&amp; curFunc, const Apply* apply, Value&amp; wrapperFunc, bool isForeign)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReturnTypeShouldBeVoid.html">ReturnTypeShouldBeVoid</a></span>
+<div class="desc"></div>
+<div class="sig">bool ReturnTypeShouldBeVoid(const FuncBase&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetSkipPrintWarning.html">SetSkipPrintWarning</a></span>
+<div class="desc">Sets a value to skip print warnings</div>
+<div class="sig">inline void SetSkipPrintWarning(Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SuccessorsToString.html">SuccessorsToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string SuccessorsToString(const std::vector&lt;Block*&gt;&amp; successors)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ThisTypeToString.html">ThisTypeToString</a></span>
+<div class="desc"></div>
+<div class="sig">StringWrapper ThisTypeToString(const Type* thisType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TopologicalSort.html">TopologicalSort</a></span>
+<div class="desc"></div>
+<div class="sig">std::deque&lt;Block*&gt; TopologicalSort(Block* entrybb)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TransformGenericIfNeeded.html">TransformGenericIfNeeded</a></span>
+<div class="desc">变换</div>
+<div class="sig">Ptr&lt;Value&gt; TransformGenericIfNeeded(Value&amp; val, Type&amp; expectedTy, CHIRBuilder&amp; builder, Block&amp; parentBlock, const DebugL</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TypeCastIfNeeded.html">TypeCastIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">Value* TypeCastIfNeeded(Value&amp; val, Type&amp; expectedTy, CHIRBuilder&amp; builder, Block&amp; parentBlock, const DebugLocation&amp; loc</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TypeCastOrBoxIfNeeded.html">TypeCastOrBoxIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Value&gt; TypeCastOrBoxIfNeeded(Value&amp; val, Type&amp; expectedTy, CHIRBuilder&amp; builder, Block&amp; parentBlock, const DebugLoca</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TypeIsMatched.html">TypeIsMatched</a></span>
+<div class="desc"></div>
+<div class="sig">bool TypeIsMatched(const Type&amp; type1, const Type&amp; type2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VirMethodParamTypeIsMatched.html">VirMethodParamTypeIsMatched</a></span>
+<div class="desc"></div>
+<div class="sig">bool VirMethodParamTypeIsMatched(const Type&amp; type1, const Type&amp; type2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VirMethodReturnTypeIsMatched.html">VirMethodReturnTypeIsMatched</a></span>
+<div class="desc"></div>
+<div class="sig">bool VirMethodReturnTypeIsMatched(const Type&amp; type1, const Type&amp; type2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VirMethodTypeIsMatched.html">VirMethodTypeIsMatched</a></span>
+<div class="desc"></div>
+<div class="sig">bool VirMethodTypeIsMatched(const FuncType&amp; type1, const FuncType&amp; type2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*     public open func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo(a: T)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo_Bool.html">foo_Bool</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo_Bool()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo_Bool.html">foo_Bool</a></span>
+<div class="desc"></div>
+<div class="sig">*      func foo_Bool()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*     open func goo()</div></div><h2>源文件 (9)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/Utils/CHIRCasting.h</div><div class="fi">include/cangjie/CHIR/Utils/CHIRPrinter.h</div><div class="fi">include/cangjie/CHIR/Utils/DiagAdapter.h</div><div class="fi">include/cangjie/CHIR/Utils/StringWrapper.h</div><div class="fi">include/cangjie/CHIR/Utils/UserDefinedType.h</div><div class="fi">include/cangjie/CHIR/Utils/Utils.h</div><div class="fi">src/CHIR/Utils/CHIRPrinter.cpp</div><div class="fi">src/CHIR/Utils/ToStringUtils.cpp</div><div class="fi">src/CHIR/Utils/Utils.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

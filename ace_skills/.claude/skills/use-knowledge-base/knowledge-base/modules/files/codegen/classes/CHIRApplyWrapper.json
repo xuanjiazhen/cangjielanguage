@@ -1,0 +1,96 @@
+{
+  "moduleId": "codegen",
+  "className": "CHIRApplyWrapper",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CHIRExprWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CHIRCallExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Errorln",
+      "signature": "Errorln(chirExpr.ToString() + \"\\n\")",
+      "description": "",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(false, \"Incorrect ApplyExpr from CHIR, type arguments are missing.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "Errorln(chirExpr.ToString() )",
+      "description": "",
+      "visibility": "public",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(false, \"Incorrect ApplyExpr from CHIR, type arguments are missing.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CHIRApplyWrapper",
+      "signature": "~CHIRApplyWrapper() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallee",
+      "signature": "return GetCallee() ->TestAttr(CHIR::Attribute::STATIC)",
+      "description": "",
+      "visibility": "public",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "Errorln(\"Should not get a nullptr:\\n\", chirExpr.ToString() )",
+      "description": "",
+      "visibility": "public",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "public",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCalleeMethod",
+      "signature": "return IsCalleeMethod() && !IsCalleeStatic() ? GetArgs()[0] : nullptr",
+      "description": "",
+      "visibility": "public",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 145
+}

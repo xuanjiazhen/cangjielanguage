@@ -1,0 +1,76 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "HashedASTLoader",
+  "type": "class",
+  "headerFile": "src/IncrementalCompilation/CompilationCacheSerialization.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~HashedASTLoader",
+      "signature": "~HashedASTLoader() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeserializeData",
+      "signature": "std::pair<bool, CompilationCache> DeserializeData(const RawMangled2DeclMap& mangledName2DeclMap)",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VerifyData",
+      "signature": "bool VerifyData()",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadCachedAST",
+      "signature": "ASTCache LoadCachedAST(const CachedASTFormat::HashedPackage& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadImported",
+      "signature": "std::unordered_map<RawMangledName, TopLevelDeclCache> LoadImported(const CachedASTFormat::HashedPackage& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Load",
+      "signature": "MemberDeclCache Load(const CachedASTFormat::MemberDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Load",
+      "signature": "TopLevelDeclCache Load(const CachedASTFormat::TopDecl& decl, bool srcPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 68
+}

@@ -1,0 +1,222 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "ASTCacheCalculatorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/IncrementalCompilation/ASTCacheCalculator.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "WalkDecl",
+      "signature": "WalkDecl(decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrevisitDirectExtendMember",
+      "signature": "PrevisitDirectExtendMember(*member)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDecl",
+      "signature": "CollectDecl(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineDeclHash",
+      "signature": "CombineDeclHash(hashed, *member)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineDeclHash",
+      "signature": "CombineDeclHash(hashed, *param)",
+      "description": "",
+      "visibility": "private",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineDeclHash",
+      "signature": "CombineDeclHash(hashed, *cons)",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineDeclHash",
+      "signature": "CombineDeclHash(hashed, *member)",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl.irrefutablePattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(decl.irrefutablePattern.get() , [this](Ptr<Node> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WalkDecl",
+      "signature": "WalkDecl(*varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrevisitDirectExtendMember",
+      "signature": "PrevisitDirectExtendMember(*member)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDecl",
+      "signature": "CollectDecl(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitVarWithPattern",
+      "signature": "VisitVarWithPattern(static_cast<const VarWithPatternDecl&>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(IsOOEAffectedDecl(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitTopLevelDeclMembers",
+      "signature": "VisitTopLevelDeclMembers(decl, result)",
+      "description": "",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitTopLevelImpl1",
+      "signature": "VisitTopLevelImpl1(decl, result)",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDecl",
+      "signature": "CollectDecl(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 367,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

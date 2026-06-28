@@ -1,0 +1,44 @@
+{
+  "moduleId": "chir",
+  "className": "UnitLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "UnitLiteral in CHIR.  Define unit literal value",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnitLiteral",
+      "signature": "explicit UnitLiteral(Type* ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~UnitLiteral",
+      "signature": "~UnitLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 171
+}

@@ -1,0 +1,191 @@
+{
+  "moduleId": "chir",
+  "className": "CallGraph",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Node",
+    "Edge",
+    "Node",
+    "Edge",
+    "Kind",
+    "Node"
+  ],
+  "methods": [
+    {
+      "name": "Node",
+      "signature": "Node(const Node&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "Iterator Begin()",
+      "description": "iterator operation of call graph.",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "Iterator End()",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "ConstIterator Begin() const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "ConstIterator End() const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Empty",
+      "signature": "bool Empty() const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFunction",
+      "signature": "Func* GetFunction() const",
+      "description": "Returns the function that this call graph node represents.",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCalledEdge",
+      "signature": "void AddCalledEdge(const Edge& edge)",
+      "description": "Adds a edge to current node.",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteCalledEdge",
+      "signature": "void DeleteCalledEdge(const Edge& edge)",
+      "description": "Delete a edge from current node.",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Edge",
+      "signature": "Edge() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Edge",
+      "signature": "explicit Edge(Node* n, Kind k)",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNode",
+      "signature": "inline Node* GetNode() const",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetKind",
+      "signature": "inline Kind GetKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGraph",
+      "signature": "explicit CallGraph(const Package* package, DevirtualizationInfo& devirtFuncInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateNode",
+      "signature": "Node* GetOrCreateNode(const Func& func)",
+      "description": "This will insert a new call graph node for Func if one does not already exist.",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PopulateCallGraphNode",
+      "signature": "void PopulateCallGraphNode(Node& node, BlockGroup& funcBlockGroup)",
+      "description": "Populate call graph node based on the calls inside the associated function's block group.",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddToCallGraph",
+      "signature": "void AddToCallGraph(const Func& func, bool isCalledByEntryNode)",
+      "description": "Add a function to the call graph, and link the node to all of the functions that it calls.",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddVirtualEdgeToNode",
+      "signature": "void AddVirtualEdgeToNode(Node& node, const Expression& expression)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDirectEdgeToNode",
+      "signature": "void AddDirectEdgeToNode(Node& node, const Expression& expression)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

@@ -1,0 +1,25 @@
+{
+  "moduleId": "sema",
+  "className": "InsertNativeHandleGetterBody",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Creates and inserts a body of `$getObj(): NativeObjCId` for each @ObjCMirror/@ObjCImpl(according to inheritance) class:  ```cangjie public func $getObj(): NativeObjCId { // decl was inserted in `InsertNativeHandleGetterDecl` $obj } ```",
+  "baseClasses": [
+    "Handler<InsertNativeHandleGetterBody",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 88
+}

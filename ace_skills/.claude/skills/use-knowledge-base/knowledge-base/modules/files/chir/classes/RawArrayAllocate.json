@@ -1,0 +1,74 @@
+{
+  "moduleId": "chir",
+  "className": "RawArrayAllocate",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Allocate a memory to store array element value, this expression is an internal implementation to generate Array  Cangjie Code: var x: Array<Int32> = [1, 2, 3]  // use `RawArrayAllocate` to get a memory to store `1, 2, 3` CHIR: %0: Int64 = Constant(3) %1: RawArray<Int32>& = RawArrayAllocate(Int32, %0) %2: Int32 = Constant(1) %3: Int32 = Constant(2) %4: Int32 = Constant(3) %5: Unit = RawArrayLiteralInit(%1, %2, %3, %4)",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSize",
+      "signature": "Value* GetSize() const",
+      "description": "Retrieves element quantity in Array",
+      "visibility": "public",
+      "line": 1533,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetElementType",
+      "signature": "Type* GetElementType() const",
+      "description": "Retrieves element type in Array",
+      "visibility": "public",
+      "line": 1538,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1543,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RawArrayAllocate",
+      "signature": "explicit RawArrayAllocate(Type* eleTy, Value* size, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1546,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RawArrayAllocate",
+      "signature": "~RawArrayAllocate() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1547,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "RawArrayAllocate* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1549,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1521
+}

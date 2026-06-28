@@ -1,0 +1,220 @@
+{
+  "moduleId": "sema",
+  "className": "DeclAttributeChecker",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/DeclAttributeChecker.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~DeclAttributeChecker",
+      "signature": "~DeclAttributeChecker() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Check",
+      "signature": "void Check() const",
+      "description": "Dispatch checking function for decl to be checked.",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckClassAttribute",
+        "CheckEnumAttribute",
+        "CheckExtendAttribute",
+        "CheckGenericFuncDeclAttributes",
+        "CheckInterfaceAttribute",
+        "CheckPropDeclAttributes",
+        "CheckStructAttribute",
+        "SetDeclInternal",
+        "TestAttr",
+        "match"
+      ]
+    },
+    {
+      "name": "SetCommonAttributes",
+      "signature": "void SetCommonAttributes(Decl& d) const",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EnableAttr",
+        "GetMemberDeclPtrs",
+        "InheritMemberAttrRecursively",
+        "IsNominalDecl",
+        "SetContextAttribute",
+        "SetContextDecl",
+        "SetDeclInternal",
+        "TestAttr"
+      ]
+    },
+    {
+      "name": "CheckClassAttribute",
+      "signature": "void CheckClassAttribute(ClassDecl& cd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckAttributesForPropAndFuncDeclInClass",
+        "DiagnoseRefactor",
+        "EnableAttr",
+        "IsFuncOrProp",
+        "MakeRange",
+        "SetCommonAttributes",
+        "TestAttr"
+      ]
+    },
+    {
+      "name": "CheckInterfaceAttribute",
+      "signature": "void CheckInterfaceAttribute(InterfaceDecl& id) const",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EnableAttr",
+        "SetCommonAttributes",
+        "TestAttr",
+        "begin",
+        "end",
+        "for_each",
+        "get"
+      ]
+    },
+    {
+      "name": "CheckEnumAttribute",
+      "signature": "void CheckEnumAttribute(EnumDecl& ed) const",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EnableAttr",
+        "SetCommonAttributes"
+      ]
+    },
+    {
+      "name": "CheckStructAttribute",
+      "signature": "void CheckStructAttribute(StructDecl& sd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EnableAttr",
+        "SetCommonAttributes",
+        "TestAttr",
+        "begin",
+        "end",
+        "for_each",
+        "get"
+      ]
+    },
+    {
+      "name": "CheckExtendAttribute",
+      "signature": "void CheckExtendAttribute(ExtendDecl& ed) const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "DiagnoseRefactor",
+        "EnableAttr",
+        "GetDeclPtrOfTy",
+        "IsPrimitive",
+        "IsStruct",
+        "SetCommonAttributes",
+        "String",
+        "TestAttr",
+        "begin",
+        "end",
+        "for_each",
+        "get"
+      ]
+    },
+    {
+      "name": "CheckPropDeclAttributes",
+      "signature": "void CheckPropDeclAttributes(const PropDecl& pd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "DiagnoseRefactor",
+        "IsCommonWithoutDefault",
+        "TestAnyAttr",
+        "TestAttr",
+        "empty"
+      ]
+    },
+    {
+      "name": "CheckGenericFuncDeclAttributes",
+      "signature": "void CheckGenericFuncDeclAttributes(const FuncDecl& fd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "Diagnose",
+        "TestAttr"
+      ]
+    },
+    {
+      "name": "CheckAttributesForPropAndFuncDeclInClass",
+      "signature": "void CheckAttributesForPropAndFuncDeclInClass(const ClassDecl& cd, Decl& member) const",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckCJMPAttributesForPropAndFuncDeclInClass",
+        "Diagnose",
+        "DiagnoseRefactor",
+        "EnableAttr",
+        "IsFinalizer",
+        "MakeRange",
+        "TestAttr",
+        "Val",
+        "begin",
+        "end",
+        "for_each"
+      ]
+    },
+    {
+      "name": "CheckCJMPAttributesForPropAndFuncDeclInClass",
+      "signature": "void CheckCJMPAttributesForPropAndFuncDeclInClass(const ClassDecl& cd, Decl& member) const",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "DiagnoseRefactor",
+        "MakeRange",
+        "TestAttr",
+        "empty"
+      ]
+    }
+  ],
+  "line": 27
+}

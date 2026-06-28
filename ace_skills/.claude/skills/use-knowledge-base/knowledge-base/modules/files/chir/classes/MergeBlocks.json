@@ -1,0 +1,40 @@
+{
+  "moduleId": "chir",
+  "className": "MergeBlocks",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/MergeBlocks.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: do block merge for CHIR IR.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MergeBlocks",
+      "signature": "explicit MergeBlocks() = default",
+      "description": "constructor for mergin blocks",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "static void RunOnPackage(const Package& package, CHIRBuilder& builder, const GlobalOptions& opts)",
+      "description": "Main process to do block merge",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "static void RunOnFunc(const BlockGroup& body, CHIRBuilder& builder, const GlobalOptions& opts)",
+      "description": "Main process to do block merge per func",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

@@ -1,0 +1,301 @@
+{
+  "moduleId": "chir",
+  "className": "DeadCodeElimination",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/DeadCodeElimination.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: summary of useless code elimination pass.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DeadCodeElimination",
+      "signature": "explicit DeadCodeElimination(CHIRBuilder& builder, DiagAdapter& diag, const Package& curPkg)",
+      "description": "constructor for dead code elimination pass",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessFuncElimination",
+      "signature": "void UselessFuncElimination(Package& package, const GlobalOptions& opts)",
+      "description": "process to do useless function elimination",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessExprElimination",
+      "signature": "void UselessExprElimination(const Package& package, bool isDebug) const",
+      "description": "process to do useless expr elimination",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NothingTypeExprElimination",
+      "signature": "void NothingTypeExprElimination(const Package& package, bool isDebug)",
+      "description": "process to delete nothing type",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBlockElimination",
+      "signature": "void UnreachableBlockElimination(const Package& package, bool isDebug) const",
+      "description": "process to do unreachable block elimination",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBlockElimination",
+      "signature": "void UnreachableBlockElimination(const std::vector<const Func*>& funcs, bool isDebug) const",
+      "description": "process to do unreachable block elimination",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearUnreachableMarkBlock",
+      "signature": "void ClearUnreachableMarkBlock(const Package& package) const",
+      "description": "process to remove blocks which is marked unreachable",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedCode",
+      "signature": "void ReportUnusedCode(const Package& package, const GlobalOptions& opts)",
+      "description": "process to report unused block warning",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessVariableCheckForFunc",
+      "signature": "void UselessVariableCheckForFunc(const BlockGroup& funcBody, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOneUsers",
+      "signature": "bool CheckOneUsers(const std::vector<Expression*>& users) const",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTwoUsers",
+      "signature": "bool CheckTwoUsers(const std::vector<Expression*>& users) const",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessExprEliminationForFunc",
+      "signature": "void UselessExprEliminationForFunc(const Func& func, bool isDebug) const",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NothingTypeExprEliminationForFunc",
+      "signature": "void NothingTypeExprEliminationForFunc(BlockGroup& funcBody, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllUsersIsNotUse",
+      "signature": "static bool CheckAllUsersIsNotUse(const Value& value, const std::vector<Expression*>& users)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUselessFunc",
+      "signature": "bool CheckUselessFunc(const Func& func, const GlobalOptions& opts, bool usingReflectPackage)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUselessBlock",
+      "signature": "bool CheckUselessBlock(const Block& block) const",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BreakBranchConnection",
+      "signature": "void BreakBranchConnection(const Block& block) const",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearUnreachableMarkBlockForFunc",
+      "signature": "void ClearUnreachableMarkBlockForFunc(const BlockGroup& body) const",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBlockEliminationForFunc",
+      "signature": "void UnreachableBlockEliminationForFunc(const BlockGroup& body, bool isDebug) const",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUselessExpr",
+      "signature": "bool CheckUselessExpr(const Expression& expr, bool isReportWarning = false) const",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnreachableExpression",
+      "signature": "Ptr<Expression> GetUnreachableExpression(const CHIR::Block& block, bool& isNormal) const",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryReportUnusedOnExpr",
+      "signature": "void TryReportUnusedOnExpr(Expression& expr, const GlobalOptions& opts, bool blockUsed)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedFunc",
+      "signature": "void ReportUnusedFunc(const Func& func, const GlobalOptions& opts)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedGlobalVar",
+      "signature": "void ReportUnusedGlobalVar(const GlobalVar& globalVar)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnusedVariable",
+      "signature": "void DiagUnusedVariable(const Debug& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedLocalVariable",
+      "signature": "void ReportUnusedLocalVariable(const Expression& expr, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedExpression",
+      "signature": "void ReportUnusedExpression(Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnusedVariableForParam",
+      "signature": "void DiagUnusedVariableForParam(const Debug& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnusedVariableForLocalVar",
+      "signature": "void DiagUnusedVariableForLocalVar(const Debug& expr, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnusedLambdaVariable",
+      "signature": "void DiagUnusedLambdaVariable(const Debug& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLiteralFromExprKind",
+      "signature": "std::string GetLiteralFromExprKind(const ExprKind& kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedCodeInFunc",
+      "signature": "void ReportUnusedCodeInFunc(const BlockGroup& body, const GlobalOptions& opts)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

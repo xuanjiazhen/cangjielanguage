@@ -1,0 +1,148 @@
+{
+  "moduleId": "codegen",
+  "className": "EnumCtorTIOrTTGenerator",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CGTypes/EnumCtorTIOrTTGenerator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "EnumCtorTIOrTTGenerator",
+      "signature": "explicit EnumCtorTIOrTTGenerator(CGModule& cgMod, const CHIR::EnumType& chirEnumType, std::size_t ctorIndex)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Emit",
+      "signature": "void Emit()",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitForDynamicGI",
+      "signature": "void EmitForDynamicGI()",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitForStaticGI",
+      "signature": "void EmitForStaticGI()",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitForConcrete",
+      "signature": "void EmitForConcrete()",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNonGenericEnumCtorTypeInfo",
+      "signature": "void GenerateNonGenericEnumCtorTypeInfo(llvm::GlobalVariable& ti)",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "llvm::Constant* GenSourceGenericOfTypeInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericEnumCtorTypeTemplate",
+      "signature": "void GenerateGenericEnumCtorTypeTemplate(llvm::GlobalVariable& tt)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeTemplate",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeTemplate()",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSuperFnOfTypeTemplate",
+      "signature": "llvm::Constant* GenSuperFnOfTypeTemplate(const std::string& funcName)",
+      "description": "",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLayoutForReferenceType",
+      "signature": "EnumCtorLayout GenLayoutForReferenceType(const std::string& tiName, const std::string& className)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLayoutForZeroSize",
+      "signature": "EnumCtorLayout GenLayoutForZeroSize()",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLayoutForTrivial",
+      "signature": "EnumCtorLayout GenLayoutForTrivial(const std::string& tiName)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

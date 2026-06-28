@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "SymbolicBoundsMapIterator",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Analysis/SIntDomain.h",
+  "implFiles": [],
+  "description": "Symbolic bounds map iterate helper",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SymbolicBoundsMapIterator",
+      "signature": "SymbolicBoundsMapIterator(const SymbolicBoundsMap& map)",
+      "description": "iterator constructor for symbolic bounds.",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "std::map<PtrSymbol, ConstantRange>::const_iterator Begin() const",
+      "description": "get begin iterator.",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "std::map<PtrSymbol, ConstantRange>::const_iterator End() const",
+      "description": "get end iterator.",
+      "visibility": "private",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Empty",
+      "signature": "bool Empty() const",
+      "description": "check whether map is empty.",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 164
+}

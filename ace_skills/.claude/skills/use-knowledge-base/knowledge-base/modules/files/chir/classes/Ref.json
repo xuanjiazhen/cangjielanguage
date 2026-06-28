@@ -1,0 +1,94 @@
+{
+  "moduleId": "chir",
+  "className": "Ref",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueDomain.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Ref",
+      "signature": "explicit Ref(std::string uniqueID, bool isStatic)",
+      "description": "reference object of CHIR value.",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUniqueID",
+      "signature": "std::string GetUniqueID() const",
+      "description": "get unique id created by analysis pass.",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddRoots",
+      "signature": "void AddRoots(Ref* r1, Ref* r2)",
+      "description": "add input ref to this roots.",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEquivalent",
+      "signature": "bool IsEquivalent(Ref* r)",
+      "description": "check if is same as input ref.",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CanRepresent",
+      "signature": "bool CanRepresent(Ref* r)",
+      "description": "check ref can be represented, write cache if meet new one.",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCache",
+      "signature": "std::optional<bool> CheckCache(Ref* r)",
+      "description": "get info directly from cache, otherwise return nullopt.",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteCache",
+      "signature": "void WriteCache(Ref* r, bool res)",
+      "description": "write cache to ref with input.",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopRefInstance",
+      "signature": "static Ref* GetTopRefInstance()",
+      "description": "get top ref.",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTopRefInstance",
+      "signature": "bool IsTopRefInstance() const",
+      "description": "check if ref is top.",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 55
+}

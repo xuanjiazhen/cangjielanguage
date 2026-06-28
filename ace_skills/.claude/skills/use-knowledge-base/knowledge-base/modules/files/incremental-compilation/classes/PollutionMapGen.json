@@ -1,0 +1,76 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "PollutionMapGen",
+  "type": "class",
+  "headerFile": "src/IncrementalCompilation/PollutionMapGen.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CollectPopulation",
+      "signature": "CollectPopulation(*p.first, p.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectSourceImportedPopulation",
+      "signature": "CollectSourceImportedPopulation(*p.first, p.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectRelation",
+      "signature": "CollectRelation(p.first, p.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectBuiltinRelation",
+      "signature": "CollectBuiltinRelation(p.first, p.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUsedNameInfo",
+      "signature": "CollectUsedNameInfo(decl, u.first, u.second, index)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseInfo",
+      "signature": "CollectUseInfo(enclosingDecl, usage.apiUsages, ChangePollutedMap::Idx::API)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseInfo",
+      "signature": "CollectUseInfo(enclosingDecl, usage.bodyUsages, ChangePollutedMap::Idx::BODY)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

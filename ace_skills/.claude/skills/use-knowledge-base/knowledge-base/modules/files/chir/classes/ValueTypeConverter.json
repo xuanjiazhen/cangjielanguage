@@ -1,0 +1,52 @@
+{
+  "moduleId": "chir",
+  "className": "ValueTypeConverter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "virtual TypeConverter",
+    "ValueTypeFunctor<void(Value& o)>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VisitSubValue",
+      "signature": "void VisitSubValue(Func& o) override",
+      "description": "",
+      "visibility": "public",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubValue",
+      "signature": "void VisitSubValue(ImportedFunc& o) override",
+      "description": "",
+      "visibility": "public",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitValueDefaultImpl",
+      "signature": "void VisitValueDefaultImpl(Value& o) override",
+      "description": "",
+      "visibility": "public",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitFuncBase",
+      "signature": "void VisitFuncBase(FuncBase& o)",
+      "description": "",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 246
+}

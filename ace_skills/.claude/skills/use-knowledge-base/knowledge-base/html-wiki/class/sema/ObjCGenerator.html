@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ObjCGenerator - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_ObjC.html">ObjC</a> / <a href="../../subdir/sema/NativeFFI_ObjC_ObjCCodeGenerator.html">ObjCCodeGenerator</a> / ObjCGenerator</div>
+<h1>ObjCGenerator</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.h</div><h2>Public 方法 (1)</h2><div class="mi pub" id="Generate">
+<span class="nm">Generate</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Generate()</div>
+
+</div><h2>Private 方法 (50)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AddCalcMask">
+<span class="nm">AddCalcMask</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddCalcMask(const std::vector&lt;Ptr&lt;AST::FuncDecl&gt;&gt;&amp; overrides)</div>
+
+</div><div class="mi priv" id="AddCallCangjieBeforeInitGuard">
+<span class="nm">AddCallCangjieBeforeInitGuard</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddCallCangjieBeforeInitGuard()</div>
+
+</div><div class="mi priv" id="AddConstructor4CJMapping">
+<span class="nm">AddConstructor4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructor4CJMapping(AST::FuncDecl&amp; ctor)</div>
+
+</div><div class="mi priv" id="AddConstructors">
+<span class="nm">AddConstructors</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructors()</div>
+
+</div><div class="mi priv" id="AddConstructors4CJMapping">
+<span class="nm">AddConstructors4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructors4CJMapping()</div>
+
+</div><div class="mi priv" id="AddCtorsForCjMappingEnum">
+<span class="nm">AddCtorsForCjMappingEnum</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddCtorsForCjMappingEnum(AST::EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="AddInitWithRegistryId">
+<span class="nm">AddInitWithRegistryId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInitWithRegistryId()</div>
+
+</div><div class="mi priv" id="AddMethods">
+<span class="nm">AddMethods</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddMethods()</div>
+
+</div><div class="mi priv" id="AddProperties">
+<span class="nm">AddProperties</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddProperties()</div>
+
+</div><div class="mi priv" id="AddProperties4CJMapping">
+<span class="nm">AddProperties4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddProperties4CJMapping()</div>
+
+</div><div class="mi priv" id="AddReinitWithRegistryId">
+<span class="nm">AddReinitWithRegistryId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddReinitWithRegistryId()</div>
+
+</div><div class="mi priv" id="AddRelease">
+<span class="nm">AddRelease</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddRelease()</div>
+
+</div><div class="mi priv" id="AddToPreamble">
+<span class="nm">AddToPreamble</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddToPreamble(const std::string&amp; s)</div>
+
+</div><div class="mi priv" id="CloseBlock">
+<span class="nm">CloseBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CloseBlock(bool newLineBefore, bool newLineAfter)</div>
+
+</div><div class="mi priv" id="GenerateArgumentCast">
+<span class="nm">GenerateArgumentCast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateArgumentCast(const AST::Ty&amp; retTy, std::string value) const</div>
+
+</div><div class="mi priv" id="GenerateAssignment">
+<span class="nm">GenerateAssignment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateAssignment(const std::string&amp; lhs, const std::string&amp; rhs) const</div>
+
+</div><div class="mi priv" id="GenerateDealloc">
+<span class="nm">GenerateDealloc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateDealloc()</div>
+
+</div><div class="mi priv" id="GenerateDeleteObject">
+<span class="nm">GenerateDeleteObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateDeleteObject()</div>
+
+</div><div class="mi priv" id="GenerateDeleteObject4CJMapping">
+<span class="nm">GenerateDeleteObject4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool GenerateDeleteObject4CJMapping()</div>
+
+</div><div class="mi priv" id="GenerateExternalDeclarations4CJMapping">
+<span class="nm">GenerateExternalDeclarations4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateExternalDeclarations4CJMapping()</div>
+
+</div><div class="mi priv" id="GenerateForwardDeclarations">
+<span class="nm">GenerateForwardDeclarations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateForwardDeclarations()</div>
+
+</div><div class="mi priv" id="GenerateFunctionSymInit">
+<span class="nm">GenerateFunctionSymInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateFunctionSymInit(const std::string&amp; fName)</div>
+
+</div><div class="mi priv" id="GenerateFunctionSymbolsInitialization">
+<span class="nm">GenerateFunctionSymbolsInitialization</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateFunctionSymbolsInitialization()</div>
+
+</div><div class="mi priv" id="GenerateIfStatement">
+<span class="nm">GenerateIfStatement</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateIfStatement(const std::string&amp; lhs, const std::string&amp; rhs, const std::string&amp; op) const</div>
+
+</div><div class="mi priv" id="GenerateImport">
+<span class="nm">GenerateImport</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateImport(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="GenerateImports">
+<span class="nm">GenerateImports</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateImports(const std::string&amp; objCDeclName)</div>
+
+</div><div class="mi priv" id="GenerateInitializer">
+<span class="nm">GenerateInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateInitializer(const std::string&amp; objCDeclName)</div>
+
+</div><div class="mi priv" id="GenerateInterfaceDecl">
+<span class="nm">GenerateInterfaceDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateInterfaceDecl()</div>
+
+</div><div class="mi priv" id="GenerateMethod4CJMapping">
+<span class="nm">GenerateMethod4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateMethod4CJMapping(AST::FuncDecl&amp; fn)</div>
+
+</div><div class="mi priv" id="GenerateMethods4CJMapping">
+<span class="nm">GenerateMethods4CJMapping</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateMethods4CJMapping()</div>
+
+</div><div class="mi priv" id="GenerateObjCCall">
+<span class="nm">GenerateObjCCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateObjCCall(const std::string&amp; lhs, const std::string&amp; rhs) const</div>
+
+</div><div class="mi priv" id="GenerateProtocolDecl">
+<span class="nm">GenerateProtocolDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateProtocolDecl()</div>
+
+</div><div class="mi priv" id="GenerateReturn">
+<span class="nm">GenerateReturn</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateReturn(const std::string&amp; statement) const</div>
+
+</div><div class="mi priv" id="GenerateSetterParamLists">
+<span class="nm">GenerateSetterParamLists</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateSetterParamLists(const std::string&amp; type) const</div>
+
+</div><div class="mi priv" id="GenerateStaticReferences">
+<span class="nm">GenerateStaticReferences</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateStaticReferences()</div>
+
+</div><div class="mi priv" id="InsertPreambleInHeaderFront">
+<span class="nm">InsertPreambleInHeaderFront</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertPreambleInHeaderFront()</div>
+
+</div><div class="mi priv" id="InsertTypedefsToPreamble">
+<span class="nm">InsertTypedefsToPreamble</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertTypedefsToPreamble()</div>
+
+</div><div class="mi priv" id="IsNotThisActualTyFunc">
+<span class="nm">IsNotThisActualTyFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsNotThisActualTyFunc(const OwnedPtr&lt;AST::Decl&gt;&amp; declPtr)</div>
+
+</div><div class="mi priv" id="MapCJTypeToObjCType">
+<span class="nm">MapCJTypeToObjCType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string MapCJTypeToObjCType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="MapCJTypeToObjCType">
+<span class="nm">MapCJTypeToObjCType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string MapCJTypeToObjCType(const OwnedPtr&lt;AST::Type&gt;&amp; type)</div>
+
+</div><div class="mi priv" id="MapCJTypeToObjCType">
+<span class="nm">MapCJTypeToObjCType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string MapCJTypeToObjCType(const OwnedPtr&lt;AST::FuncParam&gt;&amp; param)</div>
+
+</div><div class="mi priv" id="OpenBlock">
+<span class="nm">OpenBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void OpenBlock()</div>
+
+</div><div class="mi priv" id="SkipSetterForValueTypeDecl">
+<span class="nm">SkipSetterForValueTypeDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SkipSetterForValueTypeDecl(AST::Decl&amp; declArg) const</div>
+
+</div><div class="mi priv" id="WrapperCallByInitForCJMappingReturn">
+<span class="nm">WrapperCallByInitForCJMappingReturn</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string WrapperCallByInitForCJMappingReturn(const AST::Ty&amp; retTy, const std::string&amp; nativeCall) const</div>
+
+</div><div class="mi priv" id="WriteFor">
+<span class="nm">WriteFor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteFor(const std::string&amp; header, const std::function&lt;void() &gt; loop)</div>
+
+</div><div class="mi priv" id="WriteFunc">
+<span class="nm">WriteFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteFunc(const std::string&amp; signature, const std::function&lt;void() &gt; body)</div>
+
+</div><div class="mi priv" id="WriteSeq">
+<span class="nm">WriteSeq</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteSeq(const std::vector&lt;std::string&gt;&amp; statements)</div>
+
+</div><div class="mi priv" id="WriteToFile">
+<span class="nm">WriteToFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteToFile()</div>
+
+</div><div class="mi priv" id="WriteToHeader">
+<span class="nm">WriteToHeader</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteToHeader()</div>
+
+</div><div class="mi priv" id="WriteToSource">
+<span class="nm">WriteToSource</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WriteToSource()</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

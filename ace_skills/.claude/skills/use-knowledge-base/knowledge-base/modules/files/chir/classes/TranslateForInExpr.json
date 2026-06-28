@@ -1,0 +1,143 @@
+{
+  "moduleId": "chir",
+  "className": "TranslateForInExpr",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp"
+  ],
+  "description": "for (i in a..=b:1 where guard) { body }  translates into:  if a <= b { var iter = a var cond = true ForInClosedRange(iter, cond) { #body: let i = Load(iter) if guard { body } GoTo(#cond) #cond: // cond is true here cond = i != b // != instead of <= is where the optimisation goes GoTo(#latch) #latch: iter = i + 1 GoTo(#body) } } ()",
+  "baseClasses": [],
+  "nestedTypes": [
+    "ForinBGs"
+  ],
+  "methods": [
+    {
+      "name": "TranslateForInExpr",
+      "signature": "explicit TranslateForInExpr(Translator& translator) : tr",
+      "description": "",
+      "visibility": "public",
+      "line": 949,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateBodyBG",
+      "signature": "TranslateBodyBG(*body)",
+      "description": "",
+      "visibility": "public",
+      "line": 974,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateCondBG",
+      "signature": "TranslateCondBG(*cond, *iterEnd)",
+      "description": "",
+      "visibility": "public",
+      "line": 975,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLatchBG",
+      "signature": "TranslateLatchBG(*latch)",
+      "description": "",
+      "visibility": "public",
+      "line": 976,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(parentFunc)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1040,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(forInClosedRange)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1065,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(bgs.body)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1066,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(bgs.latch)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1067,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(bgs.cond)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1068,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "contextInExpression",
+      "signature": "Translator::ScopeContext contextInExpression(tr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "contextBody",
+      "signature": "Translator::ScopeContext contextBody(tr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1089,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "context",
+      "signature": "Translator::ScopeContext context(tr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DelayExitEquals0",
+      "signature": "DelayExitEquals0(&TranslateForInExpr::IncrementIterVarIfCond)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBranch",
+      "signature": "CreateBranch(le, tb, fb, tr.GetCurrentBlock() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 1200,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 947
+}

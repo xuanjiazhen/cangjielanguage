@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "UnBoxToRef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Cast a reference type to a value ref type. 1. Class I& -> Struct S&",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Get the source value of this operation",
+      "visibility": "public",
+      "line": 1386,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Get the source type of this operation",
+      "visibility": "public",
+      "line": 1389,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Get the target type of this operation",
+      "visibility": "public",
+      "line": 1392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnBoxToRef",
+      "signature": "explicit UnBoxToRef(Value* operand, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1395,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~UnBoxToRef",
+      "signature": "~UnBoxToRef() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "UnBoxToRef* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1398,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1378
+}

@@ -1,0 +1,627 @@
+{
+  "moduleId": "chir",
+  "className": "AST2CHIR",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/AST2CHIR.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "AST2CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(opts)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(import)",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(types)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AST2CHIR",
+      "signature": "return AST2CHIR(*this)",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToCHIRPackage",
+      "signature": "bool ToCHIRPackage(AST::Package& node)",
+      "description": "translate AST package to CHIR package",
+      "visibility": "public",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AST2CHIRCheck",
+      "signature": "void AST2CHIRCheck()",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImplicitFuncs",
+      "signature": "void CollectImplicitFuncs()",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedDecls",
+      "signature": "void CollectImportedDecls(const AST::Package& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsInCurPkg",
+      "signature": "void CollectDeclsInCurPkg(AST::Package& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedDeclUsedInCurPkg",
+      "signature": "void CollectImportedDeclUsedInCurPkg(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedPropDecl",
+      "signature": "void CollectImportedPropDecl(AST::PropDecl& propDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedGenericDecl",
+      "signature": "void CollectImportedGenericDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDecls",
+      "signature": "void CollectDecls(AST::Decl& decl, bool instantiated)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsFromEnumDecl",
+      "signature": "void CollectDeclsFromEnumDecl(AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsFromExtendDecl",
+      "signature": "void CollectDeclsFromExtendDecl(AST::ExtendDecl& extendDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsFromClassLikeDecl",
+      "signature": "void CollectDeclsFromClassLikeDecl(AST::ClassLikeDecl& classLikeDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsFromStructDecl",
+      "signature": "void CollectDeclsFromStructDecl(const AST::StructDecl& structDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMemberDecl",
+      "signature": "void CollectMemberDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFuncDecl",
+      "signature": "void CollectFuncDecl(AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedFuncDeclAndDesugarParams",
+      "signature": "void CollectImportedFuncDeclAndDesugarParams(AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectImportedGlobalOrStaticVarDecl",
+      "signature": "void CollectImportedGlobalOrStaticVarDecl(AST::VarDecl& varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclToList",
+      "signature": "void CollectDeclToList(AST::Decl& decl, std::vector<Ptr<const AST::Decl>>& astNodes)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFuncDeclToList",
+      "signature": "void CollectFuncDeclToList(AST::FuncDecl& func, std::vector<Ptr<const AST::Decl>>& list)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDesugarDecl",
+      "signature": "void CollectDesugarDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInstantiatedDecls",
+      "signature": "void CollectInstantiatedDecls(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectVarandVarwithpatternDecl",
+      "signature": "void CollectVarandVarwithpatternDecl(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheTopLevelDeclToGlobalSymbolTable",
+      "signature": "void CacheTopLevelDeclToGlobalSymbolTable()",
+      "description": "create all top-level func decl's shell and var decls, cache them to global symbol table",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAnnoOnlyDeclSig",
+      "signature": "void CreateAnnoOnlyDeclSig(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePseudoDefForAnnoOnlyDecl",
+      "signature": "void CreatePseudoDefForAnnoOnlyDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheCustomTypeDefToGlobalSymbolTable",
+      "signature": "void CacheCustomTypeDefToGlobalSymbolTable()",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCustomTypeDef",
+      "signature": "void CreateCustomTypeDef(const AST::Decl& decl, bool isImported)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAllCustomTypeTy",
+      "signature": "void TranslateAllCustomTypeTy()",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateNominalDecls",
+      "signature": "void TranslateNominalDecls(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFuncAttributeAndLinkageType",
+      "signature": "void SetFuncAttributeAndLinkageType(const AST::FuncDecl& astFunc, FuncBase& chirFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlatternPattern",
+      "signature": "void FlatternPattern(const AST::Pattern& pattern, bool isLocalConst)",
+      "description": "",
+      "visibility": "private",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAndCacheGlobalVar",
+      "signature": "void CreateAndCacheGlobalVar(const AST::VarDecl& decl, bool isLocalConst)",
+      "description": "",
+      "visibility": "private",
+      "line": 294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGlobalVarSignature",
+      "signature": "void CreateGlobalVarSignature(const std::vector<Ptr<const AST::Decl>>& decls, bool isLocalConst = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFuncSignatureAndSetGlobalCache",
+      "signature": "void CreateFuncSignatureAndSetGlobalCache(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateImportedFuncSignatureAndSetGlobalCache",
+      "signature": "void CreateImportedFuncSignatureAndSetGlobalCache(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateImportedValueSignatureAndSetGlobalCache",
+      "signature": "void CreateImportedValueSignatureAndSetGlobalCache(const AST::VarDecl& varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePseudoImportedFuncSignatureAndSetGlobalCache",
+      "signature": "void CreatePseudoImportedFuncSignatureAndSetGlobalCache(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAllDecls",
+      "signature": "void TranslateAllDecls(const AST::Package& pkg, const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTopLevelDeclsInParallel",
+      "signature": "void TranslateTopLevelDeclsInParallel()",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInParallel",
+      "signature": "void TranslateInParallel(const std::vector<Ptr<const AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasFailed",
+      "signature": "bool HasFailed() const",
+      "description": "Returns true if the AST2Chir process is unsuccessfull",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RegisterAllSources",
+      "signature": "void RegisterAllSources()",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInitFuncForStaticVar",
+      "signature": "void SetInitFuncForStaticVar()",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInitOfGlobalVars",
+      "signature": "void TranslateInitOfGlobalVars(const AST::Package& pkg, const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectTopLevelDecls",
+      "signature": "void CollectTopLevelDecls(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheSomeDeclsToGlobalSymbolTable",
+      "signature": "void CacheSomeDeclsToGlobalSymbolTable()",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectStaticInitFuncInfo",
+      "signature": "void CollectStaticInitFuncInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFuncsAndVars",
+      "signature": "void CollectFuncsAndVars()",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectLocalConstFuncAndVars",
+      "signature": "void CollectLocalConstFuncAndVars(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortGlobalVarDecl",
+      "signature": "std::pair<InitOrder, bool> SortGlobalVarDecl(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGenericDecls",
+      "signature": "void SetGenericDecls() const",
+      "description": "",
+      "visibility": "private",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExtendInfo",
+      "signature": "void SetExtendInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateExtendParent",
+      "signature": "void UpdateExtendParent()",
+      "description": "",
+      "visibility": "private",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTranslator",
+      "signature": "Translator CreateTranslator()",
+      "description": "",
+      "visibility": "private",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFuncParams",
+      "signature": "void TranslateFuncParams(const AST::FuncDecl& funcDecl, Func& func) const",
+      "description": "Micro refactoring for CJMP.",
+      "visibility": "private",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateVecDecl",
+      "signature": "void TranslateVecDecl(const std::vector<Ptr<const AST::Decl>>& decls, Translator& trans) const",
+      "description": "",
+      "visibility": "private",
+      "line": 329,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryToDeserializeCHIR",
+      "signature": "bool TryToDeserializeCHIR()",
+      "description": "",
+      "visibility": "private",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MaybeDeserialized",
+      "signature": "bool MaybeDeserialized(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_base_of_v<CustomTypeDef, T>)",
+      "description": "",
+      "visibility": "private",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildDeserializedTable",
+      "signature": "void BuildDeserializedTable()",
+      "description": "",
+      "visibility": "private",
+      "line": 368,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetSpecificFunc",
+      "signature": "void ResetSpecificFunc(const AST::FuncDecl& funcDecl, Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessCommonAndSpecificExtends",
+      "signature": "void ProcessCommonAndSpecificExtends()",
+      "description": "",
+      "visibility": "private",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessClassStructVarInits",
+      "signature": "void ProcessClassStructVarInits(Translator& trans)",
+      "description": "",
+      "visibility": "private",
+      "line": 378,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 41
+}

@@ -1,0 +1,34 @@
+{
+  "moduleId": "sema",
+  "className": "InsertFwdClasses",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Generate and insert a forward class for each CJ-Mapping interface",
+  "baseClasses": [
+    "Handler<InsertFwdClasses",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitInterfaceFwdClassDecl",
+      "signature": "OwnedPtr<AST::ClassDecl> InitInterfaceFwdClassDecl(const Ptr<AST::ClassLikeDecl>& interfaceDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 443
+}

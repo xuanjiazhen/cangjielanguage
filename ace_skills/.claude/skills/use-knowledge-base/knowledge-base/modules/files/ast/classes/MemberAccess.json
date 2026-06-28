@@ -1,0 +1,33 @@
+{
+  "moduleId": "ast",
+  "className": "MemberAccess",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "MemberAccess node represents object member access expression like obj.a.b.",
+  "baseClasses": [
+    "NameReferenceExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2539,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFieldPos",
+      "signature": "Position GetFieldPos() const",
+      "description": "Get the field Position of the MemberAccess.",
+      "visibility": "private",
+      "line": 2545,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2510
+}

@@ -1,0 +1,117 @@
+{
+  "moduleId": "chir",
+  "className": "Spawn",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression to describe `spawn` in Cangjie.  Cangjie Code: let x = spawn(arg) { return 1 }  Will be desugared by CHIR: %0: Class-Future<Int64>& = Allocate(Class-Future<Int64>) %1: ()->Int64 = Lambda[mangled name]()=> { return 1 } %2: Void = Apply(Future.init, %0, %1) %3: ArgType = xxx %4: Class-Future<Int64>& = Spawn(%0, %3) Then, %0 is Future object, %3 is spawn argument, spawn only has one argument or not  After redundant Future removing optimization, operands in `Spawn` will be changed: %1: ()->Int64 = Lambda[mangled name]()=> { return 1 } %3: ArgType = xxx %4: Class-Future<Int64>& = Spawn(%1, %3) Then, %1 is closure",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSpawnArg",
+      "signature": "Value* GetSpawnArg() const",
+      "description": "Get the spawn argument",
+      "visibility": "public",
+      "line": 2234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExecuteClosure",
+      "signature": "bool IsExecuteClosure() const",
+      "description": "",
+      "visibility": "public",
+      "line": 2236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExecuteClosure",
+      "signature": "void SetExecuteClosure(FuncBase& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 2237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuture",
+      "signature": "Value* GetFuture() const",
+      "description": "Get the Future object",
+      "visibility": "public",
+      "line": 2243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClosure",
+      "signature": "Value* GetClosure() const",
+      "description": "Get the closure object",
+      "visibility": "public",
+      "line": 2249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExecuteClosure",
+      "signature": "FuncBase* GetExecuteClosure() const",
+      "description": "Get the member method `executeClosure` in class Future",
+      "visibility": "public",
+      "line": 2254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 2259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Spawn",
+      "signature": "explicit Spawn(Value* val, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 2262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Spawn",
+      "signature": "explicit Spawn(Value* val, Value* arg, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 2263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Spawn",
+      "signature": "~Spawn() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 2264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Spawn* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2266,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2222
+}

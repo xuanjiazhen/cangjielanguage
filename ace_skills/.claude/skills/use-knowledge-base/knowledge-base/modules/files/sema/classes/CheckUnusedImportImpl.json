@@ -1,0 +1,276 @@
+{
+  "moduleId": "sema",
+  "className": "CheckUnusedImportImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/CheckUnusedImportImpl.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CheckUnusedImportImpl",
+      "signature": "~CheckUnusedImportImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Check",
+      "signature": "void Check()",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectNeedCheckImports",
+        "CollectUsedPackages",
+        "ReportUnusedImports"
+      ]
+    },
+    {
+      "name": "CollectUsedPackages",
+      "signature": "void CollectUsedPackages(Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddUsedPackage",
+        "Walk",
+        "walker"
+      ]
+    },
+    {
+      "name": "CollectNeedCheckImports",
+      "signature": "void CollectNeedCheckImports()",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsImportMulti",
+        "IsZero",
+        "TestAttr",
+        "emplace_back",
+        "get"
+      ]
+    },
+    {
+      "name": "IsImportContentUsed",
+      "signature": "bool IsImportContentUsed(AST::ImportSpec& importSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckDeclImportUsed",
+        "CheckImportAllUsed",
+        "CheckPackageImportUsed",
+        "GetCacheUsedPackageMap",
+        "GetCjoManager",
+        "GetPackage",
+        "GetPackageMembers",
+        "GetPackageNameByImport",
+        "GetUsedPackageMap",
+        "IsImportAll",
+        "IsImportContentUsedInMacro",
+        "empty"
+      ]
+    },
+    {
+      "name": "IsImportContentUsedInMacro",
+      "signature": "bool IsImportContentUsedInMacro(AST::ImportSpec& importSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetCjoManager",
+        "GetPackageMembers",
+        "GetPackageNameByImport",
+        "GetUsedMacroDecls",
+        "IsImportAll",
+        "Val",
+        "count",
+        "emplace",
+        "empty",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "AddUsedExtendDeclTarget",
+      "signature": "void AddUsedExtendDeclTarget(const Ptr<AST::ExtendDecl> ed, UsedPackageMap& usedMap) const",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetFullPackageName",
+        "GetTarget",
+        "Val",
+        "emplace",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "AddUsedTargetWithIdentifier",
+      "signature": "void AddUsedTargetWithIdentifier(Node& node, const std::string& identifier, Ptr<Decl> target)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddUsedExtendDeclTarget",
+        "Val",
+        "emplace",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "AddUsedTarget",
+      "signature": "void AddUsedTarget(Node& node, Ptr<Decl> target)",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddUsedTargetWithIdentifier",
+        "GetRefIdentifier",
+        "Val",
+        "empty"
+      ]
+    },
+    {
+      "name": "AddUsedPackage",
+      "signature": "void AddUsedPackage(Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddUsedTarget",
+        "GetTarget",
+        "GetTargets"
+      ]
+    },
+    {
+      "name": "ReportUnusedImports",
+      "signature": "void ReportUnusedImports()",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "DiagnoseRefactor",
+        "IsImportContentUsed",
+        "MakeRange",
+        "TestAttr",
+        "ToString"
+      ]
+    },
+    {
+      "name": "GetUsedPackageMap",
+      "signature": "UsedPackageMap& GetUsedPackageMap(ImportSpec& importSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsPrivateImport"
+      ]
+    },
+    {
+      "name": "GetCacheUsedPackageMap",
+      "signature": "UsedPackageMap& GetCacheUsedPackageMap(ImportSpec& importSpec)",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsPrivateImport"
+      ]
+    },
+    {
+      "name": "UpdateCacheForDecl",
+      "signature": "void CheckUnusedImportImpl::UpdateCacheForDecl(ImportSpec& importSpec, const std::string& packageName,\n    const std::string& identifier, Ptr<Decl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "emplace",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "CheckImportAllUsed",
+      "signature": "bool CheckUnusedImportImpl::CheckImportAllUsed(ImportSpec& importSpec, const std::string& packageName,\n    UsedPackageMap& usedPackage,\n    UsedPackageMap& cacheUsedPackage,\n    const std::map<std::string, OrderedDeclSet>& declsMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "UpdateCacheForDecl",
+        "Val",
+        "empty",
+        "end",
+        "find",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "CheckDeclImportUsed",
+      "signature": "bool CheckUnusedImportImpl::CheckDeclImportUsed(ImportSpec& importSpec, const std::string& packageName,\n    UsedPackageMap& usedPackage, UsedPackageMap& cacheUsedPackage,\n    const std::map<std::string, OrderedDeclSet>& declsMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsImportAlias",
+        "UpdateCacheForDecl",
+        "Val",
+        "end",
+        "find",
+        "make_pair"
+      ]
+    },
+    {
+      "name": "CheckPackageImportUsed",
+      "signature": "bool CheckUnusedImportImpl::CheckPackageImportUsed(ImportSpec& importSpec, const std::string& packageName,\n    const std::unordered_set<std::pair<std::string, Ptr<Decl>>, HashPair>& usedDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetPackageDecl",
+        "IsImportAlias",
+        "Val",
+        "end",
+        "find",
+        "make_pair"
+      ]
+    }
+  ],
+  "line": 21
+}

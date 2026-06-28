@@ -1,0 +1,159 @@
+{
+  "moduleId": "frontend-tool",
+  "className": "IncrementalCompilerInstance",
+  "type": "class",
+  "headerFile": "include/cangjie/FrontendTool/IncrementalCompilerInstance.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "DefaultCompilerInstance"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~IncrementalCompilerInstance",
+      "signature": "~IncrementalCompilerInstance() override",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitCompilerInstance",
+      "signature": "bool InitCompilerInstance() override",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformIncrementalScopeAnalysis",
+      "signature": "bool PerformIncrementalScopeAnalysis() override",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformSema",
+      "signature": "bool PerformSema() override",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformOverflowStrategy",
+      "signature": "bool PerformOverflowStrategy() override",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugarAfterSema",
+      "signature": "bool PerformDesugarAfterSema() override",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformGenericInstantiation",
+      "signature": "bool PerformGenericInstantiation() override",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformMangling",
+      "signature": "bool PerformMangling() override",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCHIRCompilation",
+      "signature": "bool PerformCHIRCompilation() override",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCodeGen",
+      "signature": "bool PerformCodeGen() override",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCjoSaving",
+      "signature": "bool PerformCjoSaving() override",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformResultsSaving",
+      "signature": "virtual bool PerformResultsSaving() override",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "SaveCompilationResult",
+      "signature": "void SaveCompilationResult(Cangjie::IncreResult&& result)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadCachedCodegenResult",
+      "signature": "void LoadCachedCodegenResult() const",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCachedInfo",
+      "signature": "void UpdateCachedInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCHIROptEffectMap",
+      "signature": "void UpdateCHIROptEffectMap()",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

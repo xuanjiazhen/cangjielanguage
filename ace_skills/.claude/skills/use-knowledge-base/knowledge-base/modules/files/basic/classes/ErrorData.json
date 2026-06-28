@@ -1,0 +1,12 @@
+{
+  "moduleId": "basic",
+  "className": "ErrorData",
+  "type": "struct",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "This is class to keep diagnostic data for single error. Format of one diagnostic like: ``` error: `error message' ==> file.cj:line:column |      source code 1 |      ^^^^^^^^^^^^^ 'mainHint' |    source code 2            source code 3 |    ~~~~~~ `otherHint 1`       ~~~~~~ 'otherHint 2` ``` note: the 'error message' and 'mainHint' share same source code position. the 'otherHints' need register new position if it has.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [],
+  "line": 125
+}

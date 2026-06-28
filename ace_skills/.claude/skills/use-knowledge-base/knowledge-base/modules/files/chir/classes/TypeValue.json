@@ -1,0 +1,94 @@
+{
+  "moduleId": "chir",
+  "className": "TypeValue",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Analysis/TypeAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TypeValue",
+      "signature": "TypeValue() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 17,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeValue",
+      "signature": "TypeValue(DevirtualTyKind kind, Type* baseLineType)",
+      "description": "constructor from devirtual type kind and CHIR Type",
+      "visibility": "private",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "std::optional<std::unique_ptr<TypeValue>> Join(const TypeValue& rhs) const",
+      "description": "join with other type value",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const",
+      "description": "print type value to string.",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "std::unique_ptr<TypeValue> Clone() const",
+      "description": "clone a type value.",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeKind",
+      "signature": "DevirtualTyKind GetTypeKind() const",
+      "description": "get devirtual type kind, is exactly this type or have derived type.",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSpecificType",
+      "signature": "Type* GetSpecificType() const",
+      "description": "get CHIR type.",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCHIRBuilder",
+      "signature": "static void SetCHIRBuilder(CHIRBuilder* chirBuilder)",
+      "description": "get CHIR builder to create CHIR IR.",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetKindString",
+      "signature": "std::string GetKindString(DevirtualTyKind clsTyKind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

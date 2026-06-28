@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FuncBase - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Value.html">Value</a> / FuncBase</div>
+<h1>FuncBase</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Value/Value.h</div><h2>继承</h2><p><span>virtual Value</span></p><h2>嵌套类型</h2><p>TypeConverterForCC, ValueTypeConverter, CustomTypeDef, ImportedFunc, VirtualMethodInfo, Func, A</p><h2>Public 方法 (42)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="ClearParamDftValHostFunc">
+<span class="nm">ClearParamDftValHostFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearParamDftValHostFunc()</div>
+
+</div><div class="mi pub" id="DestroySelf">
+<span class="nm">DestroySelf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual void DestroySelf()</div>
+
+</div><div class="mi pub" id="GetFuncKind">
+<span class="nm">GetFuncKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncKind GetFuncKind() const</div>
+
+</div><div class="mi pub" id="GetFuncType">
+<span class="nm">GetFuncType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncType* GetFuncType() const</div>
+
+</div><div class="mi pub" id="GetGenericDecl">
+<span class="nm">GetGenericDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncBase* GetGenericDecl() const</div>
+
+</div><div class="mi pub" id="GetGenericTypeParams">
+<span class="nm">GetGenericTypeParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;GenericType*&gt;&amp; GetGenericTypeParams() const</div>
+
+</div><div class="mi pub" id="GetNumOfParams">
+<span class="nm">GetNumOfParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetNumOfParams() const</div>
+
+</div><div class="mi pub" id="GetOriginalGenericTypeParams">
+<span class="nm">GetOriginalGenericTypeParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;GenericType*&gt; GetOriginalGenericTypeParams() const</div>
+
+</div><div class="mi pub" id="GetOriginalLambdaType">
+<span class="nm">GetOriginalLambdaType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncType* GetOriginalLambdaType() const</div>
+
+</div><div class="mi pub" id="GetOuterDeclaredOrExtendedDef">
+<span class="nm">GetOuterDeclaredOrExtendedDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CustomTypeDef* GetOuterDeclaredOrExtendedDef() const</div>
+
+</div><div class="mi pub" id="GetPackageName">
+<span class="nm">GetPackageName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::string&amp; GetPackageName() const</div>
+
+</div><div class="mi pub" id="GetParamDftValHostFunc">
+<span class="nm">GetParamDftValHostFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncBase* GetParamDftValHostFunc() const</div>
+
+</div><div class="mi pub" id="GetParentCustomTypeDef">
+<span class="nm">GetParentCustomTypeDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CustomTypeDef* GetParentCustomTypeDef() const</div>
+
+</div><div class="mi pub" id="GetParentCustomTypeOrExtendedType">
+<span class="nm">GetParentCustomTypeOrExtendedType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Type* GetParentCustomTypeOrExtendedType() const</div>
+
+</div><div class="mi pub" id="GetRawMangledName">
+<span class="nm">GetRawMangledName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::string&amp; GetRawMangledName() const</div>
+
+</div><div class="mi pub" id="GetReturnType">
+<span class="nm">GetReturnType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Type* GetReturnType() const</div>
+
+</div><div class="mi pub" id="GetSrcCodeIdentifier">
+<span class="nm">GetSrcCodeIdentifier</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetSrcCodeIdentifier() const override</div>
+
+</div><div class="mi pub" id="IsCFFIWrapper">
+<span class="nm">IsCFFIWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCFFIWrapper() const</div>
+
+</div><div class="mi pub" id="IsCFunc">
+<span class="nm">IsCFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCFunc() const</div>
+
+</div><div class="mi pub" id="IsClassMethod">
+<span class="nm">IsClassMethod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>a method declared in class, including in extend class</div>
+<div class="sig">bool IsClassMethod() const</div>
+
+</div><div class="mi pub" id="IsConstructor">
+<span class="nm">IsConstructor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstructor() const</div>
+
+</div><div class="mi pub" id="IsEnumMethod">
+<span class="nm">IsEnumMethod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>a method declared in enum, including in extend enum</div>
+<div class="sig">bool IsEnumMethod() const</div>
+
+</div><div class="mi pub" id="IsFastNative">
+<span class="nm">IsFastNative</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFastNative() const</div>
+
+</div><div class="mi pub" id="IsFinalizer">
+<span class="nm">IsFinalizer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFinalizer() const</div>
+
+</div><div class="mi pub" id="IsGVInit">
+<span class="nm">IsGVInit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGVInit() const</div>
+
+</div><div class="mi pub" id="IsInExtend">
+<span class="nm">IsInExtend</span> <span class="tag tag-pub">public</span>
+<div class='desc'>a method defined within `Extend` scope</div>
+<div class="sig">bool IsInExtend() const</div>
+
+</div><div class="mi pub" id="IsInGenericContext">
+<span class="nm">IsInGenericContext</span> <span class="tag tag-pub">public</span>
+<div class='desc'>there are two cases: 1. func is generic, that means `TestAttr(Attribute::GENERIC)` is true 2. func has parent CustomTypeDef, and its parent is generic</div>
+<div class="sig">bool IsInGenericContext() const</div>
+
+</div><div class="mi pub" id="IsInstanceVarInit">
+<span class="nm">IsInstanceVarInit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInstanceVarInit() const</div>
+
+</div><div class="mi pub" id="IsLambda">
+<span class="nm">IsLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsLambda() const</div>
+
+</div><div class="mi pub" id="IsMemberFunc">
+<span class="nm">IsMemberFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>a function in class, struct, enum or extend</div>
+<div class="sig">bool IsMemberFunc() const</div>
+
+</div><div class="mi pub" id="IsPrimalConstructor">
+<span class="nm">IsPrimalConstructor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsPrimalConstructor() const</div>
+
+</div><div class="mi pub" id="IsStaticInit">
+<span class="nm">IsStaticInit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsStaticInit() const</div>
+
+</div><div class="mi pub" id="IsStructMethod">
+<span class="nm">IsStructMethod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>a method declared in struct, including in extend struct</div>
+<div class="sig">bool IsStructMethod() const</div>
+
+</div><div class="mi pub" id="IsVirtualFunc">
+<span class="nm">IsVirtualFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsVirtualFunc() const</div>
+
+</div><div class="mi pub" id="ReplaceReturnValue">
+<span class="nm">ReplaceReturnValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replace the return value of this function and update the function type accordingly.  This method updates the function&#x27;s return type based on the new return value: - If `newRet` is nullptr, the function&#x27;s return type is changed to Void. - If `newRet` is not nullptr, the function&#x27;s return type is set to the base type extracted from `newRet`&#x27;s RefType.  Note: This is a base class implementation that only updates the function type. The derived class `Func` overrides this to also update the function body&#x27;s return value</div>
+<div class="sig">virtual void ReplaceReturnValue(LocalVar* newRet, CHIRBuilder&amp; builder)</div>
+
+</div><div class="mi pub" id="SetCFFIWrapper">
+<span class="nm">SetCFFIWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetCFFIWrapper(bool isWrapper)</div>
+
+</div><div class="mi pub" id="SetFastNative">
+<span class="nm">SetFastNative</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetFastNative(bool fastNative)</div>
+
+</div><div class="mi pub" id="SetFuncKind">
+<span class="nm">SetFuncKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetFuncKind(FuncKind kind)</div>
+
+</div><div class="mi pub" id="SetGenericDecl">
+<span class="nm">SetGenericDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetGenericDecl(FuncBase&amp; decl)</div>
+
+</div><div class="mi pub" id="SetOriginalLambdaInfo">
+<span class="nm">SetOriginalLambdaInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetOriginalLambdaInfo(const FuncSigInfo&amp; info)</div>
+
+</div><div class="mi pub" id="SetParamDftValHostFunc">
+<span class="nm">SetParamDftValHostFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetParamDftValHostFunc(FuncBase&amp; hostFunc)</div>
+
+</div><div class="mi pub" id="SetRawMangledName">
+<span class="nm">SetRawMangledName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetRawMangledName(const std::string&amp; name)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

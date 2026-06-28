@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parser - Parse (语法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html" class="active">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/parse.html">Parse (语法分析)</a> / Parser</div>
+<h1>Parser</h1><p>The main class used for parsing.</p><div class="meta">模块: <a href="../../module/parse.html">Parse (语法分析)</a> · 文件: include/cangjie/Parse/Parser.h</div><h2>Public 方法 (28)</h2><div class="mi pub" id="AttachCommentToNodes">
+<span class="nm">AttachCommentToNodes</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Attach comment to node (typically by macro expansion)</div>
+<div class="sig">void AttachCommentToNodes(std::vector&lt;OwnedPtr&lt;AST::Node&gt;&gt;&amp; nodes)</div>
+
+</div><div class="mi pub" id="EnableCustomAnno">
+<span class="nm">EnableCustomAnno</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; EnableCustomAnno()</div>
+
+</div><div class="mi pub" id="GetCommentsMap">
+<span class="nm">GetCommentsMap</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">TokenVecMap GetCommentsMap() const</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagnosticEngine&amp; GetDiagnosticEngine() const</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, pos, std::forward&lt;Args&gt;(args)...)</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, range, std::forward&lt;Args&gt;(args)...)</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, token, std::forward&lt;Args&gt;(args)...)</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, std::forward&lt;Args&gt;(args)...)</div>
+
+</div><div class="mi pub" id="GetLineNum">
+<span class="nm">GetLineNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetLineNum() const</div>
+
+</div><div class="mi pub" id="GetPrimaryDeclIdentRawValue">
+<span class="nm">GetPrimaryDeclIdentRawValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetPrimaryDeclIdentRawValue() const</div>
+
+</div><div class="mi pub" id="GetProcessedTokens">
+<span class="nm">GetProcessedTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::size_t GetProcessedTokens() const</div>
+
+</div><div class="mi pub" id="IsEHEnabled">
+<span class="nm">IsEHEnabled</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsEHEnabled() const</div>
+
+</div><div class="mi pub" id="ParseAnnotationArguments">
+<span class="nm">ParseAnnotationArguments</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Parse annotation arguments from unprocessed tokens, and put them into \ref anno Used by fmt.</div>
+<div class="sig">void ParseAnnotationArguments(AST::Annotation&amp; anno) const</div>
+
+</div><div class="mi pub" id="ParseCustomAnnotation">
+<span class="nm">ParseCustomAnnotation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Annotation&gt; ParseCustomAnnotation() const</div>
+
+</div><div class="mi pub" id="ParseDecl">
+<span class="nm">ParseDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Decl&gt; ParseDecl(ScopeKind scopeKind)</div>
+
+</div><div class="mi pub" id="ParseExpr">
+<span class="nm">ParseExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Parse expression entrance. No context info provided. This function is public only for testing.</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseExpr()</div>
+
+</div><div class="mi pub" id="ParseExprLibast">
+<span class="nm">ParseExprLibast</span> <span class="tag tag-pub">public</span>
+<div class='desc'>ParseExpr entrance from libast. The scope of this expr is unknown as it lacks a parsing context.</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseExprLibast()</div>
+
+</div><div class="mi pub" id="ParsePattern">
+<span class="nm">ParsePattern</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Pattern&gt; ParsePattern()</div>
+
+</div><div class="mi pub" id="ParseTopLevel">
+<span class="nm">ParseTopLevel</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::File&gt; ParseTopLevel()</div>
+
+</div><div class="mi pub" id="ParseType">
+<span class="nm">ParseType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseType()</div>
+
+</div><div class="mi pub" id="SetCompileOptions">
+<span class="nm">SetCompileOptions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetCompileOptions(const GlobalOptions&amp; opts)</div>
+
+</div><div class="mi pub" id="SetCurFile">
+<span class="nm">SetCurFile</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetCurFile(Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="SetEHEnabled">
+<span class="nm">SetEHEnabled</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetEHEnabled(bool enabled)</div>
+
+</div><div class="mi pub" id="SetForImport">
+<span class="nm">SetForImport</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetForImport(bool isForImport)</div>
+
+</div><div class="mi pub" id="SetModuleName">
+<span class="nm">SetModuleName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetModuleName(const std::string&amp; name)</div>
+
+</div><div class="mi pub" id="SetPrimaryDecl">
+<span class="nm">SetPrimaryDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetPrimaryDecl(const std::string&amp; decl)</div>
+
+</div><div class="mi pub" id="Skip">
+<span class="nm">Skip</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Skip next token if token kind satisfied</div>
+<div class="sig">bool Skip(TokenKind kind)</div>
+
+</div><div class="mi pub" id="~Parser">
+<span class="nm">~Parser</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~Parser()</div>
+
+</div><h2>Protected 方法 (12)</h2><div class="mi prot" id="CurMacroCall">
+<span class="nm">CurMacroCall</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">Ptr&lt;AST::Node&gt; CurMacroCall() const</div>
+
+</div><div class="mi prot" id="LastToken">
+<span class="nm">LastToken</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">const Token&amp; LastToken() const</div>
+
+</div><div class="mi prot" id="LookAhead">
+<span class="nm">LookAhead</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">const Token&amp; LookAhead() const</div>
+
+</div><div class="mi prot" id="Next">
+<span class="nm">Next</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Consume next token, put a sentinel symbol on it</div>
+<div class="sig">void Next()</div>
+
+</div><div class="mi prot" id="Peek">
+<span class="nm">Peek</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>used by QueryParser Peek next token, save it to lookAhead</div>
+<div class="sig">const Token&amp; Peek()</div>
+
+</div><div class="mi prot" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Whether the next token is the given token kind.</div>
+<div class="sig">bool Seeing(TokenKind kind)</div>
+
+</div><div class="mi prot" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Whether the next token is the given token kind.</div>
+<div class="sig">bool Seeing(TokenKind rangeLeft, TokenKind rangeRight)</div>
+
+</div><div class="mi prot" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Whether the following tokens are the given token vector. &#x27;skipNL=true&#x27; means NL token should be skipped when scan following tokens.</div>
+<div class="sig">bool Seeing(const std::vector&lt;TokenKind&gt;&amp; kinds, bool skipNewline = true)</div>
+
+</div><div class="mi prot" id="SeeingAny">
+<span class="nm">SeeingAny</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">bool SeeingAny(const std::vector&lt;TokenKind&gt;&amp; kinds)</div>
+
+</div><div class="mi prot" id="SeeingCombinator">
+<span class="nm">SeeingCombinator</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>See several tokens without space between them, skip all the tokens except the last token.</div>
+<div class="sig">bool SeeingCombinator(const std::vector&lt;TokenKind&gt;&amp; kinds)</div>
+
+</div><div class="mi prot" id="SeeingTokenAndCombinator">
+<span class="nm">SeeingTokenAndCombinator</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Whether the next token is of the given token type and follows the given combined token</div>
+<div class="sig">bool SeeingTokenAndCombinator(TokenKind kind, const std::vector&lt;TokenKind&gt;&amp; cmb)</div>
+
+</div><div class="mi prot" id="SkipCombinator">
+<span class="nm">SkipCombinator</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Skip tokens described by \ref kinds if possible.</div>
+<div class="sig">void SkipCombinator(const std::vector&lt;TokenKind&gt;&amp; kinds)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

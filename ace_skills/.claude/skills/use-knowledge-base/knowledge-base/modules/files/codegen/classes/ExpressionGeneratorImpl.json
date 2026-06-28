@@ -1,0 +1,79 @@
+{
+  "moduleId": "codegen",
+  "className": "ExpressionGeneratorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CodeGen/EmitExpressionIR.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "IRGeneratorImpl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(it->GetParentBlock() == chirExprs[0]->GetParentBlock())",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitIR",
+      "signature": "void EmitIR() override",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CHIRBinaryExprWrapper",
+        "CHIRExprWrapper",
+        "CHIRUnaryExprWrapper",
+        "CreateGenericParaDeclare",
+        "CreateLoadInstForParameter",
+        "EmitLocation",
+        "GetCGContext",
+        "GetCHIRBuilder",
+        "GetCompileOptions",
+        "GetExprMajorKind",
+        "GetInsertCGFunction",
+        "GetMappedBB",
+        "GetOrCreate",
+        "GetOrInsertCGFunction",
+        "GetParentBlock",
+        "GetRefTypeOf",
+        "GetResult",
+        "GetReturnValue",
+        "GetTopLevelFunc",
+        "GetType",
+        "HandleBinaryExpression",
+        "HandleConstantExpression",
+        "HandleMemoryExpression",
+        "HandleOthersExpression",
+        "HandleTerminatorExpression",
+        "HandleUnaryExpression",
+        "IsConstant",
+        "IsGeneric",
+        "IsOptionLikeRef",
+        "IsRef",
+        "IsReference",
+        "IsSRet",
+        "SetCHIRExpr",
+        "SetInsertPoint",
+        "SetOrUpdateMappedCGValue",
+        "TypeExtraInfo",
+        "empty",
+        "front",
+        "getPointerAddressSpace",
+        "getType",
+        "irBuilder",
+        "isPointerTy"
+      ]
+    }
+  ],
+  "line": 19
+}

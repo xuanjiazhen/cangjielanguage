@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "SIntDomainMergeImpl",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/Analysis/SIntDomain.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MergeRangesForLogicalOperation",
+      "signature": "return MergeRangesForLogicalOperation(a, b, &SIntDomainMergeImpl::ConjunctionInternalMergeFun)",
+      "description": "",
+      "visibility": "private",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeRangesForLogicalOperation",
+      "signature": "return MergeRangesForLogicalOperation(a, b, &SIntDomainMergeImpl::DisjunctionInternalMergeFun)",
+      "description": "",
+      "visibility": "private",
+      "line": 677,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "mergeFunc",
+      "signature": "return mergeFunc(&na, &nb)",
+      "description": "",
+      "visibility": "private",
+      "line": 688,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 669
+}

@@ -1,0 +1,161 @@
+{
+  "moduleId": "chir",
+  "className": "RangeAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+  "implFiles": [],
+  "description": "range analysis for CHIR IR",
+  "baseClasses": [
+    "ValueAnalysis<RangeValueDomain>"
+  ],
+  "nestedTypes": [
+    "ExceptionKind"
+  ],
+  "methods": [
+    {
+      "name": "RangeAnalysis",
+      "signature": "RangeAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RangeAnalysis",
+      "signature": "RangeAnalysis(const Func* func, CHIRBuilder& builder, bool isDebug, const Ptr<DiagAdapter>& diag)",
+      "description": "range analysis constructor",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RangeAnalysis",
+      "signature": "~RangeAnalysis() override",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBoolDomainFromState",
+      "signature": "static BoolDomain GetBoolDomainFromState(const RangeDomain& state, const Ptr<Value>& value)",
+      "description": "get bool domain of CHIR value from state",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInQueueTimes",
+      "signature": "bool CheckInQueueTimes(const Block* block, RangeDomain& curState) override",
+      "description": "check this block analyse times, quit analysing in this block if inqueue more than a number",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToPosInfo",
+      "signature": "ToPosInfo(expr->GetDebugLocation() ) + \" has been set to \" << domain << \"\\n\"",
+      "description": "",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintBranchOptMessage",
+      "signature": "void PrintBranchOptMessage(const Ptr<const Expression>& expr, bool isTrueBlockRemained) const",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleNormalExpressionEffect",
+      "signature": "void HandleNormalExpressionEffect(RangeDomain& state, const Expression* expression) override",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleUnaryExpr",
+      "signature": "void HandleUnaryExpr(RangeDomain& state, const UnaryExpression* unaryExpr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBinaryExpr",
+      "signature": "void HandleBinaryExpr(RangeDomain& state, const BinaryExpression* binaryExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleOthersExpr",
+      "signature": "void HandleOthersExpr(RangeDomain& state, const Expression* expression)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTerminatorEffect",
+      "signature": "std::optional<Block*> HandleTerminatorEffect(RangeDomain& state, const Terminator* terminator) override",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBranchTerminator",
+      "signature": "std::optional<Block*> HandleBranchTerminator(const RangeDomain& state, const Branch* branch) const",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMultiBranchTerminator",
+      "signature": "std::optional<Block*> HandleMultiBranchTerminator(const RangeDomain& state, const MultiBranch* multi) const",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToWidth",
+      "signature": "state, value, sourceDomain, ToWidth(*to) , to->IsUnsignedInteger(), cast->GetOverflowStrategy())",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateBoolRangeFromBinaryOp",
+      "signature": "BoolDomain GenerateBoolRangeFromBinaryOp(RangeDomain& state, const Ptr<const BinaryExpression>& binaryExpr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 120
+}

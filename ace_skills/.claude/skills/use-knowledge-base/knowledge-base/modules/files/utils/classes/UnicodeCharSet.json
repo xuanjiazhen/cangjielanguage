@@ -1,0 +1,31 @@
+{
+  "moduleId": "utils",
+  "className": "UnicodeCharSet",
+  "type": "struct",
+  "headerFile": "include/cangjie/Utils/Unicode.h",
+  "implFiles": [],
+  "description": "Helper class that checks whether a give unicode codepoint is in the specific range.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UnicodeCharSet",
+      "signature": "explicit constexpr UnicodeCharSet(const UnicodeCharRange (&r) [Size]) noexcept : ranges",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Contains",
+      "signature": "bool Contains(UTF32 c) const",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 240
+}

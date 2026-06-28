@@ -1,0 +1,123 @@
+{
+  "moduleId": "driver",
+  "className": "CJNATIVEBackend",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Backend/CJNATIVEBackend.h",
+  "implFiles": [],
+  "description": "CJNATIVEBackend generates three different kind of tools representing three different compiling stages. The first stage is 'opt', which does some preprocessing on bitcode and outputs intermediate bitcode files. The second stage is 'llc', which compiles bitcode into object files. The final stage is 'ld', which links object files together and outputs an executable or a dynamic library. For each input bitcode file, an 'opt' and a 'llc' tool will be generated. Only one 'ld' linker will be used to create an executable file from all the object files (including those given as input).",
+  "baseClasses": [
+    "Backend"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Backend",
+      "signature": ": Backend(job, driverOptions, driver)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CJNATIVEBackend",
+      "signature": "~CJNATIVEBackend() = default",
+      "description": "The destructor of class CJNATIVEBackend",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateToolChain",
+      "signature": "bool GenerateToolChain() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "bool PrepareDependencyPath() override",
+      "description": "Scan where 'opt', 'llc' and 'ld' are and get their paths",
+      "visibility": "protected",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessGeneration",
+      "signature": "bool ProcessGeneration() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCJNativeBaseTool",
+      "signature": "std::unique_ptr<Tool> GenerateCJNativeBaseTool(const std::string& toolPath)",
+      "description": "Create an instance of a cjnative base tool",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFrontendOutputs",
+      "signature": "std::vector<TempFileInfo> GetFrontendOutputs()",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCacheCopyTool",
+      "signature": "void GenerateCacheCopyTool(const std::vector<TempFileInfo>& files, const std::string& extension)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePreprocessTools",
+      "signature": "std::vector<TempFileInfo> GeneratePreprocessTools(const std::vector<TempFileInfo>& bitCodeFiles)",
+      "description": "This function generates 'opt' tools. For each .bc input file, an 'opt' tool is generated. The output is a list of filenames, which are output files of 'opt' tools. We name it PreprocessTool here because the cjnative backend not only does optimize (what 'opt' stands for), but also does some important bitcode transformation (e.g. intrinsic functions) that 'llc' requires",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreprocessOfNewPassManager",
+      "signature": "void PreprocessOfNewPassManager(Tool& tool)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessGenerationOfNormalCompile",
+      "signature": "bool ProcessGenerationOfNormalCompile(const std::vector<TempFileInfo>& bitCodeFiles)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessGenerationOfIncrementalNoChangeCompile",
+      "signature": "bool ProcessGenerationOfIncrementalNoChangeCompile(const std::vector<TempFileInfo>& bitCodeFiles)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 30
+}

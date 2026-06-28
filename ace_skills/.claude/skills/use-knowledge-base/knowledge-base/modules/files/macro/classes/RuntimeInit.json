@@ -1,0 +1,67 @@
+{
+  "moduleId": "macro",
+  "className": "RuntimeInit",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/InvokeUtil.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetInstance",
+      "signature": "static RuntimeInit& GetInstance()",
+      "description": "",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InitRuntime",
+      "signature": "bool InitRuntime(const std::string& runtimeLibPath, InvokeRuntime::RuntimeInitArg initArgs = {})",
+      "description": "",
+      "visibility": "public",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloseRuntime",
+      "signature": "void CloseRuntime()",
+      "description": "",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RuntimeInit",
+      "signature": "~RuntimeInit() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloseMacroDynamicLibrary",
+      "signature": "void CloseMacroDynamicLibrary()",
+      "description": "Close macro dynamic library.",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitRuntimeMethod",
+      "signature": "bool InitRuntimeMethod()",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 146
+}

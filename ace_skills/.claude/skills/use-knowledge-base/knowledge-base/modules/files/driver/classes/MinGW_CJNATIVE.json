@@ -1,0 +1,132 @@
+{
+  "moduleId": "driver",
+  "className": "MinGW_CJNATIVE",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/CJNATIVE/MinGW_CJNATIVE.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Gnu"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~MinGW_CJNATIVE",
+      "signature": "~MinGW_CJNATIVE() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeLibraryPaths",
+      "signature": "void InitializeLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeMinGWSysroot",
+      "signature": "void InitializeMinGWSysroot()",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCRuntimeLibraryPaths",
+      "signature": "void AddCRuntimeLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "bool PrepareDependencyPath() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSystemLibraryPaths",
+      "signature": "void AddSystemLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ComputeLibPaths",
+      "signature": "std::vector<std::string> ComputeLibPaths() const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGCCLibPath",
+      "signature": "std::string GenerateGCCLibPath(const std::pair<std::string, std::string>& gccCrtFilePair) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateArchiveTool",
+      "signature": "void GenerateArchiveTool(const std::vector<TempFileInfo>& objFiles) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleLibrarySearchPaths",
+      "signature": "void HandleLibrarySearchPaths(Tool& tool, const std::string& cangjieLibPath) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCjldScript",
+      "signature": "std::string GetCjldScript(const std::unique_ptr<Tool>& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptions",
+      "signature": "void GenerateLinkOptions(Tool& tool) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCangjieMinGWToolPath",
+      "signature": "std::string FindCangjieMinGWToolPath(const std::string toolName) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

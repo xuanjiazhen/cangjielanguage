@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AST2CHIR - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a> / AST2CHIR</div>
+<h1>AST2CHIR</h1><p>AST 到 CHIR 的主转换器，遍历 AST 节点生成对应 CHIR 指令</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/AST2CHIR/AST2CHIR.h</div><h2>嵌套类型</h2><p>AST2CHIRBuilder</p><h2>Public 方法 (6)</h2><div class="mi pub" id="AST2CHIR">
+<span class="nm">AST2CHIR</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return AST2CHIR(*this)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(opts)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(import)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(types)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(diag)</div>
+
+</div><div class="mi pub" id="ToCHIRPackage">
+<span class="nm">ToCHIRPackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>translate AST package to CHIR package</div>
+<div class="sig">bool ToCHIRPackage(AST::Package&amp; node)</div>
+
+</div><h2>Private 方法 (62)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AST2CHIRCheck">
+<span class="nm">AST2CHIRCheck</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AST2CHIRCheck()</div>
+
+</div><div class="mi priv" id="BuildDeserializedTable">
+<span class="nm">BuildDeserializedTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void BuildDeserializedTable()</div>
+
+</div><div class="mi priv" id="CacheCustomTypeDefToGlobalSymbolTable">
+<span class="nm">CacheCustomTypeDefToGlobalSymbolTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CacheCustomTypeDefToGlobalSymbolTable()</div>
+
+</div><div class="mi priv" id="CacheSomeDeclsToGlobalSymbolTable">
+<span class="nm">CacheSomeDeclsToGlobalSymbolTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CacheSomeDeclsToGlobalSymbolTable()</div>
+
+</div><div class="mi priv" id="CacheTopLevelDeclToGlobalSymbolTable">
+<span class="nm">CacheTopLevelDeclToGlobalSymbolTable</span> <span class="tag tag-priv">private</span>
+<div class='desc'>create all top-level func decl&#x27;s shell and var decls, cache them to global symbol table</div>
+<div class="sig">void CacheTopLevelDeclToGlobalSymbolTable()</div>
+
+</div><div class="mi priv" id="CollectDeclToList">
+<span class="nm">CollectDeclToList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclToList(AST::Decl&amp; decl, std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; astNodes)</div>
+
+</div><div class="mi priv" id="CollectDecls">
+<span class="nm">CollectDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDecls(AST::Decl&amp; decl, bool instantiated)</div>
+
+</div><div class="mi priv" id="CollectDeclsFromClassLikeDecl">
+<span class="nm">CollectDeclsFromClassLikeDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclsFromClassLikeDecl(AST::ClassLikeDecl&amp; classLikeDecl)</div>
+
+</div><div class="mi priv" id="CollectDeclsFromEnumDecl">
+<span class="nm">CollectDeclsFromEnumDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclsFromEnumDecl(AST::EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="CollectDeclsFromExtendDecl">
+<span class="nm">CollectDeclsFromExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclsFromExtendDecl(AST::ExtendDecl&amp; extendDecl)</div>
+
+</div><div class="mi priv" id="CollectDeclsFromStructDecl">
+<span class="nm">CollectDeclsFromStructDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclsFromStructDecl(const AST::StructDecl&amp; structDecl)</div>
+
+</div><div class="mi priv" id="CollectDeclsInCurPkg">
+<span class="nm">CollectDeclsInCurPkg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDeclsInCurPkg(AST::Package&amp; node)</div>
+
+</div><div class="mi priv" id="CollectDesugarDecl">
+<span class="nm">CollectDesugarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectDesugarDecl(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectFuncDecl">
+<span class="nm">CollectFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectFuncDecl(AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="CollectFuncDeclToList">
+<span class="nm">CollectFuncDeclToList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectFuncDeclToList(AST::FuncDecl&amp; func, std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; list)</div>
+
+</div><div class="mi priv" id="CollectFuncsAndVars">
+<span class="nm">CollectFuncsAndVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectFuncsAndVars()</div>
+
+</div><div class="mi priv" id="CollectImplicitFuncs">
+<span class="nm">CollectImplicitFuncs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImplicitFuncs()</div>
+
+</div><div class="mi priv" id="CollectImportedDeclUsedInCurPkg">
+<span class="nm">CollectImportedDeclUsedInCurPkg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedDeclUsedInCurPkg(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectImportedDecls">
+<span class="nm">CollectImportedDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedDecls(const AST::Package&amp; node)</div>
+
+</div><div class="mi priv" id="CollectImportedFuncDeclAndDesugarParams">
+<span class="nm">CollectImportedFuncDeclAndDesugarParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedFuncDeclAndDesugarParams(AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="CollectImportedGenericDecl">
+<span class="nm">CollectImportedGenericDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedGenericDecl(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectImportedGlobalOrStaticVarDecl">
+<span class="nm">CollectImportedGlobalOrStaticVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedGlobalOrStaticVarDecl(AST::VarDecl&amp; varDecl)</div>
+
+</div><div class="mi priv" id="CollectImportedPropDecl">
+<span class="nm">CollectImportedPropDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectImportedPropDecl(AST::PropDecl&amp; propDecl)</div>
+
+</div><div class="mi priv" id="CollectInstantiatedDecls">
+<span class="nm">CollectInstantiatedDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectInstantiatedDecls(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectLocalConstFuncAndVars">
+<span class="nm">CollectLocalConstFuncAndVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectLocalConstFuncAndVars(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="CollectMemberDecl">
+<span class="nm">CollectMemberDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectMemberDecl(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectStaticInitFuncInfo">
+<span class="nm">CollectStaticInitFuncInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectStaticInitFuncInfo()</div>
+
+</div><div class="mi priv" id="CollectTopLevelDecls">
+<span class="nm">CollectTopLevelDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectTopLevelDecls(AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="CollectVarandVarwithpatternDecl">
+<span class="nm">CollectVarandVarwithpatternDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectVarandVarwithpatternDecl(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CreateAndCacheGlobalVar">
+<span class="nm">CreateAndCacheGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateAndCacheGlobalVar(const AST::VarDecl&amp; decl, bool isLocalConst)</div>
+
+</div><div class="mi priv" id="CreateAnnoOnlyDeclSig">
+<span class="nm">CreateAnnoOnlyDeclSig</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateAnnoOnlyDeclSig(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CreateCustomTypeDef">
+<span class="nm">CreateCustomTypeDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateCustomTypeDef(const AST::Decl&amp; decl, bool isImported)</div>
+
+</div><div class="mi priv" id="CreateFuncSignatureAndSetGlobalCache">
+<span class="nm">CreateFuncSignatureAndSetGlobalCache</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateFuncSignatureAndSetGlobalCache(const AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="CreateGlobalVarSignature">
+<span class="nm">CreateGlobalVarSignature</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateGlobalVarSignature(const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; decls, bool isLocalConst = false)</div>
+
+</div><div class="mi priv" id="CreateImportedFuncSignatureAndSetGlobalCache">
+<span class="nm">CreateImportedFuncSignatureAndSetGlobalCache</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateImportedFuncSignatureAndSetGlobalCache(const AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="CreateImportedValueSignatureAndSetGlobalCache">
+<span class="nm">CreateImportedValueSignatureAndSetGlobalCache</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateImportedValueSignatureAndSetGlobalCache(const AST::VarDecl&amp; varDecl)</div>
+
+</div><div class="mi priv" id="CreatePseudoDefForAnnoOnlyDecl">
+<span class="nm">CreatePseudoDefForAnnoOnlyDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreatePseudoDefForAnnoOnlyDecl(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CreatePseudoImportedFuncSignatureAndSetGlobalCache">
+<span class="nm">CreatePseudoImportedFuncSignatureAndSetGlobalCache</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreatePseudoImportedFuncSignatureAndSetGlobalCache(const AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="CreateTranslator">
+<span class="nm">CreateTranslator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Translator CreateTranslator()</div>
+
+</div><div class="mi priv" id="FlatternPattern">
+<span class="nm">FlatternPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void FlatternPattern(const AST::Pattern&amp; pattern, bool isLocalConst)</div>
+
+</div><div class="mi priv" id="HasFailed">
+<span class="nm">HasFailed</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns true if the AST2Chir process is unsuccessfull</div>
+<div class="sig">bool HasFailed() const</div>
+
+</div><div class="mi priv" id="MaybeDeserialized">
+<span class="nm">MaybeDeserialized</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MaybeDeserialized(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="ProcessClassStructVarInits">
+<span class="nm">ProcessClassStructVarInits</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessClassStructVarInits(Translator&amp; trans)</div>
+
+</div><div class="mi priv" id="ProcessCommonAndSpecificExtends">
+<span class="nm">ProcessCommonAndSpecificExtends</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessCommonAndSpecificExtends()</div>
+
+</div><div class="mi priv" id="RegisterAllSources">
+<span class="nm">RegisterAllSources</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RegisterAllSources()</div>
+
+</div><div class="mi priv" id="ResetSpecificFunc">
+<span class="nm">ResetSpecificFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ResetSpecificFunc(const AST::FuncDecl&amp; funcDecl, Func&amp; func)</div>
+
+</div><div class="mi priv" id="SetExtendInfo">
+<span class="nm">SetExtendInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetExtendInfo()</div>
+
+</div><div class="mi priv" id="SetFuncAttributeAndLinkageType">
+<span class="nm">SetFuncAttributeAndLinkageType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetFuncAttributeAndLinkageType(const AST::FuncDecl&amp; astFunc, FuncBase&amp; chirFunc)</div>
+
+</div><div class="mi priv" id="SetGenericDecls">
+<span class="nm">SetGenericDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetGenericDecls() const</div>
+
+</div><div class="mi priv" id="SetInitFuncForStaticVar">
+<span class="nm">SetInitFuncForStaticVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetInitFuncForStaticVar()</div>
+
+</div><div class="mi priv" id="SortGlobalVarDecl">
+<span class="nm">SortGlobalVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;InitOrder, bool&gt; SortGlobalVarDecl(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="TranslateAllCustomTypeTy">
+<span class="nm">TranslateAllCustomTypeTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateAllCustomTypeTy()</div>
+
+</div><div class="mi priv" id="TranslateAllDecls">
+<span class="nm">TranslateAllDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateAllDecls(const AST::Package&amp; pkg, const InitOrder&amp; initOrder)</div>
+
+</div><div class="mi priv" id="TranslateFuncParams">
+<span class="nm">TranslateFuncParams</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Micro refactoring for CJMP.</div>
+<div class="sig">void TranslateFuncParams(const AST::FuncDecl&amp; funcDecl, Func&amp; func) const</div>
+
+</div><div class="mi priv" id="TranslateInParallel">
+<span class="nm">TranslateInParallel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateInParallel(const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; decls)</div>
+
+</div><div class="mi priv" id="TranslateInitOfGlobalVars">
+<span class="nm">TranslateInitOfGlobalVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateInitOfGlobalVars(const AST::Package&amp; pkg, const InitOrder&amp; initOrder)</div>
+
+</div><div class="mi priv" id="TranslateNominalDecls">
+<span class="nm">TranslateNominalDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateNominalDecls(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="TranslateTopLevelDeclsInParallel">
+<span class="nm">TranslateTopLevelDeclsInParallel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateTopLevelDeclsInParallel()</div>
+
+</div><div class="mi priv" id="TranslateVecDecl">
+<span class="nm">TranslateVecDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateVecDecl(const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; decls, Translator&amp; trans) const</div>
+
+</div><div class="mi priv" id="TryToDeserializeCHIR">
+<span class="nm">TryToDeserializeCHIR</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TryToDeserializeCHIR()</div>
+
+</div><div class="mi priv" id="UpdateExtendParent">
+<span class="nm">UpdateExtendParent</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateExtendParent()</div>
+
+</div><div class="mi priv" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">if constexpr(std::is_base_of_v&lt;CustomTypeDef, T&gt;)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

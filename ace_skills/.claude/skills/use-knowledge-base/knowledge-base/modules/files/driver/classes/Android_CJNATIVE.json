@@ -1,0 +1,87 @@
+{
+  "moduleId": "driver",
+  "className": "Android_CJNATIVE",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/CJNATIVE/Android_CJNATIVE.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Linux_CJNATIVE"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Linux_CJNATIVE",
+      "signature": ": Linux_CJNATIVE(driver, driverOptions, backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Android_CJNATIVE",
+      "signature": "~Android_CJNATIVE() override",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeLibraryPaths",
+      "signature": "void InitializeLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCRuntimeLibraryPaths",
+      "signature": "void AddCRuntimeLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "bool PrepareDependencyPath() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinking",
+      "signature": "bool GenerateLinking(const std::vector<TempFileInfo>& objFiles) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptions",
+      "signature": "void GenerateLinkOptions(Tool& tool) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleSanitizerDependencies",
+      "signature": "void HandleSanitizerDependencies(Tool& tool) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

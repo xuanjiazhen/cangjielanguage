@@ -1,0 +1,483 @@
+{
+  "moduleId": "chir",
+  "className": "ToCHIR",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/CHIR.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Phase"
+  ],
+  "methods": [
+    {
+      "name": "~ToCHIR",
+      "signature": "~ToCHIR() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "bool Run()",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ComputeAnnotations",
+      "signature": "bool ComputeAnnotations(std::vector<const AST::Decl*>&& annoOnly)",
+      "description": "Compute Annotation values, and save the results for AOP checkings. Only AST2CHIR and necessary CHIR opt's are executed.",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVarInitDepMap",
+      "signature": "VarInitDepMap GetVarInitDepMap() const",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "builderTaskQueue",
+      "signature": "Utils::TaskQueue builderTaskQueue(threadNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateToCHIR",
+      "signature": "bool TranslateToCHIR(std::vector<const AST::Decl*>&& annoOnly)",
+      "description": "\\param annoOnly pass the decls of which only annoFactoryFuncs are to be translated, during computing annotations stage. Empty in normal AST2CHIR translation.",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformPlugin",
+      "signature": "bool PerformPlugin(CHIR::Package& package)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DumpCHIRToFile",
+      "signature": "void DumpCHIRToFile(const std::string& suffix, bool needCheckFlag = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoClosureConversion",
+      "signature": "void DoClosureConversion()",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnusedCode",
+      "signature": "void ReportUnusedCode()",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Devirtualization",
+      "signature": "void Devirtualization(DevirtualizationInfo& devirtInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBlockElimination",
+      "signature": "void UnreachableBlockElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBlockReporter",
+      "signature": "void UnreachableBlockReporter()",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NothingTypeExprElimination",
+      "signature": "void NothingTypeExprElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessExprElimination",
+      "signature": "void UselessExprElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnreachableBranchReporter",
+      "signature": "void UnreachableBranchReporter()",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessFuncElimination",
+      "signature": "void UselessFuncElimination(const std::string& passName)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RedundantLoadElimination",
+      "signature": "void RedundantLoadElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UselessAllocateElimination",
+      "signature": "void UselessAllocateElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunGetRefToArrayElemOpt",
+      "signature": "void RunGetRefToArrayElemOpt()",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RedundantGetOrThrowElimination",
+      "signature": "void RedundantGetOrThrowElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlatForInExpr",
+      "signature": "void FlatForInExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunUnreachableMarkBlockRemoval",
+      "signature": "void RunUnreachableMarkBlockRemoval()",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunMergingBlocks",
+      "signature": "void RunMergingBlocks(const std::string& firstName, const std::string& secondName)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunVarInitChecking",
+      "signature": "bool RunVarInitChecking()",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunConstantPropagation",
+      "signature": "void RunConstantPropagation()",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunRangePropagation",
+      "signature": "void RunRangePropagation()",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunNativeFFIChecks",
+      "signature": "bool RunNativeFFIChecks()",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunArrayListConstStartOpt",
+      "signature": "void RunArrayListConstStartOpt()",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunFunctionInline",
+      "signature": "void RunFunctionInline(DevirtualizationInfo& devirtInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunArrayLambdaOpt",
+      "signature": "void RunArrayLambdaOpt()",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunRedundantFutureOpt",
+      "signature": "void RunRedundantFutureOpt()",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunSanitizerCoverage",
+      "signature": "void RunSanitizerCoverage()",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RulesChecking",
+      "signature": "bool RulesChecking()",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOptimizationPass",
+      "signature": "void RunOptimizationPass()",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunUnitUnify",
+      "signature": "void RunUnitUnify()",
+      "description": "",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OptimizeFuncReturnType",
+      "signature": "void OptimizeFuncReturnType()",
+      "description": "",
+      "visibility": "private",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDevirtualizationInfo",
+      "signature": "DevirtualizationInfo CollectDevirtualizationInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunConstantEvaluation",
+      "signature": "bool RunConstantEvaluation()",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunIRChecker",
+      "signature": "bool RunIRChecker(const Phase& phase)",
+      "description": "",
+      "visibility": "private",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordCodeInfoAtTheBegin",
+      "signature": "void RecordCodeInfoAtTheBegin()",
+      "description": "",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordCodeInfoAtTheEnd",
+      "signature": "void RecordCodeInfoAtTheEnd()",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordCHIRExprNum",
+      "signature": "void RecordCHIRExprNum(const std::string& suffix)",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunAnalysisForCJLint",
+      "signature": "bool RunAnalysisForCJLint()",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunConstantAnalysis",
+      "signature": "void RunConstantAnalysis()",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunAnnotationChecks",
+      "signature": "bool RunAnnotationChecks()",
+      "description": "",
+      "visibility": "private",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseDebugExpr",
+      "signature": "void EraseDebugExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CFFIFuncWrapper",
+      "signature": "void CFFIFuncWrapper()",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceSrcCodeImportedValueWithSymbol",
+      "signature": "void ReplaceSrcCodeImportedValueWithSymbol()",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Canonicalization",
+      "signature": "void Canonicalization()",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoCFFIFuncWrapper",
+      "signature": "std::pair<Value*, Apply*> DoCFFIFuncWrapper(T& curFunc, bool isForeign, bool isExternal = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAllApply",
+      "signature": "template <typename T> bool IsAllApply(const T* curFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

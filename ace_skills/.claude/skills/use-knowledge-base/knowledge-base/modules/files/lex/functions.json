@@ -1,0 +1,55 @@
+{
+  "moduleId": "lex",
+  "functionCount": 7,
+  "functions": [
+    {
+      "name": "IsExperimental",
+      "signature": "inline bool IsExperimental(const char* token)",
+      "description": "Check if a given token is experimental",
+      "file": "include/cangjie/Lex/Token.h",
+      "line": 53
+    },
+    {
+      "name": "Len",
+      "signature": "inline int Len(TokenKind tokenKind)",
+      "description": "Get the length of some TokenKind.",
+      "file": "include/cangjie/Lex/Token.h",
+      "line": 75
+    },
+    {
+      "name": "IsLegalEscape",
+      "signature": "inline bool IsLegalEscape(int32_t ch)",
+      "description": "",
+      "file": "src/Lex/Lexer.cpp",
+      "line": 25
+    },
+    {
+      "name": "IsMacroEscape",
+      "signature": "inline bool IsMacroEscape(char ch)",
+      "description": "",
+      "file": "src/Lex/Lexer.cpp",
+      "line": 31
+    },
+    {
+      "name": "IsSingleQuote",
+      "signature": "inline bool IsSingleQuote(int32_t ch)",
+      "description": "",
+      "file": "src/Lex/Lexer.cpp",
+      "line": 38
+    },
+    {
+      "name": "GetContextualKeyword",
+      "signature": "const std::vector<TokenKind>& GetContextualKeyword()",
+      "description": "",
+      "file": "src/Lex/Lexer.cpp",
+      "line": 46
+    },
+    {
+      "name": "IsContextualKeyword",
+      "signature": "bool IsContextualKeyword(std::string_view s)",
+      "description": "",
+      "file": "src/Lex/Lexer.cpp",
+      "line": 53
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "moduleId": "basic",
+  "functionCount": 62,
+  "functions": [
+    {
+      "name": "ToBinaryString",
+      "signature": "inline std::string ToBinaryString(uint8_t num)",
+      "description": "",
+      "file": "include/cangjie/Basic/Display.h",
+      "line": 64
+    },
+    {
+      "name": "Print",
+      "signature": "inline void Print()",
+      "description": "@{ These functions are used in driver/backend tools error. They do not have code position info and therefore do not fit in DiagnosticEngine. These print functions can handle colored printing on Linux. Errors are printed red, warnings yellow, and info green.",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 51
+    },
+    {
+      "name": "Println",
+      "signature": "inline void Println()",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 56
+    },
+    {
+      "name": "PrintNoSplit",
+      "signature": "inline void PrintNoSplit()",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 73
+    },
+    {
+      "name": "PrintIndentOnly",
+      "signature": "inline void PrintIndentOnly(unsigned indent, unsigned numSpaces = 2)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 79
+    },
+    {
+      "name": "PrintCommandDesc",
+      "signature": "inline void PrintCommandDesc(const Opt& option, const Desc& desc, int optionWidth)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 92
+    },
+    {
+      "name": "ErrorWithColor",
+      "signature": "inline void ErrorWithColor(const DiagColor& color, const std::string& content, bool isBright = false)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 115
+    },
+    {
+      "name": "WErrorf",
+      "signature": "inline void WErrorf(const wchar_t *fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 152
+    },
+    {
+      "name": "Errorf",
+      "signature": "inline void Errorf(const char* fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 168
+    },
+    {
+      "name": "Warningf",
+      "signature": "inline void Warningf(const char* fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 190
+    },
+    {
+      "name": "Infof",
+      "signature": "inline void Infof(const char* fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 212
+    },
+    {
+      "name": "Printf",
+      "signature": "inline void Printf(const char* fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 221
+    },
+    {
+      "name": "Debugf",
+      "signature": "inline void Debugf([[maybe_unused]] const char* fmt, ...)",
+      "description": "",
+      "file": "include/cangjie/Basic/Print.h",
+      "line": 245
+    },
+    {
+      "name": "GetLineTerminator",
+      "signature": "inline std::string GetLineTerminator()",
+      "description": "",
+      "file": "include/cangjie/Basic/Utils.h",
+      "line": 54
+    },
+    {
+      "name": "GetNewLine",
+      "signature": "inline std::string GetNewLine()",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 33
+    },
+    {
+      "name": "GetLineSymbol",
+      "signature": "inline std::string GetLineSymbol()",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 38
+    },
+    {
+      "name": "CharacterOfNum",
+      "signature": "inline std::string CharacterOfNum(size_t n, char c)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 43
+    },
+    {
+      "name": "GetColoredString",
+      "signature": "inline std::string GetColoredString(DiagColor color, const std::string& str, bool isBright = false)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 50
+    },
+    {
+      "name": "StoreInfoToMap",
+      "signature": "static CollectedInfoMap StoreInfoToMap(std::vector<CollectedInfo>& errorInfos)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 185
+    },
+    {
+      "name": "GetMaxLineColumn",
+      "signature": "static size_t GetMaxLineColumn(std::vector<CollectedInfo>& errorInfos)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 194
+    },
+    {
+      "name": "HandleSpecialCharacters",
+      "signature": "void HandleSpecialCharacters(std::string& str)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 206
+    },
+    {
+      "name": "IsTextOnlyWarning",
+      "signature": "bool IsTextOnlyWarning(const WarnGroup& warnGroup)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEmitter.cpp",
+      "line": 885
+    },
+    {
+      "name": "HashForPosition",
+      "signature": "size_t HashForPosition(const Position& pos)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEngine.cpp",
+      "line": 121
+    },
+    {
+      "name": "MakeRange",
+      "signature": "Range MakeRange(const Position& begin, Position end)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEngine.cpp",
+      "line": 145
+    },
+    {
+      "name": "ConvertOldDiagToNew",
+      "signature": "static void ConvertOldDiagToNew(Diagnostic& d)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEngine.cpp",
+      "line": 854
+    },
+    {
+      "name": "hasTargetType",
+      "signature": " hasTargetType(hasTargetType)",
+      "description": "",
+      "file": "src/Basic/DiagnosticEngineImpl.cpp",
+      "line": 21
+    },
+    {
+      "name": "WideCharWidth",
+      "signature": "static int WideCharWidth(char32_t ucs)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 23
+    },
+    {
+      "name": "UTF8ToChar32",
+      "signature": "std::basic_string<char32_t> UTF8ToChar32(const std::string& str)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 59
+    },
+    {
+      "name": "Char32ToUTF8",
+      "signature": "std::string Char32ToUTF8(const char32_t& str)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 65
+    },
+    {
+      "name": "ConvertUnicode",
+      "signature": "std::string ConvertUnicode(const int32_t& str)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 87
+    },
+    {
+      "name": "ConvertChar",
+      "signature": "std::string ConvertChar(const int32_t& ch)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 92
+    },
+    {
+      "name": "DisplayWidth",
+      "signature": "size_t DisplayWidth(const std::basic_string<char32_t>& pwcs)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 114
+    },
+    {
+      "name": "GetSpaceBeforeTarget",
+      "signature": "std::string GetSpaceBeforeTarget(const std::string& content, int column)",
+      "description": "",
+      "file": "src/Basic/Display.cpp",
+      "line": 140
+    },
+    {
+      "name": "StringToStrategy",
+      "signature": "InteropCJStrategy StringToStrategy(const std::string& str)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 57
+    },
+    {
+      "name": "StringToGenericStrategy",
+      "signature": "InteropCJGenericStrategyType StringToGenericStrategy(const std::string& str)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 66
+    },
+    {
+      "name": "ParseAPIStrategy",
+      "signature": "InteropCJStrategy ParseAPIStrategy(toml::Table& packageTable)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 75
+    },
+    {
+      "name": "ParseGenericTypeStrategy",
+      "signature": "InteropCJGenericStrategyType ParseGenericTypeStrategy(toml::Table& packageTable)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 85
+    },
+    {
+      "name": "ParseIncludedAPIs",
+      "signature": "void ParseIncludedAPIs(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 96
+    },
+    {
+      "name": "ParseExcludedAPIs",
+      "signature": "void ParseExcludedAPIs(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 114
+    },
+    {
+      "name": "ProcessGenericTypeWithSymbols",
+      "signature": "void ProcessGenericTypeWithSymbols(toml::Table& genTable, const std::string& fullName, size_t angleBracketPos,\n    const std::unordered_map<std::string, std::vector<std::string>>& typeArgumentsMap, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 132
+    },
+    {
+      "name": "ProcessNonGenericTypeWithSymbols",
+      "signature": "void ProcessNonGenericTypeWithSymbols(toml::Table& genTable, const std::string& name, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 166
+    },
+    {
+      "name": "ParseTupleConfiguration",
+      "signature": "void ParseTupleConfiguration(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 186
+    },
+    {
+      "name": "Trim",
+      "signature": "std::string Trim(const std::string& str)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 204
+    },
+    {
+      "name": "ParseParameterList",
+      "signature": "std::vector<std::string> ParseParameterList(const std::string& paramsStr)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 220
+    },
+    {
+      "name": "ParseLambdaSignature",
+      "signature": "LambdaPattern ParseLambdaSignature(const std::string& signature)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 266
+    },
+    {
+      "name": "ParseLmabdaPatternsConfiguration",
+      "signature": "void ParseLmabdaPatternsConfiguration(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 296
+    },
+    {
+      "name": "ValidateAndProcessTypeString",
+      "signature": "bool ValidateAndProcessTypeString(const std::string& typeString,\n                                 const std::unordered_set<std::string>& validTypeSet,\n                                 const PackageConfig& pkgConfig,\n                                 std::vector<std::string>& validatedTypes)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 331
+    },
+    {
+      "name": "CombineTypesToString",
+      "signature": "std::string CombineTypesToString(const std::vector<std::string>& types)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 375
+    },
+    {
+      "name": "ProcessTypeParameterArray",
+      "signature": "bool ProcessTypeParameterArray(const toml::Array& typeArgs,\n                              const std::unordered_set<std::string>& validTypeSet,\n                              const PackageConfig& pkgConfig,\n                              std::vector<std::string>& collectedTypes,\n                              std::unordered_map<std::string, GenericTypeArguments>& genericInstantiations)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 392
+    },
+    {
+      "name": "CollectTypeArguments",
+      "signature": "bool CollectTypeArguments(toml::Array& allowedGenerics,\n    std::unordered_map<std::string, std::vector<std::string>>& typeArgumentsMap,\n    PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 429
+    },
+    {
+      "name": "ProcessSymbolConfigurations",
+      "signature": "void ProcessSymbolConfigurations(toml::Array& allowedGenerics,\n    const std::unordered_map<std::string, std::vector<std::string>>& typeArgumentsMap, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 483
+    },
+    {
+      "name": "ParseGenericObjectConfiguration",
+      "signature": "bool ParseGenericObjectConfiguration(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 511
+    },
+    {
+      "name": "ParseDefaultConfig",
+      "signature": "void ParseDefaultConfig(toml::Table& tbl, InteropCJPackageConfigReader& reader)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 530
+    },
+    {
+      "name": "ParseSinglePackage",
+      "signature": "bool ParseSinglePackage(toml::Table& packageTable, PackageConfig& pkgConfig)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 555
+    },
+    {
+      "name": "ParsePackageConfigurations",
+      "signature": "bool ParsePackageConfigurations(toml::Table& tbl, InteropCJPackageConfigReader& reader)",
+      "description": "",
+      "file": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "line": 588
+    },
+    {
+      "name": "CodePageToUTF16",
+      "signature": "std::optional<std::wstring> CodePageToUTF16(unsigned codepage, const std::string& original)",
+      "description": "",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 26
+    },
+    {
+      "name": "UTF16ToCodePage",
+      "signature": "std::optional<std::string> UTF16ToCodePage(unsigned codepage, std::wstring& utf16)",
+      "description": "",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 45
+    },
+    {
+      "name": "PreNum",
+      "signature": "size_t PreNum(unsigned char byte)",
+      "description": "Returns the number of bits before the first 0 bit in the first eight bits of the first byte. The number is also the number of bytes used by the character. 110X_XXXX 10XX_XXXX 1110_XXXX 10XX_XXXX 10XX_XXXX 1111_0XXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 1111_10XX 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 1111_110X 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 75
+    },
+    {
+      "name": "IsGBK",
+      "signature": "bool IsGBK(const std::string& data)",
+      "description": "",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 89
+    },
+    {
+      "name": "IsUTF8",
+      "signature": "bool IsUTF8(const std::string& data)",
+      "description": "",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 115
+    },
+    {
+      "name": "EscapeString",
+      "signature": "std::string EscapeString(const std::string& str, const std::unordered_map<char, char>& escapeList)",
+      "description": "",
+      "file": "src/Basic/StringConvertor.cpp",
+      "line": 261
+    },
+    {
+      "name": "PrintVersion",
+      "signature": "void PrintVersion()",
+      "description": "",
+      "file": "src/Basic/Version.cpp",
+      "line": 26
+    }
+  ]
+}

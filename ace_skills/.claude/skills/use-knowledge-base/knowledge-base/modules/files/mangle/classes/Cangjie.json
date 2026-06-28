@@ -1,0 +1,188 @@
+{
+  "moduleId": "mangle",
+  "className": "Cangjie",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Mangle/ASTMangler.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":ASTManglerImpl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ASTManglerImpl",
+      "signature": "explicit ASTManglerImpl(const std::string& package) : fullPackageName",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleVarWithPatternDecl",
+      "signature": "MangleVarWithPatternDecl(*vp)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExtendDecl",
+      "signature": "MangleExtendDecl(*extend)",
+      "description": "",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleDeclCommon",
+      "signature": "MangleDeclCommon(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExtendLiteralIfInExtend",
+      "signature": "MangleExtendLiteralIfInExtend(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleNestedDecl",
+      "signature": "MangleNestedDecl(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleGenericArguments",
+      "signature": "MangleGenericArguments(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleOthers",
+      "signature": "MangleOthers(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFuncParameters",
+      "signature": "MangleFuncParameters(mainDecl->funcBody->paramLists[0]->params)",
+      "description": "",
+      "visibility": "private",
+      "line": 330,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!funcDecl->funcBody->paramLists.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFuncParameters",
+      "signature": "MangleFuncParameters(funcDecl->funcBody->paramLists[0]->params)",
+      "description": "",
+      "visibility": "private",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFuncParameters",
+      "signature": "MangleFuncParameters(ctor->funcBody->paramLists[0]->params)",
+      "description": "",
+      "visibility": "private",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFuncParameters",
+      "signature": "MangleFuncParameters(macro->funcBody->paramLists[0]->params)",
+      "description": "",
+      "visibility": "private",
+      "line": 359,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExtendDecl",
+      "signature": "MangleExtendDecl(*ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleGenericArguments",
+      "signature": "MangleGenericArguments(*outerDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 424,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "inherits",
+      "signature": "std::vector<std::string> inherits(decl.inheritedTypes.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleGenericConstraints",
+      "signature": "MangleGenericConstraints(*decl.generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 448,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "gcs",
+      "signature": "std::vector<std::pair<Ptr<const GenericConstraint>, std::string>> gcs(generic.genericConstraints.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "uppers",
+      "signature": "std::vector<std::string> uppers(gc.first->upperBounds.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 245
+}

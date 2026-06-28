@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "WrapVirtualFunc",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "WrapperFuncGenericTable"
+  ],
+  "methods": [
+    {
+      "name": "CheckAndWrap",
+      "signature": "void CheckAndWrap(CustomTypeDef& customTypeDef)",
+      "description": "wrap virtual function",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurVirtFuncWrapDep",
+      "signature": "VirtualWrapperDepMap&& GetCurVirtFuncWrapDep()",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDelVirtFuncWrapForIncr",
+      "signature": "VirtualWrapperDepMap&& GetDelVirtFuncWrapForIncr()",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveThisArg",
+      "signature": "FuncType* RemoveThisArg(FuncType* funcTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleVirtualFuncWrapperForIncrCompilation",
+      "signature": "void HandleVirtualFuncWrapperForIncrCompilation(const FuncBase* wrapper, const FuncBase& curFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

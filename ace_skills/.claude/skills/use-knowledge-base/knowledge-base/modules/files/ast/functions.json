@@ -1,0 +1,1714 @@
+{
+  "moduleId": "ast",
+  "functionCount": 244,
+  "functions": [
+    {
+      "name": "IsInstanceOf",
+      "signature": "static inline bool IsInstanceOf(const AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/AST/ASTCasting.h",
+      "line": 58
+    },
+    {
+      "name": "As",
+      "signature": "template <ASTKind Kind> auto As(Ptr<Node> node)",
+      "description": "Convert Node to certain ASTKind, use static_cast as possible.",
+      "file": "include/cangjie/AST/Match.h",
+      "line": 36
+    },
+    {
+      "name": "ConverVector",
+      "signature": "template <typename T> std::vector<Ptr<T>> ConverVector(const std::vector<OwnedPtr<T>>& source)",
+      "description": "",
+      "file": "include/cangjie/AST/Node.h",
+      "line": 97
+    },
+    {
+      "name": "CompNodeByPos",
+      "signature": "inline bool CompNodeByPos(Ptr<const AST::Node> n1, Ptr<const AST::Node> n2)",
+      "description": "",
+      "file": "include/cangjie/AST/Node.h",
+      "line": 3094
+    },
+    {
+      "name": "IsReferenceType",
+      "signature": "inline bool IsReferenceType(const AST::Ty& ty)",
+      "description": "",
+      "file": "include/cangjie/AST/ReferenceType.h",
+      "line": 21
+    },
+    {
+      "name": "IsPureAnnotation",
+      "signature": "inline bool IsPureAnnotation(const AST::MacroInvocation& invocation)",
+      "description": "Whether the macrocall node is actually a pure annotation.",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 36
+    },
+    {
+      "name": "IsInstanceConstructor",
+      "signature": "inline bool IsInstanceConstructor(const AST::Node& node)",
+      "description": "Whether the given node is a class or struct constructor.",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 46
+    },
+    {
+      "name": "IsStaticInitializer",
+      "signature": "inline bool IsStaticInitializer(const AST::Decl& decl)",
+      "description": "Whether the given decl is the static initializer.",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 54
+    },
+    {
+      "name": "IsClassOrEnumConstructor",
+      "signature": "inline bool IsClassOrEnumConstructor(const AST::Decl& decl)",
+      "description": "Whether the given decl is a class, struct or enum constructor.",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 62
+    },
+    {
+      "name": "IsGlobalOrMember",
+      "signature": "inline bool IsGlobalOrMember(const AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 66
+    },
+    {
+      "name": "IsInstanceMember",
+      "signature": "inline bool IsInstanceMember(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 72
+    },
+    {
+      "name": "IsGlobalOrStaticVar",
+      "signature": "inline bool IsGlobalOrStaticVar(const Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 77
+    },
+    {
+      "name": "IsInheritableClass",
+      "signature": "inline bool IsInheritableClass(const Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 82
+    },
+    {
+      "name": "InsideAtJavaDecl",
+      "signature": "inline bool InsideAtJavaDecl(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 129
+    },
+    {
+      "name": "IsCompatibleAccessLevel",
+      "signature": "inline bool IsCompatibleAccessLevel(AST::AccessLevel srcLevel, AST::AccessLevel refLevel)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 148
+    },
+    {
+      "name": "IsNestedFunc",
+      "signature": "inline bool IsNestedFunc(const AST::FuncDecl& fd)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 168
+    },
+    {
+      "name": "IsDefaultImplementation",
+      "signature": "inline bool IsDefaultImplementation(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 173
+    },
+    {
+      "name": "CanBeSrcExported",
+      "signature": "inline bool CanBeSrcExported(const AST::FuncDecl& fd)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 181
+    },
+    {
+      "name": "IsInstMemberVarInGenericDecl",
+      "signature": "inline bool IsInstMemberVarInGenericDecl(const AST::VarDecl& vd)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 193
+    },
+    {
+      "name": "IsCommonWithoutDefault",
+      "signature": "inline bool IsCommonWithoutDefault(const Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 199
+    },
+    {
+      "name": "IsStaticVar",
+      "signature": "inline bool IsStaticVar(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 206
+    },
+    {
+      "name": "IsMemberVarShouldBeSrcExported",
+      "signature": "inline bool IsMemberVarShouldBeSrcExported(const AST::VarDecl& vd)",
+      "description": "If the member variable has initializer and there is const init in its parent declaration, it should be source exported.",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 216
+    },
+    {
+      "name": "foo",
+      "signature": "*     public func foo()",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 268
+    },
+    {
+      "name": "init",
+      "signature": "* init(ref: Java_CFFI_JavaEntity)",
+      "description": "",
+      "file": "include/cangjie/AST/Utils.h",
+      "line": 294
+    },
+    {
+      "name": "cleaner",
+      "signature": "AST::ConstWalker cleaner(&root, [this](Ptr<const Node> node)",
+      "description": "",
+      "file": "src/AST/ASTContext.cpp",
+      "line": 178
+    },
+    {
+      "name": "enabler",
+      "signature": "AST::ConstWalker enabler(&root, [this](Ptr<const Node> node)",
+      "description": "",
+      "file": "src/AST/ASTContext.cpp",
+      "line": 192
+    },
+    {
+      "name": "ValidateUsedNodes",
+      "signature": "void ValidateUsedNodes(DiagnosticEngine& diagEngine, Package& pkg)",
+      "description": "",
+      "file": "src/AST/ASTTypeValidator.cpp",
+      "line": 151
+    },
+    {
+      "name": "CollectTargets",
+      "signature": "TargetCache CollectTargets(const Node& node)",
+      "description": "",
+      "file": "src/AST/Cache.cpp",
+      "line": 20
+    },
+    {
+      "name": "RestoreTargets",
+      "signature": "void RestoreTargets(Node& node, const TargetCache& targets)",
+      "description": "",
+      "file": "src/AST/Cache.cpp",
+      "line": 36
+    },
+    {
+      "name": "DefaultVisitFunc",
+      "signature": "void DefaultVisitFunc(const Node& /* source */, const Node& /* target */)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 25
+    },
+    {
+      "name": "SetIsClonedSourceCode",
+      "signature": "void SetIsClonedSourceCode(const Node& /* source */, Node& target)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 29
+    },
+    {
+      "name": "CopyBasicInfo",
+      "signature": "void CopyBasicInfo(Ptr<const Node> source, Ptr<Node> target)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 34
+    },
+    {
+      "name": "CloneGeneric",
+      "signature": "OwnedPtr<Generic> CloneGeneric(const Generic& generic, const VisitFunc& visitor)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 46
+    },
+    {
+      "name": "CloneMacroInvocation",
+      "signature": "MacroInvocation CloneMacroInvocation(const MacroInvocation& me)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 63
+    },
+    {
+      "name": "CopyNodeField",
+      "signature": "void CopyNodeField(Ptr<Node> ret, const Node& e)",
+      "description": "",
+      "file": "src/AST/Clone.cpp",
+      "line": 86
+    },
+    {
+      "name": "CopyNodeScopeInfo",
+      "signature": "void CopyNodeScopeInfo(Ptr<Node> ret, Ptr<const Node> e)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 29
+    },
+    {
+      "name": "CopyFileID",
+      "signature": "void CopyFileID(Ptr<Node> ret, Ptr<const Node> e)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 39
+    },
+    {
+      "name": "CopyNodeWithFileID",
+      "signature": "void CopyNodeWithFileID(Ptr<Node> ret, Ptr<const Node> e)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 48
+    },
+    {
+      "name": "CreateUnitExpr",
+      "signature": "OwnedPtr<Expr> CreateUnitExpr(Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 57
+    },
+    {
+      "name": "CreateUnaryExpr",
+      "signature": "OwnedPtr<UnaryExpr> CreateUnaryExpr(OwnedPtr<Expr> expr, TokenKind op)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 69
+    },
+    {
+      "name": "CreateBinaryExpr",
+      "signature": "OwnedPtr<BinaryExpr> CreateBinaryExpr(OwnedPtr<Expr> leftExpr, OwnedPtr<Expr> rightExpr, TokenKind op)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 82
+    },
+    {
+      "name": "CreateBreakExpr",
+      "signature": "OwnedPtr<JumpExpr> CreateBreakExpr(Expr& refLoop)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 101
+    },
+    {
+      "name": "CreateBoolLit",
+      "signature": "OwnedPtr<LitConstExpr> CreateBoolLit(bool isTrue)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 110
+    },
+    {
+      "name": "CreateReturnExpr",
+      "signature": "OwnedPtr<ReturnExpr> CreateReturnExpr(OwnedPtr<Expr> expr, Ptr<FuncBody> refFuncBody)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 119
+    },
+    {
+      "name": "CreateForInExpr",
+      "signature": "OwnedPtr<ForInExpr> CreateForInExpr(OwnedPtr<Pattern>&& pattern, OwnedPtr<Expr>&& inExpression, OwnedPtr<Block>&& body)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 132
+    },
+    {
+      "name": "CreateAssignExpr",
+      "signature": "OwnedPtr<AssignExpr> CreateAssignExpr(OwnedPtr<Expr> leftValue, OwnedPtr<Expr> rightExpr, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 146
+    },
+    {
+      "name": "CreateFuncArg",
+      "signature": "OwnedPtr<FuncArg> CreateFuncArg(OwnedPtr<Expr> expr, const std::string& argName, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 162
+    },
+    {
+      "name": "CreateRefTypeInCore",
+      "signature": "OwnedPtr<RefType> CreateRefTypeInCore(const std::string& name)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 183
+    },
+    {
+      "name": "CreateFuncArgForOptional",
+      "signature": "OwnedPtr<FuncArg> CreateFuncArgForOptional(const FuncParam& param)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 191
+    },
+    {
+      "name": "CreateFuncParamForOptional",
+      "signature": "OwnedPtr<FuncParam> CreateFuncParamForOptional(const FuncParam& param)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 204
+    },
+    {
+      "name": "CreateFuncDecl",
+      "signature": "OwnedPtr<FuncDecl> CreateFuncDecl(const std::string& funcName, OwnedPtr<FuncBody> body, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 218
+    },
+    {
+      "name": "CreateFuncBody",
+      "signature": "OwnedPtr<FuncBody> CreateFuncBody(std::vector<OwnedPtr<FuncParamList>> paramLists,\n    OwnedPtr<AST::Type> retType, OwnedPtr<Block> body, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 235
+    },
+    {
+      "name": "CreateFuncParam",
+      "signature": "OwnedPtr<FuncParam> CreateFuncParam(const std::string& paramName, OwnedPtr<AST::Type> paramType, OwnedPtr<Expr> paramValue, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 252
+    },
+    {
+      "name": "CreateFuncParamList",
+      "signature": "OwnedPtr<FuncParamList> CreateFuncParamList(std::vector<Ptr<FuncParam>> params, const VisitFunc& visitor)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 271
+    },
+    {
+      "name": "CreateBlock",
+      "signature": "OwnedPtr<Block> CreateBlock(std::vector<OwnedPtr<Node>> nodes, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 286
+    },
+    {
+      "name": "CreateVarDecl",
+      "signature": "OwnedPtr<VarDecl> CreateVarDecl(const std::string& varName, OwnedPtr<Expr> initializer, Ptr<AST::Type> type)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 305
+    },
+    {
+      "name": "CreateTmpVarDecl",
+      "signature": "OwnedPtr<VarDecl> CreateTmpVarDecl(Ptr<Type> type, Ptr<Expr> initializer)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 319
+    },
+    {
+      "name": "CreateVarPattern",
+      "signature": "OwnedPtr<VarPattern> CreateVarPattern(const std::string& varName, Ptr<AST::Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 327
+    },
+    {
+      "name": "CreateRefExpr",
+      "signature": "OwnedPtr<RefExpr> CreateRefExpr(const SrcIdentifier& id, Ptr<Ty> ty, const Position& pos, std::vector<Ptr<Type>> args)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 342
+    },
+    {
+      "name": "CreateRefExprInCore",
+      "signature": "OwnedPtr<RefExpr> CreateRefExprInCore(const std::string& name)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 368
+    },
+    {
+      "name": "CreateRefExprInAST",
+      "signature": "OwnedPtr<RefExpr> CreateRefExprInAST(const std::string& name)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 375
+    },
+    {
+      "name": "CreateRefType",
+      "signature": "OwnedPtr<RefType> CreateRefType(const std::string& refName, std::vector<Ptr<Type>> args)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 403
+    },
+    {
+      "name": "CreateArrayLit",
+      "signature": "OwnedPtr<ArrayLit> CreateArrayLit(std::vector<OwnedPtr<Expr>> elements, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 424
+    },
+    {
+      "name": "CreateMemberAccess",
+      "signature": "OwnedPtr<MemberAccess> CreateMemberAccess(OwnedPtr<Expr> expr, const std::string& field)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 434
+    },
+    {
+      "name": "CreateConstraintForFFI",
+      "signature": "OwnedPtr<GenericConstraint> CreateConstraintForFFI(const std::string& upperBound)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 507
+    },
+    {
+      "name": "CreateMatchCase",
+      "signature": "OwnedPtr<MatchCase> CreateMatchCase(OwnedPtr<Pattern> pattern, OwnedPtr<Expr> expr)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 522
+    },
+    {
+      "name": "CreateMatchExpr",
+      "signature": "OwnedPtr<MatchExpr> CreateMatchExpr(OwnedPtr<Expr> selector,\n    std::vector<OwnedPtr<MatchCase>> matchCases, Ptr<Ty> ty, Expr::SugarKind sugarKind)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 537
+    },
+    {
+      "name": "CreateLitConstExpr",
+      "signature": "OwnedPtr<LitConstExpr> CreateLitConstExpr(LitConstKind kind, const std::string& val, Ptr<Ty> ty, bool needToMakeRef)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 550
+    },
+    {
+      "name": "CreateTupleLit",
+      "signature": "OwnedPtr<TupleLit> CreateTupleLit(std::vector<OwnedPtr<Expr>> elements, Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 591
+    },
+    {
+      "name": "CreateCallExpr",
+      "signature": "OwnedPtr<CallExpr> CreateCallExpr(OwnedPtr<Expr> funcExpr,\n    std::vector<OwnedPtr<FuncArg>> args, Ptr<FuncDecl> resolvedFunc, Ptr<Ty> ty, CallKind callTy)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 601
+    },
+    {
+      "name": "CreateLambdaExpr",
+      "signature": "OwnedPtr<LambdaExpr> CreateLambdaExpr(OwnedPtr<FuncBody> funcBody)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 638
+    },
+    {
+      "name": "CreateIfExpr",
+      "signature": "OwnedPtr<IfExpr> CreateIfExpr(OwnedPtr<Expr> condExpr, OwnedPtr<Block> body, OwnedPtr<Block> elseBody, Ptr<Ty> semaType)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 655
+    },
+    {
+      "name": "CreateTupleAccess",
+      "signature": "OwnedPtr<SubscriptExpr> CreateTupleAccess(OwnedPtr<Expr> expr, size_t index)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 672
+    },
+    {
+      "name": "CreateThrowExpr",
+      "signature": "OwnedPtr<ThrowExpr> CreateThrowExpr(Decl& var)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 687
+    },
+    {
+      "name": "CreatePerformExpr",
+      "signature": "OwnedPtr<PerformExpr> CreatePerformExpr(Decl& var)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 697
+    },
+    {
+      "name": "CreateTypePattern",
+      "signature": "OwnedPtr<TypePattern> CreateTypePattern(OwnedPtr<Pattern> && pattern, OwnedPtr<Type> && type, Expr& selector)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 707
+    },
+    {
+      "name": "CreateImportSpec",
+      "signature": "OwnedPtr<ImportSpec> CreateImportSpec(const std::string& fullPackageName, const std::string& item,\n    const std::string& alias, const FullPackageNameToPrefixPaths& cache)",
+      "description": "",
+      "file": "src/AST/Create.cpp",
+      "line": 725
+    },
+    {
+      "name": "ParseByteIntLitString",
+      "signature": "static int ParseByteIntLitString(const std::string& val)",
+      "description": "",
+      "file": "src/AST/IntLiteral.cpp",
+      "line": 106
+    },
+    {
+      "name": "GetRealTypeKindOfNative",
+      "signature": "static TypeKind GetRealTypeKindOfNative(Ptr<const Ty> ty)",
+      "description": "",
+      "file": "src/AST/IntLiteral.cpp",
+      "line": 213
+    },
+    {
+      "name": "CalcWrappingValue",
+      "signature": "uint64_t CalcWrappingValue(uint64_t value, TypeKind type)",
+      "description": "",
+      "file": "src/AST/IntLiteral.cpp",
+      "line": 245
+    },
+    {
+      "name": "NextSpan",
+      "signature": "Span NextSpan(const std::string& str, const Position& begin, const Position& end, int offset = 0)",
+      "description": "",
+      "file": "src/AST/Node.cpp",
+      "line": 45
+    },
+    {
+      "name": "GetMacroCallEndPos",
+      "signature": "Position GetMacroCallEndPos(bool isCurFile, uint32_t key, uint32_t first, const Position second)",
+      "description": "Get the end position of a token in .macrocall file by the same token's position in curfile",
+      "file": "src/AST/Node.cpp",
+      "line": 73
+    },
+    {
+      "name": "GetMacroCallEndPosforLsp",
+      "signature": "Position GetMacroCallEndPosforLsp(uint32_t newPos, uint32_t first, const Position second)",
+      "description": "Get the end position of a token for LSP using new2originPosMap",
+      "file": "src/AST/Node.cpp",
+      "line": 100
+    },
+    {
+      "name": "GetMacroSourcePos",
+      "signature": "Position GetMacroSourcePos(const MacroInvocation& invocation, const Position& pos, bool isLowerBound = false)",
+      "description": "Get the sourcePos of macrocall by the curfile's pos. For cjc, we get sourcePos only in .macrocall file ",
+      "file": "src/AST/Node.cpp",
+      "line": 122
+    },
+    {
+      "name": "Println",
+      "signature": "template <typename Arg> inline void Println(std::ostream& stream, Arg&& arg)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 37
+    },
+    {
+      "name": "PrintIndentOnly",
+      "signature": "inline void PrintIndentOnly(std::ostream& stream, unsigned indent, unsigned numSpaces = 2)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 54
+    },
+    {
+      "name": "PrintModifiers",
+      "signature": "void PrintModifiers(const Decl& decl, unsigned indent, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 72
+    },
+    {
+      "name": "PrintTarget",
+      "signature": "void PrintTarget(unsigned indent, const Decl& target, std::ostream& stream = std::cout, std::string addition = \"target\")",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 83
+    },
+    {
+      "name": "LinkageToString",
+      "signature": "const char* LinkageToString(Linkage linkage)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 92
+    },
+    {
+      "name": "PrintBasic",
+      "signature": "void PrintBasic(unsigned indent, const Node& node, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 110
+    },
+    {
+      "name": "PrintIndentTokens",
+      "signature": "void PrintIndentTokens(unsigned indent, const std::vector<Token>& args, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 157
+    },
+    {
+      "name": "PrintMacroInvocation",
+      "signature": "void PrintMacroInvocation(unsigned indent, const MacroInvocation& invocation, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 171
+    },
+    {
+      "name": "PrintPackage",
+      "signature": "void PrintPackage(unsigned indent, const Package& package, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 192
+    },
+    {
+      "name": "PrintFile",
+      "signature": "void PrintFile(unsigned indent, const File& file, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 223
+    },
+    {
+      "name": "PrintMacroExpandParam",
+      "signature": "void PrintMacroExpandParam(unsigned indent, const AST::MacroExpandParam& macroExpand, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 249
+    },
+    {
+      "name": "PrintGenericParamDecl",
+      "signature": "void PrintGenericParamDecl(unsigned indent, const AST::GenericParamDecl& gpd, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 256
+    },
+    {
+      "name": "PrintAnnotation",
+      "signature": "void PrintAnnotation(unsigned indent, const Annotation& anno, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 263
+    },
+    {
+      "name": "PrintAnnotations",
+      "signature": "void PrintAnnotations(const Decl& decl, unsigned indent, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 279
+    },
+    {
+      "name": "PrintFuncParam",
+      "signature": "void PrintFuncParam(unsigned indent, const FuncParam& param, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 288
+    },
+    {
+      "name": "PrintFuncParamList",
+      "signature": "void PrintFuncParamList(unsigned indent, const FuncParamList& paramList, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 302
+    },
+    {
+      "name": "PrintMacroDecl",
+      "signature": "void PrintMacroDecl(unsigned indent, const MacroDecl& macroDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 315
+    },
+    {
+      "name": "PrintFuncDecl",
+      "signature": "void PrintFuncDecl(unsigned indent, const FuncDecl& funcDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 330
+    },
+    {
+      "name": "PrintPrimaryCtorDecl",
+      "signature": "void PrintPrimaryCtorDecl(unsigned indent, const PrimaryCtorDecl& primaryCtor, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 350
+    },
+    {
+      "name": "PrintMainDecl",
+      "signature": "void PrintMainDecl(unsigned indent, const MainDecl& mainDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 360
+    },
+    {
+      "name": "PrintGeneric",
+      "signature": "void PrintGeneric(unsigned indent, const Generic& generic, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 372
+    },
+    {
+      "name": "PrintFuncBody",
+      "signature": "void PrintFuncBody(unsigned indent, const FuncBody& body, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 386
+    },
+    {
+      "name": "PrintPropDecl",
+      "signature": "void PrintPropDecl(unsigned indent, const PropDecl& propDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 406
+    },
+    {
+      "name": "PrintMacroExpandDecl",
+      "signature": "void PrintMacroExpandDecl(unsigned indent, const AST::MacroExpandDecl& macroExpand, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 421
+    },
+    {
+      "name": "PrintVarWithPatternDecl",
+      "signature": "void PrintVarWithPatternDecl(unsigned indent, const VarWithPatternDecl& varWithPatternDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 429
+    },
+    {
+      "name": "PrintVarDecl",
+      "signature": "void PrintVarDecl(unsigned indent, const VarDecl& varDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 445
+    },
+    {
+      "name": "PrintBasicpeAliasDecl",
+      "signature": "void PrintBasicpeAliasDecl(unsigned indent, const TypeAliasDecl& alias, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 458
+    },
+    {
+      "name": "PrintClassDecl",
+      "signature": "void PrintClassDecl(unsigned indent, const ClassDecl& classDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 469
+    },
+    {
+      "name": "PrintInterfaceDecl",
+      "signature": "void PrintInterfaceDecl(unsigned indent, const InterfaceDecl& interfaceDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 493
+    },
+    {
+      "name": "PrintEnumDecl",
+      "signature": "void PrintEnumDecl(unsigned indent, const EnumDecl& enumDecl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 515
+    },
+    {
+      "name": "PrintStructDecl",
+      "signature": "void PrintStructDecl(unsigned indent, const StructDecl& decl, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 544
+    },
+    {
+      "name": "PrintExtendDecl",
+      "signature": "void PrintExtendDecl(unsigned indent, const ExtendDecl& ed, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 569
+    },
+    {
+      "name": "PrintIfExpr",
+      "signature": "void PrintIfExpr(unsigned indent, const IfExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 590
+    },
+    {
+      "name": "PrintMatchCase",
+      "signature": "void PrintMatchCase(unsigned indent, const MatchCase& mc, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 602
+    },
+    {
+      "name": "PrintMatchExpr",
+      "signature": "void PrintMatchExpr(unsigned indent, const MatchExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 621
+    },
+    {
+      "name": "PrintTryExpr",
+      "signature": "void PrintTryExpr(unsigned indent, const TryExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 651
+    },
+    {
+      "name": "PrintThrowExpr",
+      "signature": "void PrintThrowExpr(unsigned indent, const ThrowExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 703
+    },
+    {
+      "name": "PrintPerformExpr",
+      "signature": "void PrintPerformExpr(unsigned indent, const PerformExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 711
+    },
+    {
+      "name": "PrintResumeExpr",
+      "signature": "void PrintResumeExpr(unsigned indent, const ResumeExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 719
+    },
+    {
+      "name": "PrintReturnExpr",
+      "signature": "void PrintReturnExpr(unsigned indent, const ReturnExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 728
+    },
+    {
+      "name": "PrintJumpExpr",
+      "signature": "void PrintJumpExpr(unsigned indent, const JumpExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 736
+    },
+    {
+      "name": "PrintForInExpr",
+      "signature": "void PrintForInExpr(unsigned indent, const ForInExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 743
+    },
+    {
+      "name": "PrintWhileExpr",
+      "signature": "void PrintWhileExpr(unsigned indent, const WhileExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 757
+    },
+    {
+      "name": "PrintDoWhileExpr",
+      "signature": "void PrintDoWhileExpr(unsigned indent, const DoWhileExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 768
+    },
+    {
+      "name": "PrintAssignExpr",
+      "signature": "void PrintAssignExpr(unsigned indent, const AssignExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 779
+    },
+    {
+      "name": "PrintIncOrDecExpr",
+      "signature": "void PrintIncOrDecExpr(unsigned indent, const IncOrDecExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 813
+    },
+    {
+      "name": "PrintUnaryExpr",
+      "signature": "void PrintUnaryExpr(unsigned indent, const UnaryExpr& unaryExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 826
+    },
+    {
+      "name": "PrintBinaryExpr",
+      "signature": "void PrintBinaryExpr(unsigned indent, const BinaryExpr& binaryExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 837
+    },
+    {
+      "name": "PrintRangeExpr",
+      "signature": "void PrintRangeExpr(unsigned indent, const RangeExpr& rangeExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 850
+    },
+    {
+      "name": "PrintSubscriptExpr",
+      "signature": "void PrintSubscriptExpr(unsigned indent, const SubscriptExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 863
+    },
+    {
+      "name": "PrintMemberAccess",
+      "signature": "void PrintMemberAccess(unsigned indent, const MemberAccess& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 876
+    },
+    {
+      "name": "PrintOptionalExpr",
+      "signature": "void PrintOptionalExpr(unsigned indent, const OptionalExpr& optionalExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 902
+    },
+    {
+      "name": "PrintOptionalChainExpr",
+      "signature": "void PrintOptionalChainExpr(unsigned indent, const OptionalChainExpr& optionalChainExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 911
+    },
+    {
+      "name": "PrintLetPatternDestructor",
+      "signature": "void PrintLetPatternDestructor(unsigned indent, const LetPatternDestructor& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 921
+    },
+    {
+      "name": "PrintFuncArg",
+      "signature": "void PrintFuncArg(unsigned indent, const FuncArg& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 938
+    },
+    {
+      "name": "PrintCallExpr",
+      "signature": "void PrintCallExpr(unsigned indent, const CallExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 952
+    },
+    {
+      "name": "PrintParenExpr",
+      "signature": "void PrintParenExpr(unsigned indent, const ParenExpr& parenExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 974
+    },
+    {
+      "name": "PrintLambdaExpr",
+      "signature": "void PrintLambdaExpr(unsigned indent, const LambdaExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 982
+    },
+    {
+      "name": "PrintLitConstExpr",
+      "signature": "void PrintLitConstExpr(unsigned indent, const LitConstExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 991
+    },
+    {
+      "name": "PrintInterpolationExpr",
+      "signature": "void PrintInterpolationExpr(unsigned indent, const InterpolationExpr& ie, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1002
+    },
+    {
+      "name": "PrintStrInterpolationExpr",
+      "signature": "void PrintStrInterpolationExpr(unsigned indent, const StrInterpolationExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1010
+    },
+    {
+      "name": "PrintArrayLit",
+      "signature": "void PrintArrayLit(unsigned indent, const ArrayLit& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1022
+    },
+    {
+      "name": "PrintArrayExpr",
+      "signature": "void PrintArrayExpr(unsigned indent, const ArrayExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1037
+    },
+    {
+      "name": "PrintTupleLit",
+      "signature": "void PrintTupleLit(unsigned indent, const TupleLit& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1050
+    },
+    {
+      "name": "PrintBasicpeConvExpr",
+      "signature": "void PrintBasicpeConvExpr(unsigned indent, const TypeConvExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1060
+    },
+    {
+      "name": "PrintRefExpr",
+      "signature": "void PrintRefExpr(unsigned indent, const RefExpr& refExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1071
+    },
+    {
+      "name": "PrintSpawnExpr",
+      "signature": "void PrintSpawnExpr(unsigned indent, const SpawnExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1095
+    },
+    {
+      "name": "PrintSynchronizedExpr",
+      "signature": "void PrintSynchronizedExpr(unsigned indent, const SynchronizedExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1111
+    },
+    {
+      "name": "PrintIfAvailableExpr",
+      "signature": "void PrintIfAvailableExpr(unsigned indent, const IfAvailableExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1120
+    },
+    {
+      "name": "PrintBlock",
+      "signature": "void PrintBlock(unsigned indent, const Block& block, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1130
+    },
+    {
+      "name": "PrintInterfaceBody",
+      "signature": "void PrintInterfaceBody(unsigned indent, const InterfaceBody& body, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1144
+    },
+    {
+      "name": "PrintClassBody",
+      "signature": "void PrintClassBody(unsigned indent, const ClassBody& body, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1153
+    },
+    {
+      "name": "PrintStructBody",
+      "signature": "void PrintStructBody(unsigned indent, const StructBody& body, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1162
+    },
+    {
+      "name": "PrintIsExpr",
+      "signature": "void PrintIsExpr(unsigned indent, const IsExpr& isExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1169
+    },
+    {
+      "name": "PrintAsExpr",
+      "signature": "void PrintAsExpr(unsigned indent, const AsExpr& asExpr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1178
+    },
+    {
+      "name": "PrintTokenPart",
+      "signature": "void PrintTokenPart(unsigned indent, const AST::TokenPart& tokenPart, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1187
+    },
+    {
+      "name": "PrintQuoteExpr",
+      "signature": "void PrintQuoteExpr(unsigned indent, const AST::QuoteExpr& qe, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1192
+    },
+    {
+      "name": "PrintMacroExpandExpr",
+      "signature": "void PrintMacroExpandExpr(unsigned indent, const AST::MacroExpandExpr& expr, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1207
+    },
+    {
+      "name": "PrintRefType",
+      "signature": "void PrintRefType(unsigned indent, const RefType& refType, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1215
+    },
+    {
+      "name": "PrintParenType",
+      "signature": "void PrintParenType(unsigned indent, const ParenType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1239
+    },
+    {
+      "name": "PrintFuncType",
+      "signature": "void PrintFuncType(unsigned indent, const FuncType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1247
+    },
+    {
+      "name": "PrintTupleType",
+      "signature": "void PrintTupleType(unsigned indent, const TupleType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1261
+    },
+    {
+      "name": "PrintThisType",
+      "signature": "void PrintThisType(unsigned indent, const ThisType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1273
+    },
+    {
+      "name": "PrintPrimitiveType",
+      "signature": "void PrintPrimitiveType(unsigned indent, const PrimitiveType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1280
+    },
+    {
+      "name": "PrintOptionType",
+      "signature": "void PrintOptionType(unsigned indent, const OptionType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1287
+    },
+    {
+      "name": "PrintVArrayType",
+      "signature": "void PrintVArrayType(unsigned indent, const VArrayType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1297
+    },
+    {
+      "name": "PrintQualifiedType",
+      "signature": "void PrintQualifiedType(unsigned indent, const QualifiedType& type, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1306
+    },
+    {
+      "name": "PrintGenericConstraint",
+      "signature": "void PrintGenericConstraint(unsigned indent, const GenericConstraint& generic, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1318
+    },
+    {
+      "name": "PrintConstPattern",
+      "signature": "void PrintConstPattern(unsigned indent, const ConstPattern& constPattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1330
+    },
+    {
+      "name": "PrintTuplePattern",
+      "signature": "void PrintTuplePattern(unsigned indent, const TuplePattern& tuplePattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1337
+    },
+    {
+      "name": "PrintBasicpePattern",
+      "signature": "void PrintBasicpePattern(unsigned indent, const TypePattern& typePattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1348
+    },
+    {
+      "name": "PrintVarPattern",
+      "signature": "void PrintVarPattern(unsigned indent, const VarPattern& varPattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1360
+    },
+    {
+      "name": "PrintEnumPattern",
+      "signature": "void PrintEnumPattern(unsigned indent, const EnumPattern& enumPattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1368
+    },
+    {
+      "name": "PrintExceptTypePattern",
+      "signature": "void PrintExceptTypePattern(unsigned indent, const ExceptTypePattern& exceptTypePattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1378
+    },
+    {
+      "name": "PrintVarOrEnumPattern",
+      "signature": "void PrintVarOrEnumPattern(unsigned indent, const VarOrEnumPattern& ve, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1389
+    },
+    {
+      "name": "PrintCommandTypePattern",
+      "signature": "void PrintCommandTypePattern(unsigned indent, const CommandTypePattern& commandTypePattern, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1401
+    },
+    {
+      "name": "PrintFeatureId",
+      "signature": "void PrintFeatureId(unsigned indent, const FeatureId& featureId, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1410
+    },
+    {
+      "name": "PrintFeaturesSet",
+      "signature": "void PrintFeaturesSet(unsigned indent, const FeaturesSet& featuresSet, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1417
+    },
+    {
+      "name": "PrintFeaturesDirective",
+      "signature": "void PrintFeaturesDirective(unsigned indent, const FeaturesDirective& featuresDirective, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1429
+    },
+    {
+      "name": "PrintPackageSpec",
+      "signature": "void PrintPackageSpec(unsigned indent, const PackageSpec& package, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1443
+    },
+    {
+      "name": "PrintImportSpec",
+      "signature": "void PrintImportSpec(unsigned indent, const ImportSpec& import, std::ostream& stream = std::cout)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1457
+    },
+    {
+      "name": "PrintNode",
+      "signature": "void PrintNode(Ptr<const Node> node, unsigned indent, const std::string& addition, std::ostream& stream)",
+      "description": "",
+      "file": "src/AST/PrintNode.cpp",
+      "line": 1490
+    },
+    {
+      "name": "OpToStr",
+      "signature": "std::string OpToStr(Operator op)",
+      "description": "",
+      "file": "src/AST/Query.cpp",
+      "line": 24
+    },
+    {
+      "name": "UnsetCallExprOfNode",
+      "signature": "void UnsetCallExprOfNode(NameReferenceExpr& nre)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 19
+    },
+    {
+      "name": "TryRecoverFunctionCallExpr",
+      "signature": "OwnedPtr<Expr> TryRecoverFunctionCallExpr(OwnedPtr<Expr> base)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 24
+    },
+    {
+      "name": "RecoverToPipelineExpr",
+      "signature": "void RecoverToPipelineExpr(BinaryExpr& be)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 35
+    },
+    {
+      "name": "RecoverToCompositionExpr",
+      "signature": "void RecoverToCompositionExpr(BinaryExpr& be)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 49
+    },
+    {
+      "name": "RecoverToSubscriptExpr",
+      "signature": "void RecoverToSubscriptExpr(SubscriptExpr& se)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 69
+    },
+    {
+      "name": "RecoverToUnaryExpr",
+      "signature": "void RecoverToUnaryExpr(UnaryExpr& ue)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 90
+    },
+    {
+      "name": "RecoverToBinaryExpr",
+      "signature": "void RecoverToBinaryExpr(BinaryExpr& be)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 106
+    },
+    {
+      "name": "RecoverToAssignExpr",
+      "signature": "void RecoverToAssignExpr(AssignExpr& ae)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 137
+    },
+    {
+      "name": "RecoverCallFromArrayExpr",
+      "signature": "void RecoverCallFromArrayExpr(CallExpr& ce)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 181
+    },
+    {
+      "name": "RecoverToCallExpr",
+      "signature": "void RecoverToCallExpr(CallExpr& ce)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 193
+    },
+    {
+      "name": "RecoverFromVariadicCallExpr",
+      "signature": "void RecoverFromVariadicCallExpr(CallExpr& ce)",
+      "description": "",
+      "file": "src/AST/RecoverDesugar.cpp",
+      "line": 228
+    },
+    {
+      "name": "NormalizeQuery",
+      "signature": "std::string NormalizeQuery(const Query& query, const Order& order)",
+      "description": "",
+      "file": "src/AST/Searcher.cpp",
+      "line": 35
+    },
+    {
+      "name": "HashNominalTy",
+      "signature": "template <typename TypeDeclT> size_t HashNominalTy(const TypeDeclT& ty)",
+      "description": "",
+      "file": "src/AST/Types.cpp",
+      "line": 35
+    },
+    {
+      "name": "IsJavaGeneric",
+      "signature": "bool IsJavaGeneric(const GenericParamDecl& gpd)",
+      "description": "",
+      "file": "src/AST/Types.cpp",
+      "line": 46
+    },
+    {
+      "name": "CompTyByNames",
+      "signature": "bool CompTyByNames(Ptr<const Ty> ty1, Ptr<const Ty> ty2)",
+      "description": "",
+      "file": "src/AST/Types.cpp",
+      "line": 1037
+    },
+    {
+      "name": "AddCurFile",
+      "signature": "void AddCurFile(Node& root, Ptr<File> file)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 29
+    },
+    {
+      "name": "AddMacroAttr",
+      "signature": "void AddMacroAttr(AST::Node& node)",
+      "description": "Add Attribute and curfile in macro expanded node.",
+      "file": "src/AST/Utils.cpp",
+      "line": 71
+    },
+    {
+      "name": "SortModifierByPos",
+      "signature": "std::vector<Ptr<const AST::Modifier>> SortModifierByPos(const std::set<AST::Modifier>& modifiers)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 98
+    },
+    {
+      "name": "IsMemberParam",
+      "signature": "bool IsMemberParam(const Decl& decl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 107
+    },
+    {
+      "name": "IsSingleRuneStringLiteral",
+      "signature": "bool IsSingleRuneStringLiteral(const Expr& expr)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 112
+    },
+    {
+      "name": "IsSingleByteStringLiteral",
+      "signature": "bool IsSingleByteStringLiteral(const Expr& expr)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 121
+    },
+    {
+      "name": "GetSizeDecl",
+      "signature": "Ptr<AST::FuncDecl> GetSizeDecl(const AST::Ty& ty)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 130
+    },
+    {
+      "name": "GetPrimitiveUpperBoundTy",
+      "signature": "Ptr<PrimitiveTy> GetPrimitiveUpperBoundTy(Ty& ty)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 159
+    },
+    {
+      "name": "GetFloatTypeInfoByKind",
+      "signature": "FloatTypeInfo GetFloatTypeInfoByKind(AST::TypeKind kind)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 183
+    },
+    {
+      "name": "InitializeLitConstValue",
+      "signature": "void InitializeLitConstValue(LitConstExpr& lce)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 195
+    },
+    {
+      "name": "SetOuterFunctionDecl",
+      "signature": "void SetOuterFunctionDecl(AST::Decl& decl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 233
+    },
+    {
+      "name": "IsInDeclWithAttribute",
+      "signature": "bool IsInDeclWithAttribute(const Decl& decl, AST::Attribute attr)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 262
+    },
+    {
+      "name": "FlattenVarWithPatternDecl",
+      "signature": "std::vector<Ptr<AST::Pattern>> FlattenVarWithPatternDecl(const AST::VarWithPatternDecl& vwpDecl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 277
+    },
+    {
+      "name": "GetAnnotatedDeclKindString",
+      "signature": "std::string GetAnnotatedDeclKindString(const Decl& decl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 311
+    },
+    {
+      "name": "IsPackageMemberAccess",
+      "signature": "bool IsPackageMemberAccess(const AST::MemberAccess& ma)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 372
+    },
+    {
+      "name": "IsThisOrSuper",
+      "signature": "bool IsThisOrSuper(const AST::Expr& expr)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 387
+    },
+    {
+      "name": "GetImportedItemFullName",
+      "signature": "std::string GetImportedItemFullName(const ImportContent& content, const std::string& commonPrefix)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 394
+    },
+    {
+      "name": "IsCondition",
+      "signature": "bool IsCondition(const Expr& e)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 407
+    },
+    {
+      "name": "DoesNotHaveEnumSubpattern",
+      "signature": "bool DoesNotHaveEnumSubpattern(const LetPatternDestructor& let)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 421
+    },
+    {
+      "name": "GetAccessLevel",
+      "signature": "AccessLevel GetAccessLevel(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 437
+    },
+    {
+      "name": "GetAttrByAccessLevel",
+      "signature": "Attribute GetAttrByAccessLevel(AccessLevel level)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 462
+    },
+    {
+      "name": "GetAccessLevelStr",
+      "signature": "std::string GetAccessLevelStr(const AST::Node& node, const std::string& surround)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 472
+    },
+    {
+      "name": "NeedPoint",
+      "signature": "inline bool NeedPoint(const std::string& str)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 500
+    },
+    {
+      "name": "ExtractArgumentsOfDeprecatedAnno",
+      "signature": "void ExtractArgumentsOfDeprecatedAnno(const Ptr<AST::Annotation> annotation,\n    std::string& message,\n    std::string& since,\n    bool& strict)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 505
+    },
+    {
+      "name": "IsValidCFuncConstructorCall",
+      "signature": "bool IsValidCFuncConstructorCall(const CallExpr& ce)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 532
+    },
+    {
+      "name": "IsVirtualMember",
+      "signature": "bool IsVirtualMember(const Decl& decl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 545
+    },
+    {
+      "name": "GetVarsInitializationOrderWithPositions",
+      "signature": "std::vector<VarDeclWithPosition> GetVarsInitializationOrderWithPositions(const Decl& parentDecl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 598
+    },
+    {
+      "name": "InsertPropGetterSignature",
+      "signature": "void InsertPropGetterSignature(PropDecl& prop, Attribute attrToBeSet)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 658
+    },
+    {
+      "name": "InsertPropSetterSignature",
+      "signature": "void InsertPropSetterSignature(PropDecl& prop, Attribute attrToBeSet)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 682
+    },
+    {
+      "name": "InsertPropConvertedByField",
+      "signature": "void InsertPropConvertedByField(ClassDecl& decl, VarDecl& varDecl, Attribute attrToBeSet)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 710
+    },
+    {
+      "name": "InsertMirrorVarProp",
+      "signature": "void InsertMirrorVarProp(ClassDecl& decl, Attribute attrToBeSet)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 741
+    },
+    {
+      "name": "SetPositionAndCurFileByProvidedNode",
+      "signature": "void SetPositionAndCurFileByProvidedNode(Node& consumer, Node& provider)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 773
+    },
+    {
+      "name": "IsImpl",
+      "signature": "bool IsImpl(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 783
+    },
+    {
+      "name": "IsJObject",
+      "signature": "bool IsJObject(const Decl& decl)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 787
+    },
+    {
+      "name": "IsMirror",
+      "signature": "bool IsMirror(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 799
+    },
+    {
+      "name": "IsCJMapping",
+      "signature": "bool IsCJMapping(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 804
+    },
+    {
+      "name": "IsObject",
+      "signature": "bool IsObject(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 809
+    },
+    {
+      "name": "IsFwdClass",
+      "signature": "bool IsFwdClass(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 814
+    },
+    {
+      "name": "InsertJavaRefGetterStubWithBody",
+      "signature": "void InsertJavaRefGetterStubWithBody(ClassDecl& decl)",
+      "description": "public func $getJavaRef(): Java_CFFI_JavaEntity { return Java_CFFI_JavaEntity() }",
+      "file": "src/AST/Utils.cpp",
+      "line": 825
+    },
+    {
+      "name": "IsDeclAppropriateForSyntheticClassGeneration",
+      "signature": "bool IsDeclAppropriateForSyntheticClassGeneration(const Node& node)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 853
+    },
+    {
+      "name": "GetSyntheticNameFromClassLike",
+      "signature": "std::string GetSyntheticNameFromClassLike(const ClassLikeDecl& cld)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 858
+    },
+    {
+      "name": "InsertSyntheticClassDecl",
+      "signature": "void InsertSyntheticClassDecl(ClassLikeDecl& decl, File& file)",
+      "description": "",
+      "file": "src/AST/Utils.cpp",
+      "line": 865
+    }
+  ]
+}

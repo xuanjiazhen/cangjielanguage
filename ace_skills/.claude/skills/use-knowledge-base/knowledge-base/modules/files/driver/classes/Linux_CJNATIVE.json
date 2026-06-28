@@ -1,0 +1,78 @@
+{
+  "moduleId": "driver",
+  "className": "Linux_CJNATIVE",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/CJNATIVE/Linux_CJNATIVE.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Gnu"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Gnu",
+      "signature": ": Gnu(driver, driverOptions, backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Linux_CJNATIVE",
+      "signature": "~Linux_CJNATIVE() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSystemLibraryPaths",
+      "signature": "void AddSystemLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGccCrtFilePair",
+      "signature": "std::pair<std::string, std::string> GetGccCrtFilePair() const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCjldScript",
+      "signature": "std::string GetCjldScript(const std::unique_ptr<Tool>& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptions",
+      "signature": "void GenerateLinkOptions(Tool& tool) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptionsForLTO",
+      "signature": "void GenerateLinkOptionsForLTO(Tool& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

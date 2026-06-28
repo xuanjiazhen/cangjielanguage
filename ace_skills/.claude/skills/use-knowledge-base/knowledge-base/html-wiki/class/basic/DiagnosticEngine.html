@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiagnosticEngine - Basic (基础设施) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html" class="active">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/basic.html">Basic (基础设施)</a> / DiagnosticEngine</div>
+<h1>DiagnosticEngine</h1><p>DiagnosticEngine is main diagnostic processing center. It is responsible for handle diagnostics and emit diagnostic information. regular variable name: diag</p><div class="meta">模块: <a href="../../module/basic.html">Basic (基础设施)</a> · 文件: include/cangjie/Basic/DiagnosticEngine.h</div><h2>嵌套类型</h2><p>DiagSuppressor, DiagnosticBuilder, DiagnosticCache, StashDisableDiagnoseStatus</p><h2>Public 方法 (93)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddMacroCallNote(Diagnostic&amp; diagnostic, const AST::Node&amp; node, const Position&amp; pos)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, pos)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, node.begin)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, node.begin)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, pos)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, range.begin)</div>
+
+</div><div class="mi pub" id="AddMacroCallNote">
+<span class="nm">AddMacroCallNote</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AddMacroCallNote(diagnostic, node, token.Begin() )</div>
+
+</div><div class="mi pub" id="CheckRange">
+<span class="nm">CheckRange</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CheckRange(Diagnostic::GetDiagnoseCategory(kind) , range)</div>
+
+</div><div class="mi pub" id="CheckRange">
+<span class="nm">CheckRange</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CheckRange(Diagnostic::GetDiagnoseCategory(kind) , range)</div>
+
+</div><div class="mi pub" id="ClearError">
+<span class="nm">ClearError</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearError()</div>
+
+</div><div class="mi pub" id="ClearTransaction">
+<span class="nm">ClearTransaction</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearTransaction()</div>
+
+</div><div class="mi pub" id="Commit">
+<span class="nm">Commit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Commit()</div>
+
+</div><div class="mi pub" id="ConsumeStoredDiags">
+<span class="nm">ConsumeStoredDiags</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Diagnostic&gt; ConsumeStoredDiags()</div>
+
+</div><div class="mi pub" id="ConvertArgsToDiagMessage">
+<span class="nm">ConvertArgsToDiagMessage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Convert unformat diagnostic message to real diagnostic message.</div>
+<div class="sig">void ConvertArgsToDiagMessage(Diagnostic&amp; diagnostic) noexcept</div>
+
+</div><div class="mi pub" id="DiagFilter">
+<span class="nm">DiagFilter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool DiagFilter(Diagnostic&amp; diagnostic) noexcept</div>
+
+</div><div class="mi pub" id="Diagnose">
+<span class="nm">Diagnose</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return Diagnose(pos, pos + 1, kind, args...)</div>
+
+</div><div class="mi pub" id="Diagnose">
+<span class="nm">Diagnose</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return Diagnose(pos, kind, args...)</div>
+
+</div><div class="mi pub" id="Diagnose">
+<span class="nm">Diagnose</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return Diagnose(node.GetBegin() , kind, args...)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, Diagnostic{})</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, Diagnostic{})</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticBuilder">
+<span class="nm">DiagnosticBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return DiagnosticBuilder(*this, diagnostic)</div>
+
+</div><div class="mi pub" id="DiagnosticEngine">
+<span class="nm">DiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagnosticEngine(const DiagnosticEngine&amp; p) = delete</div>
+
+</div><div class="mi pub" id="DiagnosticEngine">
+<span class="nm">DiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagnosticEngine()</div>
+
+</div><div class="mi pub" id="DisableCheckRangeErrorCodeRatherICE">
+<span class="nm">DisableCheckRangeErrorCodeRatherICE</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DisableCheckRangeErrorCodeRatherICE()</div>
+
+</div><div class="mi pub" id="EmitCategoryDiagnostics">
+<span class="nm">EmitCategoryDiagnostics</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EmitCategoryDiagnostics(DiagCategory cate)</div>
+
+</div><div class="mi pub" id="EmitCategoryGroup">
+<span class="nm">EmitCategoryGroup</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EmitCategoryGroup()</div>
+
+</div><div class="mi pub" id="EnableCheckRangeErrorCodeRatherICE">
+<span class="nm">EnableCheckRangeErrorCodeRatherICE</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EnableCheckRangeErrorCodeRatherICE()</div>
+
+</div><div class="mi pub" id="EnableDiagnose">
+<span class="nm">EnableDiagnose</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EnableDiagnose(const std::vector&lt;Diagnostic&gt;&amp; diags)</div>
+
+</div><div class="mi pub" id="FirstErrorCategory">
+<span class="nm">FirstErrorCategory</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::optional&lt;DiagCategory&gt;&amp; FirstErrorCategory() const</div>
+
+</div><div class="mi pub" id="GetCategoryDiagnostic">
+<span class="nm">GetCategoryDiagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Diagnostic&gt; GetCategoryDiagnostic(DiagCategory cate)</div>
+
+</div><div class="mi pub" id="GetCategoryDiagnosticInfos">
+<span class="nm">GetCategoryDiagnosticInfos</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagEngineErrorCode GetCategoryDiagnosticInfos(DiagCategory cate, std::vector&lt;DiagnosticInfo&gt;&amp; diagOut)</div>
+
+</div><div class="mi pub" id="GetCategoryDiagnosticsString">
+<span class="nm">GetCategoryDiagnosticsString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagEngineErrorCode GetCategoryDiagnosticsString(DiagCategory cate, std::string&amp; diagOut)</div>
+
+</div><div class="mi pub" id="GetDiagnoseStatus">
+<span class="nm">GetDiagnoseStatus</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get the status of diagnostic engine.</div>
+<div class="sig">bool GetDiagnoseStatus() const</div>
+
+</div><div class="mi pub" id="GetDisableDiagDeep">
+<span class="nm">GetDisableDiagDeep</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">int32_t GetDisableDiagDeep() const</div>
+
+</div><div class="mi pub" id="GetEnableDiagnose">
+<span class="nm">GetEnableDiagnose</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool GetEnableDiagnose() const</div>
+
+</div><div class="mi pub" id="GetErrorCount">
+<span class="nm">GetErrorCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint64_t GetErrorCount()</div>
+
+</div><div class="mi pub" id="GetErrorPrintCount">
+<span class="nm">GetErrorPrintCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">unsigned int GetErrorPrintCount() const</div>
+
+</div><div class="mi pub" id="GetIsDumpErrCnt">
+<span class="nm">GetIsDumpErrCnt</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool GetIsDumpErrCnt() const</div>
+
+</div><div class="mi pub" id="GetIsEmitter">
+<span class="nm">GetIsEmitter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool GetIsEmitter() const</div>
+
+</div><div class="mi pub" id="GetMaxNumOfDiags">
+<span class="nm">GetMaxNumOfDiags</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::optional&lt;unsigned int&gt; GetMaxNumOfDiags() const</div>
+
+</div><div class="mi pub" id="GetSourceManager">
+<span class="nm">GetSourceManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SourceManager&amp; GetSourceManager() noexcept</div>
+
+</div><div class="mi pub" id="GetStoredDiags">
+<span class="nm">GetStoredDiags</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;Diagnostic&gt;&amp; GetStoredDiags() const</div>
+
+</div><div class="mi pub" id="GetWarningCount">
+<span class="nm">GetWarningCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint64_t GetWarningCount()</div>
+
+</div><div class="mi pub" id="GetWarningPrintCount">
+<span class="nm">GetWarningPrintCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">unsigned int GetWarningPrintCount() const</div>
+
+</div><div class="mi pub" id="HandleDiagnostic">
+<span class="nm">HandleDiagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void HandleDiagnostic(Diagnostic&amp; diagnostic) noexcept</div>
+
+</div><div class="mi pub" id="HasSourceManager">
+<span class="nm">HasSourceManager</span> <span class="tag tag-pub">public</span>
+<div class='desc'>@} @{ Getters &amp; setters.</div>
+<div class="sig">bool HasSourceManager()</div>
+
+</div><div class="mi pub" id="IncreaseErrorCount">
+<span class="nm">IncreaseErrorCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void IncreaseErrorCount(DiagCategory category)</div>
+
+</div><div class="mi pub" id="IncreaseErrorCount">
+<span class="nm">IncreaseErrorCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void IncreaseErrorCount()</div>
+
+</div><div class="mi pub" id="IncreaseErrorPrintCount">
+<span class="nm">IncreaseErrorPrintCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void IncreaseErrorPrintCount()</div>
+
+</div><div class="mi pub" id="IncreaseWarningCount">
+<span class="nm">IncreaseWarningCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void IncreaseWarningCount(DiagCategory category)</div>
+
+</div><div class="mi pub" id="IncreaseWarningPrintCount">
+<span class="nm">IncreaseWarningPrintCount</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void IncreaseWarningPrintCount()</div>
+
+</div><div class="mi pub" id="IsCheckRangeErrorCodeRatherICE">
+<span class="nm">IsCheckRangeErrorCodeRatherICE</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCheckRangeErrorCodeRatherICE() const</div>
+
+</div><div class="mi pub" id="IsSupressedUnusedMain">
+<span class="nm">IsSupressedUnusedMain</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsSupressedUnusedMain(const Diagnostic&amp; diagnostic) noexcept</div>
+
+</div><div class="mi pub" id="LockFirstErrorCategory">
+<span class="nm">LockFirstErrorCategory</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::lock_guard&lt;std::mutex&gt; LockFirstErrorCategory()</div>
+
+</div><div class="mi pub" id="Prepare">
+<span class="nm">Prepare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Prepare()</div>
+
+</div><div class="mi pub" id="RegisterHandler">
+<span class="nm">RegisterHandler</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Register diagnostic observer to diagnostic engine.</div>
+<div class="sig">void RegisterHandler(std::unique_ptr&lt;DiagnosticHandler&gt;&amp;&amp; h)</div>
+
+</div><div class="mi pub" id="RegisterHandler">
+<span class="nm">RegisterHandler</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Register diagnostic observer to diagnostic engine.</div>
+<div class="sig">void RegisterHandler(DiagFormat format)</div>
+
+</div><div class="mi pub" id="ReportErrorAndWarningCount">
+<span class="nm">ReportErrorAndWarningCount</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Report the number of errors and warnings.</div>
+<div class="sig">void ReportErrorAndWarningCount()</div>
+
+</div><div class="mi pub" id="Reset">
+<span class="nm">Reset</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Reset()</div>
+
+</div><div class="mi pub" id="SetDiagEngineErrorCode">
+<span class="nm">SetDiagEngineErrorCode</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetDiagEngineErrorCode(DiagEngineErrorCode errorCode)</div>
+
+</div><div class="mi pub" id="SetDiagnoseStatus">
+<span class="nm">SetDiagnoseStatus</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Set the status of diagnostic engine.</div>
+<div class="sig">void SetDiagnoseStatus(bool enable)</div>
+
+</div><div class="mi pub" id="SetDisableWarning">
+<span class="nm">SetDisableWarning</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetDisableWarning(bool dis)</div>
+
+</div><div class="mi pub" id="SetErrorCountLimit">
+<span class="nm">SetErrorCountLimit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetErrorCountLimit(std::optional&lt;unsigned int&gt; errorCountLimit)</div>
+
+</div><div class="mi pub" id="SetIsDumpErrCnt">
+<span class="nm">SetIsDumpErrCnt</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetIsDumpErrCnt(bool dump)</div>
+
+</div><div class="mi pub" id="SetIsEmitter">
+<span class="nm">SetIsEmitter</span> <span class="tag tag-pub">public</span>
+<div class='desc'>@{ The two api below are used by CJLint and lsp.</div>
+<div class="sig">void SetIsEmitter(bool emitter)</div>
+
+</div><div class="mi pub" id="SetSourceManager">
+<span class="nm">SetSourceManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetSourceManager(SourceManager* sm)</div>
+
+</div><div class="mi pub" id="SetStoredDiags">
+<span class="nm">SetStoredDiags</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetStoredDiags(std::vector&lt;Diagnostic&gt;&amp;&amp; value)</div>
+
+</div><div class="mi pub" id="StashDisableDiagnoseStatus">
+<span class="nm">StashDisableDiagnoseStatus</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StashDisableDiagnoseStatus(DiagnosticEngine* e, bool hasTargetType)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(start, end, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(begin, begin + 1, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(node.GetBegin() , node.GetEnd(), kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(DEFAULT_POSITION, DEFAULT_POSITION, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, newRange, kind, args...)</div>
+
+</div><div class="mi pub" id="diagnostic">
+<span class="nm">diagnostic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Diagnostic diagnostic(true, range, kind, args...)</div>
+
+</div><div class="mi pub" id="~DiagnosticEngine">
+<span class="nm">~DiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~DiagnosticEngine() noexcept</div>
+
+</div><div class="mi pub" id="~StashDisableDiagnoseStatus">
+<span class="nm">~StashDisableDiagnoseStatus</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~StashDisableDiagnoseStatus() noexcept</div>
+
+</div></div><h2>Private 方法 (4)</h2><div class="mi priv" id="CheckRange">
+<span class="nm">CheckRange</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRange(DiagCategory cate, const Range&amp; range)</div>
+
+</div><div class="mi priv" id="DisableDiagnose">
+<span class="nm">DisableDiagnose</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Diagnostic&gt; DisableDiagnose()</div>
+
+</div><div class="mi priv" id="EnableDiagnose">
+<span class="nm">EnableDiagnose</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnableDiagnose()</div>
+
+</div><div class="mi priv" id="HardDisable">
+<span class="nm">HardDisable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HardDisable() const</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

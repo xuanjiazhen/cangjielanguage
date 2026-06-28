@@ -1,0 +1,99 @@
+{
+  "moduleId": "chir",
+  "className": "MultiBranch",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`match` can be translated to `MultiBranch` in O2",
+  "baseClasses": [
+    "Terminator"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetCondition",
+      "signature": "Value* GetCondition() const",
+      "description": "Get the condition of this MultiBranch Expression",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCaseVals",
+      "signature": "const std::vector<uint64_t>& GetCaseVals() const",
+      "description": "Get the case values of this MultiBranch Expression",
+      "visibility": "public",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCaseValByIndex",
+      "signature": "uint64_t GetCaseValByIndex(size_t index) const",
+      "description": "Get the case value by index of this MultiBranch Expression",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCaseBlockByIndex",
+      "signature": "Block* GetCaseBlockByIndex(size_t index) const",
+      "description": "Get the case block by index of this MultiBranch Expression",
+      "visibility": "public",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDefaultBlock",
+      "signature": "Block* GetDefaultBlock() const",
+      "description": "Get the default block of this MultiBranch Expression",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNormalBlocks",
+      "signature": "std::vector<Block*> GetNormalBlocks() const",
+      "description": "",
+      "visibility": "public",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~MultiBranch",
+      "signature": "~MultiBranch() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "MultiBranch* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 170
+}

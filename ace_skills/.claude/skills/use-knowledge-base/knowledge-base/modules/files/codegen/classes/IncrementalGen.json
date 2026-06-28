@@ -1,0 +1,184 @@
+{
+  "moduleId": "codegen",
+  "className": "IncrementalGen",
+  "type": "class",
+  "headerFile": "src/CodeGen/IncrementalGen/IncrementalGen.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IncrementalGen",
+      "signature": "explicit IncrementalGen(bool cgParallelEnabled)",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IncrementalGen",
+      "signature": "~IncrementalGen() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Init",
+      "signature": "bool Init(const std::string& cachedIRPath, llvm::LLVMContext& llvmContext)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinkModules",
+      "signature": "llvm::Module* LinkModules(llvm::Module* incremental, const CachedMangleMap& cachedMangles = {})",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIncrLLVMUsedNames",
+      "signature": "std::vector<std::string> GetIncrLLVMUsedNames()",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIncrCachedStaticGINames",
+      "signature": "std::vector<std::string> GetIncrCachedStaticGINames()",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitCodeGenAddedCachedMap",
+      "signature": "void InitCodeGenAddedCachedMap()",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCachedDeclsFromInjectedModule",
+      "signature": "void UpdateCachedDeclsFromInjectedModule(const CachedMangleMap& cachedMangles)",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CopyDeclarationsToInjectedModule",
+      "signature": "void CopyDeclarationsToInjectedModule()",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FillValueMap",
+      "signature": "void FillValueMap(llvm::ValueToValueMapTy& valueMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateInitializationsOfGlobalVariables",
+      "signature": "void UpdateInitializationsOfGlobalVariables(llvm::ValueToValueMapTy& valueMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateDefinitionsOfFunction",
+      "signature": "void UpdateDefinitionsOfFunction(llvm::ValueToValueMapTy& valueMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateBodyOfKeepTypesFunction",
+      "signature": "void UpdateBodyOfKeepTypesFunction(llvm::ValueToValueMapTy& valueMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUselessFunctions",
+      "signature": "void CollectUselessFunctions()",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseUselessFunctions",
+      "signature": "void EraseUselessFunctions()",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUselessDefinitions",
+      "signature": "void CollectUselessDefinitions(llvm::GlobalObject* uselessDefinition)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateReflectionMetadata",
+      "signature": "void UpdateReflectionMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCodeGenAddedMetadata",
+      "signature": "void UpdateCodeGenAddedMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateIncrLLVMUsedNames",
+      "signature": "void UpdateIncrLLVMUsedNames()",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

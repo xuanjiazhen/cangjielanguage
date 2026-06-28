@@ -1,0 +1,278 @@
+{
+  "moduleId": "sema",
+  "className": "DestructedPattern",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/PatternUsefulness.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "A"
+  ],
+  "methods": [
+    {
+      "name": "FromConstPattern",
+      "signature": "return FromConstPattern(static_cast<ConstPattern&>(pattern) )",
+      "description": "",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromTuplePattern",
+      "signature": "return FromTuplePattern(typeManager, static_cast<TuplePattern&>(pattern) )",
+      "description": "",
+      "visibility": "public",
+      "line": 405,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromEnumPattern",
+      "signature": "return FromEnumPattern(typeManager, static_cast<EnumPattern&>(pattern) )",
+      "description": "",
+      "visibility": "public",
+      "line": 408,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromTypePattern",
+      "signature": "return FromTypePattern(typeManager, *goal, static_cast<TypePattern&>(pattern) )",
+      "description": "",
+      "visibility": "public",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromPattern",
+      "signature": "return FromPattern(typeManager, *goal, *static_cast<VarOrEnumPattern&>(pattern) .pattern)",
+      "description": "",
+      "visibility": "public",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "public",
+      "line": 423,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!patterns.empty() )",
+      "description": "",
+      "visibility": "public",
+      "line": 432,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(pattern)",
+      "description": "",
+      "visibility": "public",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromPattern",
+      "signature": "return FromPattern(typeManager, goalTy, *firstPattern)",
+      "description": "",
+      "visibility": "public",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(pattern)",
+      "description": "",
+      "visibility": "public",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromPattern",
+      "signature": "return FromPattern(typeManager, goalTy, *pattern)",
+      "description": "",
+      "visibility": "public",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubPatternsToString",
+      "signature": "return SubPatternsToString(subPatterns_)",
+      "description": "",
+      "visibility": "public",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SpecializeWildcard",
+      "signature": "return SpecializeWildcard(goalTy_, otherCtor)",
+      "description": "",
+      "visibility": "public",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(constPattern.ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 562,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(goalTys.size() == patterns.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(goalTys[i]) )",
+      "description": "",
+      "visibility": "private",
+      "line": 572,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(patterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 573,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(tuplePattern.ty) && tuplePattern.ty->IsTuple())",
+      "description": "",
+      "visibility": "private",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubPatternsFromPatterns",
+      "signature": "SubPatternsFromPatterns(typeManager, tupleTy.typeArgs, tuplePattern.patterns)",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(enumPattern.constructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 590,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(instTy) )",
+      "description": "",
+      "visibility": "private",
+      "line": 598,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(typePattern.ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 610,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(AST::Ty::IsTyCorrect(&ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 641,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(ty.IsTuple() )",
+      "description": "",
+      "visibility": "private",
+      "line": 642,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(ctor.Arity() == ty.typeArgs.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 643,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(argTy) )",
+      "description": "",
+      "visibility": "private",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(ctorTy.IsFunc() )",
+      "description": "",
+      "visibility": "private",
+      "line": 659,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(paramTy) )",
+      "description": "",
+      "visibility": "private",
+      "line": 663,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DestructedPattern",
+      "signature": "return DestructedPattern(Constructor::Wildcard() ,",
+      "description": "",
+      "visibility": "private",
+      "line": 664,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 390
+}

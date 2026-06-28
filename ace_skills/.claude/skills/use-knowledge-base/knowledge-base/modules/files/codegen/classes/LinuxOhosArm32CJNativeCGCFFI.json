@@ -1,0 +1,60 @@
+{
+  "moduleId": "codegen",
+  "className": "LinuxOhosArm32CJNativeCGCFFI",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeCGCFFI.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "LinuxAarch64CJNativeCGCFFI"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetCFuncType",
+      "signature": "llvm::FunctionType* GetCFuncType(const CHIR::FuncType& chirFuncTy) override",
+      "description": "",
+      "visibility": "public",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessParam",
+      "signature": "void ProcessParam(CHIR::Type& chirParamTy, LLVMFuncArgIt& arg, llvm::Value* place, IRBuilder2& builder) override",
+      "description": "",
+      "visibility": "public",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructReturnType",
+      "signature": "llvm::Type* GetStructReturnType(CHIR::StructType& chirTy, std::vector<llvm::Type*>& params) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamType",
+      "signature": "ProcessKind GetParamType(CHIR::Type& chirTy, std::vector<llvm::Type*>& params)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMappingArgInfo",
+      "signature": "ABIArgInfo GetMappingArgInfo(CHIR::StructType& chirTy, bool isArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 264
+}

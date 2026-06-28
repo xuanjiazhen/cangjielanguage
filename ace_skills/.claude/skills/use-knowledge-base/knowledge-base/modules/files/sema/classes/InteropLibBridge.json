@@ -1,0 +1,1509 @@
+{
+  "moduleId": "sema",
+  "className": "InteropLibBridge",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h",
+  "implFiles": [
+    "src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.h"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetForwarderMutexDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetForwarderMutexDecl()",
+      "description": "Gets ForwarderMutex declaration.",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetForwarderMutexTy",
+      "signature": "Ptr<AST::Ty> GetForwarderMutexTy()",
+      "description": "Gets ForwarderMutex semantic type (std.sync.Mutex).",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMutexConstructor",
+      "signature": "Ptr<AST::FuncDecl> GetMutexConstructor()",
+      "description": "Gets the constructor decl of ForwarderMutex.",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMutexLock",
+      "signature": "Ptr<AST::FuncDecl> GetMutexLock()",
+      "description": "Gets the lock decl of ForwarderMutex.",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMutexUnlock",
+      "signature": "Ptr<AST::FuncDecl> GetMutexUnlock()",
+      "description": "Gets the unlock decl of ForwarderMutex.",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCIdDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetNativeObjCIdDecl()",
+      "description": "Gets NativeObjCId declaration. id or Instance Method Pointer type.",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCIdTy",
+      "signature": "Ptr<AST::Ty> GetNativeObjCIdTy()",
+      "description": "Gets NativeObjCId semantic type.",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCSelDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetNativeObjCSelDecl()",
+      "description": "Gets NativeObjCSel declaration. SEL.",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCClassDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetNativeObjCClassDecl()",
+      "description": "Gets NativeObjCClass declaration. objc_class .",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCClassTy",
+      "signature": "Ptr<AST::Ty> GetNativeObjCClassTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCSuperPtrDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetNativeObjCSuperPtrDecl()",
+      "description": "Gets NativeObjCSuperPtr (CPointer<NativeObjCSuper>) declaration. objc_super .",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeObjCSuperPtrTy",
+      "signature": "Ptr<AST::Ty> GetNativeObjCSuperPtrTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetSuperClassDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetSuperClassDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "importManager",
+      "signature": ": importManager(importManager) , typeManager(typeManager), diag(diag), utils(utils)",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRegistryIdDecl",
+      "signature": "Ptr<AST::TypeAliasDecl> GetRegistryIdDecl()",
+      "description": "Gets RegistryId declaration. An opaque identifier for Cangjie mirror objects.",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJobjectDecl",
+      "signature": "Ptr<TypeAliasDecl> GetJobjectDecl()",
+      "description": "jobject",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRegistryIdTy",
+      "signature": "Ptr<AST::Ty> GetRegistryIdTy()",
+      "description": "Gets RegistryId semantic type.",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaEntityDecl",
+      "signature": "Ptr<StructDecl> GetJavaEntityDecl()",
+      "description": "Java_CFFI_JavaEntity",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCUnreachableCodeExceptionDecl",
+      "signature": "Ptr<AST::ClassDecl> GetObjCUnreachableCodeExceptionDecl()",
+      "description": "Gets ObjCUnreachableCodeException declaration. An exception that has to be used to mark an unreachable code (e.g call static method on",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCOptionalMethodUnimplementedExceptionDecl",
+      "signature": "Ptr<AST::ClassDecl> GetObjCOptionalMethodUnimplementedExceptionDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaEntityKindDecl",
+      "signature": "Ptr<EnumDecl> GetJavaEntityKindDecl()",
+      "description": "Java_CFFI_JavaEntityKind",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCStaticMethodCallOnIntefaceExceptionDecl",
+      "signature": "Ptr<AST::ClassDecl> GetObjCStaticMethodCallOnIntefaceExceptionDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryByNativeHandleDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetFromRegistryByNativeHandleDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryByIdDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetFromRegistryByIdDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaObjectControllerDecl",
+      "signature": "Ptr<ClassDecl> GetJavaObjectControllerDecl()",
+      "description": "JavaObjectController<T>",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaEntityKindJObject",
+      "signature": "Decl& GetJavaEntityKindJObject()",
+      "description": "Java_CFFI_JavaEntityKind.JOBJECT",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllocDecl",
+      "signature": "Ptr<AST::FuncDecl> GetAllocDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithAutoreleasePoolDecl",
+      "signature": "Ptr<AST::FuncDecl> GetWithAutoreleasePoolDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithAutoreleasePoolObjDecl",
+      "signature": "Ptr<AST::FuncDecl> GetWithAutoreleasePoolObjDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNewGlobalRefDecl",
+      "signature": "Ptr<FuncDecl> GetNewGlobalRefDecl()",
+      "description": "Java_CFFI_newGlobalReference",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRegisterNameDecl",
+      "signature": "Ptr<AST::FuncDecl> GetRegisterNameDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetInstanceVariableObjDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetInstanceVariableObjDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeleteGlobalRefDecl",
+      "signature": "Ptr<FuncDecl> GetDeleteGlobalRefDecl()",
+      "description": "Java_CFFI_deleteGlobalReference",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSetInstanceVariableObjDecl",
+      "signature": "Ptr<AST::FuncDecl> GetSetInstanceVariableObjDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetInstanceVariableDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetInstanceVariableDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSetInstanceVariableDecl",
+      "signature": "Ptr<AST::FuncDecl> GetSetInstanceVariableDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJniEnvPtrDecl",
+      "signature": "Ptr<TypeAliasDecl> GetJniEnvPtrDecl()",
+      "description": "JNIEnv_ptr",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetClassDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetClassDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithMethodEnvDecl",
+      "signature": "Ptr<AST::FuncDecl> GetWithMethodEnvDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetJniEnvDecl",
+      "signature": "Ptr<FuncDecl> GetGetJniEnvDecl()",
+      "description": "Java_CFFI_get_env",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithMethodEnvObjDecl",
+      "signature": "Ptr<AST::FuncDecl> GetWithMethodEnvObjDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCMsgSendDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCMsgSendDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCMsgSendSuperDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCMsgSendSuperDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCreateJavaEntityJobjectDecl",
+      "signature": "Ptr<FuncDecl> GetCreateJavaEntityJobjectDecl()",
+      "description": "Java_CFFI_JavaEntityJobject",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCReleaseDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCReleaseDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCRespondsToSelectorDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCRespondsToSelectorDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCreateJavaEntityNullDecl",
+      "signature": "Ptr<FuncDecl> GetCreateJavaEntityNullDecl()",
+      "description": "Java_CFFI_JavaEntityJobjectNull",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetProtocolDecl",
+      "signature": "Ptr<AST::FuncDecl> GetGetProtocolDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCRetainDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCRetainDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCAutoReleaseDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCAutoReleaseDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNewJavaObjectDecl",
+      "signature": "Ptr<FuncDecl> GetNewJavaObjectDecl()",
+      "description": "Java_CFFI_newJavaObject",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithObjCSuperDecl",
+      "signature": "Ptr<AST::FuncDecl> GetWithObjCSuperDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNewJavaArrayDecl",
+      "signature": "Ptr<FuncDecl> GetNewJavaArrayDecl()",
+      "description": "Java_CFFI_newJavaArray",
+      "visibility": "public",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCPointerDecl",
+      "signature": "Ptr<AST::StructDecl> GetObjCPointerDecl()",
+      "description": "Get objc.lang.ObjCPointer declaration",
+      "visibility": "public",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCPointerConstructor",
+      "signature": "Ptr<AST::FuncDecl> GetObjCPointerConstructor()",
+      "description": "",
+      "visibility": "public",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCPointerPointerField",
+      "signature": "Ptr<AST::VarDecl> GetObjCPointerPointerField()",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNewJavaProxyObjectForCJMappingDecl",
+      "signature": "Ptr<FuncDecl> GetNewJavaProxyObjectForCJMappingDecl()",
+      "description": "Java_CFFI_newJavaProxyObjectForCJMapping",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCFuncDecl",
+      "signature": "Ptr<AST::StructDecl> GetObjCFuncDecl()",
+      "description": "Get objc.lang.ObjCFunc declaration",
+      "visibility": "public",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCFuncConstructor",
+      "signature": "Ptr<AST::FuncDecl> GetObjCFuncConstructor()",
+      "description": "",
+      "visibility": "public",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaArrayGetDecl",
+      "signature": "Ptr<FuncDecl> GetJavaArrayGetDecl()",
+      "description": "Java_CFFI_arrayGet",
+      "visibility": "public",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCFuncFPointerAccessor",
+      "signature": "Ptr<AST::FuncDecl> GetObjCFuncFPointerAccessor()",
+      "description": "",
+      "visibility": "public",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaArraySetDecl",
+      "signature": "Ptr<FuncDecl> GetJavaArraySetDecl()",
+      "description": "Java_CFFI_arraySet",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCBlockDecl",
+      "signature": "Ptr<AST::ClassDecl> GetObjCBlockDecl()",
+      "description": "Get objc.lang.ObjCBlock declaration",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCBlockConstructorFromObjC",
+      "signature": "Ptr<AST::FuncDecl> GetObjCBlockConstructorFromObjC()",
+      "description": "",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCBlockConstructorFromCangjie",
+      "signature": "Ptr<AST::FuncDecl> GetObjCBlockConstructorFromCangjie()",
+      "description": "",
+      "visibility": "public",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCBlockAbiPointerAccessor",
+      "signature": "Ptr<AST::FuncDecl> GetObjCBlockAbiPointerAccessor()",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCBlockFPointerAccessor",
+      "signature": "Ptr<AST::FuncDecl> GetObjCBlockFPointerAccessor()",
+      "description": "",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaArrayGetLengthDecl",
+      "signature": "Ptr<FuncDecl> GetJavaArrayGetLengthDecl()",
+      "description": "Java_CFFI_arrayGetLength",
+      "visibility": "public",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNativeBlockABIDecl",
+      "signature": "Ptr<AST::StructDecl> GetNativeBlockABIDecl()",
+      "description": "Get interoplib.objc.NativeBlockABI declaration",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCangjieBlockABIDecl",
+      "signature": "Ptr<AST::StructDecl> GetCangjieBlockABIDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallMethodDecl",
+      "signature": "Ptr<FuncDecl> GetCallMethodDecl()",
+      "description": "Java_CFFI_callVirtualMethod_raw",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCStoreLambdaAsBlockDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCStoreLambdaAsBlockDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCGetLambdaFromBlockDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjCGetLambdaFromBlockDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjectGetClassDecl",
+      "signature": "Ptr<AST::FuncDecl> GetObjectGetClassDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNonVirtualCallMethodDecl",
+      "signature": "Ptr<FuncDecl> GetNonVirtualCallMethodDecl()",
+      "description": "Java_CFFI_callNonVirtualMethod_raw",
+      "visibility": "public",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallStaticMethodDecl",
+      "signature": "Ptr<FuncDecl> GetCallStaticMethodDecl()",
+      "description": "Java_CFFI_callStaticMethod_raw",
+      "visibility": "public",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeleteCJObjectDecl",
+      "signature": "Ptr<FuncDecl> GetDeleteCJObjectDecl()",
+      "description": "Java_CFFI_deleteCJObject",
+      "visibility": "public",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRemoveFromRegistryDecl",
+      "signature": "Ptr<FuncDecl> GetRemoveFromRegistryDecl()",
+      "description": "Java_CFFI_removeFromRegistry",
+      "visibility": "public",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPutToRegistryDecl",
+      "signature": "Ptr<FuncDecl> GetPutToRegistryDecl()",
+      "description": "Java_CFFI_put_to_registry_1",
+      "visibility": "public",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPutToRegistrySelfInitDecl",
+      "signature": "Ptr<FuncDecl> GetPutToRegistrySelfInitDecl()",
+      "description": "Java_CFFI_put_to_registry",
+      "visibility": "public",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnwrapJavaEntityDecl",
+      "signature": "Ptr<FuncDecl> GetUnwrapJavaEntityDecl()",
+      "description": "Java_CFFI_unwrapJavaEntityAsValue",
+      "visibility": "public",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnwrapJavaMirrorDecl",
+      "signature": "Ptr<FuncDecl> GetUnwrapJavaMirrorDecl()",
+      "description": "Java_CFFI_unwrapJavaMirror",
+      "visibility": "public",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryByEntityOptionDecl",
+      "signature": "Ptr<FuncDecl> GetGetFromRegistryByEntityOptionDecl()",
+      "description": "Java_CFFI_getFromRegistryByEntityOption<T>",
+      "visibility": "public",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryByEntityDecl",
+      "signature": "Ptr<FuncDecl> GetGetFromRegistryByEntityDecl()",
+      "description": "Java_CFFI_getFromRegistryByEntity<T>",
+      "visibility": "public",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaStringToCangjie",
+      "signature": "Ptr<FuncDecl> GetJavaStringToCangjie()",
+      "description": "Java_CFFI_JavaStringToCangjie",
+      "visibility": "public",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCangjieStringToJava",
+      "signature": "Ptr<FuncDecl> GetCangjieStringToJava()",
+      "description": "Java_CFFI_CangjieStringToJava",
+      "visibility": "public",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryDecl",
+      "signature": "Ptr<FuncDecl> GetGetFromRegistryDecl()",
+      "description": "Java_CFFI_getFromRegistry<T>",
+      "visibility": "public",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFromRegistryOptionDecl",
+      "signature": "Ptr<FuncDecl> GetGetFromRegistryOptionDecl()",
+      "description": "Java_CFFI_getFromRegistryOption<T>",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetFieldDecl",
+      "signature": "Ptr<FuncDecl> GetGetFieldDecl()",
+      "description": "Java_CFFI_getField_raw",
+      "visibility": "public",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSetFieldDecl",
+      "signature": "Ptr<FuncDecl> GetSetFieldDecl()",
+      "description": "Java_CFFI_setField_raw",
+      "visibility": "public",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetStaticFieldDecl",
+      "signature": "Ptr<FuncDecl> GetGetStaticFieldDecl()",
+      "description": "Java_CFFI_getStaticField_raw",
+      "visibility": "public",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSetStaticFieldDecl",
+      "signature": "Ptr<FuncDecl> GetSetStaticFieldDecl()",
+      "description": "Java_CFFI_setStaticField_raw",
+      "visibility": "public",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInteropLibVersionVarDecl",
+      "signature": "Ptr<VarDecl> GetInteropLibVersionVarDecl()",
+      "description": "INTEROPLIB_VERSION",
+      "visibility": "public",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnsureNotNullDecl",
+      "signature": "Ptr<FuncDecl> GetEnsureNotNullDecl()",
+      "description": "Java_CFFI_ensure_not_null",
+      "visibility": "public",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGetJavaEntityOrNullDecl",
+      "signature": "Ptr<FuncDecl> GetGetJavaEntityOrNullDecl()",
+      "description": "Java_CFFI_getOrNull",
+      "visibility": "public",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIsInstanceOf",
+      "signature": "Ptr<FuncDecl> GetIsInstanceOf()",
+      "description": "Java_CFFI_isInstanceOf",
+      "visibility": "public",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWithExceptionHandlingDecl",
+      "signature": "Ptr<FuncDecl> GetWithExceptionHandlingDecl()",
+      "description": "withExceptionHandling",
+      "visibility": "public",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJClassDecl",
+      "signature": "Ptr<FuncDecl> GetJClassDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParseMethodSignatureDecl",
+      "signature": "Ptr<FuncDecl> GetParseMethodSignatureDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParseComponentSignatureDecl",
+      "signature": "Ptr<FuncDecl> GetParseComponentSignatureDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallNestDecl",
+      "signature": "Ptr<FuncDecl> GetCallNestDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodIdConstr",
+      "signature": "Ptr<FuncDecl> GetMethodIdConstr()",
+      "description": "",
+      "visibility": "public",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodIdConstrStatic",
+      "signature": "Ptr<FuncDecl> GetMethodIdConstrStatic()",
+      "description": "",
+      "visibility": "public",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFieldIdConstr",
+      "signature": "Ptr<FuncDecl> GetFieldIdConstr()",
+      "description": "",
+      "visibility": "public",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFieldIdConstrStatic",
+      "signature": "Ptr<FuncDecl> GetFieldIdConstrStatic()",
+      "description": "",
+      "visibility": "public",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaObjectControllerInitDecl",
+      "signature": "Ptr<FuncDecl> GetJavaObjectControllerInitDecl()",
+      "description": "JavaObjectController init() decl",
+      "visibility": "public",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAttachCJObjectDecl",
+      "signature": "Ptr<FuncDecl> GetAttachCJObjectDecl()",
+      "description": "JavaObjectController attachCJObject() decl",
+      "visibility": "public",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDetachCJObjectDecl",
+      "signature": "Ptr<FuncDecl> GetDetachCJObjectDecl()",
+      "description": "JavaObjectController detachCJObject() decl",
+      "visibility": "public",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeleteLocalRefDecl",
+      "signature": "Ptr<FuncDecl> GetDeleteLocalRefDecl()",
+      "description": "deleteLocalRef()",
+      "visibility": "public",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaLambdaObjectDecl",
+      "signature": "Ptr<FuncDecl> GetJavaLambdaObjectDecl()",
+      "description": "getJavaLambdaObject(fun : Any, className: String) decl",
+      "visibility": "public",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaLambdaEntityDecl",
+      "signature": "Ptr<FuncDecl> GetJavaLambdaEntityDecl()",
+      "description": "getJavaLambdaEntity(fun : Any, className: String) decl",
+      "visibility": "public",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJNIEnvPtrTy",
+      "signature": "Ptr<Ty> GetJNIEnvPtrTy()",
+      "description": "JNIEnv_ptr ty",
+      "visibility": "public",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaEntityTy",
+      "signature": "Ptr<Ty> GetJavaEntityTy()",
+      "description": "Java_CFFI_JavaEntity ty",
+      "visibility": "public",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJobjectTy",
+      "signature": "Ptr<Ty> GetJobjectTy()",
+      "description": "jobject ty",
+      "visibility": "public",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJlongTy",
+      "signature": "Ptr<Ty> GetJlongTy()",
+      "description": "jlong",
+      "visibility": "public",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJobjectType",
+      "signature": "OwnedPtr<Type> CreateJobjectType()",
+      "description": "jobject type",
+      "visibility": "public",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJlongType",
+      "signature": "OwnedPtr<Type> CreateJlongType()",
+      "description": "jlong",
+      "visibility": "public",
+      "line": 362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapJavaEntity",
+      "signature": "OwnedPtr<Expr> WrapJavaEntity(OwnedPtr<Expr> cjExpr)",
+      "description": "Returns cjExpr wrapped into java entity:  Java_CFFI_JavaEntity(cjExpr)",
+      "visibility": "public",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaEntityJobjectCall",
+      "signature": "OwnedPtr<Expr> CreateJavaEntityJobjectCall(OwnedPtr<Expr> arg)",
+      "description": "interoplib.interop.Java_CFFI_JavaEntityJobject(jobject: CPointer<Unit>)",
+      "visibility": "public",
+      "line": 374,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaEntityNullCall",
+      "signature": "OwnedPtr<Expr> CreateJavaEntityNullCall(Ptr<File> curFile)",
+      "description": "Java_CFFI_JavaEntityJobjectNull()",
+      "visibility": "public",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaEntityFromOptionMirror",
+      "signature": "OwnedPtr<Expr> CreateJavaEntityFromOptionMirror(OwnedPtr<Expr> option, ClassLikeDecl& mirror)",
+      "description": "match (arg) { case Some(argv) => argv.javaref case None => Java_CFFI_JavaEntityJobjectNull() }",
+      "visibility": "public",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaEntityCall",
+      "signature": "OwnedPtr<CallExpr> CreateJavaEntityCall(Ptr<File> file)",
+      "description": "Java_CFFI_JavaEntity() // Unit",
+      "visibility": "public",
+      "line": 392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaEntityCall",
+      "signature": "OwnedPtr<Expr> CreateJavaEntityCall(OwnedPtr<Expr> arg)",
+      "description": "Java_CFFI_JavaEntity(arg)",
+      "visibility": "public",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetJniEnvCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetJniEnvCall(Ptr<File> curFile)",
+      "description": "Java_CFFI_get_env()",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaObjectControllerCall",
+      "signature": "OwnedPtr<CallExpr> CreateJavaObjectControllerCall(OwnedPtr<Expr> javaEntity, OwnedPtr<Expr> className, ClassDecl& classDecl)",
+      "description": "JavaObjectController<T>(javaEntity, className)",
+      "visibility": "public",
+      "line": 422,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNewGlobalRefCall",
+      "signature": "OwnedPtr<CallExpr> CreateNewGlobalRefCall(OwnedPtr<Expr> env, OwnedPtr<Expr> obj, bool isWeak)",
+      "description": "Java_CFFI_newGlobalReference(env, obj, isWeak)",
+      "visibility": "public",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDeleteGlobalRefCall",
+      "signature": "OwnedPtr<CallExpr> CreateDeleteGlobalRefCall(OwnedPtr<Expr> env, OwnedPtr<Expr> obj)",
+      "description": "Java_CFFI_deleteGlobalReference(env, obj)",
+      "visibility": "public",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCFFIArrayLengthGetCall",
+      "signature": "OwnedPtr<CallExpr> CreateCFFIArrayLengthGetCall(OwnedPtr<Expr> javarefExpr, Ptr<File> curFile)",
+      "description": "Java_CFFI_arrayGetLength(env)",
+      "visibility": "public",
+      "line": 458,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRemoveFromRegistryCall",
+      "signature": "OwnedPtr<CallExpr> CreateRemoveFromRegistryCall(OwnedPtr<Expr> self)",
+      "description": "Java_CFFI_removeFromRegistry(self)",
+      "visibility": "public",
+      "line": 502,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePutToRegistryCall",
+      "signature": "OwnedPtr<CallExpr> CreatePutToRegistryCall(OwnedPtr<Expr> obj)",
+      "description": "Java_CFFI_put_to_registry_1(obj)",
+      "visibility": "public",
+      "line": 507,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePutToRegistrySelfInitCall",
+      "signature": "OwnedPtr<CallExpr> CreatePutToRegistrySelfInitCall(OwnedPtr<Expr> env, OwnedPtr<Expr> entity, OwnedPtr<Expr> obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJavaStringToCangjieCall",
+      "signature": "OwnedPtr<CallExpr> CreateJavaStringToCangjieCall(OwnedPtr<Expr> env, OwnedPtr<Expr> jstring)",
+      "description": "Java_CFFI_JavaStringToCangjie(env, jstring)",
+      "visibility": "public",
+      "line": 520,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetFromRegistryCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetFromRegistryCall(OwnedPtr<Expr> env, OwnedPtr<Expr> self, Ptr<Ty> ty)",
+      "description": "Java_CFFI_getFromRegistry<ty>(env, self)",
+      "visibility": "public",
+      "line": 525,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetFromRegistryOptionCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetFromRegistryOptionCall(OwnedPtr<Expr> self, Ptr<Ty> ty)",
+      "description": "Java_CFFI_getFromRegistryOption<ty>(self)",
+      "visibility": "public",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnsureNotNullCall",
+      "signature": "OwnedPtr<Expr> CreateEnsureNotNullCall(OwnedPtr<Expr> entity)",
+      "description": "Java_CFFI_ensure_not_null(entity)",
+      "visibility": "public",
+      "line": 561,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetJavaEntityOrNullCall",
+      "signature": "OwnedPtr<Expr> CreateGetJavaEntityOrNullCall(OwnedPtr<Expr> entity)",
+      "description": "Java_CFFI_getJavaEntityOrNull(entity)",
+      "visibility": "public",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapExceptionHandling",
+      "signature": "OwnedPtr<Expr> WrapExceptionHandling(OwnedPtr<Expr> env, OwnedPtr<LambdaExpr> action)",
+      "description": "",
+      "visibility": "public",
+      "line": 568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJobjectNull",
+      "signature": "OwnedPtr<PointerExpr> CreateJobjectNull()",
+      "description": "CPointer<Unit>()",
+      "visibility": "public",
+      "line": 573,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnvFuncParam",
+      "signature": "OwnedPtr<FuncParam> CreateEnvFuncParam()",
+      "description": "env: JNIEnv_Ptr",
+      "visibility": "public",
+      "line": 578,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateJClassOrJObjectFuncParam",
+      "signature": "OwnedPtr<FuncParam> CreateJClassOrJObjectFuncParam(const std::string& name = \"_\")",
+      "description": "_: jobject or jclass, default name is '_'",
+      "visibility": "public",
+      "line": 583,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSelfFuncParam",
+      "signature": "OwnedPtr<FuncParam> CreateSelfFuncParam()",
+      "description": "self: jlong",
+      "visibility": "public",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnwrapJavaEntity",
+      "signature": "OwnedPtr<Expr> UnwrapJavaEntity(OwnedPtr<Expr> entity, Ptr<Ty> ty, const Decl& outerDecl, bool toRaw = false)",
+      "description": "Creates unwrap call Java_CFFI_JavaEntity [entity] and returns the value it stores as [ty] if [toRaw] is `false`: Java_CFFI_unwrapJavaEntityAsValue<ty>(entity)  If ty of decl T is @JavaMirror: T(entity)  If ty of decl T is @JavaImpl: Java_CFFI_getFromRegistry<T>(entity). Else, if [toRaw] is `true` and T is",
+      "visibility": "public",
+      "line": 615,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMatchWithTypeCast",
+      "signature": "OwnedPtr<AST::MatchExpr> CreateMatchWithTypeCast(OwnedPtr<Expr> exprToCast, Ptr<Ty> castTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 620,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetTypeForTypeParameterCall",
+      "signature": "OwnedPtr<Expr> CreateGetTypeForTypeParameterCall(const Ptr<GenericParamDecl> genericParam) const",
+      "description": "",
+      "visibility": "public",
+      "line": 621,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindGetTypeForTypeParamDecl",
+      "signature": "Ptr<FuncDecl> FindGetTypeForTypeParamDecl(File& file) const",
+      "description": "",
+      "visibility": "public",
+      "line": 623,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCStringToStringDecl",
+      "signature": "Ptr<FuncDecl> FindCStringToStringDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 624,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindStringEqualsDecl",
+      "signature": "Ptr<FuncDecl> FindStringEqualsDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 625,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindStringStartsWithDecl",
+      "signature": "Ptr<FuncDecl> FindStringStartsWithDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 626,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindArrayJavaEntityGetDecl",
+      "signature": "Ptr<FuncDecl> FindArrayJavaEntityGetDecl(ClassDecl& jArrayDecl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 627,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindArrayJavaEntitySetDecl",
+      "signature": "Ptr<FuncDecl> FindArrayJavaEntitySetDecl(ClassDecl& jArrayDecl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 628,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SelectJSigByTypeKind",
+      "signature": "OwnedPtr<Expr> SelectJSigByTypeKind(TypeKind kind, Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SelectJPrimitiveNameByTypeKind",
+      "signature": "OwnedPtr<Expr> SelectJPrimitiveNameByTypeKind(TypeKind kind, Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SelectEntityWrapperByTypeKind",
+      "signature": "OwnedPtr<Expr> SelectEntityWrapperByTypeKind(TypeKind kind, Ptr<Ty> ty, Ptr<FuncParam> param, Ptr<File> file)",
+      "description": "",
+      "visibility": "public",
+      "line": 632,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetJavaLambdaObjectCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetJavaLambdaObjectCall(OwnedPtr<RefExpr> refExpr, std::string classSign, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetJavaLambdaEntityCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetJavaLambdaEntityCall(OwnedPtr<RefExpr> refExpr, std::string classSign, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 640,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetJavaLambdaCall",
+      "signature": "OwnedPtr<CallExpr> CreateGetJavaLambdaCall(Ptr<FuncDecl> fd, OwnedPtr<RefExpr> refExpr, std::string classSign, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 641,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInteropLibAccessible",
+      "signature": "bool IsInteropLibAccessible() const",
+      "description": "",
+      "visibility": "public",
+      "line": 643,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInteropLibVersion",
+      "signature": "void CheckInteropLibVersion()",
+      "description": "",
+      "visibility": "public",
+      "line": 644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInteropLibAccessible",
+      "signature": "static bool IsInteropLibAccessible(ImportManager& importManager)",
+      "description": "",
+      "visibility": "public",
+      "line": 645,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UnwrapJavaArrayEntity",
+      "signature": "OwnedPtr<Expr> UnwrapJavaArrayEntity(OwnedPtr<Expr> entity, Ptr<Ty> ty, const ClassLikeDecl& mirror)",
+      "description": "",
+      "visibility": "private",
+      "line": 660,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnwrapJavaPrimitiveEntity",
+      "signature": "OwnedPtr<Expr> UnwrapJavaPrimitiveEntity(OwnedPtr<Expr> entity, Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 661,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ptr",
+      "signature": "return Ptr(As<K>(nullptr) )",
+      "description": "",
+      "visibility": "private",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(decl && decl->astKind == K)",
+      "description": "",
+      "visibility": "private",
+      "line": 675,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ptr",
+      "signature": "return Ptr(StaticAs<K>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaObjectControllerMethodDecl",
+      "signature": "Ptr<FuncDecl> GetJavaObjectControllerMethodDecl(std::string methodName)",
+      "description": "",
+      "visibility": "private",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParamExpr",
+      "signature": "OwnedPtr<Expr> CreateParamExpr(FuncParam& param, Ptr<File> curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 83
+}

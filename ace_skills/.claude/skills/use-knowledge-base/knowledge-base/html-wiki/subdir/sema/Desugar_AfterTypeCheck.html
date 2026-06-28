@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desugar/AfterTypeCheck - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="Desugar.html">Desugar</a> / AfterTypeCheck</div>
+<h1>Desugar/AfterTypeCheck</h1><div class="desc-badge">类型检查后的解糖，处理需要类型信息的语法糖转换</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">16</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">1</div><div class="l">类</div></div>
+<div class="stat"><div class="n">69</div><div class="l">函数</div></div>
+</div><h2>类 (1)</h2><div class="card">
+<h3><a href="../../class/sema/SemanticUsageCollector.html">SemanticUsageCollector</a></h3>
+<div class="desc">收集器</div>
+<div class="meta">57 方法 · src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp</div></div><h2>函数 (69)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/AddReturnExprForFuncBody.html">AddReturnExprForFuncBody</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddReturnExprForFuncBody(FuncBody&amp; fb, bool enableCoverage)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/AddStaticInitForTypeDecl.html">AddStaticInitForTypeDecl</a></span>
+<div class="desc">Adding calling point of user defined static init as static member, eg: &quot;private static let $init = static_init()&quot; eg: class A&lt;T&gt; { static var a : String static init() {  a = &quot;str&quot; } } to class A&lt;T&gt; { static var a : String static init() { a = &quot;str&quot; } private static let $init = static_init() }</div>
+<div class="sig">void AddStaticInitForTypeDecl(InheritableDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/BlockifyFlowExpr.html">BlockifyFlowExpr</a></span>
+<div class="desc">before desugar                 e1 |&gt; e2                after desugar                 e2(e1)                after blockify                 { let v = e1 e2(v) }</div>
+<div class="sig">void BlockifyFlowExpr(BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CleanCallExprLineInfo.html">CleanCallExprLineInfo</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">void CleanCallExprLineInfo(CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CleanExprLineInfo.html">CleanExprLineInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void CleanExprLineInfo(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CopyNecessaryAnnoForPropDecl.html">CopyNecessaryAnnoForPropDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline void CopyNecessaryAnnoForPropDecl(PropDecl&amp; pd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateAsExprSomeCall.html">CreateAsExprSomeCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateAsExprSomeCall(FuncDecl&amp; someDecl, Type&amp; theAsType, VarDecl&amp; varDecl, FuncTy&amp; someCtorTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCallExpr.html">CreateCallExpr</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCallExpr(VarDecl&amp; vd, Decl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateFirstFlag.html">CreateFirstFlag</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateFirstFlag(const RangeExpr&amp; rangeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateFirstIf.html">CreateFirstIf</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateFirstIf(const ForInExpr&amp; forInExpr, VarDecl&amp; firstFlag, OwnedPtr&lt;AssignExpr&gt;&amp;&amp; update)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateGuard.html">CreateGuard</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateGuard(ForInExpr&amp; forInExpr, BinaryExpr&amp; rangeCond, const bool isClose)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateIndexVar.html">CreateIndexVar</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateIndexVar(const ForInExpr&amp; forInExpr, const RangeExpr&amp; rangeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateLetIter.html">CreateLetIter</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateLetIter(ASTContext&amp; ctx, VarPattern&amp; vp, ForInExpr&amp; forInExpr, VarDecl&amp; index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateMatchExpr.html">CreateMatchExpr</a></span>
+<div class="desc">Create the following match expression. match (freshExc) { case Some(v) =&gt; throw v case None =&gt; noneBody }</div>
+<div class="sig">OwnedPtr&lt;MatchExpr&gt; CreateMatchExpr(FuncTy&amp; someTy, VarDecl&amp; freshExc, OwnedPtr&lt;Expr&gt; noneBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateNoneCaseForForInIter.html">CreateNoneCaseForForInIter</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;MatchCase&gt; CreateNoneCaseForForInIter(Ptr&lt;Decl&gt; optionDecl, Expr&amp; refLoop, Ptr&lt;Ty&gt; caseTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRangeCond.html">CreateRangeCond</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;BinaryExpr&gt; CreateRangeCond(const ForInExpr&amp; forInExpr, VarDecl&amp; index, VarDecl&amp; rangeStop, const TokenKind&amp; op</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRangeExprArgs.html">CreateRangeExprArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt; CreateRangeExprArgs(const RangeExpr&amp; re)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefErr.html">CreateRefErr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefErr(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefExc.html">CreateRefExc</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExc(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefNone.html">CreateRefNone</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefNone(EnumTy&amp; enumTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefSome.html">CreateRefSome</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefSome(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefValue.html">CreateRefValue</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefValue(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRuntimePreparedTypePattern.html">CreateRuntimePreparedTypePattern</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TypePattern&gt; CreateRuntimePreparedTypePattern(TypeManager&amp; typeManager, OwnedPtr&lt;Pattern&gt; pattern, OwnedPtr&lt;Typ</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateSomeCaseForForInIter.html">CreateSomeCaseForForInIter</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;MatchCase&gt; CreateSomeCaseForForInIter(Ptr&lt;Decl&gt; optionDecl, Expr&amp; refLoop, Ptr&lt;FuncTy&gt; someRefTy, ForInExpr&amp; fo</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateStopVar.html">CreateStopVar</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateStopVar(const RangeExpr&amp; rangeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateThrowExpr.html">CreateThrowExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ThrowExpr&gt; CreateThrowExpr(const VarPattern&amp; vp)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateUpdate.html">CreateUpdate</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateUpdate(const ForInExpr&amp; forInExpr, RangeExpr&amp; rangeExpr, VarDecl&amp; index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarAsExpr.html">DesugarAsExpr</a></span>
+<div class="desc">Desugar AsExpr to TypePattern of MatchExpr.                before desugar                 e as T                after desugar                 match (e) { case newVar : T =&gt; Some(newVar) case _ =&gt; None }</div>
+<div class="sig">void DesugarAsExpr(TypeManager&amp; typeManager, AsExpr&amp; ae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarBinaryExpr.html">DesugarBinaryExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarBinaryExpr(BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarComparableIntrinsic.html">DesugarComparableIntrinsic</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarComparableIntrinsic(AST::CallExpr&amp; expr, TokenKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarDeclsForPackage.html">DesugarDeclsForPackage</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarDeclsForPackage(Package&amp; pkg, bool enableCoverage)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIfExpr.html">DesugarIfExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarIfExpr(TypeManager&amp; typeManager, IfExpr&amp; ifExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIntrinsicCallExpr.html">DesugarIntrinsicCallExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarIntrinsicCallExpr(AST::CallExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIsExpr.html">DesugarIsExpr</a></span>
+<div class="desc">Desugar IsExpr to TypePattern of MatchExpr.                before desugar                 e is T                after desugar                 match (e) { case _: T =&gt; true case _ =&gt; false }</div>
+<div class="sig">void DesugarIsExpr(TypeManager&amp; typeManager, IsExpr&amp; ie)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarRangeExpr.html">DesugarRangeExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarRangeExpr(TypeManager&amp; typeManager, RangeExpr&amp; re)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/EstimatingLengthOfString.html">EstimatingLengthOfString</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt; EstimatingLengthOfString(const StrInterpolationExpr&amp; sie)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetDefaultInitDecl.html">GetDefaultInitDecl</a></span>
+<div class="desc">Get the declaration of the default initializer of a ClassDecl  Note: It&#x27;s assumed there&#x27;s only one initializer without arguments</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetDefaultInitDecl(ClassDecl&amp; classDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetSemanticUsage.html">GetSemanticUsage</a></span>
+<div class="desc"></div>
+<div class="sig">SemanticInfo GetSemanticUsage(TypeManager&amp; typeManager, const std::vector&lt;Ptr&lt;Package&gt;&gt;&amp; pkgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetValueMatchCase.html">GetValueMatchCase</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;MatchCase&gt; GetValueMatchCase(OwnedPtr&lt;RefExpr&gt; ctor, OwnedPtr&lt;Block&gt; someExpr, RefExpr&amp; someVar, Expr&amp; selector</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetVarRef.html">GetVarRef</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; GetVarRef(VarDecl&amp; var, const Node&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetVarRef.html">GetVarRef</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; GetVarRef(VarDecl&amp; var)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/InsertStaticInitCall.html">InsertStaticInitCall</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertStaticInitCall(InheritableDecl&amp; decl, FuncDecl&amp; staticInit)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/InsertUnitForFuncBody.html">InsertUnitForFuncBody</a></span>
+<div class="desc">Add return e when current function body&#x27;s last expression isn&#x27;t &#x27;return e&#x27; or current funcbody need to add&#x27; return ()&#x27;.</div>
+<div class="sig">void InsertUnitForFuncBody(FuncBody&amp; fb, bool enableCoverage)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/InsertUnitForIfExpr.html">InsertUnitForIfExpr</a></span>
+<div class="desc">Insert unitExpr if the type of &#x27;ifExpr&#x27;</div>
+<div class="sig">void InsertUnitForIfExpr(TypeManager&amp; tyMgr, IfExpr&amp; ie)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCallRangeConstructor.html">IsCallRangeConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCallRangeConstructor(const CallExpr&amp; call)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsStepOne.html">IsStepOne</a></span>
+<div class="desc">Returns true if range expr \ref expr has step ±1 and types of both start and stop exprs are integer. A range expr without step expression equals step 1.</div>
+<div class="sig">static bool IsStepOne(const RangeExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/LookupEnumMember.html">LookupEnumMember</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Decl&gt; LookupEnumMember(Ptr&lt;Decl&gt; decl, const std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MakeLastNodeReturn.html">MakeLastNodeReturn</a></span>
+<div class="desc"></div>
+<div class="sig">void MakeLastNodeReturn(FuncBody&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MatchAppendFuncByParamTy.html">MatchAppendFuncByParamTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Decl&gt; MatchAppendFuncByParamTy(std::vector&lt;Ptr&lt;Decl&gt;&gt; candidate, const Ty&amp; paramTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PostProcessFuncParam.html">PostProcessFuncParam</a></span>
+<div class="desc">For the default parameter, if assigned by a LIT_CONST_EXPR type, Ref type, or Subscript type. which means it does not need line number for debug. So, remove the assignment line number from desugared function.</div>
+<div class="sig">void PostProcessFuncParam(const FuncParam&amp; fp, const GlobalOptions&amp; options)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ProcessDefaultParamLineInfo.html">ProcessDefaultParamLineInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void ProcessDefaultParamLineInfo(FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/RearrangeRefLoop.html">RearrangeRefLoop</a></span>
+<div class="desc"></div>
+<div class="sig">void RearrangeRefLoop(const Expr&amp; src, Expr&amp; dst, Ptr&lt;Node&gt; loopBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/RemoveSubScriptTypeLineInfo.html">RemoveSubScriptTypeLineInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveSubScriptTypeLineInfo(const Expr&amp; assignmentExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ShouldInsertReturnUnit.html">ShouldInsertReturnUnit</a></span>
+<div class="desc"></div>
+<div class="sig">bool ShouldInsertReturnUnit(const FuncBody&amp; fb)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UnitifyBlock.html">UnitifyBlock</a></span>
+<div class="desc"></div>
+<div class="sig">void UnitifyBlock(const Expr&amp; posSrc, Block&amp; b, Ty&amp; unitTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [enableCoverage](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">* init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*            static var a : String
+ *            static init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*            static var a : String
+ *            static init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* *************** before desugar ****************
+ * e as T
+ * *************** after desugar ****************
+ * match(e</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(A)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(e.result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* *************** before desugar ****************
+ * e is T
+ * *************** after desugar ****************
+ * match(e</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(freshExc)</div></div><h2>源文件 (16)</h2><div class="fl"><div class="fi">src/Sema/Desugar/AfterTypeCheck/AsExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/BinaryExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/CallExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Coalescing.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Create.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/EffectHandlers.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/ForInExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/FuncParam.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/IfExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/IsExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Package.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/RangeExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/StrInterpolationExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/TryExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Utils.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

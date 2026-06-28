@@ -1,0 +1,231 @@
+{
+  "moduleId": "ast",
+  "className": "Searcher",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/Searcher.h",
+  "implFiles": [],
+  "description": "AST Searcher will find the AST node by Query.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "PosSearchApi"
+  ],
+  "methods": [
+    {
+      "name": "Search",
+      "signature": "std::vector<AST::Symbol*> Search(const ASTContext& ctx, const Query* query, const Order& order = Sort::posDesc)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvalidateCacheBut",
+      "signature": "void InvalidateCacheBut(const std::string& query)",
+      "description": "Clear all caches except",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetScopeNamesByPrefix",
+      "signature": "std::vector<std::string> GetScopeNamesByPrefix(const ASTContext& ctx, const std::string& prefix) const",
+      "description": "",
+      "visibility": "public",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StrToUint",
+      "signature": "unsigned long StrToUint(const ASTContext& ctx, const std::string& queryVal) const",
+      "description": "",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByPosLT",
+      "signature": "std::set<AST::Symbol*> GetIDsByPosLT(const ASTContext& ctx, const Position& pos, bool contain = false) const",
+      "description": "",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByPosGT",
+      "signature": "std::set<AST::Symbol*> GetIDsByPosGT(const ASTContext& ctx, const Position& pos, bool contain = false) const",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByName",
+      "signature": "std::set<AST::Symbol*> GetIDsByName(const ASTContext& ctx, const std::string& name) const",
+      "description": "",
+      "visibility": "private",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByNamePrefix",
+      "signature": "std::set<AST::Symbol*> GetIDsByNamePrefix(const ASTContext& ctx, const std::string& prefix) const",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByNameSuffix",
+      "signature": "std::set<AST::Symbol*> GetIDsByNameSuffix(const ASTContext& ctx, const std::string& suffix) const",
+      "description": "",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByScopeName",
+      "signature": "std::set<AST::Symbol*> GetIDsByScopeName(const ASTContext& ctx, const std::string& scopeName) const",
+      "description": "",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByScopeLevel",
+      "signature": "std::set<AST::Symbol*> GetIDsByScopeLevel(const ASTContext& ctx, uint32_t scopeLevel) const",
+      "description": "",
+      "visibility": "private",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByASTKind",
+      "signature": "std::set<AST::Symbol*> GetIDsByASTKind(const ASTContext& ctx, const std::string& astKind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAstKindsBySuffix",
+      "signature": "std::vector<std::string> GetAstKindsBySuffix(const ASTContext& ctx, const std::string& suffix) const",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformSearch",
+      "signature": "std::set<AST::Symbol*> PerformSearch(const ASTContext& ctx, const Query& query)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDs",
+      "signature": "std::set<AST::Symbol*> GetIDs(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByPos",
+      "signature": "std::set<AST::Symbol*> GetIDsByPos(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByName",
+      "signature": "std::set<AST::Symbol*> GetIDsByName(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByScopeLevel",
+      "signature": "std::set<AST::Symbol*> GetIDsByScopeLevel(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByScopeName",
+      "signature": "std::set<AST::Symbol*> GetIDsByScopeName(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsByASTKind",
+      "signature": "std::set<AST::Symbol*> GetIDsByASTKind(const ASTContext& ctx, const Query& query) const",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Intersection",
+      "signature": "static std::set<AST::Symbol*> Intersection(const std::set<AST::Symbol*>& set1, const std::set<AST::Symbol*>& set2)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Union",
+      "signature": "static std::set<AST::Symbol*> Union(const std::set<AST::Symbol*>& set1, const std::set<AST::Symbol*>& set2)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Difference",
+      "signature": "std::set<AST::Symbol*> Difference(const std::set<AST::Symbol*>& set1, const std::set<AST::Symbol*>& set2) const",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InFiles",
+      "signature": "bool InFiles(const std::unordered_set<uint64_t>& files, const AST::Symbol& id) const",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 194
+}

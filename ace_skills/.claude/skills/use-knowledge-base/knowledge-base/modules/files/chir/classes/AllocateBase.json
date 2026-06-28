@@ -1,0 +1,51 @@
+{
+  "moduleId": "chir",
+  "className": "AllocateBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "AllocateBase",
+      "signature": "explicit AllocateBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AllocateBase",
+      "signature": "explicit AllocateBase(const Allocate* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AllocateBase",
+      "signature": "explicit AllocateBase(const AllocateWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 165
+}

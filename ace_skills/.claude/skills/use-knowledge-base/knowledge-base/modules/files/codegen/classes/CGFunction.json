@@ -1,0 +1,89 @@
+{
+  "moduleId": "codegen",
+  "className": "CGFunction",
+  "type": "class",
+  "headerFile": "src/CodeGen/CGModule.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGValue"
+  ],
+  "nestedTypes": [
+    "IRBuilder2"
+  ],
+  "methods": [
+    {
+      "name": "GetRawValue",
+      "signature": "return GetRawValue() ->getName() == that->GetRawValue()->getName()",
+      "description": "",
+      "visibility": "public",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgByIndexFromCHIR",
+      "signature": "llvm::Argument* GetArgByIndexFromCHIR(size_t idx) const",
+      "description": "",
+      "visibility": "public",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Opt",
+      "signature": "void Opt() const",
+      "description": "",
+      "visibility": "public",
+      "line": 359,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DumpIR",
+      "signature": "void DumpIR() const",
+      "description": "",
+      "visibility": "public",
+      "line": 363,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveUnreachableBlocks",
+      "signature": "static void RemoveUnreachableBlocks(llvm::Function& function)",
+      "description": "",
+      "visibility": "public",
+      "line": 365,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseReplaceableAlloca",
+      "signature": "static void EraseReplaceableAlloca(const CGModule& cgModule, llvm::Function& function)",
+      "description": "",
+      "visibility": "public",
+      "line": 371,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "AddZeroInitForStructWithRefField",
+      "signature": "static void AddZeroInitForStructWithRefField(CGModule& cgModule, llvm::Function& function)",
+      "description": "",
+      "visibility": "public",
+      "line": 372,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "LICM4GetMethodOuterTI",
+      "signature": "static void LICM4GetMethodOuterTI(CGModule& cgMod, llvm::Function& function)",
+      "description": "",
+      "visibility": "public",
+      "line": 373,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 324
+}

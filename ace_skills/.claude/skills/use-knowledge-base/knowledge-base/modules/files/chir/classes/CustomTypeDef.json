@@ -1,0 +1,597 @@
+{
+  "moduleId": "chir",
+  "className": "CustomTypeDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/CustomTypeDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Base"
+  ],
+  "nestedTypes": [
+    "GlobalVarBase",
+    "FuncBase",
+    "CustomType",
+    "CustomDefTypeConverter",
+    "CHIRDeserializer"
+  ],
+  "methods": [
+    {
+      "name": "GetCustomKind",
+      "signature": "CustomDefKind GetCustomKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifier",
+      "signature": "std::string GetIdentifier() const",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifierWithoutPrefix",
+      "signature": "std::string GetIdentifierWithoutPrefix() const",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageName",
+      "signature": "std::string GetPackageName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetType",
+      "signature": "virtual Type* GetType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "SetType",
+      "signature": "virtual void SetType(CustomType& ty) = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "virtual std::vector<GenericType*> GetGenericTypeParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsGenericDef",
+      "signature": "bool IsGenericDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsClass",
+      "signature": "bool IsClass() const",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassLike",
+      "signature": "bool IsClassLike() const",
+      "description": "is class or interface",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnum",
+      "signature": "bool IsEnum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExtend",
+      "signature": "bool IsExtend() const",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInterface",
+      "signature": "bool IsInterface() const",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStruct",
+      "signature": "bool IsStruct() const",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAttributeInfo",
+      "signature": "AttributeInfo GetAttributeInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendAttributeInfo",
+      "signature": "void AppendAttributeInfo(const AttributeInfo& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableAttr",
+      "signature": "void EnableAttr(Attribute attr)",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TestAttr",
+      "signature": "bool TestAttr(Attribute attr) const",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableAttr",
+      "signature": "void DisableAttr(Attribute attr)",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImplementedInterfaceTy",
+      "signature": "void AddImplementedInterfaceTy(ClassType& interfaceTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplementedInterfaceDefs",
+      "signature": "std::vector<ClassDef*> GetImplementedInterfaceDefs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplementedInterfaceTys",
+      "signature": "std::vector<ClassType*> GetImplementedInterfaceTys() const",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplementedInterfacesNum",
+      "signature": "size_t GetImplementedInterfacesNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperTypesInCurDef",
+      "signature": "std::vector<ClassType*> GetSuperTypesInCurDef() const",
+      "description": "super types in current def, including class and interface, excluding super types' super types e.g. class A <: C & I1 {}; class C <: I2 {} then super types in class A are C and I1, not including I2",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperTypesRecusively",
+      "signature": "std::vector<ClassType*> GetSuperTypesRecusively(CHIRBuilder& builder) const",
+      "description": "visit super def and super def's all extend defs which meet the condition, and get their super classes or interfaces recursively, not including current def's extend defs  interface I1 {} interface I2 <: I1 {} class C1 <: I2  interface I3 {} interface I4 <: I3 {} extend C1 <: I4  interface I5 {} class C2 <: C1 & I5  interface I6 {} extend C2 <: I6 {}  so the result of `C2.GetSuperTypesRecusively()` is {I1 ~ I5, C1}, not including I6",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMethod",
+      "signature": "virtual void AddMethod(class FuncBase* method, bool recordOrder = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetMethods",
+      "signature": "std::vector<FuncBase*> GetMethods() const",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetMethods",
+      "signature": "void SetMethods(const std::vector<FuncBase*>& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddStaticMemberVar",
+      "signature": "void AddStaticMemberVar(class GlobalVarBase* variable)",
+      "description": "",
+      "visibility": "public",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStaticMemberVars",
+      "signature": "std::vector<GlobalVarBase*> GetStaticMemberVars() const",
+      "description": "",
+      "visibility": "public",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetStaticMemberVars",
+      "signature": "void SetStaticMemberVars(const std::vector<GlobalVarBase*>& vars)",
+      "description": "",
+      "visibility": "public",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInstanceVar",
+      "signature": "void AddInstanceVar(MemberVarInfo variable)",
+      "description": "Add member into non-static members",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllInstanceVarNum",
+      "signature": "size_t GetAllInstanceVarNum() const",
+      "description": "get instance member var quantity",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstanceVar",
+      "signature": "MemberVarInfo GetInstanceVar(size_t index) const",
+      "description": "get instance member var",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllInstanceVars",
+      "signature": "std::vector<MemberVarInfo> GetAllInstanceVars() const",
+      "description": "get all instance member vars",
+      "visibility": "public",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDirectInstanceVarNum",
+      "signature": "size_t GetDirectInstanceVarNum() const",
+      "description": "get instance member var quantity",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDirectInstanceVar",
+      "signature": "MemberVarInfo GetDirectInstanceVar(size_t index) const",
+      "description": "",
+      "visibility": "public",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDirectInstanceVars",
+      "signature": "std::vector<MemberVarInfo> GetDirectInstanceVars() const",
+      "description": "",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDirectInstanceVars",
+      "signature": "void SetDirectInstanceVars(const std::vector<MemberVarInfo>& vars)",
+      "description": "",
+      "visibility": "public",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVarInitializationFunc",
+      "signature": "FuncBase* GetVarInitializationFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVarInitializationFunc",
+      "signature": "void SetVarInitializationFunc(FuncBase* func)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAnnoInfo",
+      "signature": "AnnoInfo GetAnnoInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAnnoInfo",
+      "signature": "void SetAnnoInfo(const AnnoInfo& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddVtableItem",
+      "signature": "void AddVtableItem(ClassType& srcClassTy, VirtualMethodInfo&& info)",
+      "description": "add virtual function to vtable",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDefVTable",
+      "signature": "const VTableInDef& GetDefVTable() const",
+      "description": "",
+      "visibility": "public",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetModifiableDefVTable",
+      "signature": "VTableInDef& GetModifiableDefVTable()",
+      "description": "",
+      "visibility": "public",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVTable",
+      "signature": "void SetVTable(VTableInDef&& table)",
+      "description": "",
+      "visibility": "public",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtends",
+      "signature": "const std::vector<ExtendDef*>& GetExtends() const",
+      "description": "",
+      "visibility": "public",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddExtend",
+      "signature": "void AddExtend(ExtendDef& extend)",
+      "description": "",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericDecl",
+      "signature": "CustomTypeDef* GetGenericDecl() const",
+      "description": "if current def is instantiated decl, we store its generic decl",
+      "visibility": "public",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGenericDecl",
+      "signature": "void SetGenericDecl(CustomTypeDef& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CanBeInherited",
+      "signature": "bool CanBeInherited() const",
+      "description": "",
+      "visibility": "public",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintAttrAndTitle",
+      "signature": "virtual void PrintAttrAndTitle(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenericInsArgsToString",
+      "signature": "std::string GenericInsArgsToString(const CustomType& ty) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericDefArgsToString",
+      "signature": "std::string GenericDefArgsToString() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintParent",
+      "signature": "void PrintParent(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintComment",
+      "signature": "virtual void PrintComment(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PrintLocalVar",
+      "signature": "void PrintLocalVar(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintStaticVar",
+      "signature": "void PrintStaticVar(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintMethod",
+      "signature": "void PrintMethod(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintVTable",
+      "signature": "void PrintVTable(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 50
+}

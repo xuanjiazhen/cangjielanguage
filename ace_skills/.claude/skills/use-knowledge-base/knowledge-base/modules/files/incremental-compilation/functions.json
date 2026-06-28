@@ -1,0 +1,335 @@
+{
+  "moduleId": "incremental-compilation",
+  "functionCount": 47,
+  "functions": [
+    {
+      "name": "IsImported",
+      "signature": "inline bool IsImported(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 20
+    },
+    {
+      "name": "IsInstance",
+      "signature": "inline bool IsInstance(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 25
+    },
+    {
+      "name": "IsUntyped",
+      "signature": "inline bool IsUntyped(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 32
+    },
+    {
+      "name": "IsEnumConstructor",
+      "signature": "inline bool IsEnumConstructor(const AST::Decl& decl)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 37
+    },
+    {
+      "name": "ToSorted",
+      "signature": "std::vector<std::add_pointer_t<T>> ToSorted(const Cont& cont, Cmp&& cmp)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 50
+    },
+    {
+      "name": "ToSortedPointers",
+      "signature": "std::vector<std::decay_t<T>> ToSortedPointers(const Cont& cont, Cmp&& cmp)",
+      "description": "",
+      "file": "include/cangjie/IncrementalCompilation/Utils.h",
+      "line": 76
+    },
+    {
+      "name": "ASTDiff",
+      "signature": "ASTDiffResult ASTDiff(ASTDiffArgs&& args)",
+      "description": "",
+      "file": "src/IncrementalCompilation/ASTDiff.cpp",
+      "line": 386
+    },
+    {
+      "name": "Write",
+      "signature": "Offset<MemberDecl> Write(FlatBufferBuilder& builder, MemberDeclCache&& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 28
+    },
+    {
+      "name": "WriteCachedAST",
+      "signature": "Offset<Vector<Offset<TopDecl>>> WriteCachedAST(FlatBufferBuilder& builder, ASTCache&& ast,\n    std::vector<const Decl*>&& order)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 83
+    },
+    {
+      "name": "WriteImported",
+      "signature": "Offset<Vector<Offset<TopDecl>>> WriteImported(FlatBufferBuilder& builder, ASTCache&& imports)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 100
+    },
+    {
+      "name": "LoadCHIROptInfo",
+      "signature": "void LoadCHIROptInfo(const CachedASTFormat::HashedPackage& package, const RawMangled2DeclMap& mangledName2DeclMap,\n    CompilationCache& cached)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 132
+    },
+    {
+      "name": "LoadVirtualFuncDep",
+      "signature": "void LoadVirtualFuncDep(const CachedASTFormat::HashedPackage& package, CompilationCache& cached)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 166
+    },
+    {
+      "name": "LoadVarInitDep",
+      "signature": "void LoadVarInitDep(const CachedASTFormat::HashedPackage& package, CompilationCache& cached)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 176
+    },
+    {
+      "name": "LoadCCOutFunc",
+      "signature": "void LoadCCOutFunc(const CachedASTFormat::HashedPackage& package, CompilationCache& cached)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 186
+    },
+    {
+      "name": "WriteCache",
+      "signature": "bool WriteCache(const Package& pkg, CompilationCache&& cachedInfo, std::vector<const AST::Decl*>&& order,\n    const std::string& path)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 199
+    },
+    {
+      "name": "IsOOEAffectedDecl",
+      "signature": "static bool IsOOEAffectedDecl(const MemberDeclCache& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "line": 416
+    },
+    {
+      "name": "CreateNameUsages",
+      "signature": "std::vector<TNameInfoOffset> CreateNameUsages(flatbuffers::FlatBufferBuilder& builder, const std::map<std::string, NameUsage>& nameUsages)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 30
+    },
+    {
+      "name": "CreateUseInfos",
+      "signature": "TUseInfoOffset CreateUseInfos(flatbuffers::FlatBufferBuilder& builder, const UseInfo& usage)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 46
+    },
+    {
+      "name": "CreateUsages",
+      "signature": "std::vector<TUsageOffset> CreateUsages(flatbuffers::FlatBufferBuilder& builder,\n    const std::unordered_map<Ptr<const AST::Decl>, SemaUsage>& unorderedUsageMap)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 53
+    },
+    {
+      "name": "CreateAddedRelations",
+      "signature": "std::vector<TAddedRelationOffset> CreateAddedRelations(flatbuffers::FlatBufferBuilder& builder,\n    const std::unordered_map<RawMangledName, std::set<RawMangledName>>& relations)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 74
+    },
+    {
+      "name": "CreateRelations",
+      "signature": "std::vector<TRelationOffset> CreateRelations(flatbuffers::FlatBufferBuilder& builder, const std::unordered_map<RawMangledName, SemaRelation>& relations)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 88
+    },
+    {
+      "name": "GetSetStrings",
+      "signature": "template <typename T> std::set<std::string> GetSetStrings(const T* data)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 121
+    },
+    {
+      "name": "GetNameUsage",
+      "signature": "NameUsage GetNameUsage(const CachedASTFormat::NameInfo* info)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 132
+    },
+    {
+      "name": "GetUseInfo",
+      "signature": "UseInfo GetUseInfo(const CachedASTFormat::UseInfo* usage)",
+      "description": "",
+      "file": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "line": 146
+    },
+    {
+      "name": "DumpDeclsToRecompile",
+      "signature": "void DumpDeclsToRecompile(const std::unordered_set<Ptr<AST::Decl>>& declsToRecompile)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 46
+    },
+    {
+      "name": "DumpDeleted",
+      "signature": "void DumpDeleted(const std::list<RawMangledName>& deleted)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 79
+    },
+    {
+      "name": "GetName",
+      "signature": "static const std::string GetName(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 128
+    },
+    {
+      "name": "OutputDeclInfo",
+      "signature": "static const std::string OutputDeclInfo(const RawMangled2DeclMap& rawMangled2Decl, const std::string& rawMangledName)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 137
+    },
+    {
+      "name": "PrintCHIROptEffectMap",
+      "signature": "static void PrintCHIROptEffectMap(const OptEffectStrMap& effectMap, const RawMangled2DeclMap& rawMangled2Decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 149
+    },
+    {
+      "name": "MergeCHIROptEffectMap",
+      "signature": "extern void MergeCHIROptEffectMap(const OptEffectStrMap& newMap, OptEffectStrMap& lastCachedMap, const RawMangled2DeclMap& rawMangled2Decl)",
+      "description": "@{ used by IncrementalCompilerInstance",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 181
+    },
+    {
+      "name": "DeleteRemovedNodesInCHIROptEffectMap",
+      "signature": "extern void DeleteRemovedNodesInCHIROptEffectMap(const std::list<std::string>& removedDecls, OptEffectStrMap& effectMap)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 198
+    },
+    {
+      "name": "DeleteRecompiledNodesInCHIROptEffectMap",
+      "signature": "extern void DeleteRecompiledNodesInCHIROptEffectMap(const std::unordered_set<Ptr<AST::Decl>>& recompiledNodes, OptEffectStrMap& effectMap)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 221
+    },
+    {
+      "name": "LoadCacheInfo",
+      "signature": "static std::optional<CompilationCache> LoadCacheInfo(const std::string& path, const RawMangled2DeclMap& mangledName2DeclMap)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 256
+    },
+    {
+      "name": "TerminateAnalysisAndRollback",
+      "signature": "static IncreResult TerminateAnalysisAndRollback(CompilationCache&& cache, IncrementalScopeAnalysisArgs&& args, const std::string& msg)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 477
+    },
+    {
+      "name": "IsCCOutFuncNeedToRecompileOrDelete",
+      "signature": "static bool IsCCOutFuncNeedToRecompileOrDelete(const CompilationCache& preCache, const PollutionResult& pollutionRes)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 489
+    },
+    {
+      "name": "BuildMangleMapForCachedInfo",
+      "signature": "void BuildMangleMapForCachedInfo(const MemberDeclCache& memCache, std::unordered_map<RawMangledName, std::string>& mangleMap)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 513
+    },
+    {
+      "name": "GetCgManglesForDelete",
+      "signature": "std::list<std::string> GetCgManglesForDelete(const CompilationCache& cachedInfo, const std::list<RawMangledName>& deleted)",
+      "description": "",
+      "file": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "line": 530
+    },
+    {
+      "name": "GetAllMembers",
+      "signature": "static std::list<Ptr<const Decl>> GetAllMembers(const Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 36
+    },
+    {
+      "name": "TruncatePrecedingNumber",
+      "signature": "static size_t TruncatePrecedingNumber(const std::string& mangle, size_t begin, size_t end)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 331
+    },
+    {
+      "name": "TruncatePackage",
+      "signature": "static size_t TruncatePackage(const std::string& mangle, size_t end)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 347
+    },
+    {
+      "name": "TruncateGeneric",
+      "signature": "static size_t TruncateGeneric(const std::string& mangle)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 360
+    },
+    {
+      "name": "GetIdentifierFromTruncatedName",
+      "signature": "static std::string GetIdentifierFromTruncatedName(const std::string& mangle)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 369
+    },
+    {
+      "name": "LookupSpecialBuiltinType",
+      "signature": "static std::optional<std::string> LookupSpecialBuiltinType(const RefType& type)",
+      "description": "",
+      "file": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "line": 912
+    },
+    {
+      "name": "PrintDecl",
+      "signature": "void PrintDecl(std::ostream& out, const Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/Utils.cpp",
+      "line": 11
+    },
+    {
+      "name": "IsVirtual",
+      "signature": "bool IsVirtual(const Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/Utils.cpp",
+      "line": 24
+    },
+    {
+      "name": "IsTyped",
+      "signature": "bool IsTyped(const Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/Utils.cpp",
+      "line": 53
+    },
+    {
+      "name": "GetMembers",
+      "signature": "std::vector<Ptr<Decl>> GetMembers(const Decl& decl)",
+      "description": "",
+      "file": "src/IncrementalCompilation/Utils.cpp",
+      "line": 77
+    }
+  ]
+}

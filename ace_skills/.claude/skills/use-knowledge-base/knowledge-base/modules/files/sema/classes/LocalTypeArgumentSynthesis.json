@@ -1,0 +1,376 @@
+{
+  "moduleId": "sema",
+  "className": "LocalTypeArgumentSynthesis",
+  "type": "class",
+  "headerFile": "src/Sema/LocalTypeArgumentSynthesis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "ConstraintWithMemo",
+    "Tracked"
+  ],
+  "methods": [
+    {
+      "name": "~LocalTypeArgumentSynthesis",
+      "signature": "~LocalTypeArgumentSynthesis()",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeTypeArguments",
+      "signature": "std::optional<TypeSubst> SynthesizeTypeArguments(bool allowPartial = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasUnsolvedTyVars",
+      "signature": "bool HasUnsolvedTyVars(const TypeSubst& subst)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CountUnsolvedTyVars",
+      "signature": "size_t CountUnsolvedTyVars(const TypeSubst& subst)",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetErrInfo",
+      "signature": "SolvingErrInfo GetErrInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Unify",
+      "signature": "static bool Unify(TypeManager& tyMgr, Constraint& cst, AST::Ty& argTy, AST::Ty& paramTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SolveConstraints",
+      "signature": "static std::optional<TypeSubst> SolveConstraints(TypeManager& tyMgr, const Constraint& cst)",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InitConstraints",
+      "signature": "Constraint InitConstraints(const TyVars& tyVarsToSolve)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertConstraint",
+      "signature": "void InsertConstraint(Constraint& c, TyVar& tyVar, TyVarBounds& tvb) const",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SolveConstraints",
+      "signature": "std::optional<TypeSubst> SolveConstraints(bool allowPartial = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyOne",
+      "signature": "bool UnifyOne(const Tracked<AST::Ty>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyTyVar",
+      "signature": "bool UnifyTyVar(const Tracked<AST::Ty>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyTyVarCollectConstraints",
+      "signature": "bool UnifyTyVarCollectConstraints(TyVar& tyVar, const Tracked<AST::Ty>& lbTTy, const Tracked<AST::Ty>& ubTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyContextTyVar",
+      "signature": "bool UnifyContextTyVar(const Tracked<AST::Ty>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyBuiltInTy",
+      "signature": "bool UnifyBuiltInTy(const Tracked<AST::Ty>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyNominal",
+      "signature": "bool UnifyNominal(const Tracked<AST::Ty>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyBuiltInExtension",
+      "signature": "bool UnifyBuiltInExtension(const Tracked<AST::Ty>& argTTy, const Tracked<AST::InterfaceTy>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyTupleTy",
+      "signature": "bool UnifyTupleTy(const Tracked<AST::TupleTy>& argTTy, const Tracked<AST::TupleTy>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyFuncTy",
+      "signature": "bool UnifyFuncTy(const Tracked<AST::FuncTy>& argTTy, const Tracked<AST::FuncTy>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyPrimitiveTy",
+      "signature": "bool UnifyPrimitiveTy(AST::PrimitiveTy& argTy, AST::PrimitiveTy& paramTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyParamIntersectionTy",
+      "signature": "bool UnifyParamIntersectionTy(const Tracked<AST::Ty>& argTTy, const Tracked<AST::IntersectionTy>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyArgIntersectionTy",
+      "signature": "bool UnifyArgIntersectionTy(const Tracked<AST::IntersectionTy>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyParamUnionTy",
+      "signature": "bool UnifyParamUnionTy(const Tracked<AST::Ty>& argTTy, const Tracked<AST::UnionTy>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnifyArgUnionTy",
+      "signature": "bool UnifyArgUnionTy(const Tracked<AST::UnionTy>& argTTy, const Tracked<AST::Ty>& paramTTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateIdealTysInConstraints",
+      "signature": "void UpdateIdealTysInConstraints(AST::PrimitiveTy& tgtTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindSolution",
+      "signature": "std::optional<TypeSubst> FindSolution(Constraint& thisM, const bool hasNothingTy, const bool hasAnyTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValidSolution",
+      "signature": "bool IsValidSolution(const AST::Ty& ty, const bool hasNothingTy, const bool hasAnyTy) const",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoesCSCoverAllTyVars",
+      "signature": "bool DoesCSCoverAllTyVars(const Constraint& m)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetIdealTypesInSubst",
+      "signature": "TypeSubst ResetIdealTypesInSubst(TypeSubst& m)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ApplyTypeSubstForCS",
+      "signature": "Constraint ApplyTypeSubstForCS(const TypeSubst& subst, const Constraint& cs)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBestSolution",
+      "signature": "std::optional<TypeSubst> GetBestSolution(const TypeSubsts& substs, bool allowPartial = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBestIndex",
+      "signature": "std::optional<size_t> GetBestIndex(const std::vector<bool>& maximals) const",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareCandidates",
+      "signature": "void CompareCandidates(Ptr<TyVar> tyVar, const std::vector<TypeSubst>& candidates, std::vector<bool>& maximals)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeMsgNoConstraint",
+      "signature": "SolvingErrInfo MakeMsgNoConstraint(TyVar& v) const",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeMsgMismatchedArg",
+      "signature": "SolvingErrInfo MakeMsgMismatchedArg(const Blame& blame) const",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeMsgMismatchedRet",
+      "signature": "SolvingErrInfo MakeMsgMismatchedRet(const Blame& blame) const",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MaybeSetErrMsg",
+      "signature": "void MaybeSetErrMsg(const SolvingErrInfo& s)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CopyUpperbound",
+      "signature": "void CopyUpperbound()",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGreedySolution",
+      "signature": "bool IsGreedySolution(const TyVar& tv, const AST::Ty& bound, bool isUpperbound)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VerifyAndSetCMS",
+      "signature": "bool VerifyAndSetCMS(const ConstraintWithMemos& newCMS)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 33
+}

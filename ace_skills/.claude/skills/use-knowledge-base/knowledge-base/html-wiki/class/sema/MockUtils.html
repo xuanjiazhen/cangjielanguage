@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MockUtils - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/Test.html">Test</a> / MockUtils</div>
+<h1>MockUtils</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/Test/MockUtils.h</div><h2>嵌套类型</h2><p>TestManager, MockManager, MockSupportManager</p><h2>Public 方法 (10)</h2><div class="mi pub" id="BuildArgumentList">
+<span class="nm">BuildArgumentList</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string BuildArgumentList(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(ty)</div>
+
+</div><div class="mi pub" id="CreateThrowExpr">
+<span class="nm">CreateThrowExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>throw Exception([message])</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateThrowExpr(const std::string&amp; message, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateTypeCastOrZeroValue">
+<span class="nm">CreateTypeCastOrZeroValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>match ([selector]) { case v : [castTy] =&gt; v case _ =&gt; zerValue&lt;[castTy]&gt;() }</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateTypeCastOrZeroValue(OwnedPtr&lt;AST::Expr&gt; selector, Ptr&lt;AST::Ty&gt; castTy) const</div>
+
+</div><div class="mi pub" id="EraseFuncTypes">
+<span class="nm">EraseFuncTypes</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replaces all argument&#x27;s types and return type with Any</div>
+<div class="sig">Ptr&lt;AST::FuncTy&gt; EraseFuncTypes(Ptr&lt;AST::FuncTy&gt; funcTy)</div>
+
+</div><div class="mi pub" id="GetOriginalIdentifierOfAccessor">
+<span class="nm">GetOriginalIdentifierOfAccessor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetOriginalIdentifierOfAccessor(const AST::FuncDecl&amp; decl) const</div>
+
+</div><div class="mi pub" id="GetOriginalIdentifierOfMockAccessor">
+<span class="nm">GetOriginalIdentifierOfMockAccessor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetOriginalIdentifierOfMockAccessor(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsMockAccessor">
+<span class="nm">IsMockAccessor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsMockAccessor(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="LoadStdDecls">
+<span class="nm">LoadStdDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void LoadStdDecls()</div>
+
+</div><div class="mi pub" id="MayContainInternalTypes">
+<span class="nm">MayContainInternalTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool MayContainInternalTypes(Ptr&lt;AST::Ty&gt; ty) const</div>
+
+</div><h2>Private 方法 (23)</h2><div class="mi priv" id="AddGenericIfNeeded">
+<span class="nm">AddGenericIfNeeded</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;AST::Ty&gt;&gt; AddGenericIfNeeded(AST::Decl&amp; originalDecl, AST::Decl&amp; mockedDecl) const</div>
+
+</div><div class="mi priv" id="BuildGenericSubsts">
+<span class="nm">BuildGenericSubsts</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::vector&lt;TypeSubst&gt; BuildGenericSubsts(const Ptr&lt;AST::InheritableDecl&gt; decl)</div>
+
+</div><div class="mi priv" id="ComputeAccessorKind">
+<span class="nm">ComputeAccessorKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static AccessorKind ComputeAccessorKind(const AST::FuncDecl&amp; accessorDecl)</div>
+
+</div><div class="mi priv" id="CreateGetTypeForTypeParameterCall">
+<span class="nm">CreateGetTypeForTypeParameterCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateGetTypeForTypeParameterCall(const Ptr&lt;AST::GenericParamDecl&gt; genericParam)</div>
+
+</div><div class="mi priv" id="CreateIsSubtypeTypesCall">
+<span class="nm">CreateIsSubtypeTypesCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateIsSubtypeTypesCall(Ptr&lt;AST::Ty&gt; tyToCheck, Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi priv" id="CreateZeroValue">
+<span class="nm">CreateZeroValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateZeroValue(Ptr&lt;AST::Ty&gt; ty, AST::File&amp; curFile) const</div>
+
+</div><div class="mi priv" id="FindAccessor">
+<span class="nm">FindAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; FindAccessor(AST::ClassDecl&amp; outerClass, const Ptr&lt;AST::Decl&gt; member, AccessorKind kind) const</div>
+
+</div><div class="mi priv" id="FindAccessor">
+<span class="nm">FindAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; FindAccessor(Ptr&lt;AST::MemberAccess&gt; ma, Ptr&lt;AST::Decl&gt; target, AccessorKind kind) const</div>
+
+</div><div class="mi priv" id="FindMockGlobalDecl">
+<span class="nm">FindMockGlobalDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static Ptr&lt;AST::Decl&gt; FindMockGlobalDecl(const AST::Decl&amp; decl, const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="FindTopLevelAccessor">
+<span class="nm">FindTopLevelAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; FindTopLevelAccessor(Ptr&lt;AST::Decl&gt; member, AccessorKind kind) const</div>
+
+</div><div class="mi priv" id="GetExtendedTypeDecl">
+<span class="nm">GetExtendedTypeDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetExtendedTypeDecl(AST::FuncDecl&amp; decl) const</div>
+
+</div><div class="mi priv" id="GetForeignAccessorName">
+<span class="nm">GetForeignAccessorName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::string GetForeignAccessorName(const AST::FuncDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GetIndexOfGenericTypeParam">
+<span class="nm">GetIndexOfGenericTypeParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">int GetIndexOfGenericTypeParam(Ptr&lt;AST::Ty&gt; ty, Ptr&lt;AST::Generic&gt; generic) const</div>
+
+</div><div class="mi priv" id="GetInstantiatedTy">
+<span class="nm">GetInstantiatedTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedTy(const Ptr&lt;AST::Ty&gt; ty, std::vector&lt;TypeSubst&gt;&amp; typeSubsts)</div>
+
+</div><div class="mi priv" id="GetOuterDecl">
+<span class="nm">GetOuterDecl</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Extracts outer decl if it&#x27;s class/interfacr/struct decl If outer decl is extend, extracts extended type</div>
+<div class="sig">Ptr&lt;AST::Decl&gt; GetOuterDecl(AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="IsGeneratedGetter">
+<span class="nm">IsGeneratedGetter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsGeneratedGetter(AccessorKind kind)</div>
+
+</div><div class="mi priv" id="IsGetterForMutField">
+<span class="nm">IsGetterForMutField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsGetterForMutField(const AST::FuncDecl&amp; accessorDecl)</div>
+
+</div><div class="mi priv" id="IsMockAccessorRequired">
+<span class="nm">IsMockAccessorRequired</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsMockAccessorRequired(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="Mangle">
+<span class="nm">Mangle</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string Mangle(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="SetGetTypeForTypeParamDecl">
+<span class="nm">SetGetTypeForTypeParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetGetTypeForTypeParamDecl(AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="SetIsSubtypeTypes">
+<span class="nm">SetIsSubtypeTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetIsSubtypeTypes(AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="WrapCallArgsIntoArray">
+<span class="nm">WrapCallArgsIntoArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ArrayLit&gt; WrapCallArgsIntoArray(const AST::FuncDecl&amp; mockedFunc)</div>
+
+</div><div class="mi priv" id="WrapCallTypeArgsIntoArray">
+<span class="nm">WrapCallTypeArgsIntoArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; WrapCallTypeArgsIntoArray(const AST::Decl&amp; decl)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

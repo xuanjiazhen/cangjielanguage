@@ -1,0 +1,494 @@
+{
+  "moduleId": "chir",
+  "className": "Package",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Package.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "AccessLevel"
+  ],
+  "methods": [
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetName",
+      "signature": "std::string GetName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageAccessLevel",
+      "signature": "AccessLevel GetPackageAccessLevel() const",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageAccessLevel",
+      "signature": "void SetPackageAccessLevel(const AccessLevel& level)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGlobalVar",
+      "signature": "void AddGlobalVar(GlobalVar* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryGetGlobalVar",
+      "signature": "GlobalVar* TryGetGlobalVar(const std::string identifier)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalVars",
+      "signature": "std::vector<GlobalVar*> GetGlobalVars() const",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGlobalVars",
+      "signature": "void SetGlobalVars(std::vector<GlobalVar*>&& vars)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGlobalFunc",
+      "signature": "void AddGlobalFunc(Func* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryGetGlobalFunc",
+      "signature": "Func* TryGetGlobalFunc(const std::string identifier)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalFuncs",
+      "signature": "std::vector<Func*> GetGlobalFuncs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGlobalFuncs",
+      "signature": "void SetGlobalFuncs(const std::vector<Func*>& funcs)",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageInitFunc",
+      "signature": "Func* GetPackageInitFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageInitFunc",
+      "signature": "void SetPackageInitFunc(Func* func)",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageLiteralInitFunc",
+      "signature": "void SetPackageLiteralInitFunc(Func* func)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageLiteralInitFunc",
+      "signature": "Func* GetPackageLiteralInitFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedVarAndFunc",
+      "signature": "void AddImportedVarAndFunc(ImportedValue* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedVarAndFuncs",
+      "signature": "std::vector<ImportedValue*> GetImportedVarAndFuncs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedVarAndFuncs",
+      "signature": "void SetImportedVarAndFuncs(std::vector<ImportedValue*>&& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddStruct",
+      "signature": "void AddStruct(StructDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructs",
+      "signature": "std::vector<StructDef*> GetStructs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetStructs",
+      "signature": "void SetStructs(std::vector<StructDef*>&& s)",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedStruct",
+      "signature": "void AddImportedStruct(StructDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedStructs",
+      "signature": "std::vector<StructDef*> GetImportedStructs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedStructs",
+      "signature": "void SetImportedStructs(std::vector<StructDef*>&& s)",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllStructDef",
+      "signature": "std::vector<StructDef*> GetAllStructDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddClass",
+      "signature": "void AddClass(ClassDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClasses",
+      "signature": "std::vector<ClassDef*> GetClasses() const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetClasses",
+      "signature": "void SetClasses(std::vector<ClassDef*>&& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedClass",
+      "signature": "void AddImportedClass(ClassDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedClasses",
+      "signature": "std::vector<ClassDef*> GetImportedClasses() const",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedClasses",
+      "signature": "void SetImportedClasses(std::vector<ClassDef*>&& s)",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllClassDef",
+      "signature": "std::vector<ClassDef*> GetAllClassDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddEnum",
+      "signature": "void AddEnum(EnumDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnums",
+      "signature": "std::vector<EnumDef*> GetEnums() const",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEnums",
+      "signature": "void SetEnums(std::vector<EnumDef*>&& s)",
+      "description": "",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedEnum",
+      "signature": "void AddImportedEnum(EnumDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedEnums",
+      "signature": "std::vector<EnumDef*> GetImportedEnums() const",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedEnums",
+      "signature": "void SetImportedEnums(std::vector<EnumDef*>&& s)",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllEnumDef",
+      "signature": "std::vector<EnumDef*> GetAllEnumDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddExtend",
+      "signature": "void AddExtend(ExtendDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtends",
+      "signature": "std::vector<ExtendDef*> GetExtends() const",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExtends",
+      "signature": "void SetExtends(std::vector<ExtendDef*>&& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedExtend",
+      "signature": "void AddImportedExtend(ExtendDef* item)",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedExtends",
+      "signature": "std::vector<ExtendDef*> GetImportedExtends() const",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedExtends",
+      "signature": "void SetImportedExtends(std::vector<ExtendDef*>&& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllExtendDef",
+      "signature": "std::vector<ExtendDef*> GetAllExtendDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCustomTypeDef",
+      "signature": "std::vector<CustomTypeDef*> GetAllCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurPkgCustomTypeDef",
+      "signature": "std::vector<CustomTypeDef*> GetCurPkgCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllImportedCustomTypeDef",
+      "signature": "std::vector<CustomTypeDef*> GetAllImportedCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Package",
+      "signature": "explicit Package(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Package",
+      "signature": "~Package() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

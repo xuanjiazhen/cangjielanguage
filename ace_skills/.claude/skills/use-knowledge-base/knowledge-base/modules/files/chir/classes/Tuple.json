@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "Tuple",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Build up some values to a tuple.  Cangjie Code: var x = (1, 2, 3)  // generate a tuple to describe",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetElementValues",
+      "signature": "std::vector<Value*> GetElementValues() const",
+      "description": "Retrieves all element values in tuple",
+      "visibility": "public",
+      "line": 1417,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetElementTypes",
+      "signature": "std::vector<Type*> GetElementTypes() const",
+      "description": "Retrieves all element types in tuple",
+      "visibility": "public",
+      "line": 1422,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Tuple",
+      "signature": "explicit Tuple(const std::vector<Value*>& values, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Tuple",
+      "signature": "~Tuple() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1426,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Tuple* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1428,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1407
+}

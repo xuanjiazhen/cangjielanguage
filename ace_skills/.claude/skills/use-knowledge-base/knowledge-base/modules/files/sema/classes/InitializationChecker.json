@@ -1,0 +1,294 @@
+{
+  "moduleId": "sema",
+  "className": "InitializationChecker",
+  "type": "class",
+  "headerFile": "src/Sema/LegalityOfUsage/InitializationChecker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "A"
+  ],
+  "methods": [
+    {
+      "name": "checker",
+      "signature": "InitializationChecker checker(compilerInstance, ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ctx",
+      "signature": ": ctx(ctx) , diag(ci.diag), opts",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitialization",
+      "signature": "void CheckInitialization(Ptr<AST::Node> n)",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLetFlag",
+      "signature": "void CheckLetFlag(const AST::Expr& ae, const AST::Expr& expr)",
+      "description": "Check whether",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInExpr",
+      "signature": "bool CheckInitInExpr(Ptr<AST::Node> node)",
+      "description": "Check whether the refExpr used in expr is initialized.",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInRefExpr",
+      "signature": "bool CheckInitInRefExpr(const AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInMemberAccess",
+      "signature": "bool CheckInitInMemberAccess(AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInAssignExpr",
+      "signature": "bool CheckInitInAssignExpr(const AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInTryExpr",
+      "signature": "bool CheckInitInTryExpr(const AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInBinaryExpr",
+      "signature": "bool CheckInitInBinaryExpr(const AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInCondition",
+      "signature": "bool CheckInitInCondition(AST::Expr& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInForInExpr",
+      "signature": "bool CheckInitInForInExpr(const AST::ForInExpr& fie)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInWhileExpr",
+      "signature": "bool CheckInitInWhileExpr(const AST::WhileExpr& we)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInVarDecl",
+      "signature": "void CheckInitInVarDecl(AST::VarDecl& vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInVarWithPatternDecl",
+      "signature": "void CheckInitInVarWithPatternDecl(AST::VarWithPatternDecl& vpd)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInFuncBody",
+      "signature": "void CheckInitInFuncBody(const AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInExtendDecl",
+      "signature": "void CheckInitInExtendDecl(const AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInClassDecl",
+      "signature": "void CheckInitInClassDecl(const AST::ClassDecl& cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDecls",
+      "signature": "CollectDeclsInfo CollectDecls(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectToDeclsInfo",
+      "signature": "void CollectToDeclsInfo(const OwnedPtr<AST::Decl>& decl, CollectDeclsInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticInitForTypeDecl",
+      "signature": "void CheckStaticInitForTypeDecl(const AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInLoop",
+      "signature": "void CheckInitInLoop(Ptr<AST::Block> block, bool shouldUnset = true)",
+      "description": "Check the initialization status in the Loop, and unset the initialization to the variables out of the loop if",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInMatchExpr",
+      "signature": "bool CheckInitInMatchExpr(AST::MatchExpr& me)",
+      "description": "Check the initialization status of the match expression",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitInIfExpr",
+      "signature": "bool CheckInitInIfExpr(AST::IfExpr& ie)",
+      "description": "Check the initialization status of the if expression",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOrderRelated",
+      "signature": "bool IsOrderRelated(const AST::Node& checkNode, AST::Node& targetNode, bool isClassLikeOrStruct) const",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsVarUsedBeforeDefinition",
+      "signature": "bool IsVarUsedBeforeDefinition(const AST::Node& checkNode, AST::Node& targetNode) const",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIllegalMemberAccess",
+      "signature": "bool CheckIllegalMemberAccess(const AST::Expr& expr, const AST::Decl& target, const AST::Node& targetStruct)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateScopeStatus",
+      "signature": "void UpdateScopeStatus(const AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateInitializationStatus",
+      "signature": "void UpdateInitializationStatus(const AST::AssignExpr& assign, AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNonCommonVariablesInitInCommonDecl",
+      "signature": "void CheckNonCommonVariablesInitInCommonDecl(const AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordInstanceVariableUsage",
+      "signature": "void RecordInstanceVariableUsage(const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

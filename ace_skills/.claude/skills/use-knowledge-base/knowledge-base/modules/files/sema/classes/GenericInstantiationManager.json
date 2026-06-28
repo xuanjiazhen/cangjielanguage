@@ -1,0 +1,581 @@
+{
+  "moduleId": "sema",
+  "className": "GenericInstantiationManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Sema/GenericInstantiationManager.h",
+  "implFiles": [
+    "src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.h",
+    "src/Sema/GenericInstantiation/InstantiatedExtendRecorder.h"
+  ],
+  "description": "The class of generic instantiation manager is a global manager that maintains cache of generic and instantiated decls' information.",
+  "baseClasses": [
+    ":GenericInstantiationManagerImpl",
+    ":InstantiatedExtendRecorder"
+  ],
+  "nestedTypes": [
+    "MockUtils",
+    "InstantiatedExtendRecorder",
+    "GenericInstantiationManagerImpl"
+  ],
+  "methods": [
+    {
+      "name": "InstantiatedExtendRecorder",
+      "signature": "InstantiatedExtendRecorder(GenericInstantiationManagerImpl& gim, TypeManager& tyMgr)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InstantiatedExtendRecorder",
+      "signature": "~InstantiatedExtendRecorder() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "operator",
+      "signature": "void operator() (AST::Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericInstantiationManager",
+      "signature": "explicit GenericInstantiationManager(CompilerInstance& ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GenericInstantiationManager",
+      "signature": "~GenericInstantiationManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericInstantiatePackage",
+      "signature": "void GenericInstantiatePackage(AST::Package& pkg) const",
+      "description": "Generic instantiation package entrance.",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedDeclWithGenericInfo",
+      "signature": "Ptr<AST::Decl> GetInstantiatedDeclWithGenericInfo(const GenericInfo& genericInfo, AST::Package& pkg) const",
+      "description": "Get the instantiated decl corresponding to the genericInfo:",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedDecls",
+      "signature": "std::unordered_set<Ptr<AST::Decl>> GetInstantiatedDecls(const AST::Decl& genericDecl) const",
+      "description": "Get set of instantiated decl of given generic decl",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetGenericInstantiationStage",
+      "signature": "void ResetGenericInstantiationStage() const",
+      "description": "Prepare for generic instantiation processing: 1. clear all cache generated before. 2. pre-build context cache.",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllGenericToInsDecls",
+      "signature": "std::unordered_map<Ptr<const AST::Decl>, std::unordered_set<Ptr<AST::Decl>>> GetAllGenericToInsDecls() const",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericInstantiationManagerImpl",
+      "signature": "explicit GenericInstantiationManagerImpl(CompilerInstance& ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearCache",
+      "signature": "ClearCache()",
+      "description": "",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RebuildGenericInstantiationManager",
+      "signature": "RebuildGenericInstantiationManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "recorder",
+      "signature": "Utils::ProfileRecorder recorder(\"ResetGenericInstantiationStage\", \"BuildAbstractFuncMap\")",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildAbstractFuncMap",
+      "signature": "BuildAbstractFuncMap()",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordUsedExtendDecl",
+      "signature": "AST::VisitAction RecordUsedExtendDecl(AST::Node& node)",
+      "description": "Walker function to record extend.",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordExtendForRefExpr",
+      "signature": "void RecordExtendForRefExpr(const AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordExtendForMemberAccess",
+      "signature": "void RecordExtendForMemberAccess(const AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordImplExtendDecl",
+      "signature": "void RecordImplExtendDecl(AST::Ty& ty, AST::FuncDecl& fd, Ptr<AST::Ty> upperTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateForIncrementalPackage",
+      "signature": "void InstantiateForIncrementalPackage()",
+      "description": "Implement working flow for incremental compiling package.",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreInstantiatedDeclTy",
+      "signature": "void RestoreInstantiatedDeclTy() const",
+      "description": "Rebuild type stored decl pointer for imported instantiated decls.",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateInstantiatedExtendMap",
+      "signature": "void UpdateInstantiatedExtendMap()",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordExtend",
+      "signature": "void RecordExtend(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearImportedUnusedInstantiatedDecls",
+      "signature": "void ClearImportedUnusedInstantiatedDecls()",
+      "description": "Since cjnative backend only generate instantiated decls as local symbols, we need to remove decls in other package which have same type of instantiation in current package.",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecoverDesugarForBuiltIn",
+      "signature": "void RecoverDesugarForBuiltIn() const",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildTypeMapping",
+      "signature": "TypeSubst BuildTypeMapping(const AST::Decl& instantiatedDecl) const",
+      "description": "Build type mapping from instantiated decl.",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindInCache",
+      "signature": "Ptr<AST::Decl> FindInCache(const GenericInfo& info)",
+      "description": "Check whether the genericInfo is found in the declInstantiationByTypeMap and the decl is instantiated in dependent package of current package.",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructGenericInfo",
+      "signature": "GenericInfo ConstructGenericInfo(AST::Decl& decl, const std::vector<Ptr<AST::Ty>>& instTys) const",
+      "description": "Construct GenericInfo.",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateGenericDeclWithInstTys",
+      "signature": "void InstantiateGenericDeclWithInstTys(AST::Decl& decl, const std::vector<Ptr<AST::Ty>>& instTys)",
+      "description": "Instantiate a generic decl",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WalkNonGenericExtendedType",
+      "signature": "void WalkNonGenericExtendedType()",
+      "description": "Walk inherited types which are used by non-generic be boxed extend decls. Used to guarantee all related generic types are instantiated.",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformUpdateAttrDuringClone",
+      "signature": "void PerformUpdateAttrDuringClone(AST::Node& genericNode, AST::Node& clonedNode) const",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindImplFuncForAbstractFunc",
+      "signature": "Ptr<AST::FuncDecl> FindImplFuncForAbstractFunc(AST::Ty& ty, AST::FuncDecl& fd, AST::Ty& targetBaseTy)",
+      "description": "Find implemented version function of abstract function",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNodeInstantiation",
+      "signature": "AST::VisitAction CheckNodeInstantiation(AST::Node& node)",
+      "description": "Walker function for node instantiation.",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeReferencePtr",
+      "signature": "AST::VisitAction RearrangeReferencePtr(AST::Node& node)",
+      "description": "Walker function for reference pointer rearrangement.",
+      "visibility": "private",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVisitedNode",
+      "signature": "AST::VisitAction CheckVisitedNode(Ptr<AST::Node> node, bool checkGeneric = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericMemberAccessInstantiate",
+      "signature": "void GenericMemberAccessInstantiate(AST::MemberAccess& ma)",
+      "description": "Instantiate generic MemberAccess",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericRefExprInstantiate",
+      "signature": "void GenericRefExprInstantiate(AST::RefExpr& re)",
+      "description": "Instantiate generic RefExpr",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericTypeInstantiate",
+      "signature": "void GenericTypeInstantiate(const AST::Type& type)",
+      "description": "Instantiate generic RefType or QualifiedType",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericArrayExprInstantiate",
+      "signature": "void GenericArrayExprInstantiate(const AST::ArrayExpr& ae)",
+      "description": "Instantiate generic ArrayExpr",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericArrayLitInstantiate",
+      "signature": "void GenericArrayLitInstantiate(AST::ArrayLit& al)",
+      "description": "Instantiate generic ArrayList",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenericTyExtendInstantiate",
+      "signature": "void GenericTyExtendInstantiate(AST::Ty& ty)",
+      "description": "Instantiate extend of generic sema type",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateGenericTysForMemoryLayout",
+      "signature": "void InstantiateGenericTysForMemoryLayout(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeTypeReference",
+      "signature": "void RearrangeTypeReference(AST::Type& type)",
+      "description": "Rearrange the ptr of outer references' target to the instantiated decl.",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeCallExprReference",
+      "signature": "void RearrangeCallExprReference(AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeRefExprReference",
+      "signature": "void RearrangeRefExprReference(AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeMemberAccessReference",
+      "signature": "void RearrangeMemberAccessReference(AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeArrayExprReference",
+      "signature": "void RearrangeArrayExprReference(AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeArrayLitReference",
+      "signature": "void RearrangeArrayLitReference(AST::ArrayLit& al)",
+      "description": "",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeFuncBodyReference",
+      "signature": "void RearrangeFuncBodyReference(AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateTypePatternMatchResult",
+      "signature": "void UpdateTypePatternMatchResult(AST::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedMemberTarget",
+      "signature": "Ptr<AST::Decl> GetInstantiatedMemberTarget(AST::Ty& baseTy, AST::Decl& target, bool inRearrange = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildAbstractFuncMapHelper",
+      "signature": "void BuildAbstractFuncMapHelper(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImplementationFunc",
+      "signature": "bool IsImplementationFunc(AST::Ty& ty, const AST::FuncDecl& interfaceFunc, const AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeMapping",
+      "signature": "MultiTypeSubst GetTypeMapping(Ptr<AST::Ty>& baseTy, AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MapFuncWithDecl",
+      "signature": "void MapFuncWithDecl(AST::Ty& ty, AST::FuncDecl& interfaceFunc, const AST::FuncDecl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclMemberFuncs",
+      "signature": "void CollectDeclMemberFuncs(AST::Decl& decl, std::unordered_set<Ptr<AST::FuncDecl>>& funcs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInheritedMemberFuncs",
+      "signature": "std::unordered_set<Ptr<AST::FuncDecl>> GetInheritedMemberFuncs(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInheritedInterfaces",
+      "signature": "std::unordered_set<Ptr<AST::InheritableDecl>> GetInheritedInterfaces(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInheritedMembers",
+      "signature": "std::unordered_set<Ptr<AST::FuncDecl>> CollectInheritedMembers(AST::Ty& ty, AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralDecl",
+      "signature": "Ptr<AST::Decl> GetGeneralDecl(AST::Decl& decl, bool getOriginal = false) const",
+      "description": "Get general version of given",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "genericInfo",
+      "signature": "GenericInfo genericInfo(genericDecl, BuildTypeMapping(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeclCanRestoredForTy",
+      "signature": "bool IsDeclCanRestoredForTy(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 34
+}

@@ -1,0 +1,157 @@
+{
+  "moduleId": "driver",
+  "className": "Tool",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Tool.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~Tool",
+      "signature": "~Tool() = default",
+      "description": "The destructor of class Tool",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendArg",
+      "signature": "AppendArg(arg)",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendArg",
+      "signature": "AppendArg(margs...)",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendArg",
+      "signature": "AppendArg(std::forward<String>(argument) )",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendArg",
+      "signature": "AppendArg(std::forward<Args>(arguments) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendArg",
+      "signature": "AppendArg(arg)",
+      "description": "",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendMultiArgs",
+      "signature": "void AppendMultiArgs(const std::string& argStr)",
+      "description": "Break the input into parts and append the results as arguments for the tool. The input argument will be split into mutiple arguments with spaces. This method could be used to append a sub-command (a list of arguments joined by spaces) to the tool",
+      "visibility": "public",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendMultiArgs",
+      "signature": "AppendMultiArgs(arg)",
+      "description": "",
+      "visibility": "public",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendMultiArgs",
+      "signature": "AppendMultiArgs(margs...)",
+      "description": "",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendMultiArgs",
+      "signature": "AppendMultiArgs(arg)",
+      "description": "",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "std::unique_ptr<ToolFuture> Run() const",
+      "description": "Execute the run method",
+      "visibility": "public",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCommand",
+      "signature": "return GenerateCommand()",
+      "description": "",
+      "visibility": "public",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Execute",
+      "signature": "std::unique_ptr<ToolFuture> Execute(bool verbose) const",
+      "description": "The execute method",
+      "visibility": "public",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCommand",
+      "signature": "std::string GenerateCommand() const",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildEnvironmentVector",
+      "signature": "std::list<std::string> BuildEnvironmentVector() const",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InternalImplementedCommandExec",
+      "signature": "bool InternalImplementedCommandExec() const",
+      "description": "",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 27
+}

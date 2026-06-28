@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "FieldByName",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Compute child element value from specific `Base` and `Name`. `FieldByName` is different from `GetElementByName`, `Base` in `FieldByName` is value type, but `Location` in `GetElementRef` is reference type  Cangjie Code: struct S { let a = 1 } let x = S() println(x.a)  // use `FieldByName` to get first element value, `Base` is `x`, `Name` is {\"a\"}",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetBase",
+      "signature": "Value* GetBase() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1484,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNames",
+      "signature": "const std::vector<std::string>& GetNames() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1486,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FieldByName",
+      "signature": "explicit FieldByName(Value* val, const std::vector<std::string>& names, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1494,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~FieldByName",
+      "signature": "~FieldByName() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1495,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "FieldByName* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1497,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1477
+}

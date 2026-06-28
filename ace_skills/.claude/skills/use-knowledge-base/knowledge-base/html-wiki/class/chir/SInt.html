@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SInt - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / SInt</div>
+<h1>SInt</h1><p>SInt number to unify unsigned and signed number and its operator</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/SInt.h</div><h2>Private 方法 (139)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AShr">
+<span class="nm">AShr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Arithmetic right shift, that is, the sign bit is preserved when the left operand is a negative number</div>
+<div class="sig">SInt AShr(unsigned count) const</div>
+
+</div><div class="mi priv" id="AShrInPlace">
+<span class="nm">AShrInPlace</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AShrInPlace(unsigned count)</div>
+
+</div><div class="mi priv" id="ActiveBits">
+<span class="nm">ActiveBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>indicate active bits.</div>
+<div class="sig">unsigned ActiveBits() const</div>
+
+</div><div class="mi priv" id="AllOnes">
+<span class="nm">AllOnes</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get all zero SInt of input width</div>
+<div class="sig">static SInt AllOnes(IntWidth w)</div>
+
+</div><div class="mi priv" id="Ashr">
+<span class="nm">Ashr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt Ashr(const SInt&amp; count) const</div>
+
+</div><div class="mi priv" id="At">
+<span class="nm">At</span> <span class="tag tag-priv">private</span>
+<div class='desc'>at operator to get certain bit.</div>
+<div class="sig">bool At(unsigned bit) const</div>
+
+</div><div class="mi priv" id="BitMask">
+<span class="nm">BitMask</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get a bit mask integer with exactly \p no bit set</div>
+<div class="sig">static SInt BitMask(IntWidth w, unsigned no)</div>
+
+</div><div class="mi priv" id="BitMask">
+<span class="nm">BitMask</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get a bit mask integer with bits from \p loBit to \p hiBit set.</div>
+<div class="sig">static SInt BitMask(IntWidth w, unsigned loBit, unsigned hiBit)</div>
+
+</div><div class="mi priv" id="ClearBit">
+<span class="nm">ClearBit</span> <span class="tag tag-priv">private</span>
+<div class='desc'>clear position to zero.</div>
+<div class="sig">void ClearBit(unsigned pos)</div>
+
+</div><div class="mi priv" id="ClearUnusedBits">
+<span class="nm">ClearUnusedBits</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt&amp; ClearUnusedBits()</div>
+
+</div><div class="mi priv" id="Clo">
+<span class="nm">Clo</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Count leading ones</div>
+<div class="sig">unsigned Clo() const</div>
+
+</div><div class="mi priv" id="Clz">
+<span class="nm">Clz</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Count leading zeroes</div>
+<div class="sig">unsigned Clz() const</div>
+
+</div><div class="mi priv" id="Concat">
+<span class="nm">Concat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Concatenate the bits from \p v onto the bottom of this RR: what does this mean?</div>
+<div class="sig">SInt Concat(const SInt&amp; v) const</div>
+
+</div><div class="mi priv" id="Cto">
+<span class="nm">Cto</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Count trailing ones</div>
+<div class="sig">unsigned Cto() const</div>
+
+</div><div class="mi priv" id="Ctz">
+<span class="nm">Ctz</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Count trailing zeroes</div>
+<div class="sig">unsigned Ctz() const</div>
+
+</div><div class="mi priv" id="FlipAllBits">
+<span class="nm">FlipAllBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>flip all bits.</div>
+<div class="sig">void FlipAllBits()</div>
+
+</div><div class="mi priv" id="FlipBit">
+<span class="nm">FlipBit</span> <span class="tag tag-priv">private</span>
+<div class='desc'>flip position bit.</div>
+<div class="sig">void FlipBit(unsigned pos)</div>
+
+</div><div class="mi priv" id="FromString">
+<span class="nm">FromString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void FromString(const std::string&amp; str, Radix radix)</div>
+
+</div><div class="mi priv" id="GetBitsSetFrom">
+<span class="nm">GetBitsSetFrom</span> <span class="tag tag-priv">private</span>
+<div class='desc'>set bits  and return new value.</div>
+<div class="sig">static SInt GetBitsSetFrom(IntWidth w, unsigned lo)</div>
+
+</div><div class="mi priv" id="GetHighBitsSet">
+<span class="nm">GetHighBitsSet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set an SInt of width \p width, with exactly high \p highBits set</div>
+<div class="sig">static SInt GetHighBitsSet(IntWidth w, unsigned highBits)</div>
+
+</div><div class="mi priv" id="GetLowBitsSet">
+<span class="nm">GetLowBitsSet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set an SInt of width \p width, with exactly low \p lowBits set</div>
+<div class="sig">static SInt GetLowBitsSet(IntWidth w, unsigned lowBits)</div>
+
+</div><div class="mi priv" id="GetNumSignBits">
+<span class="nm">GetNumSignBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get the number of leading bits of this SInt that are equal to its sign bit</div>
+<div class="sig">unsigned GetNumSignBits() const</div>
+
+</div><div class="mi priv" id="GetOneBitSet">
+<span class="nm">GetOneBitSet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set the selected bit \p pos to one with width length.</div>
+<div class="sig">static SInt GetOneBitSet(IntWidth w, unsigned pos)</div>
+
+</div><div class="mi priv" id="GetSExtValue">
+<span class="nm">GetSExtValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">int64_t GetSExtValue() const</div>
+
+</div><div class="mi priv" id="GetULimitedValue">
+<span class="nm">GetULimitedValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns the value of this SInt saturate to \p maxv</div>
+<div class="sig">uint64_t GetULimitedValue(uint64_t maxv = UINT64_MAX) const</div>
+
+</div><div class="mi priv" id="GetZExtValue">
+<span class="nm">GetZExtValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint64_t GetZExtValue() const</div>
+
+</div><div class="mi priv" id="HighBits">
+<span class="nm">HighBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns a SInt with the same width as this, and with low bits zero-masked and high bits right shift to the least significant bits</div>
+<div class="sig">SInt HighBits(unsigned num) const</div>
+
+</div><div class="mi priv" id="Intersects">
+<span class="nm">Intersects</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if any bit is set to true in both operands</div>
+<div class="sig">bool Intersects(const SInt&amp; other) const</div>
+
+</div><div class="mi priv" id="IsAllOnes">
+<span class="nm">IsAllOnes</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Determine if all bits are set</div>
+<div class="sig">bool IsAllOnes() const</div>
+
+</div><div class="mi priv" id="IsMask">
+<span class="nm">IsMask</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if val is mask with input bits, bits &lt; BITS_PER_WORD</div>
+<div class="sig">bool IsMask(unsigned bits) const</div>
+
+</div><div class="mi priv" id="IsNeg">
+<span class="nm">IsNeg</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: value tests Determine if this SInt is negative</div>
+<div class="sig">bool IsNeg() const</div>
+
+</div><div class="mi priv" id="IsNegatedPowerOf2">
+<span class="nm">IsNegatedPowerOf2</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if value is negated power of 2.</div>
+<div class="sig">bool IsNegatedPowerOf2() const</div>
+
+</div><div class="mi priv" id="IsNonNeg">
+<span class="nm">IsNonNeg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsNonNeg() const</div>
+
+</div><div class="mi priv" id="IsOne">
+<span class="nm">IsOne</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsOne() const</div>
+
+</div><div class="mi priv" id="IsOneBitSet">
+<span class="nm">IsOneBitSet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Determine if this SInt has only the specified bit set.</div>
+<div class="sig">bool IsOneBitSet(unsigned no) const</div>
+
+</div><div class="mi priv" id="IsPositive">
+<span class="nm">IsPositive</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsPositive() const</div>
+
+</div><div class="mi priv" id="IsPowerOf2">
+<span class="nm">IsPowerOf2</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if value is power of 2.</div>
+<div class="sig">bool IsPowerOf2() const</div>
+
+</div><div class="mi priv" id="IsSIntN">
+<span class="nm">IsSIntN</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if this SInt has an \p n-bits signed value</div>
+<div class="sig">bool IsSIntN(unsigned n) const</div>
+
+</div><div class="mi priv" id="IsSMaxValue">
+<span class="nm">IsSMaxValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsSMaxValue() const</div>
+
+</div><div class="mi priv" id="IsSMinValue">
+<span class="nm">IsSMinValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsSMinValue() const</div>
+
+</div><div class="mi priv" id="IsSameValue">
+<span class="nm">IsSameValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if the two SInt has the same value after ZExt one of them if needed.</div>
+<div class="sig">static bool IsSameValue(const SInt&amp; a, const SInt&amp; b)</div>
+
+</div><div class="mi priv" id="IsSignBitClear">
+<span class="nm">IsSignBitClear</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Determine if this SInt is negative</div>
+<div class="sig">bool IsSignBitClear() const</div>
+
+</div><div class="mi priv" id="IsSignBitSet">
+<span class="nm">IsSignBitSet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Determine if this SInt is non negative</div>
+<div class="sig">bool IsSignBitSet() const</div>
+
+</div><div class="mi priv" id="IsSignMask">
+<span class="nm">IsSignMask</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if this SInt is returned by SignMask</div>
+<div class="sig">bool IsSignMask() const</div>
+
+</div><div class="mi priv" id="IsSplat">
+<span class="nm">IsSplat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if this SInt consists of a repeated bit pattern e.g. 0x01010101 is a splat of 8. \p splatSizeInBits must divide \f width without remainder</div>
+<div class="sig">bool IsSplat(unsigned splatSizeInBits) const</div>
+
+</div><div class="mi priv" id="IsSubsetOf">
+<span class="nm">IsSubsetOf</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if all bits set in this SInt are also set in the other</div>
+<div class="sig">bool IsSubsetOf(const SInt&amp; other) const</div>
+
+</div><div class="mi priv" id="IsUIntN">
+<span class="nm">IsUIntN</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsUIntN(unsigned n) const</div>
+
+</div><div class="mi priv" id="IsUMaxValue">
+<span class="nm">IsUMaxValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsUMaxValue() const</div>
+
+</div><div class="mi priv" id="IsUMinValue">
+<span class="nm">IsUMinValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsUMinValue() const</div>
+
+</div><div class="mi priv" id="IsZero">
+<span class="nm">IsZero</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Is certain number.</div>
+<div class="sig">bool IsZero() const</div>
+
+</div><div class="mi priv" id="LShr">
+<span class="nm">LShr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Logical right shift, that is, the sign bit is lost when the left operand is a negative number</div>
+<div class="sig">SInt LShr(unsigned count) const</div>
+
+</div><div class="mi priv" id="LShr">
+<span class="nm">LShr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Logical right shift, that is, the sign bit is lost when the left operand is a negative number</div>
+<div class="sig">SInt LShr(const SInt&amp; count) const</div>
+
+</div><div class="mi priv" id="LShrInPlace">
+<span class="nm">LShrInPlace</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LShrInPlace(unsigned count)</div>
+
+</div><div class="mi priv" id="LShrInPlace">
+<span class="nm">LShrInPlace</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LShrInPlace(const SInt&amp; count)</div>
+
+</div><div class="mi priv" id="LowBits">
+<span class="nm">LowBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns a SInt with the same width as this, and with high bits zero-masked</div>
+<div class="sig">SInt LowBits(unsigned num) const</div>
+
+</div><div class="mi priv" id="MaskBit">
+<span class="nm">MaskBit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static uint64_t MaskBit(unsigned pos)</div>
+
+</div><div class="mi priv" id="Neg">
+<span class="nm">Neg</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Negate this value in place</div>
+<div class="sig">void Neg()</div>
+
+</div><div class="mi priv" id="Popcnt">
+<span class="nm">Popcnt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Count population</div>
+<div class="sig">unsigned Popcnt() const</div>
+
+</div><div class="mi priv" id="SAddOvf">
+<span class="nm">SAddOvf</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Arithmetic operations with an additional flag \p overflow that indicates this operation has overflow or not</div>
+<div class="sig">SInt SAddOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="SAddSat">
+<span class="nm">SAddSat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Arithmetic operations with saturates the result</div>
+<div class="sig">SInt SAddSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SCmp">
+<span class="nm">SCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">int SCmp(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SDiv">
+<span class="nm">SDiv</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SDiv(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SDiv">
+<span class="nm">SDiv</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SDiv(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="SDivSat">
+<span class="nm">SDivSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SDivSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SExt">
+<span class="nm">SExt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Extend this SInt as signed to a new width.</div>
+<div class="sig">SInt SExt(IntWidth w) const</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: constructors &amp; getters</div>
+<div class="sig">SInt(IntWidth width, WordType val)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>copy constructor with width and value.</div>
+<div class="sig">SInt(const SInt&amp; other)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>move constructor with width and value.</div>
+<div class="sig">SInt(SInt&amp;&amp; other)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>implicit constructors from unsigned values.</div>
+<div class="sig">SInt(unsigned val)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>implicit constructors from unsigned long values.</div>
+<div class="sig">SInt(unsigned long val)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>implicit constructors from unsigned long long values.</div>
+<div class="sig">SInt(unsigned long long val)</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Prevent unexpected sign extension</div>
+<div class="sig">SInt(int) = delete</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: constructors &amp; getters</div>
+<div class="sig">SInt(long) = delete</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: constructors &amp; getters</div>
+<div class="sig">SInt(long long) = delete</div>
+
+</div><div class="mi priv" id="SInt">
+<span class="nm">SInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Construct an SInt with given width from string, which represents the SInt by radix. Should any error occurs during the construction (i.e. width not enough, incorrect character in radix), that error is NOT handled.</div>
+<div class="sig">SInt(IntWidth width, const std::string&amp; str, Radix radix)</div>
+
+</div><div class="mi priv" id="SMax">
+<span class="nm">SMax</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static SInt SMax(const SInt&amp; lhs, const SInt&amp; rhs)</div>
+
+</div><div class="mi priv" id="SMaxValue">
+<span class="nm">SMaxValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Gets the maximum signed value of SInt of width \p width</div>
+<div class="sig">static SInt SMaxValue(IntWidth w)</div>
+
+</div><div class="mi priv" id="SMin">
+<span class="nm">SMin</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static SInt SMin(const SInt&amp; lhs, const SInt&amp; rhs)</div>
+
+</div><div class="mi priv" id="SMinValue">
+<span class="nm">SMinValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Gets the minimum signed value of SInt of width \p width</div>
+<div class="sig">static SInt SMinValue(IntWidth w)</div>
+
+</div><div class="mi priv" id="SMulOvf">
+<span class="nm">SMulOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SMulOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="SMulSat">
+<span class="nm">SMulSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SMulSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SRem">
+<span class="nm">SRem</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SRem(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SRem">
+<span class="nm">SRem</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SRem(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="SShlOvf">
+<span class="nm">SShlOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SShlOvf(const SInt&amp; count, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="SShlSat">
+<span class="nm">SShlSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SShlSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SSubOvf">
+<span class="nm">SSubOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SSubOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="SSubSat">
+<span class="nm">SSubSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt SSubSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="SVal">
+<span class="nm">SVal</span> <span class="tag tag-priv">private</span>
+<div class='desc'>return signed value</div>
+<div class="sig">int64_t SVal() const</div>
+
+</div><div class="mi priv" id="SetAllBits">
+<span class="nm">SetAllBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: manipulating functions Set all bits to one</div>
+<div class="sig">void SetAllBits()</div>
+
+</div><div class="mi priv" id="SetBit">
+<span class="nm">SetBit</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set the selected bit \p pos to one</div>
+<div class="sig">void SetBit(unsigned pos)</div>
+
+</div><div class="mi priv" id="SetBits">
+<span class="nm">SetBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set from \p lo to \p hi bits to one</div>
+<div class="sig">void SetBits(unsigned lo, unsigned hi)</div>
+
+</div><div class="mi priv" id="SetHighBits">
+<span class="nm">SetHighBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>set high bits to one.</div>
+<div class="sig">void SetHighBits(unsigned hi)</div>
+
+</div><div class="mi priv" id="SetLowBits">
+<span class="nm">SetLowBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>set low bits to one.</div>
+<div class="sig">void SetLowBits(unsigned lo)</div>
+
+</div><div class="mi priv" id="Sge">
+<span class="nm">Sge</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sge(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Sge">
+<span class="nm">Sge</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sge(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="Sgt">
+<span class="nm">Sgt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sgt(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Sgt">
+<span class="nm">Sgt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sgt(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="Shl">
+<span class="nm">Shl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt Shl(unsigned count) const</div>
+
+</div><div class="mi priv" id="Shl">
+<span class="nm">Shl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt Shl(const SInt&amp; count) const</div>
+
+</div><div class="mi priv" id="SignificantBits">
+<span class="nm">SignificantBits</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get significant bits.</div>
+<div class="sig">unsigned SignificantBits() const</div>
+
+</div><div class="mi priv" id="Sle">
+<span class="nm">Sle</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sle(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Sle">
+<span class="nm">Sle</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Sle(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="Slt">
+<span class="nm">Slt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Slt(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Slt">
+<span class="nm">Slt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Slt(int64_t rhs) const</div>
+
+</div><div class="mi priv" id="ToBool">
+<span class="nm">ToBool</span> <span class="tag tag-priv">private</span>
+<div class='desc'>change Sint to bool.</div>
+<div class="sig">bool ToBool() const</div>
+
+</div><div class="mi priv" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>format SInt to beauty format.</div>
+<div class="sig">Formatter ToString(bool asUnsigned, Radix radix = Radix::R10) const</div>
+
+</div><div class="mi priv" id="Trunc">
+<span class="nm">Trunc</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Truncate to SInt width \p width</div>
+<div class="sig">SInt Trunc(IntWidth w) const</div>
+
+</div><div class="mi priv" id="TruncSSat">
+<span class="nm">TruncSSat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Truncate this SInt as signed to another signed with a new width. If the truncation cannot be lossless, return the saturated value.</div>
+<div class="sig">SInt TruncSSat(IntWidth w) const</div>
+
+</div><div class="mi priv" id="TruncUSat">
+<span class="nm">TruncUSat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Truncate this SInt as unsigned to another unisgned with a new width. If the truncation cannot be lossless, return max value.</div>
+<div class="sig">SInt TruncUSat(IntWidth w) const</div>
+
+</div><div class="mi priv" id="UAddOvf">
+<span class="nm">UAddOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UAddOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="UAddSat">
+<span class="nm">UAddSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UAddSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="UCmp">
+<span class="nm">UCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">int UCmp(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="UDiv">
+<span class="nm">UDiv</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Divide and remainder operations. Note that division and remainder never overflow.</div>
+<div class="sig">SInt UDiv(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="UDiv">
+<span class="nm">UDiv</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Divide and remainder operations. Note that division and remainder never overflow.</div>
+<div class="sig">SInt UDiv(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="UMax">
+<span class="nm">UMax</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static SInt UMax(const SInt&amp; lhs, const SInt&amp; rhs)</div>
+
+</div><div class="mi priv" id="UMaxValue">
+<span class="nm">UMaxValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Gets the maximum unsigned value of SInt of width \p width</div>
+<div class="sig">static SInt UMaxValue(IntWidth w)</div>
+
+</div><div class="mi priv" id="UMin">
+<span class="nm">UMin</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static SInt UMin(const SInt&amp; lhs, const SInt&amp; rhs)</div>
+
+</div><div class="mi priv" id="UMinValue">
+<span class="nm">UMinValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Gets the minimum unsigned value of SInt of width \p width</div>
+<div class="sig">static SInt UMinValue(IntWidth w)</div>
+
+</div><div class="mi priv" id="UMulOvf">
+<span class="nm">UMulOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UMulOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="UMulSat">
+<span class="nm">UMulSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UMulSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="URem">
+<span class="nm">URem</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt URem(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="URem">
+<span class="nm">URem</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt URem(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="UShlOvf">
+<span class="nm">UShlOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UShlOvf(const SInt&amp; count, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="UShlSat">
+<span class="nm">UShlSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt UShlSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="USubOvf">
+<span class="nm">USubOvf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt USubOvf(const SInt&amp; rhs, bool&amp; overflow) const</div>
+
+</div><div class="mi priv" id="USubSat">
+<span class="nm">USubSat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SInt USubSat(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="UVal">
+<span class="nm">UVal</span> <span class="tag tag-priv">private</span>
+<div class='desc'>return unsigned value</div>
+<div class="sig">WordType UVal() const</div>
+
+</div><div class="mi priv" id="Uge">
+<span class="nm">Uge</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Uge(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Uge">
+<span class="nm">Uge</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Uge(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="Ugt">
+<span class="nm">Ugt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ugt(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Ugt">
+<span class="nm">Ugt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ugt(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="Ule">
+<span class="nm">Ule</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ule(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Ule">
+<span class="nm">Ule</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ule(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="Ult">
+<span class="nm">Ult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ult(const SInt&amp; rhs) const</div>
+
+</div><div class="mi priv" id="Ult">
+<span class="nm">Ult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool Ult(uint64_t rhs) const</div>
+
+</div><div class="mi priv" id="Width">
+<span class="nm">Width</span> <span class="tag tag-priv">private</span>
+<div class='desc'>output width of SInt</div>
+<div class="sig">IntWidth Width() const</div>
+
+</div><div class="mi priv" id="WrappedBitMask">
+<span class="nm">WrappedBitMask</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get a bit mask integer with wrapping. If \p loBit &gt; \p hiBit, the behaviour is same as the non-wrapped version; If \p loBit &lt;= \p hiBit, bits from \p hiBit to width - 1 and bits from 0 to \p loBit are all set. Specifically if \p loBit == \p hiBit, the result has all bits within \p width set.</div>
+<div class="sig">static SInt WrappedBitMask(IntWidth w, unsigned loBit, unsigned hiBit)</div>
+
+</div><div class="mi priv" id="ZExt">
+<span class="nm">ZExt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Extend this SInt as unsigned to a new width.</div>
+<div class="sig">SInt ZExt(IntWidth w) const</div>
+
+</div><div class="mi priv" id="Zero">
+<span class="nm">Zero</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Region: get static constants</div>
+<div class="sig">static SInt Zero(IntWidth w)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

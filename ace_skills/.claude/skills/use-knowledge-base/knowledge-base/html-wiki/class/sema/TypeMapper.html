@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeMapper - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_ObjC.html">ObjC</a> / <a href="../../subdir/sema/NativeFFI_ObjC_Utils.html">Utils</a> / TypeMapper</div>
+<h1>TypeMapper</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h</div><h2>Public 方法 (37)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="BuildFunctionalCType">
+<span class="nm">BuildFunctionalCType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">MappedCType BuildFunctionalCType(const AST::FuncTy&amp; funcType, const std::vector&lt;TypeRep&gt;&amp; argTypes, const TypeRep&amp; resultType, bool isBlock, ToString toString) const</div>
+
+</div><div class="mi pub" id="Cj2CType">
+<span class="nm">Cj2CType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; Cj2CType(Ptr&lt;AST::Ty&gt; cjty) const</div>
+
+</div><div class="mi pub" id="Cj2ObjCForObjC">
+<span class="nm">Cj2ObjCForObjC</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">MappedCType Cj2ObjCForObjC(const AST::Ty&amp; from) const</div>
+
+</div><div class="mi pub" id="IsObjCBlock">
+<span class="nm">IsObjCBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCBlock(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCBlock">
+<span class="nm">IsObjCBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCBlock(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCCJMapping">
+<span class="nm">IsObjCCJMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCJMapping(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCCJMapping">
+<span class="nm">IsObjCCJMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCJMapping(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCCJMappingInterface">
+<span class="nm">IsObjCCJMappingInterface</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCJMappingInterface(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCCJMappingInterface">
+<span class="nm">IsObjCCJMappingInterface</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCJMappingInterface(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCCJMappingMember">
+<span class="nm">IsObjCCJMappingMember</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCJMappingMember(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCCompatible">
+<span class="nm">IsObjCCompatible</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCCompatible(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCFunc">
+<span class="nm">IsObjCFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFunc(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCFunc">
+<span class="nm">IsObjCFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFunc(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCFuncOrBlock">
+<span class="nm">IsObjCFuncOrBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFuncOrBlock(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCFuncOrBlock">
+<span class="nm">IsObjCFuncOrBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFuncOrBlock(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCFwdClass">
+<span class="nm">IsObjCFwdClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFwdClass(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCFwdClass">
+<span class="nm">IsObjCFwdClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFwdClass(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCFwdClass4Open">
+<span class="nm">IsObjCFwdClass4Open</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFwdClass4Open(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCFwdClass4Open">
+<span class="nm">IsObjCFwdClass4Open</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCFwdClass4Open(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCId">
+<span class="nm">IsObjCId</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCId(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCId">
+<span class="nm">IsObjCId</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCId(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCImpl">
+<span class="nm">IsObjCImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCImpl(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCImpl">
+<span class="nm">IsObjCImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCImpl(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCMirror">
+<span class="nm">IsObjCMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCMirror(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCMirror">
+<span class="nm">IsObjCMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCMirror(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCMirrorSubtype">
+<span class="nm">IsObjCMirrorSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCMirrorSubtype(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCObjectType">
+<span class="nm">IsObjCObjectType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCObjectType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsObjCPointer">
+<span class="nm">IsObjCPointer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCPointer(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsObjCPointer">
+<span class="nm">IsObjCPointer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsObjCPointer(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsOneWayMapping">
+<span class="nm">IsOneWayMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsOneWayMapping(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsOneWayMapping">
+<span class="nm">IsOneWayMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsOneWayMapping(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsPrimitiveMapping">
+<span class="nm">IsPrimitiveMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsPrimitiveMapping(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsSyntheticWrapper">
+<span class="nm">IsSyntheticWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsSyntheticWrapper(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="IsSyntheticWrapper">
+<span class="nm">IsSyntheticWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsSyntheticWrapper(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsValidCJMapping">
+<span class="nm">IsValidCJMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsValidCJMapping(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsValidObjCMirror">
+<span class="nm">IsValidObjCMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsValidObjCMirror(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsValidObjCMirrorSubtype">
+<span class="nm">IsValidObjCMirrorSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsValidObjCMirrorSubtype(const AST::Ty&amp; ty)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

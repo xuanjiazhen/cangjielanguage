@@ -1,0 +1,256 @@
+{
+  "moduleId": "lex",
+  "className": "Lexer",
+  "type": "class",
+  "headerFile": "include/cangjie/Lex/Lexer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Lexer",
+      "signature": "Lexer(const std::string& input, DiagnosticEngine& diag, SourceManager& sm, bool cts = false, bool splitAmbi = true)",
+      "description": "\\param splitAmbi This is called by libast",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Lexer",
+      "signature": "Lexer(const std::string& input, DiagnosticEngine& diag, SourceManager& sm, const Position& pos, bool cts = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Lexer",
+      "signature": "Lexer(const std::string& input, DiagnosticEngine& diag, Source& s, const Position& pos, bool cts = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Lexer",
+      "signature": "Lexer(const std::vector<Token>& inputTokens, DiagnosticEngine& diag, SourceManager& sm, bool cts = false)",
+      "description": "Create Lexer with \\ref inputTokens from successful macro func call.",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Lexer",
+      "signature": "~Lexer()",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Next",
+      "signature": "Token Next()",
+      "description": "read and return next token",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookAhead",
+      "signature": "const std::list<Token>& LookAhead(size_t num)",
+      "description": "Read and return the next \\ref num tokens. If there are less than \\ref num tokens left, all are returned. otherwise, comments are omitted.",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(const std::vector<TokenKind>& kinds, bool skipNewline = false, bool skipComments = true)",
+      "description": "Returns true if the next token is any of \\ref kinds. \\param skipNewline whether to ignore NL",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookAheadSkipNL",
+      "signature": "std::list<Token> LookAheadSkipNL(size_t num)",
+      "description": "Read and return the next \\ref num tokens. If there are less than \\ref num tokens left, all are returned. otherwise, comments and NL's are omitted.",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetComments",
+      "signature": "std::vector<Token> GetComments()",
+      "description": "Return all comments collected, and clear the comment cache",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTokenStream",
+      "signature": "const std::set<Token>& GetTokenStream() const",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterQuoteMod",
+      "signature": "void EnterQuoteMod()",
+      "description": "interface between Lexer and Parser Enter quote context. That is, # ` \\\\ can be parsed as tokens.",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitQuoteMod",
+      "signature": "void ExitQuoteMod()",
+      "description": "Exit quote context",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterNormalMod",
+      "signature": "void EnterNormalMod()",
+      "description": "Enter normal context. This is usually called upon init.",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitNormalMod",
+      "signature": "void ExitNormalMod()",
+      "description": "Exit normal context",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetResetPoint",
+      "signature": "void SetResetPoint()",
+      "description": "Cache the current lookahead and read pointer.",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Reset",
+      "signature": "void Reset()",
+      "description": "Restore to the previous state when \\ref SetResetPoint is called.",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPosBase",
+      "signature": "const Position& GetPosBase() const",
+      "description": "get the first position of all the tokens of this Lexer.",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileID",
+      "signature": "unsigned GetFileID() const",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearStringParts",
+      "signature": "void ClearStringParts(const Token& t)",
+      "description": "",
+      "visibility": "public",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEHEnabled",
+      "signature": "void SetEHEnabled(bool enabled) const",
+      "description": "Enable lexing of EH keywords",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStrParts",
+      "signature": "const std::vector<StringPart>& GetStrParts(const Token& t)",
+      "description": "",
+      "visibility": "public",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTokens",
+      "signature": "std::vector<Token> GetTokens()",
+      "description": "Read all tokens until the END token, excluded. After this, the Lexer cannot yield any more token.",
+      "visibility": "public",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCollectTokens",
+      "signature": "std::vector<Token> GetCollectTokens() const",
+      "description": "",
+      "visibility": "public",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StartCollectTokens",
+      "signature": "bool StartCollectTokens()",
+      "description": "",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StopCollectTokens",
+      "signature": "void StopCollectTokens(bool bStart)",
+      "description": "",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentToken",
+      "signature": "std::size_t GetCurrentToken() const",
+      "description": "",
+      "visibility": "public",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 70
+}

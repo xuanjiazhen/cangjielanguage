@@ -1,0 +1,58 @@
+{
+  "moduleId": "driver",
+  "className": "Backend",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Backend/Backend.h",
+  "implFiles": [],
+  "description": "Backend is an interface. An implementation of Backend generates one or more tools. A tool contains a tool name (e.g. llc, javac), some arguments (e.g. -O2, -static, -L.), and some necessary environment settings for generating an actual executable command. A tool represents a well-structured command. Backend itself does not execute any commands.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "driver",
+      "signature": ": driver(driver) , driverOptions(driverOptions), ownerJob(job)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Generate",
+      "signature": "bool Generate()",
+      "description": "Generate toolchain, assembly tools",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateToolChain",
+      "signature": "virtual bool GenerateToolChain() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ProcessGeneration",
+      "signature": "virtual bool ProcessGeneration() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "virtual bool PrepareDependencyPath() = 0",
+      "description": "Check whether tools exist (and get their paths if required) If some dependencies are not available, this function should return false so the generation won't proceed.",
+      "visibility": "protected",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 29
+}

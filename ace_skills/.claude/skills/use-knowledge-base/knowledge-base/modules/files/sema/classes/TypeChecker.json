@@ -1,0 +1,5229 @@
+{
+  "moduleId": "sema",
+  "className": "TypeChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/Sema/TypeChecker.h",
+  "implFiles": [
+    "src/Sema/EnumSugarChecker.h",
+    "src/Sema/TypeCheckForLSP.cpp",
+    "src/Sema/TypeCheckerImpl.h"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":EnumSugarChecker",
+    ":Synthesizer : public RefNodeWalker<SynResult>",
+    ":TypeCheckerImpl"
+  ],
+  "nestedTypes": [
+    "InstCtxScope",
+    "Synthesizer",
+    "EnumSugarChecker",
+    "TypeCheckerImpl"
+  ],
+  "methods": [
+    {
+      "name": "TypeChecker",
+      "signature": "explicit TypeChecker(CompilerInstance* ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypeChecker",
+      "signature": "~TypeChecker()",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheckForPackages",
+      "signature": "void TypeCheckForPackages(const std::vector<Ptr<AST::Package>>& pkgs) const",
+      "description": "Using control statement \"for\" to finish packages' typecheck. It invokes two functions as followed.",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOverflowStrategy",
+      "signature": "void SetOverflowStrategy(const std::vector<Ptr<AST::Package>>& pkgs) const",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugarAfterInstantiation",
+      "signature": "void PerformDesugarAfterInstantiation(ASTContext& ctx, AST::Package& pkg) const",
+      "description": "Perform autobox and recursive type resolving of enum.",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Resolve",
+      "signature": "std::pair<bool, std::vector<Ptr<AST::Decl>>> Resolve()",
+      "description": "According to found targets, try to resolve enum sugar related targets.",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugarAfterSema",
+      "signature": "void PerformDesugarAfterSema(std::vector<Ptr<AST::Package>>& pkgs) const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveTargetNotMeetExtendConstraint",
+      "signature": "void RemoveTargetNotMeetExtendConstraint(const Ptr<AST::Ty> baseTy, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "Remove members from",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheckerImpl",
+      "signature": "explicit TypeCheckerImpl(CompilerInstance* ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypeCheckerImpl",
+      "signature": "~TypeCheckerImpl()",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoTypeCheck",
+      "signature": "DoTypeCheck(contexts)",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PostTypeCheck",
+      "signature": "PostTypeCheck(contexts)",
+      "description": "",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePackageConfigFile",
+      "signature": "void ParsePackageConfigFile(Ptr<AST::Package>& pkg, InteropCJPackageConfigReader packagesFullConfig)",
+      "description": "",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Synthesizer",
+      "signature": "~Synthesizer() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynResult",
+      "signature": "return SynResult(tys)",
+      "description": "",
+      "visibility": "protected",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCurFile",
+      "signature": "AddCurFile(*ma, curFile)",
+      "description": "",
+      "visibility": "protected",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Candidate",
+      "signature": "return Candidate(resultTys)",
+      "description": "",
+      "visibility": "protected",
+      "line": 368,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "synCtx",
+      "signature": "SynCtx synCtx(this, &ma)",
+      "description": "",
+      "visibility": "protected",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ma.baseExpr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 394,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!candidates.hasDecl)",
+      "description": "",
+      "visibility": "protected",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsViableTypeForTrailingClosure",
+      "signature": "return IsViableTypeForTrailingClosure(funcTy)",
+      "description": "",
+      "visibility": "protected",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(tmpCall.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 617,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "JoinAndMeet",
+      "signature": "JoinAndMeet(checker.typeManager, arrayElemTys, {}, &checker.importManager, al.curFile) .JoinAsVisibleTy()",
+      "description": "",
+      "visibility": "protected",
+      "line": 644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericEnumSugarWithTypeArgs",
+      "signature": "void CheckGenericEnumSugarWithTypeArgs(Ptr<AST::EnumDecl> ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericEnumSugarWithoutTypeArgs",
+      "signature": "void CheckGenericEnumSugarWithoutTypeArgs(Ptr<const AST::EnumDecl> ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEnumSugarTargets",
+      "signature": "Ptr<AST::Decl> CheckEnumSugarTargets()",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVarDeclTargets",
+      "signature": "bool CheckVarDeclTargets()",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Synthesize",
+      "signature": "Ptr<AST::Ty> Synthesize(const CheckerContext& ctx, Ptr<AST::Node> node)",
+      "description": "Main entry of the synthesis mode of the type checking. Context is read from ctx.SynthesizePos(). Use ctx.WithSynthesizePos() before calling.",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeAndReplaceIdealTy",
+      "signature": "bool SynthesizeAndReplaceIdealTy(const CheckerContext& ctx, AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Check",
+      "signature": "bool Check(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node)",
+      "description": "Main entry of the check mode of the type checking.",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsChecked",
+      "signature": "bool IsChecked(ASTContext& ctx, AST::Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformBasicChecksForCheck",
+      "signature": "std::optional<bool> PerformBasicChecksForCheck(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeWithCache",
+      "signature": "Ptr<AST::Ty> SynthesizeWithCache(const CheckerContext& ctx, Ptr<AST::Node> node)",
+      "description": "Cahched version of Synthesize and Check.  Note that since cache key does not include any info from ASTContext except for diags, this version must be used only at selected places, such that the differences in ASTContext (notably, the types of Decls) between two invokes with the same cache key won't affect the type check result. Currently only for type check phase of overloading resolution.  Once a change in AST or ASTContext could affect correctness of the cache, the affected entries must be cleared. Currently, this could happen when allocating new nodes during DesugarInTypeCheck, and checking lambda with omitted param type.",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckWithCache",
+      "signature": "bool CheckWithCache(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeWithNegCache",
+      "signature": "Ptr<AST::Ty> SynthesizeWithNegCache(const CheckerContext& ctx, Ptr<AST::Node> node)",
+      "description": "Cahched version of Synthesize and Check. But only cache failed results. Only for resolving overloaded builtin operators, because this procedure lacks a post-check phase and will stop on success, thus the successful check will always need to fully execute.",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckWithNegCache",
+      "signature": "bool CheckWithNegCache(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeWithEffectiveCache",
+      "signature": "Ptr<AST::Ty> SynthesizeWithEffectiveCache(const CheckerContext& ctx, Ptr<AST::Node> node, bool recoverDiag)",
+      "description": "Use cached version of Synthesize and Check only when the same key was used the last time this AST was fully checked, and not cleared ever since. Also, it will NOT recover diags. For function call post-check and any execution path that won't reach post-check.",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckWithEffectiveCache",
+      "signature": "bool CheckWithEffectiveCache(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node, bool recoverDiag)",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeAndCache",
+      "signature": "Ptr<AST::Ty> SynthesizeAndCache(const CheckerContext& ctx, Ptr<AST::Node> node, const AST::CacheKey& key)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAndCache",
+      "signature": "bool CheckAndCache(ASTContext& ctx, Ptr<AST::Ty> target, Ptr<AST::Node> node, const AST::CacheKey& key)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRedefinition",
+      "signature": "void CheckRedefinition(ASTContext& ctx)",
+      "description": "Declaration redefinition check. Note that declMap, which is used to look up an target declaration of a reference with known reference name and scope name, is also built in this stage.",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRedefinitionInDeclHelper",
+      "signature": "void CheckRedefinitionInDeclHelper(ASTContext& ctx, std::vector<AST::Symbol*>& syms)",
+      "description": "Perform redefinition check for all declarations",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckConflictDeclWithSubPackage",
+      "signature": "void CheckConflictDeclWithSubPackage(const AST::Package& pkg)",
+      "description": "Perform collision with sub-package names for all toplevel declarations in package",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclMapAndCheckRedefinitionForOneSymbol",
+      "signature": "void CollectDeclMapAndCheckRedefinitionForOneSymbol(ASTContext& ctx, const AST::Symbol& sym, const Names& names)",
+      "description": "Perform redefinition check for one symbol. If the declaration corresponding to the symbol",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTyFromASTType",
+      "signature": "Ptr<AST::Ty> GetTyFromASTType(ASTContext& ctx, Ptr<AST::Node> type)",
+      "description": "A collection of Functions which get sematic Ty from given AST Type.",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTyFromASTCFuncType",
+      "signature": "Ptr<AST::Ty> GetTyFromASTCFuncType(ASTContext& ctx, AST::RefType& rt)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTyFromBuiltinDecl",
+      "signature": "Ptr<AST::Ty> GetTyFromBuiltinDecl(const AST::BuiltInDecl& bid, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBuiltInArrayType",
+      "signature": "Ptr<AST::Ty> GetBuiltInArrayType(const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBuiltInVArrayType",
+      "signature": "Ptr<AST::Ty> GetBuiltInVArrayType(const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBuiltinCFuncType",
+      "signature": "Ptr<AST::Ty> GetBuiltinCFuncType(const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBuiltInPointerType",
+      "signature": "Ptr<AST::Ty> GetBuiltInPointerType(const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllDeclAttributes",
+      "signature": "void CheckAllDeclAttributes(const ASTContext& ctx)",
+      "description": "Check legality of attributes for all decls.",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDeclTy",
+      "signature": "void SetDeclTy(AST::Decl& decl)",
+      "description": "Set the semantic Ty for a declaration",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetTypeAliasDeclTy",
+      "signature": "void SetTypeAliasDeclTy(ASTContext& ctx, AST::TypeAliasDecl& tad)",
+      "description": "Set the semantic Ty for a TypeAliasDecl",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveDecls",
+      "signature": "void ResolveDecls(ASTContext& ctx)",
+      "description": "1.Set declaration's semantic types only by its ASTKind, name and type arguments. 2.Check declaration's attributes.",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveTypeAlias",
+      "signature": "void ResolveTypeAlias(const std::vector<Ptr<ASTContext>>& contexts)",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveOneDecl",
+      "signature": "void ResolveOneDecl(ASTContext& ctx, AST::Decl& decl)",
+      "description": "1.Set declaration's semantic types only by its ASTKind, name and type arguments. 2.Check declaration's attributes.",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveNames",
+      "signature": "void ResolveNames(ASTContext& ctx)",
+      "description": "Resolve all reference types' semantic type according to its name and its type arguments, more over, substituting its ty when it is an aliased one.",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubstituteTypeAliasForAlias",
+      "signature": "void SubstituteTypeAliasForAlias(AST::TypeAliasDecl& tad)",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetTypeTy",
+      "signature": "void SetTypeTy(ASTContext& ctx, AST::Type& type)",
+      "description": "Resolve all reference types' semantic type according to its name and its type arguments, more over, substituting its ty when it is an aliased one.",
+      "visibility": "private",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareTypeCheck",
+      "signature": "void PrepareTypeCheck(ASTContext& ctx, AST::Package& pkg)",
+      "description": "Cause of circular dependence between two or more packages, firstly, build symbol table for all packages and typecheck redefinition except functions.",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeclsWithMember",
+      "signature": "void CollectDeclsWithMember(Ptr<AST::Package> pkg, ASTContext& ctx)",
+      "description": "Collect mem2Decls map in ASTContext for quick lookup during type check",
+      "visibility": "private",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheck",
+      "signature": "void PreCheck(const std::vector<Ptr<ASTContext>>& contexts)",
+      "description": "The main Entry of PreCheck.",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckUsage",
+      "signature": "void PreCheckUsage(ASTContext& ctx, const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckInvalidInherit",
+      "signature": "void PreCheckInvalidInherit(const ASTContext& ctx, const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeAliasCircleCheck",
+      "signature": "void TypeAliasCircleCheck(const ASTContext& ctx)",
+      "description": "Check if there is a TypeAlias circle after all Decls are resolved.",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeAliasCycleForOneDecl",
+      "signature": "void CheckTypeAliasCycleForOneDecl(AST::TypeAliasDecl& tad, std::deque<Ptr<AST::Decl>>& path)",
+      "description": "Check if the TypeAliasDecl",
+      "visibility": "private",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeAliasCycleForOneType",
+      "signature": "void CheckTypeAliasCycleForOneType(AST::Type& type, std::deque<Ptr<AST::Decl>>& path)",
+      "description": "Check if a reference type",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StructDeclCircleOrDupCheck",
+      "signature": "void StructDeclCircleOrDupCheck(ASTContext& ctx)",
+      "description": "Check if there is type inheritance cycle after all Decls are resolved.",
+      "visibility": "private",
+      "line": 339,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StructDeclCircleOrDupCheckForOneSymbol",
+      "signature": "void StructDeclCircleOrDupCheckForOneSymbol(ASTContext& ctx, const AST::Symbol& sym)",
+      "description": "Check if the structure declaration corresponding to the symbol",
+      "visibility": "private",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAndCheckAssumption",
+      "signature": "void CollectAndCheckAssumption(ASTContext& ctx)",
+      "description": "Collect assumption for all generic Decls and check constraints sanity.",
+      "visibility": "private",
+      "line": 363,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAssumption",
+      "signature": "void CollectAssumption(ASTContext& ctx, const AST::Decl& decl)",
+      "description": "Collect assumption for all generic Decls and check constraints sanity for one generic Decl",
+      "visibility": "private",
+      "line": 367,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUpperBoundsLegality",
+      "signature": "bool CheckUpperBoundsLegality(const AST::Generic& generic)",
+      "description": "Check all upper bound legality.",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUpperBoundsLegalityRecursively",
+      "signature": "bool CheckUpperBoundsLegalityRecursively(const AST::Ty& upper)",
+      "description": "Check upper bound legality recursively.",
+      "visibility": "private",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAssumption",
+      "signature": "void CheckAssumption(ASTContext& ctx, const AST::Decl& decl)",
+      "description": "Check assumption legality for a Decl",
+      "visibility": "private",
+      "line": 382,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExposeGenericUpperBounds",
+      "signature": "void ExposeGenericUpperBounds(ASTContext& ctx, const AST::Generic& generic) const",
+      "description": "Expose generic upper bounds transitively for generic constraints in",
+      "visibility": "private",
+      "line": 388,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AssumptionSanityCheck",
+      "signature": "void AssumptionSanityCheck(const AST::Generic& generic)",
+      "description": "Perform assumption sanity check for generic assumptions in",
+      "visibility": "private",
+      "line": 392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SanityCheckForOneGenericTy",
+      "signature": "void SanityCheckForOneGenericTy(AST::GenericsTy& genericTy)",
+      "description": "Perform assumption sanity check for one generic ty",
+      "visibility": "private",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValidRecursiveConstraintCheck",
+      "signature": "bool ValidRecursiveConstraintCheck(const AST::Generic& generic)",
+      "description": "Assumption sanity check Rule 1: There can be no recursive constraint if the upper bound of a type argument is a class irrelevant type.",
+      "visibility": "private",
+      "line": 401,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SanityCheckForClassUpperBounds",
+      "signature": "void SanityCheckForClassUpperBounds(AST::GenericsTy& genericTy, const std::set<Ptr<AST::Ty>>& classUpperBounds)",
+      "description": "Assumption sanity check Rule 4: If there are multiple classes, they must be in one inheritance chain.",
+      "visibility": "private",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAndReduceUpperBounds",
+      "signature": "bool CheckAndReduceUpperBounds(AST::GenericsTy& genericTy, const std::set<Ptr<AST::Ty>>& upperBounds)",
+      "description": "Check and reduce upper bounds where there are upper bounds in same inheritance chain, using their maximum common child type.",
+      "visibility": "private",
+      "line": 416,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IgnoreAssumptionForTypeAliasDecls",
+      "signature": "void IgnoreAssumptionForTypeAliasDecls(const ASTContext& ctx) const",
+      "description": "Add assumption for all type alias declarations.",
+      "visibility": "private",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAssumptionForExtendDecls",
+      "signature": "void AddAssumptionForExtendDecls(ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAssumptionForType",
+      "signature": "void AddAssumptionForType(ASTContext& ctx, const AST::Type& type, AST::Generic& generic)",
+      "description": "Add assumption for type according to its type's assumption. For type alias A<T1..Tn> = C<a1..am>. C and a1..an may have constraints and related constraints must be imposed on T1..Tn to make type check on C pass. For achieving this, we do: 1. Construct a reversed map (revTypeMapping) from T1..Tn to their constraints declared in C<a1..am> by applying GetRevTypeMapping. 2. Construct all assumption collection map (allAssumptionMap) following subtype constraints 3. Construct a type arguments applied map (typeArgAppliedMap) from C<U1..Um> to C<a1..am> 4. For each type in T1..Tn, find revTypeMapping[Ti], this get Ti's correspond type parameter 5. Get its constraints from allAssumptionMap[Pi]. This may contains generic arguments that are not declared in type alias, so we need to substitute them by typeArgAppliedMap. 6. Add the constraints to type alias.",
+      "visibility": "private",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllAssumptions",
+      "signature": "void GetAllAssumptions(AST::TyVarEnv& source, AST::TyVarEnv& newMap)",
+      "description": "",
+      "visibility": "private",
+      "line": 443,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSuperClassObjectForClassDecl",
+      "signature": "void AddSuperClassObjectForClassDecl(ASTContext& ctx)",
+      "description": "Add Object to all ClassDecls' inheritedTypes if there is no one.",
+      "visibility": "private",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSuperInterfaceForClassLikeDecl",
+      "signature": "void AddSuperInterfaceForClassLikeDecl(ASTContext& ctx)",
+      "description": "Add super interface to all ClassDecls' inheritedTypes if there is no one.",
+      "visibility": "private",
+      "line": 451,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasSuperClass",
+      "signature": "bool HasSuperClass(AST::ClassDecl& cd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddObjectSuperClass",
+      "signature": "void AddObjectSuperClass(ASTContext& ctx, AST::ClassDecl& cd)",
+      "description": "If a class doesn't have super class, set Core.Object class as its super class. NOTICE: it will change AST Node!",
+      "visibility": "private",
+      "line": 459,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddJObjectSuperClassJavaInterop",
+      "signature": "bool AddJObjectSuperClassJavaInterop(ASTContext& ctx, AST::ClassDecl& cd)",
+      "description": "CJNative-java interop scenario.",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddObjCIdSuperInterfaceObjCInterop",
+      "signature": "void AddObjCIdSuperInterfaceObjCInterop(ASTContext& ctx, AST::ClassLikeDecl& classLikeDecl)",
+      "description": "CJNative-objc interop scenario.",
+      "visibility": "private",
+      "line": 467,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDefaultSuperCall",
+      "signature": "void AddDefaultSuperCall(const AST::FuncBody& funcBody) const",
+      "description": "",
+      "visibility": "private",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDefaultCtor",
+      "signature": "void AddDefaultCtor(AST::InheritableDecl& decl) const",
+      "description": "If there is no default constructor, insert one. NOTICE: it will change AST Node!",
+      "visibility": "private",
+      "line": 473,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDefaultFunction",
+      "signature": "void AddDefaultFunction(AST::Node& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 474,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckFuncRedefinition",
+      "signature": "void PreCheckFuncRedefinition(const ASTContext& ctx)",
+      "description": "Check function redefinition at PreCheck stage for the scenario including: 1. Functions in the Enum. 2. Functions are Foreign. 3. Static and non-static duplications in class-like context. 4. Same signature.",
+      "visibility": "private",
+      "line": 482,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckMacroRedefinition",
+      "signature": "void PreCheckMacroRedefinition(const std::vector<Ptr<AST::FuncDecl>>& funcs) const",
+      "description": "Check function redefinition at PreCheck stage for the functions in the Enum.",
+      "visibility": "private",
+      "line": 486,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckFuncRedefinitionForEnum",
+      "signature": "void PreCheckFuncRedefinitionForEnum(const std::vector<Ptr<AST::FuncDecl>>& funcs)",
+      "description": "",
+      "visibility": "private",
+      "line": 487,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckFuncRedefinitionForFFI",
+      "signature": "void PreCheckFuncRedefinitionForFFI(const std::vector<Ptr<AST::FuncDecl>>& funcs)",
+      "description": "Check function redefinition at PreCheck stage for the functions related to FFI feature. For C FFI, this check includes foreign func and",
+      "visibility": "private",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckFuncStaticConflict",
+      "signature": "void PreCheckFuncStaticConflict(const std::vector<Ptr<AST::FuncDecl>>& funcs)",
+      "description": "Check function redefinition at PreCheck stage for the static and non-static duplications as member decl.",
+      "visibility": "private",
+      "line": 497,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckFuncRedefinitionWithSameSignature",
+      "signature": "bool PreCheckFuncRedefinitionWithSameSignature(std::vector<Ptr<AST::FuncDecl>> funcs, bool needReportErr = true)",
+      "description": "Check function redefinition at PreCheck stage for the functions with same signature.",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckExtend",
+      "signature": "void PreCheckExtend(ASTContext& ctx, AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckAllExtendInterface",
+      "signature": "void PreCheckAllExtendInterface()",
+      "description": "",
+      "visibility": "private",
+      "line": 504,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildImportedExtendMap",
+      "signature": "void BuildImportedExtendMap()",
+      "description": "",
+      "visibility": "private",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeCJMPExtensions",
+      "signature": "void MergeCJMPExtensions(ASTContext& ctx, const std::unordered_set<Ptr<AST::ExtendDecl>>& extends)",
+      "description": "",
+      "visibility": "private",
+      "line": 510,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildExtendMap",
+      "signature": "void BuildExtendMap(ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 511,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendRules",
+      "signature": "void CheckExtendRules(const ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 512,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIntegerOverflowStrategy",
+      "signature": "void SetIntegerOverflowStrategy() const",
+      "description": "Set integer overflow strategy before sema typechecking.",
+      "visibility": "private",
+      "line": 514,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDefaultParamFuncsEntry",
+      "signature": "void CheckDefaultParamFuncsEntry(AST::File& file)",
+      "description": "",
+      "visibility": "private",
+      "line": 515,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDefaultParamFunc",
+      "signature": "AST::VisitAction CheckDefaultParamFunc(AST::StructDecl& sd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 516,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSingleParamFunc",
+      "signature": "void GetSingleParamFunc(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 520,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPrimaryCtorForClassOrStruct",
+      "signature": "void CheckPrimaryCtorForClassOrStruct(AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 521,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReturnAndJump",
+      "signature": "void CheckReturnAndJump(const ASTContext& ctx)",
+      "description": "ReturnExpr must in FuncBody and JumpExpr must in LoopExpr.",
+      "visibility": "private",
+      "line": 525,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEnumEleTy",
+      "signature": "void SetEnumEleTy(AST::Decl& constructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 526,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEnumEleTyHandleFuncDecl",
+      "signature": "void SetEnumEleTyHandleFuncDecl(AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 527,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreSetDeclType",
+      "signature": "void PreSetDeclType(const ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 528,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceThisTypeInFunc",
+      "signature": "void ReplaceThisTypeInFunc(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRealTarget",
+      "signature": "Ptr<AST::Decl> GetRealTarget(Ptr<AST::Expr> const node, Ptr<AST::Decl> const target)",
+      "description": "Substitute typeAlias typeArguments, and return function targets for a reference node.",
+      "visibility": "private",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreTypeCheck",
+      "signature": "std::vector<Ptr<ASTContext>> PreTypeCheck(const std::vector<Ptr<AST::Package>>& pkgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 542,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "recorder",
+      "signature": "Utils::ProfileRecorder recorder(\"Semantic\", \"In TypeCheck\")",
+      "description": "",
+      "visibility": "private",
+      "line": 545,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheck",
+      "signature": "TypeCheck(*ctx, *ctx->curPackage)",
+      "description": "",
+      "visibility": "private",
+      "line": 548,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheckTopLevelDecl",
+      "signature": "void TypeCheckTopLevelDecl(ASTContext& ctx, AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 557,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheckImportedGenericMember",
+      "signature": "void TypeCheckImportedGenericMember(ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 558,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOverflow",
+      "signature": "void CheckOverflow(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 559,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckWhetherHasProgramEntry",
+      "signature": "void CheckWhetherHasProgramEntry()",
+      "description": "",
+      "visibility": "private",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarArrayCall",
+      "signature": "void DesugarArrayCall(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "Desugar APIs during sema check.",
+      "visibility": "private",
+      "line": 565,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarPointerCall",
+      "signature": "void DesugarPointerCall(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForPropDecl",
+      "signature": "void DesugarForPropDecl(AST::Node& pkg)",
+      "description": "Desugar 'propDecl' after typecheck but still inside 'Sema' stage. Keep this order for cjLint usage.",
+      "visibility": "private",
+      "line": 568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchToStringImpl",
+      "signature": "std::vector<Ptr<AST::Decl>> MatchToStringImpl(const ASTContext& ctx, const AST::File& file, AST::Ty& ty)",
+      "description": "Desugar for string interpolation expr.",
+      "visibility": "private",
+      "line": 570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarStrInterpolationExpr",
+      "signature": "void DesugarStrInterpolationExpr(ASTContext& ctx, AST::LitConstExpr& litConstExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 573,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugarAfterTypeCheck",
+      "signature": "void PerformDesugarAfterTypeCheck(ASTContext& ctx, AST::Package& pkg)",
+      "description": "Desugar APIs after sema check.",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMainInvoke",
+      "signature": "void GenerateMainInvoke()",
+      "description": "",
+      "visibility": "private",
+      "line": 578,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryDesugarForCoalescing",
+      "signature": "void TryDesugarForCoalescing(AST::Node& root) const",
+      "description": "",
+      "visibility": "private",
+      "line": 579,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForCoalescing",
+      "signature": "void DesugarForCoalescing(AST::BinaryExpr& binaryExpr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 580,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForInExpr",
+      "signature": "void DesugarForInExpr(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForInCloseRange",
+      "signature": "void DesugarForInCloseRange(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 582,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForInNonCloseRange",
+      "signature": "void DesugarForInNonCloseRange(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 583,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForInIter",
+      "signature": "void DesugarForInIter(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarForInString",
+      "signature": "void DesugarForInString(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 585,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReArrangeForInExpr",
+      "signature": "void ReArrangeForInExpr(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 587,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReArrangeForInRangeExpr",
+      "signature": "void ReArrangeForInRangeExpr(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReArrangeForInIterExpr",
+      "signature": "void ReArrangeForInIterExpr(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 590,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReArrangeForInStringExpr",
+      "signature": "void ReArrangeForInStringExpr(ASTContext& ctx, AST::ForInExpr& forInExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarTryWithResourcesExpr",
+      "signature": "void DesugarTryWithResourcesExpr(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 598,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarTryToFrame",
+      "signature": "void DesugarTryToFrame(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 603,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarPerform",
+      "signature": "void DesugarPerform(ASTContext& ctx, AST::PerformExpr& pe)",
+      "description": "",
+      "visibility": "private",
+      "line": 604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarResume",
+      "signature": "void DesugarResume(ASTContext& ctx, AST::ResumeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarImmediateResume",
+      "signature": "void DesugarImmediateResume(ASTContext& ctx, AST::ResumeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 606,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFrame",
+      "signature": "AST::VarDecl& CreateFrame(ASTContext& ctx, AST::TryExpr& te, std::vector<OwnedPtr<AST::Node>>& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 615,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EncloseTryLambda",
+      "signature": "void EncloseTryLambda(ASTContext& ctx, OwnedPtr<AST::LambdaExpr>& tryLambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynthesizeWithoutRecover",
+      "signature": "Ptr<AST::Ty> SynthesizeWithoutRecover(const CheckerContext& ctx, Ptr<AST::Node> node)",
+      "description": "Synthesize specialized for desugar after sema. Will not recover previous desugar results",
+      "visibility": "private",
+      "line": 619,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateToAny",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateToAny(AST::Decl& outerDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 621,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarJArrayCtorCall",
+      "signature": "void DesugarJArrayCtorCall(const ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 624,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarTokenCallExpr",
+      "signature": "void DesugarTokenCallExpr(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 625,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarSpawnExpr",
+      "signature": "void DesugarSpawnExpr(const ASTContext& ctx, AST::SpawnExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 626,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarSpawnArgExpr",
+      "signature": "void DesugarSpawnArgExpr(const ASTContext& ctx, const AST::SpawnExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 627,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetToplevelDecls",
+      "signature": "std::vector<AST::Symbol*> GetToplevelDecls(const ASTContext& ctx) const",
+      "description": "Get decls with symbol by context searcher.",
+      "visibility": "private",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllDecls",
+      "signature": "std::vector<AST::Symbol*> GetAllDecls(const ASTContext& ctx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericCandidates",
+      "signature": "std::vector<AST::Symbol*> GetGenericCandidates(const ASTContext& ctx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 632,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllStructDecls",
+      "signature": "std::vector<AST::Symbol*> GetAllStructDecls(const ASTContext& ctx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 633,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WarmupCache",
+      "signature": "void WarmupCache(const ASTContext& ctx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 635,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalyzeFunctionLinkage",
+      "signature": "void AnalyzeFunctionLinkage(AST::Package& pkg) const",
+      "description": "Analyze the linkage of functions and mark them as internal if possible.",
+      "visibility": "private",
+      "line": 660,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSealedInheritance",
+      "signature": "void CheckSealedInheritance(const AST::Decl& child, const AST::Type& parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 662,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckThreadContextInheritance",
+      "signature": "void CheckThreadContextInheritance(const AST::Decl& decl, const AST::Type& parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 663,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaInteropLibImport",
+      "signature": "void CheckJavaInteropLibImport(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 664,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckObjCInteropLibImport",
+      "signature": "void CheckObjCInteropLibImport(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 665,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckClassDecl",
+      "signature": "void CheckClassDecl(ASTContext& ctx, AST::ClassDecl& cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 666,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInterfaceDecl",
+      "signature": "void CheckInterfaceDecl(ASTContext& ctx, AST::InterfaceDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 667,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStructDecl",
+      "signature": "void CheckStructDecl(ASTContext& ctx, AST::StructDecl& sd)",
+      "description": "",
+      "visibility": "private",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildImportedEnumConstructorMap",
+      "signature": "void BuildImportedEnumConstructorMap(ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 669,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildEnumConstructorMap",
+      "signature": "void BuildEnumConstructorMap(ASTContext& ctx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEnumDecl",
+      "signature": "void CheckEnumDecl(ASTContext& ctx, AST::EnumDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 671,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVarWithPatternDecl",
+      "signature": "void CheckVarWithPatternDecl(ASTContext& ctx, AST::VarWithPatternDecl& vpd)",
+      "description": "",
+      "visibility": "private",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynchronizeTypeAndInitializer",
+      "signature": "template <typename T> void SynchronizeTypeAndInitializer(const CheckerContext& ctx, T& vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVarDecl",
+      "signature": "void CheckVarDecl(ASTContext& ctx, AST::VarDecl& vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 678,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPropDecl",
+      "signature": "void CheckPropDecl(ASTContext& ctx, AST::PropDecl& pd)",
+      "description": "",
+      "visibility": "private",
+      "line": 679,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateMemberVariableTy",
+      "signature": "void UpdateMemberVariableTy(const AST::Decl& decl, const AST::EnumTy& eTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 680,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynBlock",
+      "signature": "Ptr<AST::Ty> SynBlock(const CheckerContext& ctx, AST::Block& b)",
+      "description": "",
+      "visibility": "private",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkBlock",
+      "signature": "bool ChkBlock(ASTContext& ctx, AST::Ty& target, AST::Block& b)",
+      "description": "",
+      "visibility": "private",
+      "line": 683,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLogicalExpr",
+      "signature": "Ptr<AST::Ty> SynLogicalExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 689,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynShiftExpr",
+      "signature": "Ptr<AST::Ty> SynShiftExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 690,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynFlowExpr",
+      "signature": "Ptr<AST::Ty> SynFlowExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynCoalescingExpr",
+      "signature": "Ptr<AST::Ty> SynCoalescingExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkArithmeticExpr",
+      "signature": "bool ChkArithmeticExpr(ASTContext& ctx, AST::Ty& target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 693,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpoExpr",
+      "signature": "bool ChkExpoExpr(ASTContext& ctx, AST::Ty& tgtTy, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 695,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpoExprBase",
+      "signature": "bool ChkExpoExprBase(ASTContext& ctx, const AST::BinaryExpr& be, AST::Ty& baseTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 696,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpoExprExponent",
+      "signature": "bool ChkExpoExprExponent(ASTContext& ctx, AST::Expr& exponent, std::vector<Ptr<AST::Ty>> exTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 697,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExponentByBaseTy",
+      "signature": "bool CheckExponentByBaseTy(ASTContext& ctx, AST::Ty& baseTy, const AST::Expr& base, AST::Expr& exponent)",
+      "description": "",
+      "visibility": "private",
+      "line": 698,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynExpoExpr",
+      "signature": "Ptr<AST::Ty> SynExpoExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 699,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLogicalExpr",
+      "signature": "bool ChkLogicalExpr(ASTContext& ctx, AST::Ty& target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 700,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkRelationalExpr",
+      "signature": "bool ChkRelationalExpr(ASTContext& ctx, AST::Ty& target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkShiftExpr",
+      "signature": "bool ChkShiftExpr(ASTContext& ctx, AST::Ty& target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 702,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCoalescingExpr",
+      "signature": "bool ChkCoalescingExpr(ASTContext& ctx, Ptr<AST::Ty> tgtTy, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 703,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCoalescingLeftTyValid",
+      "signature": "bool IsCoalescingLeftTyValid(AST::Ty& ty) const",
+      "description": "",
+      "visibility": "private",
+      "line": 704,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PickConstaintFromTys",
+      "signature": "MatchResult PickConstaintFromTys(TyVar& tv, std::set<Ptr<AST::Ty>> tys, bool isUB)",
+      "description": "Try to find a unique Ty that can constrain the ty var. The new constraint will be added only if the result is UNIQUE.",
+      "visibility": "private",
+      "line": 709,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformBasicChecksForSynthesize",
+      "signature": "std::optional<Ptr<AST::Ty>> PerformBasicChecksForSynthesize(ASTContext& ctx, Ptr<AST::Node> node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 712,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTupleCanEqual",
+      "signature": "bool CheckTupleCanEqual(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "Check if the compiler can add a built-in == (or !=) for these two tuple types. If and only if all element types of two tuple types supports == (or !=), the compiler provides a built-in == (or !=) for these two tuple types.",
+      "visibility": "private",
+      "line": 719,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFlowExpr",
+      "signature": "bool ChkFlowExpr(ASTContext& ctx, Ptr<AST::Ty> target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 720,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFlowOperandsHaveNamedParam",
+      "signature": "bool CheckFlowOperandsHaveNamedParam(const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 721,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForBinaryExpr",
+      "signature": "void DiagnoseForBinaryExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 722,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForUnaryExpr",
+      "signature": "void DiagnoseForUnaryExpr(ASTContext& ctx, AST::UnaryExpr& ue)",
+      "description": "",
+      "visibility": "private",
+      "line": 723,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForUnaryExprWithTarget",
+      "signature": "void DiagnoseForUnaryExprWithTarget(ASTContext& ctx, AST::UnaryExpr& ue, AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 724,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkBinaryExpr",
+      "signature": "bool ChkBinaryExpr(ASTContext& ctx, AST::Ty& target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 725,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkOperatorFuncIfTyCannotBeInferred",
+      "signature": "bool ChkOperatorFuncIfTyCannotBeInferred(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 726,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryCheckOperatorOverload",
+      "signature": "bool TryCheckOperatorOverload(ASTContext& ctx, AST::Ty* target, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 727,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TrySynthesizeOperatorOverload",
+      "signature": "bool TrySynthesizeOperatorOverload(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 728,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynBinaryExpr",
+      "signature": "Ptr<AST::Ty> SynBinaryExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 729,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynIncOrDecExpr",
+      "signature": "Ptr<AST::Ty> SynIncOrDecExpr(ASTContext& ctx, AST::IncOrDecExpr& ide)",
+      "description": "",
+      "visibility": "private",
+      "line": 730,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIncOrDecExpr",
+      "signature": "bool ChkIncOrDecExpr(ASTContext& ctx, AST::Ty& target, AST::IncOrDecExpr& ide)",
+      "description": "",
+      "visibility": "private",
+      "line": 731,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTypeConvExpr",
+      "signature": "Ptr<AST::Ty> SynTypeConvExpr(ASTContext& ctx, AST::TypeConvExpr& tce)",
+      "description": "",
+      "visibility": "private",
+      "line": 732,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynNumTypeConvExpr",
+      "signature": "Ptr<AST::Ty> SynNumTypeConvExpr(AST::TypeConvExpr& tce)",
+      "description": "",
+      "visibility": "private",
+      "line": 733,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynCFuncCall",
+      "signature": "bool SynCFuncCall(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 734,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTypeConvExpr",
+      "signature": "bool ChkTypeConvExpr(ASTContext& ctx, AST::Ty& targetTy, AST::TypeConvExpr& tce)",
+      "description": "",
+      "visibility": "private",
+      "line": 735,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLoopControlExpr",
+      "signature": "Ptr<AST::Ty> SynLoopControlExpr(const ASTContext& ctx, AST::JumpExpr& je) const",
+      "description": "",
+      "visibility": "private",
+      "line": 736,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLoopControlExpr",
+      "signature": "bool ChkLoopControlExpr(const ASTContext& ctx, AST::JumpExpr& je) const",
+      "description": "",
+      "visibility": "private",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLamExpr",
+      "signature": "Ptr<AST::Ty> SynLamExpr(ASTContext& ctx, AST::LambdaExpr& le)",
+      "description": "",
+      "visibility": "private",
+      "line": 738,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SolveLamExprParamTys",
+      "signature": "bool SolveLamExprParamTys(ASTContext& ctx, AST::LambdaExpr& le)",
+      "description": "",
+      "visibility": "private",
+      "line": 739,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetLambdaForReinfer",
+      "signature": "void ResetLambdaForReinfer(ASTContext& ctx, const AST::LambdaExpr& le)",
+      "description": "",
+      "visibility": "private",
+      "line": 740,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryInferFromSyntaxInfo",
+      "signature": "void TryInferFromSyntaxInfo(ASTContext& ctx, const AST::LambdaExpr& le)",
+      "description": "",
+      "visibility": "private",
+      "line": 741,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLamExpr",
+      "signature": "bool ChkLamExpr(ASTContext& ctx, AST::Ty& target, AST::LambdaExpr& le)",
+      "description": "",
+      "visibility": "private",
+      "line": 742,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLamBody",
+      "signature": "bool ChkLamBody(ASTContext& ctx, AST::FuncBody& lamFb)",
+      "description": "",
+      "visibility": "private",
+      "line": 745,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynReferenceSeparately",
+      "signature": "Candidate TypeChecker::SynReferenceSeparately(ASTContext& ctx, const std::string& scopeName, Expr& expr, bool hasLocalDecl)",
+      "description": "Verifying the 'expr' is only combined with named reference / call / subscript accessing. If 'hasLocalDecl' is true, found local declaration of base name. Searching for each expression hierarchy result and filter candidates by accessed member name.  From inner most to outer, if previous level is name reference, do synthesizing else filter by calling argument or subscript index, check whether they contain any expression which is needing desugar before typechecking. After filtration, if 'candidates' is empty, failed to found result. Otherwise continue searching.  The return value will contains all possible candidate decls or types.",
+      "visibility": "private",
+      "line": 746,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": []
+    },
+    {
+      "name": "SynIfExpr",
+      "signature": "Ptr<AST::Ty> SynIfExpr(const CheckerContext& ctx, AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 746,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIfExpr",
+      "signature": "bool ChkIfExpr(ASTContext& ctx, AST::Ty& tgtTy, AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 747,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIfExprNoElse",
+      "signature": "bool ChkIfExprNoElse(ASTContext& ctx, AST::Ty& target, AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 748,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIfExprTwoBranches",
+      "signature": "bool ChkIfExprTwoBranches(ASTContext& ctx, AST::Ty& target, AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 749,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCondition",
+      "signature": "bool CheckCondition(ASTContext& ctx, AST::Expr& e, bool suppressIntroducingVariableError)",
+      "description": "Check and diagnose conditions in if and while The target type is necessarily Bool and thus omitted.",
+      "visibility": "private",
+      "line": 752,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBinaryCondition",
+      "signature": "bool CheckBinaryCondition(ASTContext& ctx, AST::BinaryExpr& e, bool suppressIntroducingVariableError)",
+      "description": "",
+      "visibility": "private",
+      "line": 753,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteToCommandTy",
+      "signature": "std::optional<Ptr<AST::ClassTy>> PromoteToCommandTy(const AST::Node& cause, AST::Ty& cmdTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 757,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynThrowExpr",
+      "signature": "Ptr<AST::Ty> SynThrowExpr(ASTContext& ctx, AST::ThrowExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 758,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynPerformExpr",
+      "signature": "Ptr<AST::Ty> SynPerformExpr(ASTContext& ctx, AST::PerformExpr& pe)",
+      "description": "",
+      "visibility": "private",
+      "line": 759,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynResumeExpr",
+      "signature": "Ptr<AST::Ty> SynResumeExpr(ASTContext& ctx, AST::ResumeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 760,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTryExpr",
+      "signature": "Ptr<AST::Ty> SynTryExpr(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 761,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTryWithResourcesExpr",
+      "signature": "Ptr<AST::Ty> SynTryWithResourcesExpr(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 762,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTryExprCatchesAndHandles",
+      "signature": "std::optional<Ptr<AST::Ty>> SynTryExprCatchesAndHandles(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 763,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynHandler",
+      "signature": "bool SynHandler(ASTContext& ctx, AST::Handler& handler, Ptr<AST::Ty> tgtTy, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 764,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryExpr",
+      "signature": "bool ChkTryExpr(ASTContext& ctx, AST::Ty& tgtTy, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 765,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryExprCatchesAndHandles",
+      "signature": "bool ChkTryExprCatchesAndHandles(ASTContext& ctx, AST::Ty& tgtTy, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 766,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryExprCatchPatterns",
+      "signature": "bool ChkTryExprCatchPatterns(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 767,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryExprHandlePatterns",
+      "signature": "bool ChkTryExprHandlePatterns(ASTContext& ctx, AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 768,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkHandler",
+      "signature": "bool ChkHandler(ASTContext& ctx, AST::Handler& handler, AST::Ty& tgtTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 769,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValidateBlockInTryHandle",
+      "signature": "bool ValidateBlockInTryHandle(AST::Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 770,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValidateHandler",
+      "signature": "bool ValidateHandler(AST::Handler& h)",
+      "description": "",
+      "visibility": "private",
+      "line": 771,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryExprFinallyBlock",
+      "signature": "bool ChkTryExprFinallyBlock(ASTContext& ctx, const AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 772,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkQuoteExpr",
+      "signature": "bool ChkQuoteExpr(ASTContext& ctx, AST::Ty& target, AST::QuoteExpr& qe)",
+      "description": "",
+      "visibility": "private",
+      "line": 773,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynQuoteExpr",
+      "signature": "Ptr<AST::Ty> SynQuoteExpr(ASTContext& ctx, AST::QuoteExpr& qe)",
+      "description": "",
+      "visibility": "private",
+      "line": 774,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynUnaryExpr",
+      "signature": "Ptr<AST::Ty> SynUnaryExpr(ASTContext& ctx, AST::UnaryExpr& ue)",
+      "description": "",
+      "visibility": "private",
+      "line": 775,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkUnaryExpr",
+      "signature": "bool ChkUnaryExpr(ASTContext& ctx, AST::Ty& target, AST::UnaryExpr& ue)",
+      "description": "",
+      "visibility": "private",
+      "line": 776,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynBuiltinUnaryExpr",
+      "signature": "Ptr<AST::Ty> SynBuiltinUnaryExpr(ASTContext& ctx, AST::UnaryExpr& ue)",
+      "description": "",
+      "visibility": "private",
+      "line": 777,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynParenExpr",
+      "signature": "Ptr<AST::Ty> SynParenExpr(const CheckerContext& ctx, AST::ParenExpr& pe)",
+      "description": "",
+      "visibility": "private",
+      "line": 778,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkParenExpr",
+      "signature": "bool ChkParenExpr(ASTContext& ctx, AST::Ty& target, AST::ParenExpr& pe)",
+      "description": "",
+      "visibility": "private",
+      "line": 779,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynAssignExpr",
+      "signature": "Ptr<AST::Ty> SynAssignExpr(ASTContext& ctx, AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 780,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynMultipleAssignExpr",
+      "signature": "Ptr<AST::Ty> SynMultipleAssignExpr(ASTContext& ctx, AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 781,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkAssignExpr",
+      "signature": "bool ChkAssignExpr(ASTContext& ctx, AST::Ty& target, AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 782,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAssignable",
+      "signature": "bool IsAssignable(AST::Expr& e, bool isCompound, const std::vector<Diagnostic>& diags) const",
+      "description": "",
+      "visibility": "private",
+      "line": 783,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsShiftAssignValid",
+      "signature": "bool IsShiftAssignValid(const AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 784,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLitConstExpr",
+      "signature": "Ptr<AST::Ty> SynLitConstExpr(ASTContext& ctx, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 785,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLitConstStringExpr",
+      "signature": "Ptr<AST::Ty> SynLitConstStringExpr(ASTContext& ctx, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 786,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExpr",
+      "signature": "bool ChkLitConstExpr(ASTContext& ctx, AST::Ty& target, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 787,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeBool",
+      "signature": "bool ChkLitConstExprOfTypeBool(AST::Ty& target, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 788,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeUnit",
+      "signature": "bool ChkLitConstExprOfTypeUnit(AST::Ty& target, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 789,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeInteger",
+      "signature": "bool ChkLitConstExprOfTypeInteger(AST::Ty& target, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 790,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeFloat",
+      "signature": "bool ChkLitConstExprOfTypeFloat(AST::Ty& targetTy, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 791,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeChar",
+      "signature": "bool ChkLitConstExprOfTypeChar(AST::Ty& targetTy, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 792,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprOfTypeString",
+      "signature": "bool ChkLitConstExprOfTypeString(ASTContext& ctx, AST::Ty& target, AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 793,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynWhileExpr",
+      "signature": "Ptr<AST::Ty> SynWhileExpr(ASTContext& ctx, AST::WhileExpr& we)",
+      "description": "",
+      "visibility": "private",
+      "line": 794,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkWhileExpr",
+      "signature": "bool ChkWhileExpr(ASTContext& ctx, AST::Ty& target, AST::WhileExpr& we)",
+      "description": "",
+      "visibility": "private",
+      "line": 795,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynDoWhileExpr",
+      "signature": "Ptr<AST::Ty> SynDoWhileExpr(ASTContext& ctx, AST::DoWhileExpr& dwe)",
+      "description": "",
+      "visibility": "private",
+      "line": 796,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkDoWhileExpr",
+      "signature": "bool ChkDoWhileExpr(ASTContext& ctx, AST::Ty& target, AST::DoWhileExpr& dwe)",
+      "description": "",
+      "visibility": "private",
+      "line": 797,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTupleLit",
+      "signature": "Ptr<AST::Ty> SynTupleLit(ASTContext& ctx, AST::TupleLit& tl)",
+      "description": "",
+      "visibility": "private",
+      "line": 798,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTupleLit",
+      "signature": "bool ChkTupleLit(ASTContext& ctx, AST::Ty& target, AST::TupleLit& tl)",
+      "description": "",
+      "visibility": "private",
+      "line": 799,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynReturnExpr",
+      "signature": "Ptr<AST::Ty> SynReturnExpr(ASTContext& ctx, AST::ReturnExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 800,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkReturnExpr",
+      "signature": "bool ChkReturnExpr(ASTContext& ctx, AST::ReturnExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 801,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReturnInConstructors",
+      "signature": "bool CheckReturnInConstructors(ASTContext& ctx, const AST::ReturnExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 802,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynFuncArg",
+      "signature": "Ptr<AST::Ty> SynFuncArg(ASTContext& ctx, AST::FuncArg& fa)",
+      "description": "",
+      "visibility": "private",
+      "line": 803,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFuncArg",
+      "signature": "bool ChkFuncArg(ASTContext& ctx, AST::Ty& target, AST::FuncArg& fa)",
+      "description": "",
+      "visibility": "private",
+      "line": 804,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFuncArgWithInout",
+      "signature": "bool ChkFuncArgWithInout(ASTContext& ctx, AST::Ty& target, AST::FuncArg& fa)",
+      "description": "",
+      "visibility": "private",
+      "line": 805,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkInoutFuncArg",
+      "signature": "bool ChkInoutFuncArg(const AST::FuncArg& fa)",
+      "description": "",
+      "visibility": "private",
+      "line": 806,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkInoutRefExpr",
+      "signature": "bool ChkInoutRefExpr(AST::RefExpr& re, bool isBase = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 807,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkInoutMemberAccess",
+      "signature": "bool ChkInoutMemberAccess(const AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 808,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynFuncParam",
+      "signature": "Ptr<AST::Ty> SynFuncParam(ASTContext& ctx, AST::FuncParam& fp)",
+      "description": "",
+      "visibility": "private",
+      "line": 809,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFuncParam",
+      "signature": "bool ChkFuncParam(ASTContext& ctx, AST::Ty& target, AST::FuncParam& fp)",
+      "description": "",
+      "visibility": "private",
+      "line": 810,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynIsExpr",
+      "signature": "Ptr<AST::Ty> SynIsExpr(ASTContext& ctx, AST::IsExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 811,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIsExpr",
+      "signature": "bool ChkIsExpr(ASTContext& ctx, AST::Ty& target, AST::IsExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 812,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynAsExpr",
+      "signature": "Ptr<AST::Ty> SynAsExpr(ASTContext& ctx, AST::AsExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 813,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkAsExpr",
+      "signature": "bool ChkAsExpr(ASTContext& ctx, AST::Ty& target, AST::AsExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 814,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynOptionalChainExpr",
+      "signature": "Ptr<AST::Ty> SynOptionalChainExpr(const CheckerContext& ctx, AST::OptionalChainExpr& oce)",
+      "description": "",
+      "visibility": "private",
+      "line": 815,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkOptionalChainExpr",
+      "signature": "bool ChkOptionalChainExpr(ASTContext& ctx, AST::Ty& target, AST::OptionalChainExpr& oce)",
+      "description": "",
+      "visibility": "private",
+      "line": 816,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOptionBox",
+      "signature": "bool CheckOptionBox(AST::Ty& target, AST::Ty& ty)",
+      "description": "Checks whether",
+      "visibility": "private",
+      "line": 820,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkRangeExpr",
+      "signature": "bool ChkRangeExpr(ASTContext& ctx, AST::Ty& target, AST::RangeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 822,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynRangeExpr",
+      "signature": "Ptr<AST::Ty> SynRangeExpr(ASTContext& ctx, AST::RangeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 823,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynRangeExprInferElemTy",
+      "signature": "Ptr<AST::Ty> SynRangeExprInferElemTy(const AST::RangeExpr& re, ASTContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 824,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRangeElements",
+      "signature": "bool CheckRangeElements(ASTContext& ctx, Ptr<AST::Ty> elemTy, const AST::RangeExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 825,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynArrayLit",
+      "signature": "Ptr<AST::Ty> SynArrayLit(ASTContext& ctx, AST::ArrayLit& al)",
+      "description": "",
+      "visibility": "private",
+      "line": 827,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkArrayLit",
+      "signature": "bool ChkArrayLit(ASTContext& ctx, AST::Ty& target, AST::ArrayLit& al)",
+      "description": "",
+      "visibility": "private",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayTypeByInterface",
+      "signature": "Ptr<AST::Ty> GetArrayTypeByInterface(AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 829,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynArrayExpr",
+      "signature": "Ptr<AST::Ty> SynArrayExpr(ASTContext& ctx, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 830,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynVArrayExpr",
+      "signature": "Ptr<AST::Ty> SynVArrayExpr(ASTContext& ctx, AST::ArrayExpr& ve)",
+      "description": "",
+      "visibility": "private",
+      "line": 831,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkArrayExpr",
+      "signature": "bool ChkArrayExpr(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 832,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVArrayExpr",
+      "signature": "bool ChkVArrayExpr(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ve)",
+      "description": "",
+      "visibility": "private",
+      "line": 833,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVArrayArg",
+      "signature": "bool ChkVArrayArg(ASTContext& ctx, AST::ArrayExpr& ve)",
+      "description": "",
+      "visibility": "private",
+      "line": 834,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSizedArrayExpr",
+      "signature": "bool ChkSizedArrayExpr(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 835,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSingeArgArrayExpr",
+      "signature": "bool ChkSingeArgArrayExpr(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 836,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSingeArgArrayWithoutElemTy",
+      "signature": "bool ChkSingeArgArrayWithoutElemTy(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 837,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkArrayArgs",
+      "signature": "bool ChkArrayArgs(AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 838,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBuiltinTypeAlias",
+      "signature": "bool IsBuiltinTypeAlias(const AST::Decl& decl, const AST::TypeKind kind = AST::TypeKind::TYPE_ANY) const",
+      "description": "Check whether the alias is a built-in type.",
+      "visibility": "private",
+      "line": 843,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSizedArrayElement",
+      "signature": "bool ChkSizedArrayElement(ASTContext& ctx, AST::Ty& elemTargetTy, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 844,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSizedArrayWithoutElemTy",
+      "signature": "bool ChkSizedArrayWithoutElemTy(ASTContext& ctx, AST::Ty& target, AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 845,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCallOfBuiltInType",
+      "signature": "bool IsCallOfBuiltInType(const AST::CallExpr& ce, const AST::TypeKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 846,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkArrayCall",
+      "signature": "bool ChkArrayCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 847,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCFuncCall",
+      "signature": "bool ChkCFuncCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 848,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkBuiltinCall",
+      "signature": "bool ChkBuiltinCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 849,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkPointerCall",
+      "signature": "bool ChkPointerCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 850,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVArrayCall",
+      "signature": "bool ChkVArrayCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 851,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkPointerExpr",
+      "signature": "bool ChkPointerExpr(ASTContext& ctx, AST::Ty& target, AST::PointerExpr& cpe)",
+      "description": "",
+      "visibility": "private",
+      "line": 852,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCStringCall",
+      "signature": "bool ChkCStringCall(ASTContext& ctx, AST::Ty& target, AST::CallExpr& ce)",
+      "description": "Check whether the CString is invoked.",
+      "visibility": "private",
+      "line": 856,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynPointerExpr",
+      "signature": "Ptr<AST::Ty> SynPointerExpr(ASTContext& ctx, AST::PointerExpr& cptrExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 857,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynMatchExpr",
+      "signature": "Ptr<AST::Ty> SynMatchExpr(ASTContext& ctx, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 858,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynMatchExprHasSelector",
+      "signature": "Ptr<AST::Ty> SynMatchExprHasSelector(ASTContext& ctx, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 859,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynMatchExprNoSelector",
+      "signature": "Ptr<AST::Ty> SynMatchExprNoSelector(ASTContext& ctx, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 860,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynMatchCaseNoSelector",
+      "signature": "Ptr<AST::Ty> SynMatchCaseNoSelector(ASTContext& ctx, AST::MatchCaseOther& mco)",
+      "description": "",
+      "visibility": "private",
+      "line": 861,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynNormalMatchCaseBody",
+      "signature": "Ptr<AST::Ty> SynNormalMatchCaseBody(ASTContext& ctx, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 862,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynQuestSugarMatchCaseBody",
+      "signature": "Ptr<AST::Ty> SynQuestSugarMatchCaseBody(ASTContext& ctx, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 863,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchExpr",
+      "signature": "bool ChkMatchExpr(ASTContext& ctx, AST::Ty& target, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 864,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchExprHasSelector",
+      "signature": "bool ChkMatchExprHasSelector(ASTContext& ctx, AST::Ty& target, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 865,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchExprNoSelector",
+      "signature": "bool ChkMatchExprNoSelector(ASTContext& ctx, AST::Ty& target, AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 866,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkPatternsSameASTKind",
+      "signature": "bool ChkPatternsSameASTKind(const ASTContext& ctx, const std::vector<OwnedPtr<AST::Pattern>>& patterns)",
+      "description": "",
+      "visibility": "private",
+      "line": 867,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkNoVarPatternInOrPattern",
+      "signature": "bool ChkNoVarPatternInOrPattern(const ASTContext& ctx, const std::vector<OwnedPtr<AST::Pattern>>& ps)",
+      "description": "",
+      "visibility": "private",
+      "line": 868,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchCasePatterns",
+      "signature": "bool ChkMatchCasePatterns(ASTContext& ctx, Ptr<AST::Ty> target, AST::MatchCase& mc)",
+      "description": "",
+      "visibility": "private",
+      "line": 869,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchCasePatGuard",
+      "signature": "bool ChkMatchCasePatGuard(ASTContext& ctx, const AST::MatchCase& mc)",
+      "description": "",
+      "visibility": "private",
+      "line": 870,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchCaseActions",
+      "signature": "bool ChkMatchCaseActions(ASTContext& ctx, Ptr<AST::Ty> target, AST::MatchCase& mc)",
+      "description": "",
+      "visibility": "private",
+      "line": 871,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkMatchCaseNoSelector",
+      "signature": "bool ChkMatchCaseNoSelector(ASTContext& ctx, AST::Ty& target, AST::MatchCaseOther& mco)",
+      "description": "",
+      "visibility": "private",
+      "line": 872,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSubscriptExpr",
+      "signature": "bool ChkSubscriptExpr(ASTContext& ctx, Ptr<AST::Ty> target, AST::SubscriptExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 873,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynSubscriptExpr",
+      "signature": "Ptr<AST::Ty> SynSubscriptExpr(ASTContext& ctx, AST::SubscriptExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 874,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTupleAccess",
+      "signature": "bool ChkTupleAccess(ASTContext& ctx, Ptr<AST::Ty> target, AST::SubscriptExpr& se, AST::TupleTy& tupleTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 875,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVArrayAccess",
+      "signature": "bool ChkVArrayAccess(ASTContext& ctx, Ptr<AST::Ty> target, AST::SubscriptExpr& se, AST::VArrayTy& varrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 876,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynCallExpr",
+      "signature": "Ptr<AST::Ty> SynCallExpr(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 877,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTrailingClosure",
+      "signature": "Ptr<AST::Ty> SynTrailingClosure(ASTContext& ctx, AST::TrailingClosureExpr& tc)",
+      "description": "",
+      "visibility": "private",
+      "line": 878,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTrailingClosureExpr",
+      "signature": "bool ChkTrailingClosureExpr(ASTContext& ctx, AST::Ty& target, AST::TrailingClosureExpr& tc)",
+      "description": "",
+      "visibility": "private",
+      "line": 879,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMacroCall",
+      "signature": "void CheckMacroCall(ASTContext& ctx, AST::Node& macroNode)",
+      "description": "",
+      "visibility": "private",
+      "line": 880,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCallExpr",
+      "signature": "bool ChkCallExpr(ASTContext& ctx, Ptr<AST::Ty> target, AST::CallExpr& ce)",
+      "description": "Check call expressions' related APIs.",
+      "visibility": "private",
+      "line": 885,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkDesugarExprOfCallExpr",
+      "signature": "bool ChkDesugarExprOfCallExpr(ASTContext& ctx, Ptr<AST::Ty> target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 886,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCallKind",
+      "signature": "bool CheckCallKind(const AST::CallExpr& ce, Ptr<AST::Decl> decl, AST::CallKind& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 887,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRefConstructor",
+      "signature": "bool CheckRefConstructor(const ASTContext& ctx, const AST::CallExpr& ce, const AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 894,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCurryCallBase",
+      "signature": "bool ChkCurryCallBase(ASTContext& ctx, AST::CallExpr& ce, Ptr<AST::Ty>& targetRet)",
+      "description": "",
+      "visibility": "private",
+      "line": 904,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNonNormalCall",
+      "signature": "bool CheckNonNormalCall(ASTContext& ctx, Ptr<AST::Ty> target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 905,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFunctionCallExpr",
+      "signature": "bool ChkFunctionCallExpr(ASTContext& ctx, Ptr<AST::Ty> target, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 906,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynArgsOfNothingBaseExpr",
+      "signature": "bool SynArgsOfNothingBaseExpr(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 909,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterShadowedFunc",
+      "signature": "void FilterShadowedFunc(std::vector<Ptr<AST::FuncDecl>>& candidates)",
+      "description": "Override member funcs in Class/Interface inheritance will be filter in previous lookup stage. So 2 cases considered here (generic function's comparison not considered here), 1) Nested functions will shadow other functions. 2) Class/Interface funcs will shadow top-level functions. 3) implemented version in extend will shadow its abstract func in its extend type or interface.",
+      "visibility": "private",
+      "line": 930,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterExtendImplAbstractFunc",
+      "signature": "void FilterExtendImplAbstractFunc(std::vector<Ptr<AST::FuncDecl>>& candidates)",
+      "description": "Implemented version in extend will shadow its abstract func in its extend type or interface",
+      "visibility": "private",
+      "line": 934,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReorderCallArgument",
+      "signature": "std::vector<Ptr<AST::FuncDecl>> ReorderCallArgument(ASTContext& ctx, FunctionMatchingUnit& fmu, AST::CallExpr& ce)",
+      "description": "In CallExpr, the called function may has default parameters and callExpr can omit the specification of some parameters. Reorder all arguments.",
+      "visibility": "private",
+      "line": 943,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallTy",
+      "signature": "AST::Ty* GetCallTy(ASTContext& ctx, const AST::CallExpr& ce, const AST::FuncDecl& target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 944,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCallCompatible",
+      "signature": "bool CheckCallCompatible(ASTContext& ctx, FunctionCandidate& candidate)",
+      "description": "Check whether the parameters type is compatible with arguments type. The arguments can be parameters subtype.",
+      "visibility": "private",
+      "line": 981,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCandidateConstrains",
+      "signature": "bool CheckCandidateConstrains(const AST::CallExpr& ce, const AST::FuncDecl& fd, const SubstPack& typeMapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 991,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgTyPossibilities",
+      "signature": "std::vector<std::set<Ptr<AST::Ty>>> GetArgTyPossibilities(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "Get combinations of all possible function types for every argument of function call.",
+      "visibility": "private",
+      "line": 997,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgsCombination",
+      "signature": "std::vector<std::vector<Ptr<AST::Ty>>> GetArgsCombination(ASTContext& ctx, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 998,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasBaseOfPlaceholderTy",
+      "signature": "bool HasBaseOfPlaceholderTy(ASTContext& ctx, Ptr<AST::Node> n)",
+      "description": "",
+      "visibility": "private",
+      "line": 1001,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericTypeMapping",
+      "signature": "SubstPack GenerateGenericTypeMapping(const ASTContext& ctx, const AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 1012,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeMappingForBaseExpr",
+      "signature": "void GenerateTypeMappingForBaseExpr(const AST::Expr& baseExpr, MultiTypeSubst& typeMapping)",
+      "description": "Build the generic type mapping table while the baseExpr of other expr is a memberAccess.",
+      "visibility": "private",
+      "line": 1016,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareTyArgsSynthesis",
+      "signature": "ErrOrSubst PrepareTyArgsSynthesis(ASTContext& ctx, const FunctionCandidate& candidate, Ptr<AST::Ty> const retTyUB)",
+      "description": "",
+      "visibility": "private",
+      "line": 1028,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Unify",
+      "signature": "bool Unify(Constraint& cst, AST::Ty& argTy, AST::Ty& paramTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 1036,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SolveConstraints",
+      "signature": "std::optional<TypeSubst> SolveConstraints(const Constraint& cst)",
+      "description": "",
+      "visibility": "private",
+      "line": 1038,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceIdealTypeInSubstPack",
+      "signature": "void ReplaceIdealTypeInSubstPack(SubstPack& maps)",
+      "description": "",
+      "visibility": "private",
+      "line": 1045,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SpreadInstantiationTy",
+      "signature": "void SpreadInstantiationTy(AST::Node& node, const SubstPack& typeMapping)",
+      "description": "Replace all T according to typeMapping.",
+      "visibility": "private",
+      "line": 1049,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReInferCallArgs",
+      "signature": "void ReInferCallArgs(ASTContext& ctx, const AST::CallExpr& ce, const FunctionMatchingUnit& legal)",
+      "description": "",
+      "visibility": "private",
+      "line": 1070,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecoverCallArgs",
+      "signature": "void RecoverCallArgs(ASTContext& ctx, const AST::CallExpr& ce, const std::vector<Ptr<AST::Ty>>& argsTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 1071,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FillEnumTypeArgumentsTy",
+      "signature": "void FillEnumTypeArgumentsTy(const AST::Decl& ctorDecl, const SubstPack& typeMapping, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1072,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FillTypeArgumentsTy",
+      "signature": "void FillTypeArgumentsTy(const AST::FuncDecl& fd, const AST::CallExpr& ce, SubstPack& typeMapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 1073,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiatePartOfTheGenericParameters",
+      "signature": "void InstantiatePartOfTheGenericParameters(std::vector<OwnedPtr<FunctionMatchingUnit>>& candidates)",
+      "description": "Instantiates the type argument introduced from the outer layer decl.",
+      "visibility": "private",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareFuncCandidates",
+      "signature": "bool CompareFuncCandidates(FunctionMatchingUnit& i, FunctionMatchingUnit& j, const AST::CallExpr& ce)",
+      "description": "Compare arguments and parameters. Choose the most consistent one. Each parameter of the result must be the best match.",
+      "visibility": "private",
+      "line": 1083,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticCallNonStatic",
+      "signature": "bool CheckStaticCallNonStatic(const ASTContext& ctx, const AST::CallExpr& ce, const AST::FuncDecl& result)",
+      "description": "Check non-static calling in static method.",
+      "visibility": "private",
+      "line": 1088,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclOfThisType",
+      "signature": "Ptr<AST::Decl> GetDeclOfThisType(const AST::Expr& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1089,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncPtrCall",
+      "signature": "bool CheckFuncPtrCall(ASTContext& ctx, Ptr<AST::Ty> target, AST::CallExpr& ce, AST::FuncTy& funcTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 1092,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGenericCall",
+      "signature": "bool IsGenericCall(const ASTContext& ctx, const AST::CallExpr& ce, const AST::FuncDecl& fd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1093,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckArgsWithParamName",
+      "signature": "bool CheckArgsWithParamName(const AST::CallExpr& ce, const AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1094,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PostCheckCallExpr",
+      "signature": "bool PostCheckCallExpr(const ASTContext& ctx, AST::CallExpr& ce, AST::FuncDecl& func, const SubstPack& typeMapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 1095,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PostProcessForLSP",
+      "signature": "void PostProcessForLSP(AST::CallExpr& ce, const std::vector<Ptr<AST::FuncDecl>>& result) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1096,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnsafeInvoke",
+      "signature": "void CheckUnsafeInvoke(const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 1097,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckToTokensImpCallExpr",
+      "signature": "void CheckToTokensImpCallExpr(const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 1098,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkPattern",
+      "signature": "bool ChkPattern(ASTContext& ctx, AST::Ty& target, AST::Pattern& p, bool isPatternInMatch = true)",
+      "description": "Check Pattern's related APIs.",
+      "visibility": "private",
+      "line": 1105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkWildcardPattern",
+      "signature": "bool ChkWildcardPattern(AST::Ty& target, AST::WildcardPattern& p) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkConstPattern",
+      "signature": "bool ChkConstPattern(ASTContext& ctx, AST::Ty& target, AST::ConstPattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkOpOverloadForConstPattern",
+      "signature": "bool ChkOpOverloadForConstPattern(ASTContext& ctx, AST::Ty& target, AST::ConstPattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTypePattern",
+      "signature": "bool ChkTypePattern(ASTContext& ctx, AST::Ty& target, AST::TypePattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarPattern",
+      "signature": "bool ChkVarPattern(const ASTContext& ctx, AST::Ty& target, AST::VarPattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTuplePattern",
+      "signature": "bool ChkTuplePattern(ASTContext& ctx, AST::Ty& target, AST::TuplePattern& p, bool isPatternInMatch = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 1111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkEnumPattern",
+      "signature": "bool ChkEnumPattern(ASTContext& ctx, AST::Ty& target, AST::EnumPattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarOrEnumPattern",
+      "signature": "bool ChkVarOrEnumPattern(ASTContext& ctx, AST::Ty& target, AST::VarOrEnumPattern& p)",
+      "description": "",
+      "visibility": "private",
+      "line": 1113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExceptTypePattern",
+      "signature": "bool ChkExceptTypePattern(ASTContext& ctx, AST::ExceptTypePattern& etp, std::vector<Ptr<AST::Ty>>& included)",
+      "description": "",
+      "visibility": "private",
+      "line": 1114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkTryWildcardPattern",
+      "signature": "bool ChkTryWildcardPattern(Ptr<AST::Ty> target, AST::WildcardPattern& p, std::vector<Ptr<AST::Ty>>& included)",
+      "description": "",
+      "visibility": "private",
+      "line": 1119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindEnumPatternTarget",
+      "signature": "void FindEnumPatternTarget(ASTContext& ctx, Ptr<AST::EnumDecl> ed, AST::EnumPattern& ep)",
+      "description": "",
+      "visibility": "private",
+      "line": 1120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindEnumPatternTargets",
+      "signature": "std::vector<Ptr<AST::Decl>> FindEnumPatternTargets(ASTContext& ctx, Ptr<AST::EnumDecl> ed, AST::EnumPattern& ep)",
+      "description": "",
+      "visibility": "private",
+      "line": 1121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateAnyTy",
+      "signature": "void UpdateAnyTy()",
+      "description": "",
+      "visibility": "private",
+      "line": 1123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCTypeTy",
+      "signature": "void UpdateCTypeTy()",
+      "description": "",
+      "visibility": "private",
+      "line": 1124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIrrefutablePattern",
+      "signature": "bool IsIrrefutablePattern(const AST::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 1125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynForInExpr",
+      "signature": "Ptr<AST::Ty> SynForInExpr(ASTContext& ctx, AST::ForInExpr& fie)",
+      "description": "",
+      "visibility": "private",
+      "line": 1126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkForInExpr",
+      "signature": "bool ChkForInExpr(ASTContext& ctx, AST::Ty& target, AST::ForInExpr& fie)",
+      "description": "",
+      "visibility": "private",
+      "line": 1127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynSpawnExpr",
+      "signature": "Ptr<AST::Ty> SynSpawnExpr(ASTContext& ctx, AST::SpawnExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 1128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSpawnExpr",
+      "signature": "bool ChkSpawnExpr(ASTContext& ctx, AST::Ty& tgtTy, AST::SpawnExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 1129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSpawnExprSimple",
+      "signature": "bool ChkSpawnExprSimple(ASTContext& ctx, AST::Ty& tgtTy, AST::SpawnExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 1130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpawnArgValid",
+      "signature": "bool CheckSpawnArgValid(const ASTContext& ctx, const AST::Expr& arg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynSyncExpr",
+      "signature": "Ptr<AST::Ty> SynSyncExpr(ASTContext& ctx, AST::SynchronizedExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 1132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkSyncExpr",
+      "signature": "bool ChkSyncExpr(ASTContext& ctx, Ptr<AST::Ty> tgtTy, AST::SynchronizedExpr& se)",
+      "description": "",
+      "visibility": "private",
+      "line": 1133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferRefExpr",
+      "signature": "void InferRefExpr(ASTContext& ctx, AST::RefExpr& re)",
+      "description": "Resolve referenced objects. When referencing declaration like var, class, struct, interface..., the target can be uniquely determined. When referencing a function, all targets matched by the identifier are stored in targets.",
+      "visibility": "private",
+      "line": 1141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferCFuncExpr",
+      "signature": "void InferCFuncExpr(ASTContext& ctx, AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 1142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynTargetOnUsed",
+      "signature": "bool SynTargetOnUsed(ASTContext& ctx, const AST::NameReferenceExpr& nre, AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckThisOrSuper",
+      "signature": "void CheckThisOrSuper(const ASTContext& ctx, AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 1144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferTypeOfThis",
+      "signature": "Ptr<AST::Ty> InferTypeOfThis(AST::RefExpr& re, AST::InheritableDecl& objDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferTypeOfSuper",
+      "signature": "Ptr<AST::Ty> InferTypeOfSuper(AST::RefExpr& re, const AST::InheritableDecl& objDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfThis",
+      "signature": "void CheckUsageOfThis(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfSuper",
+      "signature": "void CheckUsageOfSuper(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckThisOrSuperInInitializer",
+      "signature": "void CheckThisOrSuperInInitializer(const AST::Node& node, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRefTypeArgSizeValid",
+      "signature": "bool IsRefTypeArgSizeValid(const AST::Expr& expr, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "When expression's type argument not empty, check whether argument size is matched.",
+      "visibility": "private",
+      "line": 1153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterAndCheckTargetsOfRef",
+      "signature": "bool FilterAndCheckTargetsOfRef(const ASTContext& ctx, AST::RefExpr& re, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "Filter targets of reference",
+      "visibility": "private",
+      "line": 1155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterInvalidEnumTargets",
+      "signature": "bool FilterInvalidEnumTargets(const AST::NameReferenceExpr& nre, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "",
+      "visibility": "private",
+      "line": 1156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagMemberAccessNotFound",
+      "signature": "void DiagMemberAccessNotFound(const AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterTargetsForFuncReference",
+      "signature": "bool FilterTargetsForFuncReference(const AST::Expr& expr, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "Filter of reference",
+      "visibility": "private",
+      "line": 1169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLegalAccessFromStaticFunc",
+      "signature": "bool IsLegalAccessFromStaticFunc(const ASTContext& ctx, const AST::RefExpr& re, const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterCandidatesForRef",
+      "signature": "void FilterCandidatesForRef(const ASTContext& ctx, const AST::RefExpr& re, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "Filter targets of reference",
+      "visibility": "private",
+      "line": 1172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterIncompatibleCandidatesForCall",
+      "signature": "void FilterIncompatibleCandidatesForCall(const AST::CallExpr& ce, std::vector<Ptr<AST::FuncDecl>>& candidates)",
+      "description": "Filter valid function targets of reference",
+      "visibility": "private",
+      "line": 1174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCaptureKind",
+      "signature": "void SetCaptureKind(const ASTContext& ctx, const AST::NameReferenceExpr& nre, AST::FuncBody& curFuncBody) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkAndCheckRefExprVarCaptureStatus",
+      "signature": "void MarkAndCheckRefExprVarCaptureStatus(const ASTContext& ctx, const AST::NameReferenceExpr& nre) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForbiddenFuncReferenceAccess",
+      "signature": "void CheckForbiddenFuncReferenceAccess(const Position& pos, const AST::FuncDecl& fd, const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkRefExpr",
+      "signature": "bool ChkRefExpr(ASTContext& ctx, AST::Ty& target, AST::NameReferenceExpr& refNode)",
+      "description": "Check whether given node can match target type. refNode can be RefExpr or MemberAccess.",
+      "visibility": "private",
+      "line": 1192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckWarningOfCaptureVariable",
+      "signature": "void CheckWarningOfCaptureVariable(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "Report a warning when capture a variable in outer scope, but has a same name decl in inter scope. example:let x = 4 func f() { func f1() { x  // Need report a warning. } let x = 2 }",
+      "visibility": "private",
+      "line": 1203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferMemberAccess",
+      "signature": "void InferMemberAccess(ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "MemberAccess's semaType depends on its target. The base can be ClassDecl, InterfaceDecl, EnumDecl, PackageDecl or class object(including super, this and builtin data structures object).",
+      "visibility": "private",
+      "line": 1210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferArrayStaticAccess",
+      "signature": "void InferArrayStaticAccess(const ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferBuiltInStaticAccess",
+      "signature": "void InferBuiltInStaticAccess(const ASTContext& ctx, AST::MemberAccess& ma, const AST::BuiltInDecl& bid)",
+      "description": "",
+      "visibility": "private",
+      "line": 1212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferInstanceAccess",
+      "signature": "void InferInstanceAccess(const ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InferStaticAccess",
+      "signature": "void InferStaticAccess(const ASTContext& ctx, AST::MemberAccess& ma, AST::Decl& targetOfBaseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 1214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendField",
+      "signature": "void CheckExtendField(const ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBaseDeclInMemberAccess",
+      "signature": "Ptr<AST::Decl> GetBaseDeclInMemberAccess(ASTContext& ctx, const AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjMemberAccessTarget",
+      "signature": "Ptr<AST::Decl> GetObjMemberAccessTarget(const ASTContext& ctx, AST::MemberAccess& ma, AST::Ty& baseExprTy)",
+      "description": "Get the target of",
+      "visibility": "private",
+      "line": 1221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryInitializeBaseSum",
+      "signature": "void TryInitializeBaseSum(ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterSumUpperbound",
+      "signature": "bool FilterSumUpperbound(AST::MemberAccess& ma, AST::GenericsTy& tv, const AST::Decl& d)",
+      "description": "",
+      "visibility": "private",
+      "line": 1246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReferenceTypeLegality",
+      "signature": "void CheckReferenceTypeLegality(ASTContext& ctx, AST::Type& t)",
+      "description": "Check type legality recursively.",
+      "visibility": "private",
+      "line": 1253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRefType",
+      "signature": "void CheckRefType(ASTContext& ctx, AST::RefType& rt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCFuncType",
+      "signature": "void CheckCFuncType(ASTContext& ctx, const AST::RefType& rt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTupleType",
+      "signature": "void CheckTupleType(ASTContext& ctx, AST::TupleType& tt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncType",
+      "signature": "void CheckFuncType(ASTContext& ctx, AST::FuncType& ft)",
+      "description": "",
+      "visibility": "private",
+      "line": 1257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOptionType",
+      "signature": "void CheckOptionType(ASTContext& ctx, const AST::OptionType& ot)",
+      "description": "",
+      "visibility": "private",
+      "line": 1258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVArrayType",
+      "signature": "void CheckVArrayType(ASTContext& ctx, const AST::VArrayType& vt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVArrayWithRefType",
+      "signature": "std::tuple<bool, std::string> CheckVArrayWithRefType(AST::Ty& ty, std::unordered_set<Ptr<AST::Ty>>& traversedTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 1260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckQualifiedType",
+      "signature": "void CheckQualifiedType(const ASTContext& ctx, AST::QualifiedType& qt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGenericTypeWithTypeArgs",
+      "signature": "bool IsGenericTypeWithTypeArgs(AST::Type& type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRefExprCheckTyArgs",
+      "signature": "bool CheckRefExprCheckTyArgs(const AST::RefType& rt, const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRefTypeCheckAccessLegality",
+      "signature": "bool CheckRefTypeCheckAccessLegality(const ASTContext& ctx, AST::RefType& rt, const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRefTypeWithRealTarget",
+      "signature": "void CheckRefTypeWithRealTarget(AST::RefType& rt)",
+      "description": "",
+      "visibility": "private",
+      "line": 1266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAliasForRefType",
+      "signature": "void HandleAliasForRefType(AST::RefType& rt, Ptr<AST::Decl>& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeParametersForAliasRef",
+      "signature": "bool CheckTypeParametersForAliasRef(AST::RefType& rt, const AST::TypeAliasDecl& aliasDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTysToInstTysMapping",
+      "signature": "TypeSubst GetGenericTysToInstTysMapping(AST::Ty& genericTy, AST::Ty& instTy) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeAlias",
+      "signature": "void CheckTypeAlias(ASTContext& ctx, AST::TypeAliasDecl& tad)",
+      "description": "Check TypeAlias entry.",
+      "visibility": "private",
+      "line": 1276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeAliasAccess",
+      "signature": "void CheckTypeAliasAccess(const AST::TypeAliasDecl& tad)",
+      "description": "",
+      "visibility": "private",
+      "line": 1277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnusedTysInTypeAlias",
+      "signature": "std::vector<Ptr<AST::Ty>> GetUnusedTysInTypeAlias(const AST::TypeAliasDecl& tad) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeArgsOfType",
+      "signature": "void GetTypeArgsOfType(Ptr<AST::Type> type, std::vector<Ptr<AST::Type>>& params)",
+      "description": "Get RefType or QualifiedType type arguments application map",
+      "visibility": "private",
+      "line": 1282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceIdealTy",
+      "signature": "bool ReplaceIdealTy(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkLitConstExprRange",
+      "signature": "bool ChkLitConstExprRange(AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 1284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFloatTypeOverflow",
+      "signature": "bool ChkFloatTypeOverflow(const AST::LitConstExpr& lce)",
+      "description": "",
+      "visibility": "private",
+      "line": 1285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckThisTypeOfFuncBody",
+      "signature": "bool CheckThisTypeOfFuncBody(const AST::FuncBody& fb) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIndexAssignmentOperator",
+      "signature": "bool IsIndexAssignmentOperator(const AST::FuncDecl& fd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncDecl",
+      "signature": "void CheckFuncDecl(ASTContext& ctx, AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEntryFunc",
+      "signature": "void CheckEntryFunc(AST::FuncDecl& fd)",
+      "description": "Check program entry specifically, whose return type must be `Int64`",
+      "visibility": "private",
+      "line": 1292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNormalFuncBody",
+      "signature": "bool CheckNormalFuncBody(ASTContext& ctx, AST::FuncBody& fb, std::vector<Ptr<AST::Ty>>& paramTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 1293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncBody",
+      "signature": "bool CheckFuncBody(ASTContext& ctx, AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 1294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddRetTypeNode",
+      "signature": "void AddRetTypeNode(AST::FuncBody& fb) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBodyRetType",
+      "signature": "bool CheckBodyRetType(ASTContext& ctx, AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 1296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncParamList",
+      "signature": "void CheckFuncParamList(ASTContext& ctx, AST::FuncParamList& fpl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcFuncRetTyFromBody",
+      "signature": "Ptr<AST::Ty> CalcFuncRetTyFromBody(const AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 1298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceFuncRetTyWithThis",
+      "signature": "void ReplaceFuncRetTyWithThis(AST::FuncBody& fb, Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 1299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCtorFuncBody",
+      "signature": "void CheckCtorFuncBody(ASTContext& ctx, AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 1300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReturnThisInFuncBody",
+      "signature": "bool CheckReturnThisInFuncBody(const AST::FuncBody& fb) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckConstructor",
+      "signature": "void CheckConstructor(ASTContext& ctx, const AST::Decl& decl, AST::FuncDecl& fd)",
+      "description": "If a constructor contains super-calling or init-calling in its body, the the super-calling or init-calling must be in the first line.",
+      "visibility": "private",
+      "line": 1306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckConstructorSuper",
+      "signature": "void CheckConstructorSuper(const AST::CallExpr& ce, const AST::Decl& decl, AST::FuncDecl& fd, bool& needEraseSuper)",
+      "description": "",
+      "visibility": "private",
+      "line": 1307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFinalizer",
+      "signature": "void CheckFinalizer(const AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOperatorOverloadFunc",
+      "signature": "void CheckOperatorOverloadFunc(const AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandIndexOperatorOverload",
+      "signature": "void HandIndexOperatorOverload(const AST::FuncDecl& fd, const AST::FuncTy& funcTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 1312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedCheckBodyReturn",
+      "signature": "bool NeedCheckBodyReturn(const AST::FuncBody& fb) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotations",
+      "signature": "void CheckAnnotations(ASTContext& ctx, AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotationDecl",
+      "signature": "void CheckAnnotationDecl(ASTContext& ctx, AST::Annotation& ann)",
+      "description": "",
+      "visibility": "private",
+      "line": 1315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaHasDefaultAnnotation",
+      "signature": "void CheckJavaHasDefaultAnnotation(AST::Annotation& ann, const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCustomAnnotation",
+      "signature": "OwnedPtr<AST::CallExpr> CheckCustomAnnotation(ASTContext& ctx, const AST::Decl& decl, AST::Annotation& ann)",
+      "description": "",
+      "visibility": "private",
+      "line": 1317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasModifier",
+      "signature": "bool HasModifier(const std::set<AST::Modifier>& modifiers, TokenKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfUsage",
+      "signature": "void CheckLegalityOfUsage(ASTContext &ctx, AST::Package &pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckClosures",
+      "signature": "void CheckClosures(const ASTContext &ctx, AST::Node &node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPrimaryCtorBeforeMerge",
+      "signature": "void CheckPrimaryCtorBeforeMerge(AST::Node& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 1324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInheritance",
+      "signature": "void CheckInheritance(AST::Package& pkg)",
+      "description": "Check whether the members are legal according to the members of super class and interfaces. For example some functions should be overridden; some shadowing attempts may lead to error.",
+      "visibility": "private",
+      "line": 1331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalUseOfClosure",
+      "signature": "void CheckLegalUseOfClosure(AST::Expr& e, DiagKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCapturedInCFuncLambda",
+      "signature": "bool IsCapturedInCFuncLambda(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCapturedCStructOfClosure",
+      "signature": "bool IsCapturedCStructOfClosure(const AST::VarDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticVarAccessNonStatic",
+      "signature": "void CheckStaticVarAccessNonStatic(const AST::VarDecl& vd)",
+      "description": "Check non-static member accessed by static variable.",
+      "visibility": "private",
+      "line": 1340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNonFuncAccessControl",
+      "signature": "bool CheckNonFuncAccessControl(const ASTContext& ctx, const AST::Expr& e, const AST::Decl& target) const",
+      "description": "Check non-function access control of the objective target. The target cannot be a function here. If is legal, return true, else return false;",
+      "visibility": "private",
+      "line": 1346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMemberAccessInCtorParamOrCtorArg",
+      "signature": "void CheckMemberAccessInCtorParamOrCtorArg(const ASTContext& ctx, const AST::FuncDecl& fd)",
+      "description": "Check Whether there exists ref or access of member function before the finishing the initialization of the class",
+      "visibility": "private",
+      "line": 1368,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGlobalVarInitialization",
+      "signature": "void CheckGlobalVarInitialization(ASTContext& ctx, const AST::Package& package)",
+      "description": "Checking Initialization APIs.",
+      "visibility": "private",
+      "line": 1375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticMembersWithGeneric",
+      "signature": "void CheckStaticMembersWithGeneric(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1378,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticMemberWithGeneric",
+      "signature": "void CheckStaticMemberWithGeneric(AST::Decl& member, const std::vector<Ptr<AST::Ty>>& outerGenericTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 1379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUpperBound",
+      "signature": "void CheckUpperBound(ASTContext& ctx, const AST::GenericConstraint& genericConstraint)",
+      "description": "Check if the type nodes in the generic constraint are valid.",
+      "visibility": "private",
+      "line": 1385,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericConstraints",
+      "signature": "void CheckGenericConstraints(ASTContext& ctx, const AST::Generic& generic)",
+      "description": "Check the generic constraint: 1. call 'CheckUpperBound' to check types' legality. 2. if left value of generic constraints is in the typeParameters.",
+      "visibility": "private",
+      "line": 1391,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericType",
+      "signature": "Ptr<AST::Ty> GetGenericType(AST::Decl& d, const std::vector<Ptr<AST::Type>>& typeArgs)",
+      "description": "Get the type of generic declaration.",
+      "visibility": "private",
+      "line": 1395,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericExpr",
+      "signature": "void CheckGenericExpr(AST::Expr& expr)",
+      "description": "Check generic Expr: check if the expr's typeArguments fulfil requirements of the target function's typeParameters, then instantiate the typeParameters of target function.",
+      "visibility": "private",
+      "line": 1400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstTypeCompleteness",
+      "signature": "bool CheckInstTypeCompleteness(const ASTContext& ctx, const AST::NameReferenceExpr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 1406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstTyWithUpperbound",
+      "signature": "bool CheckInstTyWithUpperbound(const ASTContext& ctx, TypeSubst& typeMapping, const AST::NameReferenceExpr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 1407,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckValueTypeRecursive",
+      "signature": "void CheckValueTypeRecursive(const AST::Package& pkg)",
+      "description": "Check whether the",
+      "visibility": "private",
+      "line": 1422,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckValueTypeRecursiveDFS",
+      "signature": "void CheckValueTypeRecursiveDFS(Ptr<AST::Decl> root, std::deque<Ptr<AST::Decl>> path = {})",
+      "description": "",
+      "visibility": "private",
+      "line": 1423,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckValueTypeRecursiveDFSSwitch",
+      "signature": "void CheckValueTypeRecursiveDFSSwitch(Ptr<AST::Decl> root, const std::deque<Ptr<AST::Decl>>& path)",
+      "description": "",
+      "visibility": "private",
+      "line": 1424,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRecursiveConstructorCall",
+      "signature": "void CheckRecursiveConstructorCall(const std::vector<OwnedPtr<AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 1425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDupInterfaceInStructDecl",
+      "signature": "void CheckDupInterfaceInStructDecl(AST::InheritableDecl& decl)",
+      "description": "Check that whether a structure declaration inherits a duplicate interface directly. For example: class C<T> <: I<T> & I<T> {}",
+      "visibility": "private",
+      "line": 1457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstDupSuperInterfacesEntry",
+      "signature": "void CheckInstDupSuperInterfacesEntry(AST::Node& n)",
+      "description": "The main entry function of the check that whether a structure declaration inherits a duplicate interface instantiated by given type arguments. There is a AST walker inside, the reference node including refExpr, refType will trigger the check.",
+      "visibility": "private",
+      "line": 1463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnusedImportSpec",
+      "signature": "void CheckUnusedImportSpec(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1464,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstDupSuperInterfaces",
+      "signature": "AST::VisitAction CheckInstDupSuperInterfaces(const AST::Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1465,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendDecl",
+      "signature": "void CheckExtendDecl(ASTContext& ctx, AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 1505,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExtendExternalAttr",
+      "signature": "void SetExtendExternalAttr(const ASTContext& ctx, AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 1506,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendOrphanRule",
+      "signature": "void CheckExtendOrphanRule(const ASTContext& ctx, AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 1507,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImmutExtendInhertMutSuper",
+      "signature": "void CheckImmutExtendInhertMutSuper(const AST::Type& inheritedType, const AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 1508,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendInterfaces",
+      "signature": "void CheckExtendInterfaces(AST::Ty& ty, const std::set<Ptr<AST::ExtendDecl>, AST::CmpNodeByPos>& extendDecls)",
+      "description": "Check if a type implements duplicate interfaces, remove duplicate interfaces and invalid interfaces in extendDecl->interfaces.",
+      "visibility": "private",
+      "line": 1513,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDefImplWithoutOutsideGeneric",
+      "signature": "void CheckDefImplWithoutOutsideGeneric(AST::Decl& inhertDecl, const AST::ExtendDecl& extend)",
+      "description": "",
+      "visibility": "private",
+      "line": 1514,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendGenerics",
+      "signature": "void CheckExtendGenerics(const AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 1517,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendedTypeValidity",
+      "signature": "void CheckExtendedTypeValidity(const AST::Type& extendedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 1518,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCloneDecl",
+      "signature": "OwnedPtr<AST::Decl> GetCloneDecl(AST::Decl& decl, AST::InheritableDecl& inheritableDecl, AST::InterfaceTy& superTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 1523,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDefaultImplement",
+      "signature": "void HandleDefaultImplement(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeMappingForTypeAliasDecl",
+      "signature": "TypeSubst GenerateTypeMappingForTypeAliasDecl(const AST::TypeAliasDecl& tad) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1532,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubstituteTypeForTypeAliasTypeMapping",
+      "signature": "SubstituteTypeForTypeAliasTypeMapping(tad, typeArgs, typeMapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 1553,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAccessLevelValidity",
+      "signature": "void CheckAccessLevelValidity(AST::Package& package)",
+      "description": "",
+      "visibility": "private",
+      "line": 1566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNominalDeclAccessLevelValidity",
+      "signature": "void CheckNominalDeclAccessLevelValidity(const AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 1567,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncAccessLevelValidity",
+      "signature": "void CheckFuncAccessLevelValidity(const AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPatternVarAccessLevelValidity",
+      "signature": "void CheckPatternVarAccessLevelValidity(AST::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 1569,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNonPrivateDeclAccessLevelValidity",
+      "signature": "void CheckNonPrivateDeclAccessLevelValidity(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCHIRClassDependencies",
+      "signature": "void CheckCHIRClassDependencies()",
+      "description": "",
+      "visibility": "private",
+      "line": 1572,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkOutermostBinaryExpressions",
+      "signature": "void MarkOutermostBinaryExpressions(AST::Package& pkg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1574,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckAnnoForFFI",
+      "signature": "void PreCheckAnnoForFFI(AST::Node& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 1576,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetForeignABIAttr",
+      "signature": "void SetForeignABIAttr(AST::Decl& decl)",
+      "description": "Set the ABI information to Foreign Modifier. By default Foreign Modifier has Attribute::C.",
+      "visibility": "private",
+      "line": 1580,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDefaultABI",
+      "signature": "AST::Attribute GetDefaultABI()",
+      "description": "",
+      "visibility": "private",
+      "line": 1581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckAnnoForCFFI",
+      "signature": "void PreCheckAnnoForCFFI(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCFuncParam",
+      "signature": "void CheckCFuncParam(const AST::FuncParam& fp)",
+      "description": "",
+      "visibility": "private",
+      "line": 1587,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCFuncParamType",
+      "signature": "void CheckCFuncParamType(const AST::Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCFuncReturnType",
+      "signature": "void CheckCFuncReturnType(const AST::Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnsafeCheck",
+      "signature": "void UnsafeCheck(const AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 1590,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCTypeMember",
+      "signature": "void CheckCTypeMember(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInCFunc",
+      "signature": "bool IsInCFunc(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1592,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvalidRefInCFunc",
+      "signature": "void CheckInvalidRefInCFunc(const ASTContext& ctx, const AST::RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEnumFuncDeclIsCStructParam",
+      "signature": "void CheckEnumFuncDeclIsCStructParam(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1595,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMatchExprNoSelectorExhaustiveness",
+      "signature": "bool CheckMatchExprNoSelectorExhaustiveness(AST::MatchExpr& me, bool hasDefault)",
+      "description": "",
+      "visibility": "private",
+      "line": 1596,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFuncDeclConstructorCall",
+      "signature": "void SetFuncDeclConstructorCall(AST::FuncDecl& fd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1597,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAccessLegalityOfRefExpr",
+      "signature": "void CheckAccessLegalityOfRefExpr(const ASTContext& ctx, AST::RefExpr& re)",
+      "description": "Post legality checks after sema typecheck finished.",
+      "visibility": "private",
+      "line": 1604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAccessLegalityOfMemberAccess",
+      "signature": "void CheckAccessLegalityOfMemberAccess(const ASTContext& ctx, AST::MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 1605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeArgLegalityOfJArrayCtor",
+      "signature": "void CheckTypeArgLegalityOfJArrayCtor(const AST::NameReferenceExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 1606,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticMemberAccessLegality",
+      "signature": "void CheckStaticMemberAccessLegality(const AST::MemberAccess& ma, const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1607,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstanceMemberAccessLegality",
+      "signature": "void CheckInstanceMemberAccessLegality(const ASTContext& ctx, const AST::MemberAccess& ma, const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1608,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfReferenceIsSkip",
+      "signature": "bool CheckLegalityOfReferenceIsSkip(Ptr<AST::Node> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1609,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfReferenceForNameReferenceExpr",
+      "signature": "AST::VisitAction CheckLegalityOfReferenceForNameReferenceExpr(ASTContext& ctx, Ptr<AST::NameReferenceExpr> nameRef)",
+      "description": "",
+      "visibility": "private",
+      "line": 1610,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfReferenceForExpr",
+      "signature": "AST::VisitAction CheckLegalityOfReferenceForExpr(unsigned id, ASTContext& ctx, Ptr<AST::Expr> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1611,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfReference",
+      "signature": "void CheckLegalityOfReference(unsigned id, ASTContext& ctx, AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1612,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLegalityOfUnsafeAndInout",
+      "signature": "void CheckLegalityOfUnsafeAndInout(AST::Node& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 1614,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ShouldSkipDeprecationDiagnostic",
+      "signature": "bool ShouldSkipDeprecationDiagnostic(const Ptr<AST::Decl> target, bool strict)",
+      "description": "",
+      "visibility": "private",
+      "line": 1616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfDeprecated",
+      "signature": "void CheckUsageOfDeprecated(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1621,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfDeprecatedParameters",
+      "signature": "void CheckUsageOfDeprecatedParameters(const Ptr<AST::Node> usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 1622,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOverridingOrRedefinitionOfDeprecated",
+      "signature": "void CheckOverridingOrRedefinitionOfDeprecated(const Ptr<AST::ClassDecl> cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 1640,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfDeprecatedSetter",
+      "signature": "void CheckUsageOfDeprecatedSetter(const Ptr<AST::Node> usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 1641,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDeprecationLevelOnInheritors",
+      "signature": "void CheckDeprecationLevelOnInheritors(const Ptr<AST::ClassLikeDecl> classLike)",
+      "description": "",
+      "visibility": "private",
+      "line": 1642,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeprecatedStrict",
+      "signature": "bool IsDeprecatedStrict(const Ptr<AST::Decl> decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1643,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnoseKindOfFuncDecl",
+      "signature": "std::string GetDiagnoseKindOfFuncDecl(const Ptr<AST::Decl> target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnoseKindOfVarDecl",
+      "signature": "std::string GetDiagnoseKindOfVarDecl(const Ptr<AST::Decl> target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1649,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForbiddenMemberAccess",
+      "signature": "void CheckForbiddenMemberAccess(const ASTContext& ctx, const AST::MemberAccess& ma, const AST::Decl& target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1669,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMutationInStruct",
+      "signature": "void CheckMutationInStruct(const ASTContext& ctx, const AST::Expr& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLetInstanceAccessMutableFunc",
+      "signature": "void CheckLetInstanceAccessMutableFunc(const ASTContext& ctx, const AST::MemberAccess& ma, const AST::Decl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1671,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIfUseInout",
+      "signature": "bool CheckIfUseInout(const AST::FuncDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 1672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckConstEvaluation",
+      "signature": "void CheckConstEvaluation(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 1673,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLiteralInBinaryExprFromRight",
+      "signature": "std::optional<Ptr<AST::Ty>> SynLiteralInBinaryExprFromRight(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 1675,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLiteralInBinaryExprFromLeft",
+      "signature": "Ptr<AST::Ty> SynLiteralInBinaryExprFromLeft(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 1676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForSubscriptAssignExpr",
+      "signature": "void DiagnoseForSubscriptAssignExpr(ASTContext& ctx, const AST::AssignExpr& ae, std::vector<Diagnostic>& diags)",
+      "description": "",
+      "visibility": "private",
+      "line": 1677,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBinaryExprCaseBuiltIn",
+      "signature": "std::optional<bool> CheckBinaryExprCaseBuiltIn(ASTContext& ctx, AST::BinaryExpr& be, Ptr<AST::Ty> target)",
+      "description": "",
+      "visibility": "private",
+      "line": 1684,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynLiteralInBinaryExpr",
+      "signature": "Ptr<AST::Ty> SynLiteralInBinaryExpr(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 1685,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynBinaryLeafs",
+      "signature": "void SynBinaryLeafs(ASTContext& ctx, AST::BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 1686,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAlias",
+      "signature": "void HandleAlias(Ptr<AST::Expr> expr, std::vector<Ptr<AST::Decl>>& targets)",
+      "description": "",
+      "visibility": "private",
+      "line": 1687,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInlineFunctions",
+      "signature": "void CheckInlineFunctions(const std::vector<Ptr<AST::Package>>& pkgs) const",
+      "description": "Check which functions can be inlined.",
+      "visibility": "private",
+      "line": 1716,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformRecursiveTypesElimination",
+      "signature": "void PerformRecursiveTypesElimination()",
+      "description": "",
+      "visibility": "private",
+      "line": 1717,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllInvocationHasImpl",
+      "signature": "void CheckAllInvocationHasImpl(const ASTContext& ctx, AST::Node& node)",
+      "description": "Check whether static invocations of all interfaces contain unimplemented invocations.",
+      "visibility": "private",
+      "line": 1722,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSubscriptLegality",
+      "signature": "void CheckSubscriptLegality(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 1723,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkIfAvailableExpr",
+      "signature": "bool ChkIfAvailableExpr(ASTContext& ctx, AST::Ty& ty, AST::IfAvailableExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 1732,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SynIfAvailableExpr",
+      "signature": "Ptr<AST::Ty> SynIfAvailableExpr(ASTContext& ctx, AST::IfAvailableExpr& iae)",
+      "description": "",
+      "visibility": "private",
+      "line": 1733,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

@@ -1,0 +1,35 @@
+{
+  "moduleId": "codegen",
+  "className": "CGThisType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGThisType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "CGThisType",
+      "signature": "CGThisType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(chirType.GetTypeKind() == CHIR::Type::TYPE_THIS)",
+      "description": "",
+      "visibility": "private",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

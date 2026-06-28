@@ -1,0 +1,193 @@
+{
+  "moduleId": "chir",
+  "className": "Definition",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Interpreter/BCHIR.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Push",
+      "signature": "void Push(OpCode opcode)",
+      "description": "pushes opcode into the bytecode",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Push",
+      "signature": "void Push(Bchir::ByteCodeContent value)",
+      "description": "pushes value into the bytecode",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Push8bytes",
+      "signature": "void Push8bytes(uint64_t value)",
+      "description": "push a 8 bytes value",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Set",
+      "signature": "void Set(ByteCodeIndex index, Bchir::ByteCodeContent value)",
+      "description": "sets value at index in the bytecode",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOp",
+      "signature": "void SetOp(ByteCodeIndex index, OpCode opcode)",
+      "description": "sets opcode at index in the bytecode",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index < bytecode.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index + 1 < bytecode.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Size",
+      "signature": "size_t Size() const",
+      "description": "get size of bytecode",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NextIndex",
+      "signature": "ByteCodeIndex NextIndex() const",
+      "description": "next available index (same as Size, but returns ByteCodeIndex)",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Resize",
+      "signature": "void Resize(size_t newSize)",
+      "description": "resizes the bytecode array",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetByteCode",
+      "signature": "const std::vector<ByteCodeContent>& GetByteCode() const",
+      "description": "get a reference to the bytecode array",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNumLVars",
+      "signature": "void SetNumLVars(ByteCodeContent num)",
+      "description": "set total number of local vars (including arguments)",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumLVars",
+      "signature": "ByteCodeContent GetNumLVars() const",
+      "description": "get total number of local vars",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNumArgs",
+      "signature": "void SetNumArgs(ByteCodeContent num)",
+      "description": "set number of arguments",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMangledNameAnnotation",
+      "signature": "void AddMangledNameAnnotation(ByteCodeIndex idx, const std::string& mangledName)",
+      "description": "associate `nameIdx` mangled name to `idx` in mangledNames",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCodePositionAnnotation",
+      "signature": "void AddCodePositionAnnotation(ByteCodeIndex idx, const CodePosition& pos)",
+      "description": "associate `pos` to `idx` in codePositions",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMangledNameAnnotation",
+      "signature": "const std::string& GetMangledNameAnnotation(ByteCodeIndex idx) const",
+      "description": "get mangled name of `idx`",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCodePositionAnnotation",
+      "signature": "const CodePosition& GetCodePositionAnnotation(ByteCodeIndex idx) const",
+      "description": "get code position of `idx`",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMangledNamesAnnotations",
+      "signature": "const std::unordered_map<ByteCodeIndex, std::string>& GetMangledNamesAnnotations() const",
+      "description": "get all the mangled names",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCodePositionsAnnotations",
+      "signature": "const std::unordered_map<ByteCodeIndex, CodePosition>& GetCodePositionsAnnotations() const",
+      "description": "get all the code positions",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 64
+}

@@ -1,0 +1,105 @@
+{
+  "moduleId": "codegen",
+  "className": "BasicBlockGeneratorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CodeGen/EmitBasicBlockIR.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "IRGeneratorImpl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "EmitIR",
+      "signature": "void EmitIR() override",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CreateBasicBlocks",
+        "CreateBasicBlocksIRs",
+        "clear"
+      ]
+    },
+    {
+      "name": "CreateBasicBlocks",
+      "signature": "void CreateBasicBlocks(const CHIR::Block& chirBB)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "Create",
+        "CreateLandingPad",
+        "GetIdentifierWithoutPrefix",
+        "GetLLVMContext",
+        "GetMappedBB",
+        "GetSuccessors",
+        "SetOrUpdateMappedBB",
+        "emplace",
+        "empty",
+        "end",
+        "find",
+        "pop",
+        "rbegin",
+        "rend",
+        "top"
+      ]
+    },
+    {
+      "name": "CreateBasicBlocksIRs",
+      "signature": "void CreateBasicBlocksIRs(const CHIR::Block& chirBB)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EmitExpressionIR",
+        "GetExpressions",
+        "GetMappedBB",
+        "GetSuccessors",
+        "emplace",
+        "empty",
+        "end",
+        "find",
+        "pop",
+        "rbegin",
+        "rend",
+        "top"
+      ]
+    },
+    {
+      "name": "CreateLandingPad",
+      "signature": "void CreateLandingPad(const CHIR::Block& chirBB) const",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CreateBitCast",
+        "CreateTypeInfo",
+        "GetClassDef",
+        "GetExceptions",
+        "GetIdentifierWithoutPrefix",
+        "GetLLVMContext",
+        "GetLandingPadType",
+        "IsLandingPadBlock",
+        "addClause",
+        "codeGenBlockScope",
+        "empty",
+        "getInt8PtrTy",
+        "getNullValue",
+        "irBuilder"
+      ]
+    }
+  ],
+  "line": 23
+}

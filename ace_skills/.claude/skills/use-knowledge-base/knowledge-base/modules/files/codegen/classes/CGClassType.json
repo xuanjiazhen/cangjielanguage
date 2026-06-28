@@ -1,0 +1,125 @@
+{
+  "moduleId": "codegen",
+  "className": "CGClassType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGClassType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGCustomType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSuperFnOfTypeTemplate",
+      "signature": "llvm::Constant* GenSuperFnOfTypeTemplate() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFinalizerOfTypeTemplate",
+      "signature": "llvm::Constant* GenFinalizerOfTypeTemplate() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreActionOfGenTypeInfo",
+      "signature": "void PreActionOfGenTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreActionOfGenTypeTemplate",
+      "signature": "void PreActionOfGenTypeTemplate() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PostActionOfGenTypeInfo",
+      "signature": "void PostActionOfGenTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGClassType",
+      "signature": "CGClassType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGClassType",
+      "signature": "explicit CGClassType(CGModule& cgMod, CGContext& cgCtx, const CHIR::ClassType& chirType)",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSuperOfTypeInfo",
+      "signature": "llvm::Constant* GenSuperOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "llvm::Constant* GenSourceGenericOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

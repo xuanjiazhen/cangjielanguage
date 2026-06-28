@@ -1,0 +1,33 @@
+{
+  "moduleId": "ast",
+  "className": "RefEnumTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "EnumTy"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 1090,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1091,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1081
+}

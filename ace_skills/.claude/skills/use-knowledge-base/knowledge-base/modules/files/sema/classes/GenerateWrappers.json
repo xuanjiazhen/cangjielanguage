@@ -1,0 +1,52 @@
+{
+  "moduleId": "sema",
+  "className": "GenerateWrappers",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Generates top-level function wrappers for: 1. Methods (static included) 2. Props (getter and setter static included) 3. Fields (getter and setter static included)  for each",
+  "baseClasses": [
+    "Handler<GenerateWrappers",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSetterWrapper",
+      "signature": "void GenerateSetterWrapper(InteropContext& ctx, AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSetterWrapper",
+      "signature": "void GenerateSetterWrapper(InteropContext& ctx, AST::VarDecl& field)",
+      "description": "",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipSetterForValueTypeDecl",
+      "signature": "bool SkipSetterForValueTypeDecl(AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 321
+}

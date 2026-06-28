@@ -1,0 +1,4011 @@
+{
+  "moduleId": "parse",
+  "className": "CNodeWalker",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Parse/AttachComment.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "enterFunc",
+      "signature": "enterFunc(node)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChildren",
+      "signature": "VisitChildren(*n)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "exitFunc",
+      "signature": "exitFunc(node)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(const_cast<Modifier*>(&mod) )",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(&pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(ann.get() )",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(id.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(node.get() )",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e.bitOrPosVector[b++])",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e.bitOrPosVector[b++])",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e.constructors[c])",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e.bitOrPosVector[b++])",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e.ellipsisPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(v->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(v->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(v->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(v->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(v->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(v->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(v->assignPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(v->initializer)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(f->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(f->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(f->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(f->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(f->funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(p->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(p->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(p->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(g)",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(s)",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(c->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(c->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(c->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(c->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(c->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(it)",
+      "description": "",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(it->bitAndPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(c->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(c->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(d)",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(pl->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p)",
+      "description": "",
+      "visibility": "private",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(pl->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(fb->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(l)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fb->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(fb->retType)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(fb->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(fb->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->unsafePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(n)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(d)",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(d)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(b->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(e->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(e->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(e->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(e->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(it)",
+      "description": "",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(it->bitAndPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(e->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitEnumCtors",
+      "signature": "VisitEnumCtors(*e)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(m)",
+      "description": "",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(ex->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(ex->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ex->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(ex->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(ex->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ex->wherePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ex->extendedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(ex->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ex->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(m)",
+      "description": "",
+      "visibility": "private",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ex->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(vp->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(vp->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(vp->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(vp->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 329,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(vp->irrefutablePattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 330,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(vp->assignPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(vp->initializer)",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(mp->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitInvocation",
+      "signature": "VisitInvocation(mp->invocation)",
+      "description": "",
+      "visibility": "private",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(mp->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mp->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(mp->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mp->notMarkPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mp->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 344,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mp->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mp->assignment)",
+      "description": "",
+      "visibility": "private",
+      "line": 346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(m->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 351,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(m->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(m->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(m->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(m->funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(md->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 360,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(md->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 361,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(md->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(md->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 363,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(md->funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 364,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(pc->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(pc->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 370,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(pc->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(pc->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 372,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(pc->funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 373,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->ifPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 381,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->condExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 382,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 383,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->thenBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->elsePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 386,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->elseBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->patterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 394,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->orPos[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->backarrowPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->initializer)",
+      "description": "",
+      "visibility": "private",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mc->patterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mc->bitOrPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 408,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mc->wherePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mc->patternGuard)",
+      "description": "",
+      "visibility": "private",
+      "line": 412,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mc->arrowPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 413,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mc->exprOrDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 414,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mco->matchExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 419,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(mco->arrowPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(mco->exprOrDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(me->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 426,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(me->selector)",
+      "description": "",
+      "visibility": "private",
+      "line": 427,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(me->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 428,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(me->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 429,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(c)",
+      "description": "",
+      "visibility": "private",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(c)",
+      "description": "",
+      "visibility": "private",
+      "line": 434,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(me->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->tryPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->lParen)",
+      "description": "",
+      "visibility": "private",
+      "line": 442,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(te->resourceSpec[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->resourceSpecCommaPos[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->rParen)",
+      "description": "",
+      "visibility": "private",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(te->tryBlock)",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->catchPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 452,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->catchLParenPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 453,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(te->catchPatterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->catchRParenPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 455,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(te->catchBlocks[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(te->finallyPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 458,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(te->finallyBlock)",
+      "description": "",
+      "visibility": "private",
+      "line": 459,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(h.pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(h.commandPattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(h.block)",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->throwPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 469,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 470,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->performPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 476,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->resumePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 481,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->withPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 482,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->withExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 483,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->throwingPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 484,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->throwingExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 485,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->returnPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 496,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 497,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->inPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 498,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->inExpression)",
+      "description": "",
+      "visibility": "private",
+      "line": 499,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->wherePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->patternGuard)",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 502,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->whilePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 508,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->condExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 510,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 511,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 512,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->doPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 517,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 518,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->whilePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 519,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 520,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->condExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 521,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 522,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->leftValue)",
+      "description": "",
+      "visibility": "private",
+      "line": 527,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->assignPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 528,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->rightExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->operatorPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->operatorPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 540,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 541,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->leftExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 546,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->operatorPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 547,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->rightExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 548,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->leftExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 553,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->isPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 554,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->isType)",
+      "description": "",
+      "visibility": "private",
+      "line": 555,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->leftExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->asPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 561,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->asType)",
+      "description": "",
+      "visibility": "private",
+      "line": 562,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->startExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 567,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rangePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->stopExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 569,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->stepExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 571,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 576,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->indexExprs[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 579,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->commaPos[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->dollarPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->block)",
+      "description": "",
+      "visibility": "private",
+      "line": 590,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->siExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 596,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->begin)",
+      "description": "",
+      "visibility": "private",
+      "line": 598,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(tk.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->quotePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 611,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 612,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ex)",
+      "description": "",
+      "visibility": "private",
+      "line": 614,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(part)",
+      "description": "",
+      "visibility": "private",
+      "line": 622,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 628,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 629,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fb->body->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 636,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(l)",
+      "description": "",
+      "visibility": "private",
+      "line": 638,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fb->doubleArrowPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 640,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ex)",
+      "description": "",
+      "visibility": "private",
+      "line": 642,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fb->body->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->lambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 649,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 650,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 655,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->questPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 656,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 661,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftSquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 666,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->children[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightSquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 673,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 678,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 679,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->args[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 681,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 683,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 686,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->arg)",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 697,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->children[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 699,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 704,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 709,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 710,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 711,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 712,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 718,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ta)",
+      "description": "",
+      "visibility": "private",
+      "line": 720,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 722,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 727,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->dotPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 728,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(e->field)",
+      "description": "",
+      "visibility": "private",
+      "line": 729,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 731,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ta)",
+      "description": "",
+      "visibility": "private",
+      "line": 733,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 735,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->baseFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 740,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 741,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(a)",
+      "description": "",
+      "visibility": "private",
+      "line": 743,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 744,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 746,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->name.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 752,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 753,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->inoutPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 754,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(a->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 755,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->spawnPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 760,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 761,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->arg)",
+      "description": "",
+      "visibility": "private",
+      "line": 762,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 763,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->task)",
+      "description": "",
+      "visibility": "private",
+      "line": 764,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->syncPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 769,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 770,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->mutex)",
+      "description": "",
+      "visibility": "private",
+      "line": 771,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 772,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 773,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->literal)",
+      "description": "",
+      "visibility": "private",
+      "line": 780,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->varDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 785,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->leftBracePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 790,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->patterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 792,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 794,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->rightBracePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 797,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 802,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 803,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 804,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->constructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 809,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 810,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->patterns[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 812,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 814,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 817,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 822,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 827,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->types[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 830,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->bitOrPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 832,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 839,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->patternPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 840,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 841,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->types[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 843,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->bitOrPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 845,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 854,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ta)",
+      "description": "",
+      "visibility": "private",
+      "line": 856,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 858,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 863,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 864,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 865,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->baseType)",
+      "description": "",
+      "visibility": "private",
+      "line": 870,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->dotPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 871,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 872,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ta)",
+      "description": "",
+      "visibility": "private",
+      "line": 874,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 876,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->componentType)",
+      "description": "",
+      "visibility": "private",
+      "line": 881,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(q)",
+      "description": "",
+      "visibility": "private",
+      "line": 883,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->dollarPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 889,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->constantExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 890,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->varrayPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 895,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 896,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->typeArgument)",
+      "description": "",
+      "visibility": "private",
+      "line": 897,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->typeArgument->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 898,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->constantType)",
+      "description": "",
+      "visibility": "private",
+      "line": 899,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 900,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 905,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(pt)",
+      "description": "",
+      "visibility": "private",
+      "line": 907,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(pt->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 908,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 910,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->arrowPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 911,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->retType)",
+      "description": "",
+      "visibility": "private",
+      "line": 912,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 917,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->fieldTypes[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 919,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->commaPosVector[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 921,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 924,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(e->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 931,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitInvocation",
+      "signature": "VisitInvocation(e->invocation)",
+      "description": "",
+      "visibility": "private",
+      "line": 932,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(e->invocation.decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 934,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(n)",
+      "description": "",
+      "visibility": "private",
+      "line": 937,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(e->invocation.rightParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 940,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(d->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 945,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitInvocation",
+      "signature": "VisitInvocation(d->invocation)",
+      "description": "",
+      "visibility": "private",
+      "line": 946,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(d->invocation.decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 947,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p)",
+      "description": "",
+      "visibility": "private",
+      "line": 953,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(d)",
+      "description": "",
+      "visibility": "private",
+      "line": 956,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->identifier.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 959,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->asPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 960,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->aliasName.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 961,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->leftCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 962,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->items[i].begin)",
+      "description": "",
+      "visibility": "private",
+      "line": 964,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->commaPoses[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 966,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ic->rightCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 969,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(is->modifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 974,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(is->importPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 975,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(is->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 976,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(&is->content)",
+      "description": "",
+      "visibility": "private",
+      "line": 978,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(ps->modifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 983,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ps->macroPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 984,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ps->packagePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 985,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ps->prefixPoses[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 987,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ps->prefixDotPoses[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 989,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(ps->packageName.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 992,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fid->identifiers[i].Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 998,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fid->dotPoses[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1000,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fSet->lCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1007,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(&fSet->content[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1009,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fSet->commaPoses[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1011,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fSet->rCurlPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1014,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(fd->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 1019,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(fd->featuresPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1020,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(fd->featuresSet.get() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1021,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(gc->wherePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1026,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(gc->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1027,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(gc->operatorPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1028,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(gc->upperBounds[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1030,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(gc->bitAndPos[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1032,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(p->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 1039,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(p->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 1040,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1041,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(p->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 1042,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->notMarkPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1043,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(p->colonPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1044,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1045,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(p->assignment)",
+      "description": "",
+      "visibility": "private",
+      "line": 1046,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(t->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 1052,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(t->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 1053,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1054,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(t->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 1055,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(t->assignPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1056,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(t->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 1057,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(c->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 1062,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(c->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 1063,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(c->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1064,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(c->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 1065,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(c->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1066,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(it)",
+      "description": "",
+      "visibility": "private",
+      "line": 1068,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(it->bitAndPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1069,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(c->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1071,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(c->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 1072,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitAnnotations",
+      "signature": "VisitAnnotations(s->annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitModifiers",
+      "signature": "VisitModifiers(s->modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 1078,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(s->keywordPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1079,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(s->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 1080,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericParams",
+      "signature": "VisitGenericParams(s->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1081,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(it)",
+      "description": "",
+      "visibility": "private",
+      "line": 1083,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(it->bitAndPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1084,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitGenericConstraints",
+      "signature": "VisitGenericConstraints(s->generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1086,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(s->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 1087,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(f->feature)",
+      "description": "",
+      "visibility": "private",
+      "line": 1092,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(f->package)",
+      "description": "",
+      "visibility": "private",
+      "line": 1093,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(i)",
+      "description": "",
+      "visibility": "private",
+      "line": 1095,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(d)",
+      "description": "",
+      "visibility": "private",
+      "line": 1098,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->begin)",
+      "description": "",
+      "visibility": "private",
+      "line": 1104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitIdentifier",
+      "signature": "VisitIdentifier(a->identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 1105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->lsquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->attrs[i].Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->attrCommas[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(a->condExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 1113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->rsquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(a->args[i])",
+      "description": "",
+      "visibility": "private",
+      "line": 1116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(a->args[i]->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(node->begin)",
+      "description": "",
+      "visibility": "private",
+      "line": 1128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(g->leftAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(tp)",
+      "description": "",
+      "visibility": "private",
+      "line": 1161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(g->rightAnglePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitChild",
+      "signature": "VisitChild(gc)",
+      "description": "",
+      "visibility": "private",
+      "line": 1172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(gc->commaPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(invocation.atPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(invocation.macroNamePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(invocation.leftSquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(tok.Begin() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(invocation.rightSquarePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitToken",
+      "signature": "VisitToken(invocation.leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 1186,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 83
+}

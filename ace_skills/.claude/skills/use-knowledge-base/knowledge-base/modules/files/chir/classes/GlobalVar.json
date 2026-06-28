@@ -1,0 +1,80 @@
+{
+  "moduleId": "chir",
+  "className": "GlobalVar",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "GlobalVarBase"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetInitializer",
+      "signature": "LiteralValue* GetInitializer() const",
+      "description": "",
+      "visibility": "public",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInitializer",
+      "signature": "void SetInitializer(LiteralValue& literalValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 329,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInitFunc",
+      "signature": "Func* GetInitFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInitFunc",
+      "signature": "void SetInitFunc(Func& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLocalConst",
+      "signature": "bool IsLocalConst() const",
+      "description": "",
+      "visibility": "public",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GlobalVar",
+      "signature": "~GlobalVar() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 320
+}

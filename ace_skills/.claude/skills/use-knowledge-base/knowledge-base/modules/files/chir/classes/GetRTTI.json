@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "GetRTTI",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Get a value's runtime type info, operand's type is class& or This&  Cangjie Code: interface I { func foo() { goo()  // `goo` may be overrided by sub class, we need to know `this`'s runtime type info // so operand is `this`, added in func foo's param list by CHIR } static func goo() {} }",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetOperand",
+      "signature": "Value* GetOperand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1076,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1082,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRTTI",
+      "signature": "GetRTTI(Value* val, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1085,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GetRTTI",
+      "signature": "~GetRTTI() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1086,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "GetRTTI* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1087,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1069
+}

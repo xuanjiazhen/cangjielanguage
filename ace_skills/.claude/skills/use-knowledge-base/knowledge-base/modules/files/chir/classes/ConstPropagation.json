@@ -1,0 +1,114 @@
+{
+  "moduleId": "chir",
+  "className": "ConstPropagation",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/ConstPropagation.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: do optimization with analysis results of const value analysis.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "RewriteInfo"
+  ],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Ptr<const Package>& package, bool isDebug, bool isCJLint)",
+      "description": "Main process to do const propagation",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<const Func>& func, bool isDebug, bool isCJLint = false)",
+      "description": "Main process to do const propagation per func",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEffectMap",
+      "signature": "const OptEffectCHIRMap& GetEffectMap() const",
+      "description": "Get effect map after this pass",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncsNeedRemoveBlocks",
+      "signature": "const std::vector<const Func*>& GetFuncsNeedRemoveBlocks() const",
+      "description": "Get all funcs need to remove unreachable blocks",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitFunc",
+      "signature": "void VisitFunc(const Func& func, bool isDebug, bool isCJLint, Results<TConstDomain>& result)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteToConstExpr",
+      "signature": "void RewriteToConstExpr(const RewriteInfo& rewriteInfo, bool isDebug) const",
+      "description": "This function will rewrite an expression based on the",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TrySimplifyingUnaryExpr",
+      "signature": "void TrySimplifyingUnaryExpr(const Ptr<UnaryExpression>& unary, bool isDebug) const",
+      "description": "This function will check if a unary expression can be simplified according to the rules of arithmetic when there is no constant information about the operand of the expression. If it can be simplified, the usages of the result of this unary expression will be replaced by its operand.  Here is a list of the operation this function handles. a) NOT: `!(!b) => b` b) BITNOT: `!(!x) => x`  note: `-(-a) != a` as there might be an overflow while calculating `(-a)`.",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TrySimplifyingBinaryExpr",
+      "signature": "void TrySimplifyingBinaryExpr(const tConstDomain& state, const Ptr<BinaryExpression>& binary, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceUsageOfExprResult",
+      "signature": "void ReplaceUsageOfExprResult(const Ptr<const Expression>& expr, const Ptr<Value>& newVal, bool isDebug) const",
+      "description": "This function will replaced all use of the result of the expression",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteTerminator",
+      "signature": "void RewriteTerminator(Terminator* oldTerminator, LiteralValue* newValue, Block* newTarget, bool isDebug) const",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordEffectMap",
+      "signature": "void RecordEffectMap(const Expression* expr, const Func* func) const",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

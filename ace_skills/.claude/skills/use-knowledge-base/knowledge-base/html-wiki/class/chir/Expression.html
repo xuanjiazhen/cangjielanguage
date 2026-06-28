@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expression - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Expression.html">Expression</a> / Expression</div>
+<h1>Expression</h1><p>class `Expression` is a base class for all expression in CHIR</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Expression/Expression.h</div><h2>继承</h2><p><a href="../../class/chir/Base.html">Base</a></p><h2>嵌套类型</h2><p>CHIRContext, CHIRBuilder, Value, LocalVar, Block, BlockGroup, ExprTypeConverter</p><h2>Public 方法 (44)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="Clone">
+<span class="nm">Clone</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual Expression* Clone(CHIRBuilder&amp; builder, Block&amp; parent) const = 0</div>
+
+</div><div class="mi pub" id="Dump">
+<span class="nm">Dump</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Converts the expression to a string representation and print out</div>
+<div class="sig">void Dump() const</div>
+
+</div><div class="mi pub" id="GetBlockGroups">
+<span class="nm">GetBlockGroups</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves all block groups</div>
+<div class="sig">const std::vector&lt;BlockGroup*&gt;&amp; GetBlockGroups() const</div>
+
+</div><div class="mi pub" id="GetExprKind">
+<span class="nm">GetExprKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ExprKind GetExprKind() const</div>
+
+</div><div class="mi pub" id="GetExprKindName">
+<span class="nm">GetExprKindName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetExprKindName() const</div>
+
+</div><div class="mi pub" id="GetExprMajorKind">
+<span class="nm">GetExprMajorKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ExprMajorKind GetExprMajorKind() const</div>
+
+</div><div class="mi pub" id="GetFuncOrLambdaBody">
+<span class="nm">GetFuncOrLambdaBody</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the function or lambda body which this expression belongs to</div>
+<div class="sig">BlockGroup* GetFuncOrLambdaBody() const</div>
+
+</div><div class="mi pub" id="GetNumOfOperands">
+<span class="nm">GetNumOfOperands</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the number of operands</div>
+<div class="sig">virtual size_t GetNumOfOperands() const</div>
+
+</div><div class="mi pub" id="GetOperand">
+<span class="nm">GetOperand</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves an operand by index</div>
+<div class="sig">virtual Value* GetOperand(size_t idx) const</div>
+
+</div><div class="mi pub" id="GetOperands">
+<span class="nm">GetOperands</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves all operands</div>
+<div class="sig">virtual std::vector&lt;Value*&gt; GetOperands() const</div>
+
+</div><div class="mi pub" id="GetParentBlock">
+<span class="nm">GetParentBlock</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the parent block of the expression</div>
+<div class="sig">Block* GetParentBlock() const</div>
+
+</div><div class="mi pub" id="GetParentBlockGroup">
+<span class="nm">GetParentBlockGroup</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the parent block group of the expression</div>
+<div class="sig">BlockGroup* GetParentBlockGroup() const</div>
+
+</div><div class="mi pub" id="GetResult">
+<span class="nm">GetResult</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the result of the expression</div>
+<div class="sig">LocalVar* GetResult() const</div>
+
+</div><div class="mi pub" id="GetResultType">
+<span class="nm">GetResultType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the result type of the expression, if this expression is a terminator and not have result, then return nullptr</div>
+<div class="sig">Type* GetResultType() const</div>
+
+</div><div class="mi pub" id="GetTopLevelFunc">
+<span class="nm">GetTopLevelFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the top-level function which this expression belongs to</div>
+<div class="sig">Func* GetTopLevelFunc() const</div>
+
+</div><div class="mi pub" id="IsApply">
+<span class="nm">IsApply</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsApply() const</div>
+
+</div><div class="mi pub" id="IsApplyWithException">
+<span class="nm">IsApplyWithException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsApplyWithException() const</div>
+
+</div><div class="mi pub" id="IsBinaryExpr">
+<span class="nm">IsBinaryExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsBinaryExpr() const</div>
+
+</div><div class="mi pub" id="IsConstant">
+<span class="nm">IsConstant</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstant() const</div>
+
+</div><div class="mi pub" id="IsConstantBool">
+<span class="nm">IsConstantBool</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstantBool() const</div>
+
+</div><div class="mi pub" id="IsConstantFloat">
+<span class="nm">IsConstantFloat</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstantFloat() const</div>
+
+</div><div class="mi pub" id="IsConstantInt">
+<span class="nm">IsConstantInt</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstantInt() const</div>
+
+</div><div class="mi pub" id="IsConstantNull">
+<span class="nm">IsConstantNull</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstantNull() const</div>
+
+</div><div class="mi pub" id="IsConstantString">
+<span class="nm">IsConstantString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstantString() const</div>
+
+</div><div class="mi pub" id="IsDebug">
+<span class="nm">IsDebug</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsDebug() const</div>
+
+</div><div class="mi pub" id="IsDynamicDispatch">
+<span class="nm">IsDynamicDispatch</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsDynamicDispatch() const</div>
+
+</div><div class="mi pub" id="IsField">
+<span class="nm">IsField</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsField() const</div>
+
+</div><div class="mi pub" id="IsFuncCall">
+<span class="nm">IsFuncCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFuncCall() const</div>
+
+</div><div class="mi pub" id="IsIntOpWithException">
+<span class="nm">IsIntOpWithException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsIntOpWithException() const</div>
+
+</div><div class="mi pub" id="IsInvoke">
+<span class="nm">IsInvoke</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInvoke() const</div>
+
+</div><div class="mi pub" id="IsInvokeStaticBase">
+<span class="nm">IsInvokeStaticBase</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInvokeStaticBase() const</div>
+
+</div><div class="mi pub" id="IsLambda">
+<span class="nm">IsLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsLambda() const</div>
+
+</div><div class="mi pub" id="IsLoad">
+<span class="nm">IsLoad</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsLoad() const</div>
+
+</div><div class="mi pub" id="IsTerminator">
+<span class="nm">IsTerminator</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTerminator() const</div>
+
+</div><div class="mi pub" id="IsTypeCast">
+<span class="nm">IsTypeCast</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTypeCast() const</div>
+
+</div><div class="mi pub" id="IsUnaryExpr">
+<span class="nm">IsUnaryExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsUnaryExpr() const</div>
+
+</div><div class="mi pub" id="MoveAfter">
+<span class="nm">MoveAfter</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Remove this expression from its parent block, and insert it into after the @expr expression</div>
+<div class="sig">void MoveAfter(Expression* expr)</div>
+
+</div><div class="mi pub" id="MoveBefore">
+<span class="nm">MoveBefore</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Remove this expression from its parent block, and insert it into before the `expr` expression</div>
+<div class="sig">void MoveBefore(Expression* expr)</div>
+
+</div><div class="mi pub" id="MoveTo">
+<span class="nm">MoveTo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Move this expression from current parent block to the end of another one</div>
+<div class="sig">void MoveTo(Block&amp; block)</div>
+
+</div><div class="mi pub" id="RemoveSelfFromBlock">
+<span class="nm">RemoveSelfFromBlock</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Break all connection with its parent block and operands  that means you can not get its parent block and operands by this expression any more, and you can not get this expression by its parent block and its operands, too. But we don&#x27;t free this expression&#x27;s memory</div>
+<div class="sig">virtual void RemoveSelfFromBlock()</div>
+
+</div><div class="mi pub" id="ReplaceOperand">
+<span class="nm">ReplaceOperand</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replace old operand in specified position</div>
+<div class="sig">virtual void ReplaceOperand(size_t idx, Value* newOperand)</div>
+
+</div><div class="mi pub" id="ReplaceOperand">
+<span class="nm">ReplaceOperand</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replace old operand with the new one, if there are many old operands in same expression, then replace them all</div>
+<div class="sig">virtual void ReplaceOperand(Value* oldOperand, Value* newOperand)</div>
+
+</div><div class="mi pub" id="ReplaceWith">
+<span class="nm">ReplaceWith</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replaces the current expression with a new expression</div>
+<div class="sig">virtual void ReplaceWith(Expression&amp; newExpr)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Converts the expression to a string representation</div>
+<div class="sig">virtual std::string ToString(size_t indent = 0) const</div>
+
+</div></div><h2>Protected 方法 (5)</h2><div class="mi prot" id="AddExtraComment">
+<span class="nm">AddExtraComment</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string AddExtraComment(const std::string&amp; comment) const</div>
+
+</div><div class="mi prot" id="AppendOperand">
+<span class="nm">AppendOperand</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void AppendOperand(Value&amp; op)</div>
+
+</div><div class="mi prot" id="CommentToString">
+<span class="nm">CommentToString</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string CommentToString() const</div>
+
+</div><div class="mi prot" id="EraseOperands">
+<span class="nm">EraseOperands</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void EraseOperands()</div>
+
+</div><div class="mi prot" id="SetParent">
+<span class="nm">SetParent</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void SetParent(Block* newParent)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

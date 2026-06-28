@@ -1,0 +1,58 @@
+{
+  "moduleId": "basic",
+  "className": "Position",
+  "type": "struct",
+  "headerFile": "include/cangjie/Basic/Position.h",
+  "implFiles": [],
+  "description": "A position in a source file. Line and column start at 1 (byte count for column).",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Position",
+      "signature": "Position() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsZero",
+      "signature": "bool IsZero() const",
+      "description": "Whether line and column are both zero.",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Mark",
+      "signature": "void Mark(PositionStatus newStatus)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStatus",
+      "signature": "PositionStatus GetStatus() const",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 28
+}

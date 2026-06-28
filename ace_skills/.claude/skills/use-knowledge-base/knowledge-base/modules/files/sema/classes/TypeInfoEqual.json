@@ -1,0 +1,40 @@
+{
+  "moduleId": "sema",
+  "className": "TypeInfoEqual",
+  "type": "struct",
+  "headerFile": "include/cangjie/Sema/TypeManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "if",
+      "signature": "if(lhs.ty != rhs.ty || lhs.withExtended != rhs.withExtended || lhs.mapping.size() != rhs.mapping.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 460,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "for",
+      "signature": "for(auto it1 : lhs.mapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(it2 == rhs.mapping.end() || it1.second != it2->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 465,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 457
+}

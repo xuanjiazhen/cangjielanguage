@@ -1,0 +1,60 @@
+{
+  "moduleId": "conditional-compilation",
+  "generatedAt": "2026-03-21T12:58:18.737951+00:00",
+  "fileCount": 3,
+  "totalClasses": 2,
+  "totalFreeFunctions": 1,
+  "files": [
+    {
+      "path": "include/cangjie/ConditionalCompilation/ConditionalCompilation.h",
+      "description": "",
+      "classes": [
+        "ConditionalCompilation"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "src/ConditionalCompilation/ConditionalCompilation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "passedCondition"
+      ],
+      "includes": [
+        "ConditionalCompilationImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/ConditionalCompilation/ConditionalCompilation.h"
+      ]
+    },
+    {
+      "path": "src/ConditionalCompilation/ConditionalCompilationImpl.h",
+      "description": "",
+      "classes": [
+        "ConditionalCompilationImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/ConditionalCompilation/ConditionalCompilation.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    }
+  ]
+}

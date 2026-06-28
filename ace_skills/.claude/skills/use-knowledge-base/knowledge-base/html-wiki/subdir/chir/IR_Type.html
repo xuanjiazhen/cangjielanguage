@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IR/Type - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="IR.html">IR</a> / Type</div>
+<h1>IR/Type</h1><div class="desc-badge">CHIR 类型系统，定义 CHIR 层面的类型表示</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">11</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">40</div><div class="l">类</div></div>
+<div class="stat"><div class="n">26</div><div class="l">函数</div></div>
+</div><h2>类 (40)</h2><div class="card">
+<h3><a href="../../class/chir/BooleanType.html">BooleanType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/BoxType.html">BoxType</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/BuiltinType.html">BuiltinType</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRType.html">CHIRType</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 · include/cangjie/CHIR/IR/Type/CHIRType.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRTypeCache.html">CHIRTypeCache</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Type/CHIRType.h</div></div><div class="card">
+<h3><a href="../../class/chir/CPointerType.html">CPointerType</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/CStringType.html">CStringType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/ClassDef.html">ClassDef</a></h3>
+<div class="desc"></div>
+<div class="meta">22 方法 · include/cangjie/CHIR/IR/Type/ClassDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/ClassType.html">ClassType</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/CustomDefTypeConverter.html">CustomDefTypeConverter</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/CustomType.html">CustomType</a></h3>
+<div class="desc"></div>
+<div class="meta">14 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/CustomTypeDef.html">CustomTypeDef</a></h3>
+<div class="desc"></div>
+<div class="meta">64 方法 · include/cangjie/CHIR/IR/Type/CustomTypeDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/EnumCtorInfo.html">EnumCtorInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Type/EnumDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/EnumDef.html">EnumDef</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 · include/cangjie/CHIR/IR/Type/EnumDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/EnumType.html">EnumType</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/ExprTypeConverter.html">ExprTypeConverter</a></h3>
+<div class="desc"></div>
+<div class="meta">18 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/ExtendDef.html">ExtendDef</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Type/ExtendDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/FloatType.html">FloatType</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncType.html">FuncType</a></h3>
+<div class="desc">A FuncType node represents a function type, example: `(Int32, Int32)-&gt;Int32`,</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/GenericType.html">GenericType</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/IntType.html">IntType</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/MemberVarInfo.html">MemberVarInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Type/CustomTypeDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/NothingType.html">NothingType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/NumericType.html">NumericType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/PrivateTypeConverter.html">PrivateTypeConverter</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/PrivateTypeConverterNoInvokeOriginal.html">PrivateTypeConverterNoInvokeOriginal</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayType.html">RawArrayType</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/RefType.html">RefType</a></h3>
+<div class="desc">Represents a reference type.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/RuneType.html">RuneType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/StructDef.html">StructDef</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Type/StructDef.h</div></div><div class="card">
+<h3><a href="../../class/chir/StructType.html">StructType</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/ThisType.html">ThisType</a></h3>
+<div class="desc">Represents This type.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/TupleType.html">TupleType</a></h3>
+<div class="desc">A TupleType node represents a tuple type defined by type type type.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/Type.html">Type</a></h3>
+<div class="desc">Definitions of all of the base types for the Type system.  The instances of the Type class are immutable: once they are created,they are never changed</div>
+<div class="meta">29 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeConverter.html">TypeConverter</a></h3>
+<div class="desc">类型转换器，将仓颉类型映射为 LLVM IR 类型</div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeConverterForCC.html">TypeConverterForCC</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnitType.html">UnitType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/VArrayType.html">VArrayType</a></h3>
+<div class="desc">Represents an VArray Type. &#x27;begin&#x27; is also the position of &#x27;VArray&#x27;.</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><div class="card">
+<h3><a href="../../class/chir/ValueTypeConverter.html">ValueTypeConverter</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div></div><div class="card">
+<h3><a href="../../class/chir/VoidType.html">VoidType</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Type/Type.h</div></div><h2>函数 (26)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CalculateGenericTyMappingImpl.html">CalculateGenericTyMappingImpl</a></span>
+<div class="desc"></div>
+<div class="sig">static bool CalculateGenericTyMappingImpl(const Type&amp; instType, const Type&amp; genericType, std::unordered_map&lt;const Generi</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ClosureTypeIsEqualOrSub.html">ClosureTypeIsEqualOrSub</a></span>
+<div class="desc"></div>
+<div class="sig">static bool ClosureTypeIsEqualOrSub(ClassType&amp; subType, ClassType&amp; parentType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectGenericReplaceTable.html">CollectGenericReplaceTable</a></span>
+<div class="desc"></div>
+<div class="sig">static void CollectGenericReplaceTable(Type&amp; mayBeGeneric, Type&amp; instType, std::unordered_map&lt;const GenericType*, Type*&gt;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectReplaceTableForExtendedType.html">CollectReplaceTableForExtendedType</a></span>
+<div class="desc"></div>
+<div class="sig">static bool CollectReplaceTableForExtendedType(Type&amp; extendedType, Type&amp; instCustomType,
+    std::unordered_map&lt;const Ge</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ConvertClosureTypeToFuncType.html">ConvertClosureTypeToFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">static FuncType* ConvertClosureTypeToFuncType(ClassType&amp; closureType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CustomType.html">CustomType</a></span>
+<div class="desc"></div>
+<div class="sig">: CustomType(TypeKind::TYPE_CLASS, classDef, genericArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CustomType.html">CustomType</a></span>
+<div class="desc"></div>
+<div class="sig">: CustomType(TypeKind::TYPE_STRUCT, structDef, genericArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CustomType.html">CustomType</a></span>
+<div class="desc"></div>
+<div class="sig">: CustomType(TypeKind::TYPE_ENUM, enumDef, genericArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncTypeIsEqualOrSub.html">FuncTypeIsEqualOrSub</a></span>
+<div class="desc"></div>
+<div class="sig">static bool FuncTypeIsEqualOrSub(const FuncType&amp; subType, const FuncType&amp; parentType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAutoEnvGenericBase.html">GetAutoEnvGenericBase</a></span>
+<div class="desc"></div>
+<div class="sig">static const ClassType* GetAutoEnvGenericBase(ClassType&amp; type, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFieldOfType.html">GetFieldOfType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetFieldOfType(Type&amp; baseTy, uint64_t index, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetIdentifierOfGenericTy.html">GetIdentifierOfGenericTy</a></span>
+<div class="desc"></div>
+<div class="sig">static inline std::string GetIdentifierOfGenericTy(const AST::GenericsTy&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HashArgTypes.html">HashArgTypes</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t HashArgTypes(const std::vector&lt;Type*&gt;&amp; argTys)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HashCombine.html">HashCombine</a></span>
+<div class="desc">HashCombine is a function used to create hash with fewer collisions.</div>
+<div class="sig">template &lt;typename T&gt; inline void HashCombine(size_t&amp; hashVal, const T&amp; val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HashValue.html">HashValue</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; inline void HashValue(std::size_t&amp; hashVal, const T&amp; val)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HashValue.html">HashValue</a></span>
+<div class="desc"></div>
+<div class="sig">inline void HashValue(std::size_t&amp; hashVal, const T&amp; val, const Types&amp;... others)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InitCustomTypeDefTable.html">InitCustomTypeDefTable</a></span>
+<div class="desc"></div>
+<div class="sig">private:
+    static Dispatcher InitCustomTypeDefTable()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InitExprVTable.html">InitExprVTable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">private:
+    static Dispatcher InitExprVTable()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InitValueVTable.html">InitValueVTable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">private:
+    static Dispatcher InitValueVTable()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintArgTys.html">PrintArgTys</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">static const std::string PrintArgTys(const std::string&amp; prefix,
+    const std::vector&lt;Type*&gt;&amp; argTys, const std::string&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintParamTypes.html">PrintParamTypes</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">static std::string PrintParamTypes(const std::vector&lt;Type*&gt;&amp; paramTypes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TupleTypeIsEqualOrSub.html">TupleTypeIsEqualOrSub</a></span>
+<div class="desc"></div>
+<div class="sig">static bool TupleTypeIsEqualOrSub(const TupleType&amp; subType, const TupleType&amp; parentType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VisitDef.html">VisitDef</a></span>
+<div class="desc"></div>
+<div class="sig">virtual R VisitDef(CustomTypeDef&amp; o, Args... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VisitExpr.html">VisitExpr</a></span>
+<div class="desc"></div>
+<div class="sig">virtual R VisitExpr(Expression&amp; o, Args... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VisitValue.html">VisitValue</a></span>
+<div class="desc"></div>
+<div class="sig">virtual R VisitValue(Value&amp; o, Args... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/VisitValueDefaultImpl.html">VisitValueDefaultImpl</a></span>
+<div class="desc"></div>
+<div class="sig">protected:
+    virtual R VisitValueDefaultImpl([[maybe_unused]] Value&amp; o, [[maybe_unused]] Args... args)</div></div><h2>源文件 (11)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/IR/Type/CHIRType.h</div><div class="fi">include/cangjie/CHIR/IR/Type/ClassDef.h</div><div class="fi">include/cangjie/CHIR/IR/Type/CustomTypeDef.h</div><div class="fi">include/cangjie/CHIR/IR/Type/EnumDef.h</div><div class="fi">include/cangjie/CHIR/IR/Type/ExtendDef.h</div><div class="fi">include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h</div><div class="fi">include/cangjie/CHIR/IR/Type/StructDef.h</div><div class="fi">include/cangjie/CHIR/IR/Type/Type.h</div><div class="fi">src/CHIR/IR/Type/CHIRType.cpp</div><div class="fi">src/CHIR/IR/Type/EnumDef.cpp</div><div class="fi">src/CHIR/IR/Type/Type.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

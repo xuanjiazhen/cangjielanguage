@@ -1,0 +1,125 @@
+{
+  "moduleId": "option",
+  "generatedAt": "2026-03-21T12:58:18.825910+00:00",
+  "fileCount": 5,
+  "totalClasses": 14,
+  "totalFreeFunctions": 27,
+  "files": [
+    {
+      "path": "include/cangjie/Option/Option.h",
+      "description": "",
+      "classes": [
+        "Path",
+        "Option",
+        "Info",
+        "GlobalOptions",
+        "Environment",
+        "SanitizerCoverageOptions",
+        "WarningOptionMgr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/TempFileInfo.h",
+        "cangjie/Option/OptionTable.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Utils/Semaphore.h",
+        "cangjie/Basic/DiagRefactor/DiagnosticWarnGroupKind.def"
+      ]
+    },
+    {
+      "path": "include/cangjie/Option/OptionTable.h",
+      "description": "",
+      "classes": [
+        "OptionValue",
+        "OptionTable",
+        "OptionInfo",
+        "ArgInstance",
+        "InputArgInstance",
+        "OptionArgInstance",
+        "ArgList"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/Utils.h",
+        "cangjie/Option/Options.inc",
+        "cangjie/Option/Options.inc",
+        "cangjie/Option/Options.inc",
+        "cangjie/Option/Options.inc",
+        "cangjie/Option/Options.inc"
+      ]
+    },
+    {
+      "path": "src/Option/Option.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "VectorStrToSerializedString",
+        "BoolToSerializedString",
+        "RaiseArgumentUnusedMessage",
+        "IsUnsafeBackend",
+        "HashString"
+      ],
+      "includes": [
+        "cangjie/Option/Option.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/Semaphore.h",
+        "cangjie/Utils/SipHash.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Utils/Unicode.h"
+      ]
+    },
+    {
+      "path": "src/Option/OptionAction.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SeeingTomlComment",
+        "ParseOptimizationValue",
+        "ParseAppleTargetTriple",
+        "ParseTargetTriple",
+        "ParseErrorCountLimit",
+        "ParseSancovValue",
+        "ParseConditionalCompileConfigMode",
+        "RemoveEscapedSymbol",
+        "CheckPassWhenKey",
+        "ParseAndCheckConditionVar",
+        "ParsePassedWhen",
+        "ParseCHIREA",
+        "ParseCHIRWFC",
+        "ParseJobsValue",
+        "ParseJobs",
+        "ParseAPCJobs",
+        "IsEscaped",
+        "FindTomlComment",
+        "ParseConditionKeyValueLine",
+        "SetupConditionalCompilationCfgFromFile"
+      ],
+      "includes": [
+        "cangjie/Option/Option.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Basic/DiagRefactor/DiagnosticWarnGroupKind.def"
+      ]
+    },
+    {
+      "path": "src/Option/OptionTable.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckValueInFlags",
+        "CreateOptionTable"
+      ],
+      "includes": [
+        "cangjie/Option/OptionTable.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Option/Options.inc",
+        "cangjie/Option/Options.inc"
+      ]
+    }
+  ]
+}

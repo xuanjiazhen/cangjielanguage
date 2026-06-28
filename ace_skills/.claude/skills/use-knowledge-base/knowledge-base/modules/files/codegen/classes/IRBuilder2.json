@@ -1,0 +1,1286 @@
+{
+  "moduleId": "codegen",
+  "className": "IRBuilder2",
+  "type": "class",
+  "headerFile": "src/CodeGen/IRBuilder.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "LLVMIRBuilder2"
+  ],
+  "nestedTypes": [
+    "CodeGenFieldInfo"
+  ],
+  "methods": [
+    {
+      "name": "IRBuilder2",
+      "signature": "explicit IRBuilder2(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "setFastMathFlags",
+      "signature": "setFastMathFlags(fmf)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCGContext",
+      "signature": "CGContext& GetCGContext() const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLLVMContext",
+      "signature": "llvm::LLVMContext& GetLLVMContext() const",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEntryAlloca",
+      "signature": "llvm::Instruction* CreateEntryAlloca(const CGType& cgType, const llvm::Twine& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateLoad",
+      "signature": "llvm::Value* CreateLoad(llvm::Type* elementType, llvm::Value* addr, const llvm::Twine& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateLoad",
+      "signature": "llvm::Value* CreateLoad(const CGValue& cgVal, const llvm::Twine& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateStore",
+      "signature": "llvm::StoreInst* CreateStore(llvm::Value* val, const CGValue& cgDestAddr, bool isVolatile = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateStore",
+      "signature": "llvm::Instruction* CreateStore(const CGValue& cgVal, const CGValue& cgDestAddr, CHIR::Type* boxType = nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGEP",
+      "signature": "CGValue CreateGEP(const CGValue& cgVal, const std::vector<uint64_t>& idxList, const llvm::Twine& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateStructGEP",
+      "signature": "llvm::Value* CreateStructGEP(llvm::Type* ty, llvm::Value* ptr, unsigned idx, const llvm::Twine& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVArrayGEP",
+      "signature": "llvm::Value* CreateVArrayGEP(const CGValue* varrayPtr, std::vector<llvm::Value*>& idxList, const llvm::Twine& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!GetInsertBlock() ->getTerminator())",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEntryBasicBlock",
+      "signature": "llvm::BasicBlock* CreateEntryBasicBlock(llvm::Function* parent, const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCallOrInvoke",
+      "signature": "llvm::CallBase* CreateCallOrInvoke(llvm::FunctionType* fTy, llvm::Value* callee, std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCallOrInvoke",
+      "signature": "llvm::CallBase* CreateCallOrInvoke(llvm::Function* callee, const llvm::ArrayRef<llvm::Value*> args = llvm::None)",
+      "description": "",
+      "visibility": "public",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDeclare",
+      "signature": "void EmitDeclare(const CHIR::Debug& debugNode, bool pointerWrapper = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateLocalVarPointer",
+      "signature": "void CreateLocalVarPointer(const CHIR::Debug& debugNode, const CGValue& cgValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateUnBoxDeclare",
+      "signature": "void CreateUnBoxDeclare(const CHIR::Debug& debugNode, const CGValue& cgValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnvDeclare",
+      "signature": "void CreateEnvDeclare(const CHIR::GetElementRef& getEleRef, llvm::Value* gep)",
+      "description": "",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitLocation",
+      "signature": "void EmitLocation(const CHIRExprWrapper& debugNode, const bool removable = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArgPointerType",
+      "signature": "llvm::Type* HandleArgPointerType(const CGType& argType) const",
+      "description": "",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateValuePointer",
+      "signature": "void CreateValuePointer(const CHIR::Debug& debugNode, const CGValue& cgValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxedValueForValueType",
+      "signature": "void CreateBoxedValueForValueType(const CHIR::Debug& debugNode, const CGValue& cgValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateLoadInstForParameter",
+      "signature": "void CreateLoadInstForParameter(const CHIR::Expression& chirExpression)",
+      "description": "",
+      "visibility": "public",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGenericParaDeclare",
+      "signature": "void CreateGenericParaDeclare(const CGFunction& cgFunc)",
+      "description": "",
+      "visibility": "public",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(value->getType() ->getPointerAddressSpace() == 1U)",
+      "description": "",
+      "visibility": "public",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCGContext",
+      "signature": "GetCGContext() .SetBasePtr(res, basePtr)",
+      "description": "",
+      "visibility": "public",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSizetLLVMType",
+      "signature": "llvm::Type* GetSizetLLVMType() const",
+      "description": "Platform dependent",
+      "visibility": "public",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPtrSize",
+      "signature": "size_t GetPtrSize() const",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPayloadOffset",
+      "signature": "size_t GetPayloadOffset() const",
+      "description": "",
+      "visibility": "public",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeKindFromType",
+      "signature": "CHIR::Type::TypeKind GetTypeKindFromType(const CHIR::Type& ty) const",
+      "description": "",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobalVariableBasePtr",
+      "signature": "bool IsGlobalVariableBasePtr(llvm::Value* val) const",
+      "description": "GC Write Barrier Intrinsics",
+      "visibility": "public",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCRead",
+      "signature": "llvm::Instruction* CallGCRead(std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCReadWeakRef",
+      "signature": "llvm::Instruction* CallGCReadWeakRef(std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCReadAgg",
+      "signature": "llvm::Instruction* CallGCReadAgg(std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCReadStaticRef",
+      "signature": "llvm::Instruction* CallGCReadStaticRef(const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCReadStaticAgg",
+      "signature": "llvm::Instruction* CallGCReadStaticAgg(llvm::StructType* type, std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCWrite",
+      "signature": "llvm::Instruction* CallGCWrite(std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCWriteAgg",
+      "signature": "llvm::Instruction* CallGCWriteAgg(std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCWriteStaticRef",
+      "signature": "llvm::Instruction* CallGCWriteStaticRef(const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCWriteStaticAgg",
+      "signature": "llvm::Instruction* CallGCWriteStaticAgg(llvm::StructType* type, std::vector<llvm::Value*> args)",
+      "description": "",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateWriteBarrierForGlobalVariable",
+      "signature": "llvm::Instruction* CreateWriteBarrierForGlobalVariable(const CGValue& value, const CGValue& globalVar)",
+      "description": "",
+      "visibility": "public",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMemsetStructWith0",
+      "signature": "llvm::CallInst* CreateMemsetStructWith0(llvm::AllocaInst* addr)",
+      "description": "Use `llvm.memset` to zero initialize the memory where a struct pointer points to",
+      "visibility": "public",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCJMemSetStructWith0",
+      "signature": "llvm::CallInst* CreateCJMemSetStructWith0(llvm::AllocaInst* addr)",
+      "description": "Since `llvm.memset` will be optimized if the llvm finds that the object to be memset-ed is completely initialized later. The FE and BE conventions use a customized `llvm.cj_memset`, and the BE will ensure that it can be retained.",
+      "visibility": "public",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNullValue",
+      "signature": "llvm::Value* CreateNullValue(const CHIR::Type& ty)",
+      "description": "Create a null value of a specific CHIR type",
+      "visibility": "public",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOverflowOrArithmeticException",
+      "signature": "void CreateOverflowOrArithmeticException(const std::string& ident, bool isOverflow = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNegativeArraySizeException",
+      "signature": "void CreateNegativeArraySizeException()",
+      "description": "",
+      "visibility": "public",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOutOfBoundException",
+      "signature": "void CreateOutOfBoundException()",
+      "description": "",
+      "visibility": "public",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSpawnException",
+      "signature": "void CreateSpawnException()",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRunTimeInvalidGenericParamException",
+      "signature": "void CreateRunTimeInvalidGenericParamException()",
+      "description": "",
+      "visibility": "public",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateExecAtExitCallbacksCall",
+      "signature": "void CreateExecAtExitCallbacksCall()",
+      "description": "",
+      "visibility": "public",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetCommandLineArgsCall",
+      "signature": "void CreateGetCommandLineArgsCall(const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateHandleExceptionCall",
+      "signature": "void CreateHandleExceptionCall(const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSetRuntimeCJThreadHandleCall",
+      "signature": "void CreateSetRuntimeCJThreadHandleCall(const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEPrintlnCall",
+      "signature": "void CreateEPrintlnCall(const std::string& eMsg)",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicRef2Null",
+      "signature": "llvm::Value* CallIntrinsicRef2Null(llvm::Value* value)",
+      "description": "",
+      "visibility": "public",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateStringLiteral",
+      "signature": "llvm::Value* CreateStringLiteral(const std::string& str)",
+      "description": "",
+      "visibility": "public",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicNull",
+      "signature": "llvm::Value* CallIntrinsicNull() const",
+      "description": "",
+      "visibility": "public",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIsNull",
+      "signature": "llvm::Value* CallIntrinsicIsNull(llvm::Value* value)",
+      "description": "",
+      "visibility": "public",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIsNonNull",
+      "signature": "llvm::Value* CallIntrinsicIsNonNull(llvm::Value* value)",
+      "description": "",
+      "visibility": "public",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicFloatToIntegerSat",
+      "signature": "llvm::Value* CallIntrinsicFloatToIntegerSat(llvm::Type& destTy, llvm::Value& srcValue, bool isSigned)",
+      "description": "",
+      "visibility": "public",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallSetLocation",
+      "signature": "llvm::Value* CallSetLocation()",
+      "description": "",
+      "visibility": "public",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallSyncIntrinsics",
+      "signature": "llvm::Value* CallSyncIntrinsics(const CHIRIntrinsicWrapper& intrinsic, const std::vector<CGValue*>& parameters)",
+      "description": "*----------------- Sync related --------------------//",
+      "visibility": "public",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDivLikeCheck",
+      "signature": "llvm::Value* GenerateDivLikeCheck(llvm::Value* dividend, llvm::Value* divisor, bool isSigned, bool isDiv)",
+      "description": "",
+      "visibility": "public",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallExceptionIntrinsicThrow",
+      "signature": "void CallExceptionIntrinsicThrow(llvm::Value* exceptionValue)",
+      "description": "*----------------- Exception related --------------------//",
+      "visibility": "public",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(exceptionValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallExceptionIntrinsicThrow",
+      "signature": "CallExceptionIntrinsicThrow(exceptionValue->GetRawValue() )",
+      "description": "",
+      "visibility": "public",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallExceptionIntrinsicGetExceptionValue",
+      "signature": "llvm::Value* CallExceptionIntrinsicGetExceptionValue()",
+      "description": "",
+      "visibility": "public",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallPostThrowExceptionIntrinsic",
+      "signature": "llvm::Value* CallPostThrowExceptionIntrinsic(llvm::Value* exceptionValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCallExpectFunction",
+      "signature": "llvm::Value* GenerateCallExpectFunction(CGType* cgType, llvm::Value* val, llvm::Value* expectVal)",
+      "description": "*----------------- Runtime related --------------------//",
+      "visibility": "public",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallRuntimeIntrinsics",
+      "signature": "llvm::Value* CallRuntimeIntrinsics(const CHIRIntrinsicWrapper& syscall, const std::vector<CGValue*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallStackTraceIntrinsic",
+      "signature": "llvm::Value* CallStackTraceIntrinsic(const CHIRIntrinsicWrapper& syscall, std::vector<CGValue*>& parameters)",
+      "description": "*----------------- Fill Or Get StackTrace related --------------------//",
+      "visibility": "public",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallThreadInfoIntrinsic",
+      "signature": "llvm::Value* CallThreadInfoIntrinsic(const CHIRIntrinsicWrapper& syscall, std::vector<CGValue*>& parameters)",
+      "description": "*----------------- ThreadInfo related --------------//",
+      "visibility": "public",
+      "line": 330,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallMathIntrinsics",
+      "signature": "llvm::Value* CallMathIntrinsics(const CHIRIntrinsicWrapper& intrinsic, std::vector<llvm::Value*>& parameters)",
+      "description": "*----------------- Math related --------------------//",
+      "visibility": "public",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicForUninitialized",
+      "signature": "llvm::Value* CallIntrinsicForUninitialized(const CHIR::Type& ty)",
+      "description": "*----------------- zeroValue related --------------------//",
+      "visibility": "public",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallArrayIntrinsicGetSize",
+      "signature": "llvm::Value* CallArrayIntrinsicGetSize(llvm::Value* array)",
+      "description": "*----------------- Array related --------------------//",
+      "visibility": "public",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallArrayIntrinsicInitWithContent",
+      "signature": "llvm::Value* CallArrayIntrinsicInitWithContent(const CHIR::RawArrayLiteralInit& arrayLiteralInit)",
+      "description": "",
+      "visibility": "public",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRefStore",
+      "signature": "void CreateRefStore(CGValue* cgValue, llvm::Value* basePtr, llvm::Value* place, bool isBaseObjStruct)",
+      "description": "For CJNative, call gc write barrier if store ref to ref object's ref field.",
+      "visibility": "public",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallInteropIntrinsics",
+      "signature": "llvm::Value* CallInteropIntrinsics(const CHIRIntrinsicWrapper& intrinsic, const std::vector<CGValue*>& parameters)",
+      "description": "*----------------- FFI OHOS related --------------------//",
+      "visibility": "public",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicFuncRefEq",
+      "signature": "llvm::Value* CallIntrinsicFuncRefEq(std::vector<CGValue*> parameters)",
+      "description": "*----------------- Func RefEq related --------------------//",
+      "visibility": "public",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallVArrayIntrinsicIndexCheck",
+      "signature": "void CallVArrayIntrinsicIndexCheck(const CGValue* arrayPtr, std::vector<llvm::Value*>& index)",
+      "description": "*----------------- VArray related --------------------//",
+      "visibility": "public",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVArrayStore",
+      "signature": "void CreateVArrayStore(CGValue* cgValue, llvm::Value* place)",
+      "description": "",
+      "visibility": "public",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallAtomicIntrinsics",
+      "signature": "llvm::Value* CallAtomicIntrinsics(const CHIRIntrinsicWrapper& intrinsic, const std::vector<CGValue*>& args)",
+      "description": "*----------------- Atomic related --------------------//",
+      "visibility": "public",
+      "line": 360,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallArrayIntrinsicIndexCheck",
+      "signature": "void CallArrayIntrinsicIndexCheck(llvm::Value* array, llvm::Value* index)",
+      "description": "*----------------- Array related --------------------//",
+      "visibility": "public",
+      "line": 365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitVectorCompare32",
+      "signature": "llvm::Value* EmitVectorCompare32(llvm::Value* arr1, llvm::Value* offset1, llvm::Value* arr2, llvm::Value* offset2)",
+      "description": "*----------------- Vector operation related --------------------//",
+      "visibility": "public",
+      "line": 368,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitVectorIndexByte32",
+      "signature": "llvm::Value* EmitVectorIndexByte32(llvm::Value* arr, llvm::Value* offset, llvm::Value* byte)",
+      "description": "",
+      "visibility": "public",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VArrayInitedByLambda",
+      "signature": "llvm::Value* VArrayInitedByLambda(llvm::Value* varrayLen, CGValue& autoEnv, const CHIR::VArrayType& vArrayType)",
+      "description": "*----------------- VArray related --------------------//",
+      "visibility": "public",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VArrayInitedByItem",
+      "signature": "llvm::Value* VArrayInitedByItem(llvm::Value* varrayLen, const CGValue& cgVal, const CHIR::Type& vArrayType)",
+      "description": "",
+      "visibility": "public",
+      "line": 378,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AcquireRawData",
+      "signature": "llvm::Value* AcquireRawData(const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "*----------------- RawData related --------------------//",
+      "visibility": "public",
+      "line": 380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReleaseRawData",
+      "signature": "llvm::Value* ReleaseRawData(const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "visibility": "public",
+      "line": 381,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallClassIntrinsicAlloc",
+      "signature": "llvm::Value* CallClassIntrinsicAlloc(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallClassIntrinsicAlloc",
+      "signature": "llvm::Instruction* CallClassIntrinsicAlloc(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 385,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallClassIntrinsicInstanceOf",
+      "signature": "llvm::Value* CallClassIntrinsicInstanceOf(llvm::Value* instance, const CHIR::Type* targetTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnumGEP",
+      "signature": "llvm::Value* CreateEnumGEP(const CHIR::Field& field)",
+      "description": "",
+      "visibility": "public",
+      "line": 390,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AllocateArray",
+      "signature": "llvm::Value* AllocateArray(const CHIR::RawArrayType& rawArrayType, llvm::Value* length)",
+      "description": "",
+      "visibility": "public",
+      "line": 392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayNonGenericElemMalloc",
+      "signature": "llvm::Function* GetArrayNonGenericElemMalloc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayGenericElemMalloc",
+      "signature": "llvm::Function* GetArrayGenericElemMalloc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 394,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCopyTo",
+      "signature": "void CreateCopyTo(ArrayCopyToInfo arrayCopyToInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSizeFromTypeInfo",
+      "signature": "llvm::Value* GetSizeFromTypeInfo(llvm::Value* typeInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLayoutSize_32",
+      "signature": "llvm::Value* GetLayoutSize_32(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 401,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLayoutSize_64",
+      "signature": "llvm::Value* GetLayoutSize_64(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize_32",
+      "signature": "llvm::Value* GetSize_32(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize_64",
+      "signature": "llvm::Value* GetSize_64(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 404,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize_Native",
+      "signature": "llvm::Value* GetSize_Native(const CHIR::Type& type)",
+      "description": "",
+      "visibility": "public",
+      "line": 405,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAlign",
+      "signature": "llvm::Value* GetAlign(const CHIR::Type& type, llvm::Type* targetType)",
+      "description": "",
+      "visibility": "public",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUUIDFromTypeInfo",
+      "signature": "llvm::Value* GetUUIDFromTypeInfo(llvm::Value* typeInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 407,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeKindFromTypeInfo",
+      "signature": "llvm::Value* GetTypeKindFromTypeInfo(llvm::Value* typeInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 408,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeForTypeParameter",
+      "signature": "llvm::Value* GetTypeForTypeParameter(llvm::Value* typeInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 409,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeArgsFromTypeInfo",
+      "signature": "llvm::Value* GetTypeArgsFromTypeInfo(llvm::Value* typeInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 410,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeInfoFromTiArray",
+      "signature": "llvm::Value* GetTypeInfoFromTiArray(llvm::Value* tiArray, std::size_t index, const std::string& name = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeInfoFromObject",
+      "signature": "llvm::Value* GetTypeInfoFromObject(llvm::Value* obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 412,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPayloadFromObject",
+      "signature": "llvm::Value* GetPayloadFromObject(llvm::Value* obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 413,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfo",
+      "signature": "llvm::Value* CreateTypeInfo(const CHIR::Type& type, bool canChangeBB = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfo",
+      "signature": "llvm::Value* CreateTypeInfo(const CHIR::Type* type, bool canChangeBB = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfoArray",
+      "signature": "llvm::Value* CreateTypeInfoArray(const std::vector<CHIR::Type*>& types)",
+      "description": "",
+      "visibility": "public",
+      "line": 425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicGetTypeInfo",
+      "signature": "llvm::Instruction* CallIntrinsicGetTypeInfo(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 427,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicGetFieldOffset",
+      "signature": "llvm::Instruction* CallIntrinsicGetFieldOffset(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 428,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIsSubtype",
+      "signature": "llvm::Instruction* CallIntrinsicIsSubtype(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 429,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIsTupleTypeOf",
+      "signature": "llvm::Instruction* CallIntrinsicIsTupleTypeOf(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 430,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIsTypeEqualTo",
+      "signature": "llvm::Instruction* CallIntrinsicIsTypeEqualTo(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicAllocaGeneric",
+      "signature": "llvm::Instruction* CallIntrinsicAllocaGeneric(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 432,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicGCWriteGeneric",
+      "signature": "llvm::Instruction* CallIntrinsicGCWriteGeneric(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 433,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCWriteGenericPayload",
+      "signature": "llvm::Instruction* CallGCWriteGenericPayload(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 434,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallGCReadGeneric",
+      "signature": "llvm::Instruction* CallGCReadGeneric(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicMTable",
+      "signature": "llvm::Instruction* CallIntrinsicMTable(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicMethodOuterType",
+      "signature": "llvm::Instruction* CallIntrinsicMethodOuterType(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 437,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicAssignGeneric",
+      "signature": "llvm::Instruction* CallIntrinsicAssignGeneric(const std::vector<llvm::Value*>& parameters)",
+      "description": "",
+      "visibility": "public",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfoIsReferenceCall",
+      "signature": "llvm::Value* CreateTypeInfoIsReferenceCall(llvm::Value* ti)",
+      "description": "",
+      "visibility": "public",
+      "line": 442,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfoIsReferenceCall",
+      "signature": "llvm::Value* CreateTypeInfoIsReferenceCall(const CHIR::Type& chirType)",
+      "description": "",
+      "visibility": "public",
+      "line": 443,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInsertPointForPreparingTypeInfo",
+      "signature": "void SetInsertPointForPreparingTypeInfo()",
+      "description": "MOTIVATION:   Yield a specialized basic block as the entry or behind `allocas` to prepare all TypeInfo in advance, to avoid creating the same typeinfo in different blocks repeatedly.   NOTE:   This may seem like an increase in execution time at the beginning of the function, but overall, you have a better chance of getting both code size and performance benefits.   USAGE:   This method is used to set the insert point of a builder to this specialized basic block.",
+      "visibility": "public",
+      "line": 459,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCall",
+      "signature": "return CreateCall(f, args, name, fpMathTag)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInvoke",
+      "signature": "return CreateInvoke(f, normalDest, unwindDest, args, name)",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CallIntrinsicIndexCheck",
+      "signature": "void CallIntrinsicIndexCheck(llvm::Value* len, llvm::Value* index)",
+      "description": "",
+      "visibility": "private",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInsertPointToAllocas",
+      "signature": "void SetInsertPointToAllocas(llvm::Function* curFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExceptionIntrinsicThrow",
+      "signature": "llvm::Function* GetExceptionIntrinsicThrow() const",
+      "description": "",
+      "visibility": "private",
+      "line": 464,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FixFuncArg",
+      "signature": "llvm::Value* FixFuncArg(const CGValue& srcValue, const CGType& destType)",
+      "description": "Do necessary conversions for one function argument so that the callee can accept the argument. Return the converted argument.",
+      "visibility": "private",
+      "line": 471,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSRetForUnknownSize",
+      "signature": "llvm::Value* CreateSRetForUnknownSize(const CHIR::Type& returnCHIRType, const CHIR::Type& retValType)",
+      "description": "Create SRet for unknown size return value. Return the created SRet.",
+      "visibility": "private",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOuterTypeInfo",
+      "signature": "llvm::Value* CreateOuterTypeInfo(const CHIRCallExpr& applyWrapper, llvm::Value* thisTypeInfo)",
+      "description": "Create Outer TypeInfo for the given CHIRCallExpr. Return the created Outer TypeInfo.",
+      "visibility": "private",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumTag",
+      "signature": "llvm::Value* GetEnumTag(const CHIR::Field& field)",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumAssociatedValue",
+      "signature": "llvm::Value* GetEnumAssociatedValue(const CHIR::Field& field)",
+      "description": "",
+      "visibility": "private",
+      "line": 502,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 28
+}

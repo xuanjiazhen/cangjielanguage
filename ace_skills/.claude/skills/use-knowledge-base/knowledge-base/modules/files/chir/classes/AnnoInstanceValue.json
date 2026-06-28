@@ -1,0 +1,91 @@
+{
+  "moduleId": "chir",
+  "className": "AnnoInstanceValue",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Checker/ComputeAnnotations.h",
+  "implFiles": [],
+  "description": "Value representation of Annotation after consteval. All integers/bool/char are represented internally as \\ref Number, any object-like is stored in AnnoInstanceClassInst object. Two shared_ptr<AnnoInstanceClassInst> point to the same object when they point to the same CHIR object. Unit is never stored. Enum with args are stored as the index of constructor followed by constructor args together as a vector. Enum withoug args are stored as \\ref Number, a simple index of constructor.",
+  "baseClasses": [
+    "std::variant<Number",
+    "double",
+    "std::string",
+    "std::shared_ptr<struct AnnoInstanceClassInst>",
+    "std::monostate>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Value",
+      "signature": "Number Value() const",
+      "description": "",
+      "visibility": "private",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SignedValue",
+      "signature": "long long SignedValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Rune",
+      "signature": "unsigned Rune() const",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Bool",
+      "signature": "bool Bool() const",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "String",
+      "signature": "const std::string& String() const",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Object",
+      "signature": "std::shared_ptr<struct AnnoInstanceClassInst> Object() const",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "bool",
+      "signature": "operator bool() const noexcept",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const noexcept",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

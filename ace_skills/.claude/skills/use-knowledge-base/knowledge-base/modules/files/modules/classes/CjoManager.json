@@ -1,0 +1,349 @@
+{
+  "moduleId": "modules",
+  "className": "CjoManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Modules/CjoManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Config",
+    "CjoChangeState"
+  ],
+  "methods": [
+    {
+      "name": "CjoManager",
+      "signature": "explicit CjoManager(const Config& config)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CjoManager",
+      "signature": "~CjoManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSourcePackage",
+      "signature": "void AddSourcePackage(AST::Package& pkg) const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedPackageFromASTNode",
+      "signature": "void AddImportedPackageFromASTNode(OwnedPtr<AST::Package>&& pkg) const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageHeader",
+      "signature": "bool LoadPackageHeader(const std::string& fullPackageName, const std::string& cjoPath) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadAllDeclsAndRefs",
+      "signature": "void LoadAllDeclsAndRefs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedCollectDependency",
+      "signature": "bool NeedCollectDependency(const std::string& curName, bool isCurMacro, const std::string& depName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageDeclsOnDemand",
+      "signature": "void LoadPackageDeclsOnDemand(const std::vector<Ptr<AST::Package>>& packages, bool fromLsp = false) const",
+      "description": "Loads the declaration of each package in packages on demand. If",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddPackageDeclMap",
+      "signature": "void AddPackageDeclMap(const std::string& fullPackageName, const std::string& importedPackage = \"\")",
+      "description": "Collect visible package of current 'fullPackageName'",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageDepInfo",
+      "signature": "std::string GetPackageDepInfo(const std::string& cjoPath) const",
+      "description": "For --scan-dependency of cjo.",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageDecl",
+      "signature": "Ptr<AST::PackageDecl> GetPackageDecl(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadFilesOfCommonPart",
+      "signature": "bool LoadFilesOfCommonPart(Ptr<AST::Package> pkg)",
+      "description": "Load files from common part to current package. This is required to correctly handle imports from common part.",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCommonPartCjos",
+      "signature": "std::vector<OwnedPtr<ASTLoader>>& GetCommonPartCjos(std::string expectedName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackage",
+      "signature": "Ptr<AST::Package> GetPackage(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllPackageDecls",
+      "signature": "std::vector<Ptr<AST::PackageDecl>> GetAllPackageDecls(bool includeMacroPkg = false) const",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemovePackage",
+      "signature": "void RemovePackage(const std::string& fullPkgName, const Ptr<AST::Package> package) const",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplicitPackageMembersByName",
+      "signature": "Ptr<AST::Decl> GetImplicitPackageMembersByName(const std::string& fullPackageName, const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageCjoPath",
+      "signature": "std::string GetPackageCjoPath(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageCjo",
+      "signature": "std::pair<std::string, std::string> GetPackageCjo(const AST::ImportSpec& importSpec) const",
+      "description": "return {fullPackageName, cjoPath}",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFullPackageNames",
+      "signature": "std::vector<std::string> GetFullPackageNames(const AST::ImportSpec& import) const",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPossibleCjoNames",
+      "signature": "std::vector<std::string> GetPossibleCjoNames(const AST::ImportSpec& import) const",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageNameByImport",
+      "signature": "std::string GetPackageNameByImport(const AST::ImportSpec& importSpec) const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImportPackage",
+      "signature": "bool IsImportPackage(const AST::ImportSpec& importSpec) const",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOnlyUsedByMacro",
+      "signature": "bool IsOnlyUsedByMacro(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOnlyUsedByMacro",
+      "signature": "void SetOnlyUsedByMacro(const std::string& fullPackageName, bool onlyUsedByMacro) const",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMacroRelatedPackageName",
+      "signature": "bool IsMacroRelatedPackageName(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateSearchPath",
+      "signature": "void UpdateSearchPath(const std::string& cangjieModules) const",
+      "description": "",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSearchPath",
+      "signature": "const std::vector<std::string>& GetSearchPath() const",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCanInline",
+      "signature": "bool GetCanInline() const",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearCjoCache",
+      "signature": "void ClearCjoCache() const",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteASTLoaders",
+      "signature": "void DeleteASTLoaders() const noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearVisitedPkgs",
+      "signature": "void ClearVisitedPkgs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearForReBuildIndex",
+      "signature": "void ClearForReBuildIndex() const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasBuildIndex",
+      "signature": "bool HasBuildIndex() const",
+      "description": "",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetHasBuildIndex",
+      "signature": "void SetHasBuildIndex(bool value) const",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiag",
+      "signature": "DiagnosticEngine& GetDiag() const",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExportIdDeclMap",
+      "signature": "Ptr<std::unordered_map<std::string, Ptr<AST::Decl>>> GetExportIdDeclMap(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 28
+}

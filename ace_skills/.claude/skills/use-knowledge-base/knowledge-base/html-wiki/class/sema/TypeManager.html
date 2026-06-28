@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeManager - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / TypeManager</div>
+<h1>TypeManager</h1><p>类型管理器，管理类型系统中的类型实例和类型关系</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: include/cangjie/Sema/TypeManager.h</div><h2>嵌套类型</h2><p>TyVarScope, InstCtxScope, TyGeneralizer, TypePointer, TypeHash, TypeInfo, TypeInfoHash, TypeInfoEqual, SubtypeCacheKey, SubtypeCacheKeyHash</p><h2>Public 方法 (98)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddSumByCtor">
+<span class="nm">AddSumByCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; AddSumByCtor(AST::GenericsTy&amp; tv, AST::Ty&amp; tyCtor, std::vector&lt;Ptr&lt;AST::GenericsTy&gt;&gt;&amp; tyArgs)</div>
+
+</div><div class="mi pub" id="ApplySubstPack">
+<span class="nm">ApplySubstPack</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; ApplySubstPack(const Ptr&lt;AST::Ty&gt; declaredTy, const SubstPack&amp; maps, bool ignoreUnsolved = false)</div>
+
+</div><div class="mi pub" id="ApplyTypeSubstForTys">
+<span class="nm">ApplyTypeSubstForTys</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::set&lt;Ptr&lt;AST::Ty&gt;&gt; ApplyTypeSubstForTys(const TypeSubst&amp; subst, const std::set&lt;Ptr&lt;TyVar&gt;&gt;&amp; tys)</div>
+
+</div><div class="mi pub" id="CheckExtendWithConstraint">
+<span class="nm">CheckExtendWithConstraint</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool CheckExtendWithConstraint(const AST::Ty&amp; ty, Ptr&lt;AST::ExtendDecl&gt; extend)</div>
+
+</div><div class="mi pub" id="CheckGenericDeclInstantiation">
+<span class="nm">CheckGenericDeclInstantiation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool CheckGenericDeclInstantiation(Ptr&lt;const AST::Decl&gt; d, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="Clear">
+<span class="nm">Clear</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Clear()</div>
+
+</div><div class="mi pub" id="ClearRecordUsedExtends">
+<span class="nm">ClearRecordUsedExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ClearRecordUsedExtends()</div>
+
+</div><div class="mi pub" id="ConstrainByCtor">
+<span class="nm">ConstrainByCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; ConstrainByCtor(AST::GenericsTy&amp; tv, AST::Ty&amp; tyCtor)</div>
+
+</div><div class="mi pub" id="GenerateGenericMapping">
+<span class="nm">GenerateGenericMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateGenericMapping(MultiTypeSubst&amp; m, AST::Ty&amp; baseType)</div>
+
+</div><div class="mi pub" id="GenerateGenericMapping">
+<span class="nm">GenerateGenericMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateGenericMapping(SubstPack&amp; m, AST::Ty&amp; baseType)</div>
+
+</div><div class="mi pub" id="GenerateGenericMappingFromGeneric">
+<span class="nm">GenerateGenericMappingFromGeneric</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">TypeSubst GenerateGenericMappingFromGeneric(const AST::Decl&amp; parentDecl, const AST::Decl&amp; childDecl) const</div>
+
+</div><div class="mi pub" id="GenerateStructDeclGenericMapping">
+<span class="nm">GenerateStructDeclGenericMapping</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Use the base ty of memberAccess to get the map of all the generic ty to instant ty, use to handle generic param pass.</div>
+<div class="sig">void GenerateStructDeclGenericMapping(MultiTypeSubst&amp; m, const AST::InheritableDecl&amp; decl, const AST::Ty&amp; targetTy)</div>
+
+</div><div class="mi pub" id="GenerateStructDeclTypeMapping">
+<span class="nm">GenerateStructDeclTypeMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">MultiTypeSubst GenerateStructDeclTypeMapping(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="GenerateTypeMappingForUpperBounds">
+<span class="nm">GenerateTypeMappingForUpperBounds</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateTypeMappingForUpperBounds(MultiTypeSubst&amp; m, const AST::MemberAccess&amp; ma, AST::Decl&amp; target)</div>
+
+</div><div class="mi pub" id="GenerateTypeMappingForUpperBounds">
+<span class="nm">GenerateTypeMappingForUpperBounds</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateTypeMappingForUpperBounds(SubstPack&amp; m, const AST::MemberAccess&amp; ma, AST::Decl&amp; target)</div>
+
+</div><div class="mi pub" id="GetAllCommonSuperTys">
+<span class="nm">GetAllCommonSuperTys</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_set&lt;Ptr&lt;AST::Ty&gt;&gt; GetAllCommonSuperTys(const std::unordered_set&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; tys)</div>
+
+</div><div class="mi pub" id="GetAllExtendInterfaceTy">
+<span class="nm">GetAllExtendInterfaceTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get all extend interface types.</div>
+<div class="sig">std::unordered_set&lt;Ptr&lt;AST::Ty&gt;&gt; GetAllExtendInterfaceTy(AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="GetAllExtendedBuiltIn">
+<span class="nm">GetAllExtendedBuiltIn</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_set&lt;Ptr&lt;AST::Ty&gt;&gt; GetAllExtendedBuiltIn()</div>
+
+</div><div class="mi pub" id="GetAllExtendedDecls">
+<span class="nm">GetAllExtendedDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_set&lt;Ptr&lt;const AST::InheritableDecl&gt;&gt; GetAllExtendedDecls()</div>
+
+</div><div class="mi pub" id="GetAllExtendsByTy">
+<span class="nm">GetAllExtendsByTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get origin extends for given builtin ty. For array ty &amp; cpointer ty, will only return generic extends.</div>
+<div class="sig">std::set&lt;Ptr&lt;AST::ExtendDecl&gt;&gt; GetAllExtendsByTy(AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="GetAllSuperInterfaceTysBFS">
+<span class="nm">GetAllSuperInterfaceTysBFS</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;AST::InterfaceTy&gt;&gt; GetAllSuperInterfaceTysBFS(const AST::InheritableDecl&amp; decl)</div>
+
+</div><div class="mi pub" id="GetArrayTy">
+<span class="nm">GetArrayTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::ArrayTy&gt; GetArrayTy(Ptr&lt;AST::Ty&gt; elemTy, unsigned int dims)</div>
+
+</div><div class="mi pub" id="GetArrayTy">
+<span class="nm">GetArrayTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::ArrayTy&gt; GetArrayTy()</div>
+
+</div><div class="mi pub" id="GetBestInstantiatedTy">
+<span class="nm">GetBestInstantiatedTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetBestInstantiatedTy(Ptr&lt;AST::Ty&gt; ty, const MultiTypeSubst&amp; mts)</div>
+
+</div><div class="mi pub" id="GetBlockRealTy">
+<span class="nm">GetBlockRealTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetBlockRealTy(const AST::Block&amp; block) const</div>
+
+</div><div class="mi pub" id="GetBuiltinTyExtends">
+<span class="nm">GetBuiltinTyExtends</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get builtin ty extends. For array ty &amp; cpointer ty, will only return instantiated extends.</div>
+<div class="sig">std::set&lt;Ptr&lt;AST::ExtendDecl&gt;&gt; GetBuiltinTyExtends(AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="GetClassThisTy">
+<span class="nm">GetClassThisTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::ClassThisTy&gt; GetClassThisTy(AST::ClassDecl&amp; cd, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetClassTy">
+<span class="nm">GetClassTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::ClassTy&gt; GetClassTy(AST::ClassDecl&amp; cd, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetDeclExtends">
+<span class="nm">GetDeclExtends</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get extends for given generic/instantiated</div>
+<div class="sig">std::set&lt;Ptr&lt;AST::ExtendDecl&gt;&gt; GetDeclExtends(const AST::InheritableDecl&amp; decl)</div>
+
+</div><div class="mi pub" id="GetDummyBuiltInDecl">
+<span class="nm">GetDummyBuiltInDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetDummyBuiltInDecl(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="GetEnumTy">
+<span class="nm">GetEnumTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::EnumTy&gt; GetEnumTy(AST::EnumDecl&amp; ed, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs = {})</div>
+
+</div><div class="mi pub" id="GetExtendDeclByInterface">
+<span class="nm">GetExtendDeclByInterface</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get extend decls that extend</div>
+<div class="sig">std::optional&lt;Ptr&lt;AST::ExtendDecl&gt;&gt; GetExtendDeclByInterface(AST::Ty&amp; baseTy, AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi pub" id="GetExtendDeclByMember">
+<span class="nm">GetExtendDeclByMember</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get extend decls that extend</div>
+<div class="sig">Ptr&lt;AST::ExtendDecl&gt; GetExtendDeclByMember(const AST::Decl&amp; member, AST::Ty&amp; baseTy)</div>
+
+</div><div class="mi pub" id="GetGenericsTy">
+<span class="nm">GetGenericsTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>APIs to generate new type or get existed type from cache.</div>
+<div class="sig">Ptr&lt;AST::GenericsTy&gt; GetGenericsTy(AST::GenericParamDecl&amp; gpd)</div>
+
+</div><div class="mi pub" id="GetInnermostUnsolvedTyVars">
+<span class="nm">GetInnermostUnsolvedTyVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::set&lt;Ptr&lt;TyVar&gt;&gt; GetInnermostUnsolvedTyVars()</div>
+
+</div><div class="mi pub" id="GetInstMapping">
+<span class="nm">GetInstMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SubstPack GetInstMapping()</div>
+
+</div><div class="mi pub" id="GetInstantiatedTy">
+<span class="nm">GetInstantiatedTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedTy(Ptr&lt;AST::Ty&gt; ty, const TypeSubst&amp; typeMapping)</div>
+
+</div><div class="mi pub" id="GetInstantiatedTys">
+<span class="nm">GetInstantiatedTys</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Instantiate the</div>
+<div class="sig">std::set&lt;Ptr&lt;AST::Ty&gt;&gt; GetInstantiatedTys(Ptr&lt;AST::Ty&gt; ty, const MultiTypeSubst&amp; mts)</div>
+
+</div><div class="mi pub" id="GetInterfaceTy">
+<span class="nm">GetInterfaceTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::InterfaceTy&gt; GetInterfaceTy(AST::InterfaceDecl&amp; id, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetIntersectionTy">
+<span class="nm">GetIntersectionTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetIntersectionTy(const std::set&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; tys)</div>
+
+</div><div class="mi pub" id="GetNonNullTy">
+<span class="nm">GetNonNullTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if there are generic types in ty.</div>
+<div class="sig">static Ptr&lt;AST::Ty&gt; GetNonNullTy(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="GetPointerTy">
+<span class="nm">GetPointerTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::PointerTy&gt; GetPointerTy(Ptr&lt;AST::Ty&gt; elemTy)</div>
+
+</div><div class="mi pub" id="GetPrimitiveTy">
+<span class="nm">GetPrimitiveTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static Ptr&lt;AST::PrimitiveTy&gt; GetPrimitiveTy(AST::TypeKind kind)</div>
+
+</div><div class="mi pub" id="GetPrimitiveTy">
+<span class="nm">GetPrimitiveTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetPrimitiveTy(AST::TypeKind::TYPE_NOTHING)</div>
+
+</div><div class="mi pub" id="GetPrimitiveTy">
+<span class="nm">GetPrimitiveTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetPrimitiveTy(AST::TypeKind::TYPE_BOOLEAN)</div>
+
+</div><div class="mi pub" id="GetRealExtendedTy">
+<span class="nm">GetRealExtendedTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetRealExtendedTy(AST::Ty&amp; child, const AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi pub" id="GetRefEnumTy">
+<span class="nm">GetRefEnumTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::RefEnumTy&gt; GetRefEnumTy(AST::EnumDecl&amp; ed, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetStructTy">
+<span class="nm">GetStructTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::StructTy&gt; GetStructTy(AST::StructDecl&amp; sd, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetSubstituteMapping">
+<span class="nm">GetSubstituteMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">TypeSubst GetSubstituteMapping(const AST::Ty&amp; nominalTy, const TypeSubst&amp; typeMapping)</div>
+
+</div><div class="mi pub" id="GetThisRealTy">
+<span class="nm">GetThisRealTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get the class ty that This refers to if it is a This ty</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; GetThisRealTy(Ptr&lt;AST::Ty&gt; now)</div>
+
+</div><div class="mi pub" id="GetTopOverriddenFuncDecl">
+<span class="nm">GetTopOverriddenFuncDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;const AST::FuncDecl&gt; GetTopOverriddenFuncDecl(const AST::FuncDecl* funcDecl) const</div>
+
+</div><div class="mi pub" id="GetTupleTy">
+<span class="nm">GetTupleTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::TupleTy&gt; GetTupleTy(const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs, bool isClosureTy = false)</div>
+
+</div><div class="mi pub" id="GetTyForExtendMap">
+<span class="nm">GetTyForExtendMap</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get the ty used for getting related extends.</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; GetTyForExtendMap(AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="GetTypeAliasTy">
+<span class="nm">GetTypeAliasTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::TypeAliasTy&gt; GetTypeAliasTy(AST::TypeAliasDecl&amp; tad, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi pub" id="GetTypeArgs">
+<span class="nm">GetTypeArgs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;AST::Ty&gt;&gt; GetTypeArgs(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="GetUnionTy">
+<span class="nm">GetUnionTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetUnionTy(const std::set&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; tys)</div>
+
+</div><div class="mi pub" id="GetUnsolvedTyVars">
+<span class="nm">GetUnsolvedTyVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::set&lt;Ptr&lt;TyVar&gt;&gt;&amp; GetUnsolvedTyVars()</div>
+
+</div><div class="mi pub" id="GetVArrayTy">
+<span class="nm">GetVArrayTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::VArrayTy&gt; GetVArrayTy(AST::Ty&amp; elemTy, int64_t size)</div>
+
+</div><div class="mi pub" id="HasExtendedInterfaceTy">
+<span class="nm">HasExtendedInterfaceTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasExtendedInterfaceTy(AST::Ty&amp; ty, AST::Ty&amp; superTy, const TypeSubst&amp; typeMapping)</div>
+
+</div><div class="mi pub" id="HasExtensionRelation">
+<span class="nm">HasExtensionRelation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasExtensionRelation(AST::Ty&amp; childTy, AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi pub" id="HasSuperTy">
+<span class="nm">HasSuperTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Use this instead of GetAllSuperTys whenever possible.</div>
+<div class="sig">bool HasSuperTy(AST::Ty&amp; ty, AST::Ty&amp; superTy, const TypeSubst&amp; typeMapping, bool withExtended = true)</div>
+
+</div><div class="mi pub" id="InstOf">
+<span class="nm">InstOf</span> <span class="tag tag-pub">public</span>
+<div class='desc'>instantiate using the current InstCtxScope</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; InstOf(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="IsCoreFutureType">
+<span class="nm">IsCoreFutureType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsCoreFutureType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi pub" id="IsExtendInheritRelation">
+<span class="nm">IsExtendInheritRelation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Determine whether the interfaces implemented by two extension declarations have inheritance relationships.</div>
+<div class="sig">std::pair&lt;bool, bool&gt; IsExtendInheritRelation(const AST::ExtendDecl&amp; r, const AST::ExtendDecl&amp; l)</div>
+
+</div><div class="mi pub" id="IsFuncDeclEqualType">
+<span class="nm">IsFuncDeclEqualType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFuncDeclEqualType(const AST::FuncDecl&amp; decl, const AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi pub" id="IsFuncDeclSubType">
+<span class="nm">IsFuncDeclSubType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>whether the decl is override the funcDecl.</div>
+<div class="sig">bool IsFuncDeclSubType(const AST::FuncDecl&amp; decl, const AST::FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi pub" id="IsFuncParameterTypesIdentical">
+<span class="nm">IsFuncParameterTypesIdentical</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if two function types have the same parameter type. This is used for checking function overloading and function overriding.</div>
+<div class="sig">bool IsFuncParameterTypesIdentical(const AST::FuncTy&amp; t1, const AST::FuncTy&amp; t2)</div>
+
+</div><div class="mi pub" id="IsFuncParametersSubtype">
+<span class="nm">IsFuncParametersSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFuncParametersSubtype(const AST::FuncTy&amp; leaf, const AST::FuncTy&amp; root)</div>
+
+</div><div class="mi pub" id="IsFuncSubtype">
+<span class="nm">IsFuncSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFuncSubtype(const AST::Ty&amp; leaf, const AST::Ty&amp; root)</div>
+
+</div><div class="mi pub" id="IsFuncTySubType">
+<span class="nm">IsFuncTySubType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFuncTySubType(const AST::FuncTy&amp; type1, const AST::FuncTy&amp; type2)</div>
+
+</div><div class="mi pub" id="IsLitBoxableType">
+<span class="nm">IsLitBoxableType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsLitBoxableType(Ptr&lt;AST::Ty&gt; leaf, Ptr&lt;AST::Ty&gt; root)</div>
+
+</div><div class="mi pub" id="IsPlaceholderEqual">
+<span class="nm">IsPlaceholderEqual</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsPlaceholderEqual(AST::Ty&amp; leaf, AST::Ty&amp; root)</div>
+
+</div><div class="mi pub" id="IsSubtype">
+<span class="nm">IsSubtype</span> <span class="tag tag-pub">public</span>
+<div class='desc'>APIs to check type relations.</div>
+<div class="sig">bool IsSubtype(Ptr&lt;AST::Ty&gt; leaf, Ptr&lt;AST::Ty&gt; root, bool implicitBoxed = true, bool allowOptionBox = true)</div>
+
+</div><div class="mi pub" id="IsTupleSubtype">
+<span class="nm">IsTupleSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTupleSubtype(const AST::Ty&amp; leaf, const AST::Ty&amp; root)</div>
+
+</div><div class="mi pub" id="IsTyEqual">
+<span class="nm">IsTyEqual</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTyEqual(Ptr&lt;AST::Ty&gt; subTy, Ptr&lt;AST::Ty&gt; baseTy)</div>
+
+</div><div class="mi pub" id="MakeInstTyVar">
+<span class="nm">MakeInstTyVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MakeInstTyVar(SubstPack&amp; maps, AST::GenericsTy&amp; uTv)</div>
+
+</div><div class="mi pub" id="MakeInstTyVar">
+<span class="nm">MakeInstTyVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MakeInstTyVar(SubstPack&amp; maps, const AST::Decl&amp; d)</div>
+
+</div><div class="mi pub" id="MarkAsUnsolvedTyVar">
+<span class="nm">MarkAsUnsolvedTyVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MarkAsUnsolvedTyVar(AST::GenericsTy&amp; tv)</div>
+
+</div><div class="mi pub" id="ObtainsAliasType">
+<span class="nm">ObtainsAliasType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtains the alias type of node if node&#x27;s ty have alias type reference</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; ObtainsAliasType(Ptr&lt;const AST::Node&gt; node)</div>
+
+</div><div class="mi pub" id="OfSameCtor">
+<span class="nm">OfSameCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool OfSameCtor(Ptr&lt;AST::Ty&gt; ty, Ptr&lt;AST::Ty&gt; tyCtor)</div>
+
+</div><div class="mi pub" id="PackMapping">
+<span class="nm">PackMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PackMapping(SubstPack&amp; maps, const MultiTypeSubst m)</div>
+
+</div><div class="mi pub" id="PackMapping">
+<span class="nm">PackMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PackMapping(SubstPack&amp; maps, const TypeSubst m)</div>
+
+</div><div class="mi pub" id="PackMapping">
+<span class="nm">PackMapping</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PackMapping(SubstPack&amp; maps, AST::GenericsTy&amp; tv, AST::Ty&amp; instTy)</div>
+
+</div><div class="mi pub" id="RecordUsedExtend">
+<span class="nm">RecordUsedExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RecordUsedExtend(AST::Ty&amp; child, AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi pub" id="RecordUsedGenericExtend">
+<span class="nm">RecordUsedGenericExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RecordUsedGenericExtend(AST::Ty&amp; boxedTy, Ptr&lt;AST::ExtendDecl&gt; extend = nullptr)</div>
+
+</div><div class="mi pub" id="RecoverUnivTyVar">
+<span class="nm">RecoverUnivTyVar</span> <span class="tag tag-pub">public</span>
+<div class='desc'>recover instance ty vars back to universal ty vars for err reporting</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; RecoverUnivTyVar(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="RemoveExtendFromMap">
+<span class="nm">RemoveExtendFromMap</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemoveExtendFromMap(AST::ExtendDecl&amp; ed)</div>
+
+</div><div class="mi pub" id="ReplaceIdealTy">
+<span class="nm">ReplaceIdealTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ReplaceIdealTy(Ptr&lt;AST::Ty&gt;* ty)</div>
+
+</div><div class="mi pub" id="ReplaceThisTy">
+<span class="nm">ReplaceThisTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>recursively replace This in type args</div>
+<div class="sig">Ptr&lt;AST::Ty&gt; ReplaceThisTy(Ptr&lt;AST::Ty&gt; now)</div>
+
+</div><div class="mi pub" id="RestoreJavaGenericsTy">
+<span class="nm">RestoreJavaGenericsTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RestoreJavaGenericsTy(AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="ScopeDepthOfTyVar">
+<span class="nm">ScopeDepthOfTyVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t ScopeDepthOfTyVar(const AST::GenericsTy&amp; tyVar)</div>
+
+</div><div class="mi pub" id="TryGreedySubst">
+<span class="nm">TryGreedySubst</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; TryGreedySubst(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="TyVarHasNoSum">
+<span class="nm">TyVarHasNoSum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool TyVarHasNoSum(TyVar&amp; tv) const</div>
+
+</div><div class="mi pub" id="TypeManager">
+<span class="nm">TypeManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">TypeManager()</div>
+
+</div><div class="mi pub" id="UpdateBuiltInTyExtendDecl">
+<span class="nm">UpdateBuiltInTyExtendDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void UpdateBuiltInTyExtendDecl(AST::Ty&amp; builtinTy, AST::ExtendDecl&amp; ed)</div>
+
+</div><div class="mi pub" id="UpdateTopOverriddenFuncDeclMap">
+<span class="nm">UpdateTopOverriddenFuncDeclMap</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void UpdateTopOverriddenFuncDeclMap(const AST::Decl* src, const AST::Decl* target)</div>
+
+</div><div class="mi pub" id="ZipSubstPack">
+<span class="nm">ZipSubstPack</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Flatten the two-step substitution of SubstPack into one-step. Mainly for places where updating to SubstPack is too much work. An example: input: u2i = [T |-&gt; T&#x27;], inst = [T&#x27; |-&gt; {Int64 | String}] output: [T |-&gt; {Int64 | String}]</div>
+<div class="sig">MultiTypeSubst ZipSubstPack(const SubstPack&amp; mapping)</div>
+
+</div><div class="mi pub" id="~TypeManager">
+<span class="nm">~TypeManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~TypeManager()</div>
+
+</div></div><h2>Private 方法 (29)</h2><div class="mi priv" id="CheckGenericType">
+<span class="nm">CheckGenericType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckGenericType(Ptr&lt;AST::Ty&gt; lvalue, Ptr&lt;AST::Ty&gt; rvalue, bool implicitBoxed = true)</div>
+
+</div><div class="mi priv" id="GenerateGenericMappingVisit">
+<span class="nm">GenerateGenericMappingVisit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateGenericMappingVisit(MultiTypeSubst&amp; m, AST::Ty&amp; baseType, std::unordered_set&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; visited)</div>
+
+</div><div class="mi priv" id="GetExtendInterfaceSuperTy">
+<span class="nm">GetExtendInterfaceSuperTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetExtendInterfaceSuperTy(AST::ClassTy&amp; classTy, const AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedArrayTy">
+<span class="nm">GetInstantiatedArrayTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedArrayTy(AST::ArrayTy&amp; arrayTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedClassTy">
+<span class="nm">GetInstantiatedClassTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedClassTy(AST::ClassTy&amp; classTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedEnumTy">
+<span class="nm">GetInstantiatedEnumTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedEnumTy(AST::EnumTy&amp; enumTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedGenericTy">
+<span class="nm">GetInstantiatedGenericTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedGenericTy(AST::GenericsTy&amp; ty)</div>
+
+</div><div class="mi priv" id="GetInstantiatedInterfaceTy">
+<span class="nm">GetInstantiatedInterfaceTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedInterfaceTy(AST::InterfaceTy&amp; interfaceTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedPointerTy">
+<span class="nm">GetInstantiatedPointerTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedPointerTy(AST::PointerTy&amp; cptrTy)</div>
+
+</div><div class="mi priv" id="GetInstantiatedSetTy">
+<span class="nm">GetInstantiatedSetTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename SetTy&gt; Ptr&lt;AST::Ty&gt; GetInstantiatedSetTy(SetTy&amp; ty)</div>
+
+</div><div class="mi priv" id="GetInstantiatedStructTy">
+<span class="nm">GetInstantiatedStructTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetInstantiatedStructTy(AST::StructTy&amp; structTy)</div>
+
+</div><div class="mi priv" id="HasNominalSuperTy">
+<span class="nm">HasNominalSuperTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HasNominalSuperTy(AST::Ty&amp; nominalTy, AST::Ty&amp; superTy, const TypeSubst&amp; typeMapping)</div>
+
+</div><div class="mi priv" id="Instantiate">
+<span class="nm">Instantiate</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; Instantiate(AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="IsArraySubtype">
+<span class="nm">IsArraySubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsArraySubtype(const AST::Ty&amp; leaf, const AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="IsClassLikeSubtype">
+<span class="nm">IsClassLikeSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsClassLikeSubtype(AST::Ty&amp; leaf, AST::Ty&amp; root, bool implicitBoxed, bool allowOptionBox)</div>
+
+</div><div class="mi priv" id="IsClassTyEqual">
+<span class="nm">IsClassTyEqual</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsClassTyEqual(AST::Ty&amp; leaf, AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="IsGenericSubtype">
+<span class="nm">IsGenericSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsGenericSubtype(AST::Ty&amp; leaf, AST::Ty&amp; root, bool implicitBoxed, bool allowOptionBox)</div>
+
+</div><div class="mi priv" id="IsPlaceholderSubtype">
+<span class="nm">IsPlaceholderSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsPlaceholderSubtype(AST::Ty&amp; leaf, AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="IsPointerSubtype">
+<span class="nm">IsPointerSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsPointerSubtype(const AST::Ty&amp; leaf, const AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="IsPrimitiveSubtype">
+<span class="nm">IsPrimitiveSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsPrimitiveSubtype(const AST::Ty&amp; leaf, AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="IsStructOrEnumSubtype">
+<span class="nm">IsStructOrEnumSubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsStructOrEnumSubtype(AST::Ty&amp; leaf, AST::Ty&amp; root, bool implicitBoxed, bool allowOptionBox)</div>
+
+</div><div class="mi priv" id="IsTyExtendInterface">
+<span class="nm">IsTyExtendInterface</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsTyExtendInterface(const AST::Ty&amp; classTy, const AST::Ty&amp; interfaceTy)</div>
+
+</div><div class="mi priv" id="IsVArraySubtype">
+<span class="nm">IsVArraySubtype</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsVArraySubtype(const AST::Ty&amp; leaf, const AST::Ty&amp; root)</div>
+
+</div><div class="mi priv" id="ObtainsAliasTypeOfFuncDecl">
+<span class="nm">ObtainsAliasTypeOfFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; ObtainsAliasTypeOfFuncDecl(Ptr&lt;const AST::FuncDecl&gt; fd)</div>
+
+</div><div class="mi priv" id="ObtainsAliasTypeOfRefType">
+<span class="nm">ObtainsAliasTypeOfRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; ObtainsAliasTypeOfRefType(Ptr&lt;const AST::RefType&gt; rt)</div>
+
+</div><div class="mi priv" id="ReleaseTyVar">
+<span class="nm">ReleaseTyVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReleaseTyVar(Ptr&lt;AST::GenericsTy&gt; genTy)</div>
+
+</div><div class="mi priv" id="SubstituteTypeArgs">
+<span class="nm">SubstituteTypeArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; SubstituteTypeArgs(Ptr&lt;AST::Ty&gt; baseTy, std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; typeArgs)</div>
+
+</div><div class="mi priv" id="~TyInstantiator">
+<span class="nm">~TyInstantiator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~TyInstantiator() = default</div>
+
+</div><div class="mi priv" id="~TypePointer">
+<span class="nm">~TypePointer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~TypePointer() = default</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

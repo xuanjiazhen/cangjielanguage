@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "ApplyBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "FuncCallBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ApplyBase",
+      "signature": "explicit ApplyBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ApplyBase",
+      "signature": "explicit ApplyBase(const Apply* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ApplyBase",
+      "signature": "explicit ApplyBase(const ApplyWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCallee",
+      "signature": "Value* GetCallee() const",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstParentCustomTyOfCallee",
+      "signature": "Type* GetInstParentCustomTyOfCallee(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 48
+}

@@ -1,0 +1,31 @@
+{
+  "moduleId": "ast",
+  "className": "ScopeManagerApi",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/ScopeManagerApi.h",
+  "implFiles": [],
+  "description": "Static methods and fields of ScopeManager.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetScopeGate",
+      "signature": "static AST::Symbol* GetScopeGate(const ASTContext& ctx, const std::string& scopeName)",
+      "description": "Get scope gate of",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetScopeGateName",
+      "signature": "static std::string GetScopeGateName(const std::string& scopeNameOrGateName)",
+      "description": "Get scope gate name of",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 27
+}

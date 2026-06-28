@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "FuncDecl",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "A FuncDecl node represents a function declaration.",
+  "baseClasses": [
+    "Decl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~FuncDecl",
+      "signature": "~FuncDecl() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExportedDecl",
+      "signature": "bool IsExportedDecl() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOpen",
+      "signature": "bool IsOpen() const noexcept override",
+      "description": "",
+      "visibility": "private",
+      "line": 1301,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1266
+}

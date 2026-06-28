@@ -1,0 +1,78 @@
+{
+  "moduleId": "utils",
+  "className": "StringRef",
+  "type": "struct",
+  "headerFile": "include/cangjie/Utils/Unicode.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ArrayRef<UTF8>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "StringRef",
+      "signature": "StringRef(const StringRef& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringRef",
+      "signature": "StringRef(StringRef&& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringRef",
+      "signature": "constexpr StringRef(const UTF8* v, int s) : ArrayRef",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringRef",
+      "signature": "explicit StringRef(const std::vector<UTF8>& v) : ArrayRef",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringRef",
+      "signature": "StringRef(const std::string& s) : ArrayRef",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringRef",
+      "signature": "StringRef(std::string_view s) : ArrayRef",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToUTF32",
+      "signature": "std::vector<UTF32> ToUTF32() const",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 55
+}

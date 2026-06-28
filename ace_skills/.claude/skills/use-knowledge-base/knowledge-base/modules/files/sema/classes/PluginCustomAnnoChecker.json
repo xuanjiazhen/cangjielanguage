@@ -1,0 +1,168 @@
+{
+  "moduleId": "sema",
+  "className": "PluginCustomAnnoChecker",
+  "type": "class",
+  "headerFile": "src/Sema/Plugin/PluginCustomAnnoChecker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DiagConfig"
+  ],
+  "methods": [
+    {
+      "name": "ParseOption",
+      "signature": "ParseOption()",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Parse",
+      "signature": "void Parse(const AST::Decl& decl, PluginCustomAnnoInfo& annoInfo)",
+      "description": "Parse custom annotations from declaration",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Check",
+      "signature": "void Check(AST::Package& pkg)",
+      "description": "Check custom annotations in the package",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseOption",
+      "signature": "void ParseOption() noexcept",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseJsonFile",
+      "signature": "bool ParseJsonFile(const std::vector<uint8_t>& in) noexcept",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLevel",
+      "signature": "bool CheckLevel(const AST::Decl& target, const PluginCustomAnnoInfo& scopeAnnoInfo, DiagConfig diagCfg)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSyscap",
+      "signature": "bool CheckSyscap(const AST::Decl& target, const PluginCustomAnnoInfo& scopeAnnoInfo, DiagConfig diagCfg)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCheckingHide",
+      "signature": "bool CheckCheckingHide(const AST::Decl& target, DiagConfig diagCfg)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNode",
+      "signature": "bool CheckNode(Ptr<AST::Node> node, PluginCustomAnnoInfo& scopeAnnoInfo, bool reportDiag = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIfAvailableExpr",
+      "signature": "void CheckIfAvailableExpr(AST::IfAvailableExpr& iae, PluginCustomAnnoInfo& scopeAnnoInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAnnoAPILevel",
+      "signature": "bool IsAnnoAPILevel(Ptr<AST::Annotation> anno, const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAnnoHide",
+      "signature": "bool IsAnnoHide(Ptr<AST::Annotation> anno)",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseHideArg",
+      "signature": "void ParseHideArg(const AST::Annotation& anno, PluginCustomAnnoInfo& annoInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAPILevelArgs",
+      "signature": "void ParseAPILevelArgs(const AST::Decl& decl, const AST::Annotation& anno, PluginCustomAnnoInfo& annoInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckHideOfExtendDecl",
+      "signature": "void CheckHideOfExtendDecl(const AST::Decl& decl, const PluginCustomAnnoInfo& annoInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckHideOfOverrideFunction",
+      "signature": "void CheckHideOfOverrideFunction(const AST::Decl& decl, const PluginCustomAnnoInfo& annoInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnoBeforeMacro",
+      "signature": "void CheckAnnoBeforeMacro(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 77
+}

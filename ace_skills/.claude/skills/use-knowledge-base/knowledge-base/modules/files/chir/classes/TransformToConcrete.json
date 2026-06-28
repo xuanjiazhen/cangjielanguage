@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "TransformToConcrete",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Cast a generic related type to a concrete type. 1. T -> Bool 2. Class A<T>& -> Class A<Bool>&",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Get the source value of this operation",
+      "visibility": "public",
+      "line": 1359,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Get the source type of this operation",
+      "visibility": "public",
+      "line": 1362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Get the target type of this operation",
+      "visibility": "public",
+      "line": 1365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TransformToConcrete",
+      "signature": "explicit TransformToConcrete(Value* operand, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1368,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TransformToConcrete",
+      "signature": "~TransformToConcrete() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "TransformToConcrete* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1371,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1351
+}

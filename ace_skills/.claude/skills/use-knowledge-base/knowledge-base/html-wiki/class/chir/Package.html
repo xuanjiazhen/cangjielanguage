@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Package - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / Package</div>
+<h1>Package</h1><p>A Package Node represents a package contains multi files and imports.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Package.h</div><h2>嵌套类型</h2><p>CHIRContext, CHIRBuilder, AccessLevel</p><h2>Public 方法 (51)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddClass">
+<span class="nm">AddClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddClass(ClassDef* item)</div>
+
+</div><div class="mi pub" id="AddEnum">
+<span class="nm">AddEnum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddEnum(EnumDef* item)</div>
+
+</div><div class="mi pub" id="AddExtend">
+<span class="nm">AddExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddExtend(ExtendDef* item)</div>
+
+</div><div class="mi pub" id="AddGlobalFunc">
+<span class="nm">AddGlobalFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddGlobalFunc(Func* item)</div>
+
+</div><div class="mi pub" id="AddGlobalVar">
+<span class="nm">AddGlobalVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddGlobalVar(GlobalVar* item)</div>
+
+</div><div class="mi pub" id="AddImportedClass">
+<span class="nm">AddImportedClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedClass(ClassDef* item)</div>
+
+</div><div class="mi pub" id="AddImportedEnum">
+<span class="nm">AddImportedEnum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedEnum(EnumDef* item)</div>
+
+</div><div class="mi pub" id="AddImportedExtend">
+<span class="nm">AddImportedExtend</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedExtend(ExtendDef* item)</div>
+
+</div><div class="mi pub" id="AddImportedStruct">
+<span class="nm">AddImportedStruct</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedStruct(StructDef* item)</div>
+
+</div><div class="mi pub" id="AddImportedVarAndFunc">
+<span class="nm">AddImportedVarAndFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedVarAndFunc(ImportedValue* item)</div>
+
+</div><div class="mi pub" id="AddStruct">
+<span class="nm">AddStruct</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddStruct(StructDef* item)</div>
+
+</div><div class="mi pub" id="Dump">
+<span class="nm">Dump</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Dump() const</div>
+
+</div><div class="mi pub" id="GetAllClassDef">
+<span class="nm">GetAllClassDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassDef*&gt; GetAllClassDef() const</div>
+
+</div><div class="mi pub" id="GetAllCustomTypeDef">
+<span class="nm">GetAllCustomTypeDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;CustomTypeDef*&gt; GetAllCustomTypeDef() const</div>
+
+</div><div class="mi pub" id="GetAllEnumDef">
+<span class="nm">GetAllEnumDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;EnumDef*&gt; GetAllEnumDef() const</div>
+
+</div><div class="mi pub" id="GetAllExtendDef">
+<span class="nm">GetAllExtendDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ExtendDef*&gt; GetAllExtendDef() const</div>
+
+</div><div class="mi pub" id="GetAllImportedCustomTypeDef">
+<span class="nm">GetAllImportedCustomTypeDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;CustomTypeDef*&gt; GetAllImportedCustomTypeDef() const</div>
+
+</div><div class="mi pub" id="GetAllStructDef">
+<span class="nm">GetAllStructDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;StructDef*&gt; GetAllStructDef() const</div>
+
+</div><div class="mi pub" id="GetClasses">
+<span class="nm">GetClasses</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassDef*&gt; GetClasses() const</div>
+
+</div><div class="mi pub" id="GetCurPkgCustomTypeDef">
+<span class="nm">GetCurPkgCustomTypeDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;CustomTypeDef*&gt; GetCurPkgCustomTypeDef() const</div>
+
+</div><div class="mi pub" id="GetEnums">
+<span class="nm">GetEnums</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;EnumDef*&gt; GetEnums() const</div>
+
+</div><div class="mi pub" id="GetExtends">
+<span class="nm">GetExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ExtendDef*&gt; GetExtends() const</div>
+
+</div><div class="mi pub" id="GetGlobalFuncs">
+<span class="nm">GetGlobalFuncs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Func*&gt; GetGlobalFuncs() const</div>
+
+</div><div class="mi pub" id="GetGlobalVars">
+<span class="nm">GetGlobalVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;GlobalVar*&gt; GetGlobalVars() const</div>
+
+</div><div class="mi pub" id="GetImportedClasses">
+<span class="nm">GetImportedClasses</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassDef*&gt; GetImportedClasses() const</div>
+
+</div><div class="mi pub" id="GetImportedEnums">
+<span class="nm">GetImportedEnums</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;EnumDef*&gt; GetImportedEnums() const</div>
+
+</div><div class="mi pub" id="GetImportedExtends">
+<span class="nm">GetImportedExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ExtendDef*&gt; GetImportedExtends() const</div>
+
+</div><div class="mi pub" id="GetImportedStructs">
+<span class="nm">GetImportedStructs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;StructDef*&gt; GetImportedStructs() const</div>
+
+</div><div class="mi pub" id="GetImportedVarAndFuncs">
+<span class="nm">GetImportedVarAndFuncs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ImportedValue*&gt; GetImportedVarAndFuncs() const</div>
+
+</div><div class="mi pub" id="GetName">
+<span class="nm">GetName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetName() const</div>
+
+</div><div class="mi pub" id="GetPackageAccessLevel">
+<span class="nm">GetPackageAccessLevel</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AccessLevel GetPackageAccessLevel() const</div>
+
+</div><div class="mi pub" id="GetPackageInitFunc">
+<span class="nm">GetPackageInitFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Func* GetPackageInitFunc() const</div>
+
+</div><div class="mi pub" id="GetPackageLiteralInitFunc">
+<span class="nm">GetPackageLiteralInitFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Func* GetPackageLiteralInitFunc() const</div>
+
+</div><div class="mi pub" id="GetStructs">
+<span class="nm">GetStructs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;StructDef*&gt; GetStructs() const</div>
+
+</div><div class="mi pub" id="SetClasses">
+<span class="nm">SetClasses</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetClasses(std::vector&lt;ClassDef*&gt;&amp;&amp; items)</div>
+
+</div><div class="mi pub" id="SetEnums">
+<span class="nm">SetEnums</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetEnums(std::vector&lt;EnumDef*&gt;&amp;&amp; s)</div>
+
+</div><div class="mi pub" id="SetExtends">
+<span class="nm">SetExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetExtends(std::vector&lt;ExtendDef*&gt;&amp;&amp; items)</div>
+
+</div><div class="mi pub" id="SetGlobalFuncs">
+<span class="nm">SetGlobalFuncs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetGlobalFuncs(const std::vector&lt;Func*&gt;&amp; funcs)</div>
+
+</div><div class="mi pub" id="SetGlobalVars">
+<span class="nm">SetGlobalVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetGlobalVars(std::vector&lt;GlobalVar*&gt;&amp;&amp; vars)</div>
+
+</div><div class="mi pub" id="SetImportedClasses">
+<span class="nm">SetImportedClasses</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedClasses(std::vector&lt;ClassDef*&gt;&amp;&amp; s)</div>
+
+</div><div class="mi pub" id="SetImportedEnums">
+<span class="nm">SetImportedEnums</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedEnums(std::vector&lt;EnumDef*&gt;&amp;&amp; s)</div>
+
+</div><div class="mi pub" id="SetImportedExtends">
+<span class="nm">SetImportedExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedExtends(std::vector&lt;ExtendDef*&gt;&amp;&amp; items)</div>
+
+</div><div class="mi pub" id="SetImportedStructs">
+<span class="nm">SetImportedStructs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedStructs(std::vector&lt;StructDef*&gt;&amp;&amp; s)</div>
+
+</div><div class="mi pub" id="SetImportedVarAndFuncs">
+<span class="nm">SetImportedVarAndFuncs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedVarAndFuncs(std::vector&lt;ImportedValue*&gt;&amp;&amp; items)</div>
+
+</div><div class="mi pub" id="SetPackageAccessLevel">
+<span class="nm">SetPackageAccessLevel</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetPackageAccessLevel(const AccessLevel&amp; level)</div>
+
+</div><div class="mi pub" id="SetPackageInitFunc">
+<span class="nm">SetPackageInitFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetPackageInitFunc(Func* func)</div>
+
+</div><div class="mi pub" id="SetPackageLiteralInitFunc">
+<span class="nm">SetPackageLiteralInitFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetPackageLiteralInitFunc(Func* func)</div>
+
+</div><div class="mi pub" id="SetStructs">
+<span class="nm">SetStructs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetStructs(std::vector&lt;StructDef*&gt;&amp;&amp; s)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string ToString() const</div>
+
+</div><div class="mi pub" id="TryGetGlobalFunc">
+<span class="nm">TryGetGlobalFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Func* TryGetGlobalFunc(const std::string identifier)</div>
+
+</div><div class="mi pub" id="TryGetGlobalVar">
+<span class="nm">TryGetGlobalVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">GlobalVar* TryGetGlobalVar(const std::string identifier)</div>
+
+</div></div><h2>Private 方法 (2)</h2><div class="mi priv" id="Package">
+<span class="nm">Package</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">explicit Package(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="~Package">
+<span class="nm">~Package</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~Package() = default</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

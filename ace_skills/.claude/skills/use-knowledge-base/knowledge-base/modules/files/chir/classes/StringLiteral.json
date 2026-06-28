@@ -1,0 +1,62 @@
+{
+  "moduleId": "chir",
+  "className": "StringLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "String Literal in CHIR.  Define string literal value",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetVal",
+      "signature": "std::string GetVal() const&",
+      "description": "",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVal",
+      "signature": "std::string GetVal() &&",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StringLiteral",
+      "signature": "explicit StringLiteral(Type* ty, std::string val)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StringLiteral",
+      "signature": "~StringLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 93
+}

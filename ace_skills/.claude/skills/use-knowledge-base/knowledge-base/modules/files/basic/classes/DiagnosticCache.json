@@ -1,0 +1,67 @@
+{
+  "moduleId": "basic",
+  "className": "DiagnosticCache",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "DiagnosticCache is a helper class that caches the stored diags in DiagnosticEngine and restores them later.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DiagnosticCache",
+      "signature": "DiagnosticCache()",
+      "description": "",
+      "visibility": "public",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToExclude",
+      "signature": "void ToExclude(const DiagnosticEngine& diagBefore)",
+      "description": "Remember the diags already in the diags before type check and exclude them later",
+      "visibility": "public",
+      "line": 693,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BackUp",
+      "signature": "void BackUp(const DiagnosticEngine& diagAfter)",
+      "description": "",
+      "visibility": "public",
+      "line": 694,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Restore",
+      "signature": "void Restore(DiagnosticEngine& dst)",
+      "description": "",
+      "visibility": "public",
+      "line": 695,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExtractKey",
+      "signature": "static DiagCacheKey ExtractKey(const DiagnosticEngine& diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 696,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NoError",
+      "signature": "bool NoError() const",
+      "description": "",
+      "visibility": "public",
+      "line": 697,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 688
+}

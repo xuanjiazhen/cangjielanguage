@@ -1,0 +1,45 @@
+{
+  "moduleId": "chir",
+  "className": "GetException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Get exception object in runtime, this object is passed to intrinsic `beginCatch`.  Cangjie Code: try { throw Exception() } catch(_) {}  // we will capture exception in catch condition",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetException",
+      "signature": "explicit GetException(Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1714,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GetException",
+      "signature": "~GetException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1715,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "GetException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1717,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1710
+}

@@ -1,0 +1,94 @@
+{
+  "moduleId": "sema",
+  "className": "ScopeManager",
+  "type": "class",
+  "headerFile": "src/Sema/ScopeManager.h",
+  "implFiles": [],
+  "description": "Manage",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ScopeManager",
+      "signature": "ScopeManager() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ScopeManager",
+      "signature": "~ScopeManager() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeScope",
+      "signature": "void InitializeScope(ASTContext& ctx)",
+      "description": "When entering a block, we need initialize the scope, we do two things: 1. Increment",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcScopeGateName",
+      "signature": "std::string CalcScopeGateName(const ASTContext& ctx)",
+      "description": "Calc scope gate name of",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FinalizeScope",
+      "signature": "void FinalizeScope(ASTContext& ctx)",
+      "description": "When leave a block, we need finalize the scope, we do two things: 1. Decrement",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOutMostSymbol",
+      "signature": "static AST::Symbol* GetOutMostSymbol(const ASTContext& ctx, SymbolKind symbolKind, const std::string& scopeName)",
+      "description": "Get the out most symbol of given kind from the",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRefLoopSymbol",
+      "signature": "static AST::Symbol* GetRefLoopSymbol(const ASTContext& ctx, const AST::Node& self)",
+      "description": "",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLayerName",
+      "signature": "static std::string GetLayerName(int layerIndex, char split = ScopeManagerApi::scopeNameSplit)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLayerNameLength",
+      "signature": "static unsigned GetLayerNameLength(int layerIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 38
+}

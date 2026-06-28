@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lambda - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Expression.html">Expression</a> / Lambda</div>
+<h1>Lambda</h1><p>An expression to describe lambda and local function in Cangjie.  Cangjie Code: func foo() { var x = { i =&gt; 1 }  // this lambda is translated to `Lambda` func goo() {}       // this local function is translated to `Lambda` }</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Expression/Expression.h</div><h2>继承</h2><p><a href="../../function/chir/Expression.html">Expression</a></p><h2>嵌套类型</h2><p>ExprTypeConverter, BlockGroup, CHIRContext, CHIRBuilder</p><h2>Public 方法 (23)</h2><div class="mi pub" id="AddParam">
+<span class="nm">AddParam</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Adds a parameter to the lambda expression</div>
+<div class="sig">void AddParam(Parameter&amp; arg)</div>
+
+</div><div class="mi pub" id="GetBody">
+<span class="nm">GetBody</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the body of the lambda expression</div>
+<div class="sig">BlockGroup* GetBody() const</div>
+
+</div><div class="mi pub" id="GetCapturedVariables">
+<span class="nm">GetCapturedVariables</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves captured variables of the lambda expression. These variables include mutable and immutable variables that declared in local scope, so they must be local variables or parameters, not be global variables. Of course, if there is another lambda calling, we will think that lambda is captured in current lambda</div>
+<div class="sig">std::vector&lt;Value*&gt; GetCapturedVariables() const</div>
+
+</div><div class="mi pub" id="GetEntryBlock">
+<span class="nm">GetEntryBlock</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the entry block of the lambda expression</div>
+<div class="sig">Block* GetEntryBlock() const</div>
+
+</div><div class="mi pub" id="GetFuncType">
+<span class="nm">GetFuncType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the function type of the lambda expression</div>
+<div class="sig">FuncType* GetFuncType() const</div>
+
+</div><div class="mi pub" id="GetGenericTypeParams">
+<span class="nm">GetGenericTypeParams</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the generic type parameters of the lambda expression</div>
+<div class="sig">const std::vector&lt;GenericType*&gt;&amp; GetGenericTypeParams() const</div>
+
+</div><div class="mi pub" id="GetIdentifier">
+<span class="nm">GetIdentifier</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the identifier of the lambda expression</div>
+<div class="sig">std::string GetIdentifier() const</div>
+
+</div><div class="mi pub" id="GetIdentifierWithoutPrefix">
+<span class="nm">GetIdentifierWithoutPrefix</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the identifier of the lambda expression without the prefix &#x27;@&#x27;</div>
+<div class="sig">std::string GetIdentifierWithoutPrefix() const</div>
+
+</div><div class="mi pub" id="GetNumOfParams">
+<span class="nm">GetNumOfParams</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the number of parameters in the lambda expression</div>
+<div class="sig">size_t GetNumOfParams() const</div>
+
+</div><div class="mi pub" id="GetParam">
+<span class="nm">GetParam</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves a parameter at a specific index</div>
+<div class="sig">Parameter* GetParam(size_t index) const</div>
+
+</div><div class="mi pub" id="GetParamDftValHostFunc">
+<span class="nm">GetParamDftValHostFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the host function for parameter default values</div>
+<div class="sig">Lambda* GetParamDftValHostFunc() const</div>
+
+</div><div class="mi pub" id="GetParams">
+<span class="nm">GetParams</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves all parameters of the lambda expression</div>
+<div class="sig">const std::vector&lt;Parameter*&gt;&amp; GetParams() const</div>
+
+</div><div class="mi pub" id="GetReturnType">
+<span class="nm">GetReturnType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the return type of the lambda expression</div>
+<div class="sig">Type* GetReturnType() const</div>
+
+</div><div class="mi pub" id="GetReturnValue">
+<span class="nm">GetReturnValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the return value of the lambda expression</div>
+<div class="sig">LocalVar* GetReturnValue() const</div>
+
+</div><div class="mi pub" id="GetSrcCodeIdentifier">
+<span class="nm">GetSrcCodeIdentifier</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the source code identifier of the lambda expression</div>
+<div class="sig">std::string GetSrcCodeIdentifier() const</div>
+
+</div><div class="mi pub" id="InitBody">
+<span class="nm">InitBody</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Initializes the body of the lambda expression</div>
+<div class="sig">void InitBody(BlockGroup&amp; newBody)</div>
+
+</div><div class="mi pub" id="IsCompileTimeValue">
+<span class="nm">IsCompileTimeValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCompileTimeValue() const</div>
+
+</div><div class="mi pub" id="IsLocalFunc">
+<span class="nm">IsLocalFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Checks if the lambda expression is local</div>
+<div class="sig">bool IsLocalFunc() const</div>
+
+</div><div class="mi pub" id="RemoveSelfFromBlock">
+<span class="nm">RemoveSelfFromBlock</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Removes the lambda expression from its block</div>
+<div class="sig">void RemoveSelfFromBlock() override</div>
+
+</div><div class="mi pub" id="SetCompileTimeValue">
+<span class="nm">SetCompileTimeValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetCompileTimeValue()</div>
+
+</div><div class="mi pub" id="SetParamDftValHostFunc">
+<span class="nm">SetParamDftValHostFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Sets the host function for parameter default values</div>
+<div class="sig">void SetParamDftValHostFunc(Lambda&amp; hostFunc)</div>
+
+</div><div class="mi pub" id="SetReturnValue">
+<span class="nm">SetReturnValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Sets the return value of the lambda expression</div>
+<div class="sig">void SetReturnValue(LocalVar&amp; ret)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string ToString(size_t indent = 0) const override</div>
+
+</div><h2>Private 方法 (2)</h2><div class="mi priv" id="Clone">
+<span class="nm">Clone</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Lambda* Clone(CHIRBuilder&amp; builder, Block&amp; parent) const override</div>
+
+</div><div class="mi priv" id="RemoveBody">
+<span class="nm">RemoveBody</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Removes the body of the lambda expression</div>
+<div class="sig">void RemoveBody()</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "moduleId": "chir",
+  "className": "NoSideEffectMarker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/NoSideEffectMarker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "NoSideEffectMarker",
+      "signature": "NoSideEffectMarker(Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "void Run()",
+      "description": "Mark functions with NO_SIDE_EFFECT attribute if they match the whitelist.  This method scans all global functions and imported functions in the package, and marks those that match the predefined whitelist (such as hashCode, compare, ==, round, etc.) with the NO_SIDE_EFFECT attribute. This attribute indicates that the function has no side effects and can be safely optimized or reordered.",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeCheckExpr - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / TypeCheckExpr</div>
+<h1>TypeCheckExpr</h1><div class="desc-badge">表达式类型检查，对各类表达式进行类型推断和验证</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">12</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">0</div><div class="l">类</div></div>
+<div class="stat"><div class="n">48</div><div class="l">函数</div></div>
+</div><h2>函数 (48)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckInferrableEnumReference.html">CheckInferrableEnumReference</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInferrableEnumReference(DiagnosticEngine&amp; diag, TypeManager&amp; tyMgr, Expr&amp; expr, Ty&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckMatchOfDimensionAndTypes.html">CheckMatchOfDimensionAndTypes</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckMatchOfDimensionAndTypes(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager,
+    std::pair&lt;const std::vector&lt;Ptr</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckMultipleAssignExpr.html">CheckMultipleAssignExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMultipleAssignExpr(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, AssignExpr&amp; assignExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckNonFunctionReference.html">CheckNonFunctionReference</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckNonFunctionReference(DiagnosticEngine&amp; diag, TypeManager&amp; tyMgr, Ty&amp; target, Expr&amp; refNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ChkIfImportBase.html">ChkIfImportBase</a></span>
+<div class="desc"></div>
+<div class="sig">bool ChkIfImportBase(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ChkIfImportDeviceInfo.html">ChkIfImportDeviceInfo</a></span>
+<div class="desc"></div>
+<div class="sig">bool ChkIfImportDeviceInfo(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ChkIfImportLibAST.html">ChkIfImportLibAST</a></span>
+<div class="desc"></div>
+<div class="sig">void ChkIfImportLibAST(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const QuoteExpr&amp; qe)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ClearCacheForNames.html">ClearCacheForNames</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearCacheForNames(ASTContext&amp; ctx, const LambdaExpr&amp; le, const std::vector&lt;std::string&gt;&amp; paramNames)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ClearInvalidTypeCheckCache.html">ClearInvalidTypeCheckCache</a></span>
+<div class="desc">类型检查</div>
+<div class="sig">void ClearInvalidTypeCheckCache(ASTContext&amp; ctx, const LambdaExpr&amp; le, const Ty&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ClearLambdaBodyForReCheck.html">ClearLambdaBodyForReCheck</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearLambdaBodyForReCheck(const LambdaExpr&amp; le)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectVariables.html">CollectVariables</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Ptr&lt;Node&gt;&gt; CollectVariables(const ASTContext&amp; ctx, Node&amp; n)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagCannotAssignToSubscript.html">DiagCannotAssignToSubscript</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagCannotAssignToSubscript(DiagnosticEngine&amp; diag, const SubscriptExpr&amp; se, const Expr&amp; rightValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagForGenericParamMemberNotFound.html">DiagForGenericParamMemberNotFound</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagForGenericParamMemberNotFound(DiagnosticEngine&amp; diag, const MemberAccess&amp; ma, const GenericParamDecl&amp; gpd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInferParamTyFail.html">DiagInferParamTyFail</a></span>
+<div class="desc"></div>
+<div class="sig">bool DiagInferParamTyFail(DiagnosticEngine&amp; diag, LambdaExpr&amp; le)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInvalidBinaryExpr.html">DiagInvalidBinaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagInvalidBinaryExpr(DiagnosticEngine&amp; diag, const BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInvalidMultipleAssignExpr.html">DiagInvalidMultipleAssignExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagInvalidMultipleAssignExpr(DiagnosticEngine&amp; diag, const Node&amp; leftNode, const Expr&amp; rightExpr, const std::strin</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInvalidSubscriptExpr.html">DiagInvalidSubscriptExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagInvalidSubscriptExpr(DiagnosticEngine&amp; diag, const SubscriptExpr&amp; se, const Ty&amp; baseTy, const std::vector&lt;Ptr&lt;T</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInvalidUnaryExpr.html">DiagInvalidUnaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagInvalidUnaryExpr(DiagnosticEngine&amp; diag, const UnaryExpr&amp; ue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagInvalidUnaryExprWithTarget.html">DiagInvalidUnaryExprWithTarget</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagInvalidUnaryExprWithTarget(DiagnosticEngine&amp; diag, const UnaryExpr&amp; ue, Ty&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagUnableToInferExpr.html">DiagUnableToInferExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagUnableToInferExpr(DiagnosticEngine&amp; diag, const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/EraseIf.html">EraseIf</a></span>
+<div class="desc"></div>
+<div class="sig"> EraseIf(candidates[candi.first], [&amp;candi](Ptr&lt;Decl&gt; d)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FindLoopExpr.html">FindLoopExpr</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Expr&gt; FindLoopExpr(const ASTContext&amp; ctx, const JumpExpr&amp; jumpExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FoundSameSignatureMember.html">FoundSameSignatureMember</a></span>
+<div class="desc"></div>
+<div class="sig">FuncSig2Decl::const_iterator FoundSameSignatureMember(TypeManager&amp; tyMgr, const Decl&amp; decl, FuncTy&amp; funcTy, FuncSig2Decl</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetChildBinaryExpr.html">GetChildBinaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;BinaryExpr&gt; GetChildBinaryExpr(Expr&amp; child)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetInnerNumericType.html">GetInnerNumericType</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetInnerNumericType(Ty&amp; boxTy, Ty&amp; basicTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetIterableTy.html">GetIterableTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetIterableTy(TypeManager&amp; tyMgr, ImportManager&amp; importManager, Promotion&amp; promotion, Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetLeafUnaryExpr.html">GetLeafUnaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">UnaryExpr&amp; GetLeafUnaryExpr(UnaryExpr&amp; ue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetNonParenExpr.html">GetNonParenExpr</a></span>
+<div class="desc"></div>
+<div class="sig">Expr&amp; GetNonParenExpr(ParenExpr&amp; pe)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTargetsSameASTKind.html">GetTargetsSameASTKind</a></span>
+<div class="desc"></div>
+<div class="sig">ASTKind GetTargetsSameASTKind(const std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; targets)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTargetsSameASTKind.html">GetTargetsSameASTKind</a></span>
+<div class="desc"></div>
+<div class="sig">ASTKind GetTargetsSameASTKind(std::unordered_map&lt;Ptr&lt;Ty&gt;, std::vector&lt;Ptr&lt;Decl&gt;&gt;&gt;&amp; allTargets)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTupleElements.html">GetTupleElements</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;Expr&gt;&gt; GetTupleElements(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HasInvalidChild.html">HasInvalidChild</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasInvalidChild(BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HasSideEffect.html">HasSideEffect</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool HasSideEffect(const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsAnyParamTypeOmitted.html">IsAnyParamTypeOmitted</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAnyParamTypeOmitted(const LambdaExpr&amp; le)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsAssignableSubScriptExpr.html">IsAssignableSubScriptExpr</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAssignableSubScriptExpr(SubscriptExpr&amp; se, bool isCompound, const std::vector&lt;Diagnostic&gt;&amp; diags, DiagnosticEngin</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCloserToImpl.html">IsCloserToImpl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCloserToImpl(const Decl&amp; src, const Decl&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsEnumNeedSynthesis.html">IsEnumNeedSynthesis</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsEnumNeedSynthesis(Expr&amp; expr, const Decl&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsIfExprWithoutElse.html">IsIfExprWithoutElse</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsIfExprWithoutElse(const IfExpr&amp; ie)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsLambdaIncompatible.html">IsLambdaIncompatible</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLambdaIncompatible(const LambdaExpr&amp; le, bool paramsMismatched)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MarkOutermostBinaryExpr.html">MarkOutermostBinaryExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void MarkOutermostBinaryExpr(bool setOutermost, Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MaySubscriptAssignOnlyBeOverload.html">MaySubscriptAssignOnlyBeOverload</a></span>
+<div class="desc"></div>
+<div class="sig">bool MaySubscriptAssignOnlyBeOverload(const Expr&amp; baseExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MergeFuncTargetsInSum.html">MergeFuncTargetsInSum</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; MergeFuncTargetsInSum(TypeManager&amp; tyMgr, const MemberAccess&amp; ma)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MergeFuncTargetsInUpperBounds.html">MergeFuncTargetsInUpperBounds</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; MergeFuncTargetsInUpperBounds(TypeManager&amp; tyMgr, const MemberAccess&amp; ma)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PropagateCtxExpr.html">PropagateCtxExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void PropagateCtxExpr(Pattern&amp; pat, Expr&amp; initializer)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/RefExprTargetIsFuncDeclAndHasNamedParam.html">RefExprTargetIsFuncDeclAndHasNamedParam</a></span>
+<div class="desc"></div>
+<div class="sig">bool RefExprTargetIsFuncDeclAndHasNamedParam(const RefExpr&amp; re)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;node, [&amp;setOutermost](auto n)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;n, [&amp;varPatterns, &amp;ctx](Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pat, [&amp;initializer](Ptr&lt;Node&gt; n)</div></div><h2>源文件 (12)</h2><div class="fl"><div class="fi">src/Sema/TypeCheckExpr/AssignExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/BinaryExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/Diags.cpp</div><div class="fi">src/Sema/TypeCheckExpr/IfAvailableExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/IfExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/JumpExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LambdaExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LitConstExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LoopExprs.cpp</div><div class="fi">src/Sema/TypeCheckExpr/NameReferenceExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/QuoteExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/UnaryExpr.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

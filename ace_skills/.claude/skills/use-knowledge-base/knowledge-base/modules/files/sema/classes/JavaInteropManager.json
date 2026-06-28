@@ -1,0 +1,139 @@
+{
+  "moduleId": "sema",
+  "className": "JavaInteropManager",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CheckImplRedefinition",
+      "signature": "void CheckImplRedefinition(Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInheritance",
+      "signature": "void CheckInheritance(ClassLikeDecl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypes",
+      "signature": "void CheckTypes(File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypes",
+      "signature": "void CheckTypes(ClassLikeDecl& classLikeDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaMirrorTypes",
+      "signature": "void CheckJavaMirrorTypes(ClassLikeDecl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaImplTypes",
+      "signature": "void CheckJavaImplTypes(ClassLikeDecl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMappingType",
+      "signature": "void CheckCJMappingType(Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMappingDeclSupportRange",
+      "signature": "void CheckCJMappingDeclSupportRange(Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarPackage",
+      "signature": "void DesugarPackage(Package& pkg, const std::unordered_map<Ptr<const InheritableDecl>, MemberMap>& memberMap)",
+      "description": "DesugarPackage is responsible for coordinating the desugaring process of Java interop features within a package. It processes Java mirror and impl stubs, actual desugaring, and typechecks for both Java mirrors and CJMappings depending on the compilation configuration and presence of Java interop entities.",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUsageOfJavaTypes",
+      "signature": "void CheckUsageOfJavaTypes(Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNonJavaSuperType",
+      "signature": "void CheckNonJavaSuperType(ClassLikeDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaMirrorSubtypeAttrClassLikeDecl",
+      "signature": "void CheckJavaMirrorSubtypeAttrClassLikeDecl(ClassLikeDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendDecl",
+      "signature": "void CheckExtendDecl(ExtendDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericsInstantiation",
+      "signature": "void CheckGenericsInstantiation(Decl& file)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BaseMangler - Mangle (名称修饰) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html" class="active">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/mangle.html">Mangle (名称修饰)</a> / BaseMangler</div>
+<h1>BaseMangler</h1><p>名称修饰</p><div class="meta">模块: <a href="../../module/mangle.html">Mangle (名称修饰)</a> · 文件: include/cangjie/Mangle/BaseMangler.h</div><h2>Public 方法 (18)</h2><div class="mi pub" id="BaseMangler">
+<span class="nm">BaseMangler</span> <span class="tag tag-pub">public</span>
+<div class='desc'>The constructor of class BaseMangler</div>
+<div class="sig">BaseMangler()</div>
+
+</div><div class="mi pub" id="BaseMangler">
+<span class="nm">BaseMangler</span> <span class="tag tag-pub">public</span>
+<div class='desc'>The constructor of class BaseMangler</div>
+<div class="sig">BaseMangler(const std::string&amp; delimiter) : moduleDelimiter(delimiter)</div>
+
+</div><div class="mi pub" id="CollectLocalDecls">
+<span class="nm">CollectLocalDecls</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Collect variable or lambda to calculate index</div>
+<div class="sig">void CollectLocalDecls(ManglerContext&amp; ctx, AST::Package&amp; pkg) const</div>
+
+</div><div class="mi pub" id="FileNameWithoutExtension">
+<span class="nm">FileNameWithoutExtension</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Determine whether fileName ends with &quot;.cj&quot;, if yes, strip it</div>
+<div class="sig">static std::string FileNameWithoutExtension(const std::string&amp; fileName)</div>
+
+</div><div class="mi pub" id="GetMangledLocalFuncIndex">
+<span class="nm">GetMangledLocalFuncIndex</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtain local function mangled index</div>
+<div class="sig">std::string GetMangledLocalFuncIndex(const AST::FuncDecl&amp; decl) const</div>
+
+</div><div class="mi pub" id="GetPrefixOfType">
+<span class="nm">GetPrefixOfType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtain mangling type prefix string</div>
+<div class="sig">std::string GetPrefixOfType(const AST::Ty&amp; ty) const</div>
+
+</div><div class="mi pub" id="HashToBase62">
+<span class="nm">HashToBase62</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Convert file name to hash value and then to base 62 number</div>
+<div class="sig">static std::string HashToBase62(const std::string&amp; input)</div>
+
+</div><div class="mi pub" id="IsHashable">
+<span class="nm">IsHashable</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Determine whether str is hashable</div>
+<div class="sig">static bool IsHashable(const std::string&amp; str)</div>
+
+</div><div class="mi pub" id="IsLocalFunc">
+<span class="nm">IsLocalFunc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check whether the function decl is local function decl</div>
+<div class="sig">bool IsLocalFunc(const AST::FuncDecl&amp; funcDecl) const</div>
+
+</div><div class="mi pub" id="IsLocalVariable">
+<span class="nm">IsLocalVariable</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check whether the decl is local variable decl</div>
+<div class="sig">bool IsLocalVariable(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="Mangle">
+<span class="nm">Mangle</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Helper function for mangling decl name</div>
+<div class="sig">std::string Mangle(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="Mangle">
+<span class="nm">Mangle</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Helper function for mangling decl name with prefix path</div>
+<div class="sig">std::string Mangle(const AST::Decl&amp; decl, const std::vector&lt;Ptr&lt;AST::Node&gt;&gt;&amp; prefix) const</div>
+
+</div><div class="mi pub" id="MangleExportId">
+<span class="nm">MangleExportId</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Export id for AST::Package</div>
+<div class="sig">void MangleExportId(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="MangleExportId">
+<span class="nm">MangleExportId</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Export id for AST::decl</div>
+<div class="sig">std::string MangleExportId(AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="MangleLambda">
+<span class="nm">MangleLambda</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtain lambda mangled name</div>
+<div class="sig">std::string MangleLambda(const AST::LambdaExpr&amp; lambda, const std::vector&lt;Ptr&lt;AST::Node&gt;&gt;&amp; prefix) const</div>
+
+</div><div class="mi pub" id="ManglePackage">
+<span class="nm">ManglePackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtain package mangled name</div>
+<div class="sig">std::string ManglePackage(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="MangleType">
+<span class="nm">MangleType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Helper function for mangling type name</div>
+<div class="sig">std::string MangleType(const AST::Ty&amp; ty) const</div>
+
+</div><div class="mi pub" id="PrepareContextForPackage">
+<span class="nm">PrepareContextForPackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Obtain ManglerContext of package</div>
+<div class="sig">std::unique_ptr&lt;ManglerContext&gt; PrepareContextForPackage(const Ptr&lt;AST::Package&gt; pkg)</div>
+
+</div><h2>Protected 方法 (4)</h2><div class="mi prot" id="MangleEntryFunction">
+<span class="nm">MangleEntryFunction</span> <span class="tag tag-prot">protected</span>
+<div class='desc'>Mangle `main` func and `test.entry` func</div>
+<div class="sig">virtual std::optional&lt;std::string&gt; MangleEntryFunction(const AST::FuncDecl&amp; funcDecl) const</div>
+
+</div><div class="mi prot" id="MangleFullPackageName">
+<span class="nm">MangleFullPackageName</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string MangleFullPackageName(const std::string&amp; packageName) const</div>
+
+</div><div class="mi prot" id="MangleFullPackageName">
+<span class="nm">MangleFullPackageName</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string MangleFullPackageName(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi prot" id="MangleVarDecl">
+<span class="nm">MangleVarDecl</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">std::string MangleVarDecl(const AST::Decl&amp; decl, const::std::vector&lt;Ptr&lt;AST::Node&gt;&gt;&amp; prefix) const</div>
+
+</div><h2>Private 方法 (4)</h2><div class="mi priv" id="GetOuterDecl">
+<span class="nm">GetOuterDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;const AST::Decl&gt; GetOuterDecl(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="MangleExportIdForGenericParamDecl">
+<span class="nm">MangleExportIdForGenericParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void MangleExportIdForGenericParamDecl(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="MangleGenericType">
+<span class="nm">MangleGenericType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string MangleGenericType(const AST::Ty&amp; ty) const</div>
+
+</div><div class="mi priv" id="ManglePackageNameForGeneric">
+<span class="nm">ManglePackageNameForGeneric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Iterate parent declarations of the decl and itself to find a generic package name, where the generic declaration is declared</div>
+<div class="sig">std::string ManglePackageNameForGeneric(const AST::Decl&amp; decl) const</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

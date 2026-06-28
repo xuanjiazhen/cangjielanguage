@@ -1,0 +1,49 @@
+{
+  "moduleId": "sema",
+  "className": "FuncSigCmp",
+  "type": "struct",
+  "headerFile": "src/Sema/TypeCheckUtil.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "if",
+      "signature": "if(lhs.first != rhs.first)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(lhs.second.size() != rhs.second.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "for",
+      "signature": "for(size_t i = 0; i < lhs.second.size()",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(CompTyByNames(lhs.second[i], rhs.second[i]) )",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 41
+}

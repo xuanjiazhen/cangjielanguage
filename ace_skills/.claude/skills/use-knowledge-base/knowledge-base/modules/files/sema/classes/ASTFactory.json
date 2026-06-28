@@ -1,0 +1,697 @@
+{
+  "moduleId": "sema",
+  "className": "ASTFactory",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/Utils/ASTFactory.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UnwrapEntity",
+      "signature": "OwnedPtr<AST::Expr> UnwrapEntity(OwnedPtr<AST::Expr> expr)",
+      "description": "For obj-c compatible expression `expr`, it returns corresponding expr over CType: - for mirror/impl: `$expr.$getObj()` - for primitive value: the value itself",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapEntity",
+      "signature": "OwnedPtr<AST::Expr> WrapEntity(OwnedPtr<AST::Expr> expr, AST::Ty& wrapTy)",
+      "description": "Returns obj-c compatible expression over `expr` of CType: - for primitive value: the value itself - for CPointer<Unit> (mirror class M): constructor call `M(expr)` - for CPointer<Unit> (mirror interface M): constructor call `M$impl(expr)` - for CPointer<Unit> (impl I): call to retrieve corresponding instance from regirstry for `expr`",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionTy",
+      "signature": "Ptr<AST::Ty> GetOptionTy(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionDecl",
+      "signature": "Ptr<AST::EnumDecl> GetOptionDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionSomeDecl",
+      "signature": "Ptr<AST::Decl> GetOptionSomeDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionNoneDecl",
+      "signature": "Ptr<AST::Decl> GetOptionNoneDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionSomeRef",
+      "signature": "OwnedPtr<AST::Expr> CreateOptionSomeRef(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionNoneRef",
+      "signature": "OwnedPtr<AST::Expr> CreateOptionNoneRef(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionSomeCall",
+      "signature": "OwnedPtr<AST::Expr> CreateOptionSomeCall(OwnedPtr<AST::Expr> expr, Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMirrorConstructorCall",
+      "signature": "OwnedPtr<AST::Expr> CreateMirrorConstructorCall(OwnedPtr<AST::Expr> entity, Ptr<AST::Ty> mirrorTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateNativeHandleExpr(AST::ClassLikeDecl& decl, bool isStatic, Ptr<AST::File> curFile)",
+      "description": "Returns native handle for decl mirror/impl type. If `isStatic`, then returns handle related to class. (objc_getClass) If not `isStatic`, then returns handle related to instance (this.$getObj())",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateNativeHandleExpr(OwnedPtr<AST::Expr> entity)",
+      "description": "For mirror/impl `entity`, it returns pointer on obj-c object: `$entity.$getObj()`",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateNativeHandleExpr(AST::ClassLikeTy& ty, Ptr<AST::File> curFile)",
+      "description": "For mirror/impl type `ty`, it returns this.$getObj(), where `this` is a reference on `ty`",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleField",
+      "signature": "OwnedPtr<AST::VarDecl> CreateNativeHandleField(AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetObjCClassDecl",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateGetObjCClassDecl(AST::ClassLikeDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetObjCClass",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateGetObjCClass(AST::ClassLikeDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInitCjObjectReturningObjCSelf",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateInitCjObjectReturningObjCSelf(const AST::Decl& target, AST::FuncDecl& ctor)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInitCjObjectForEnumNoParams",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateInitCjObjectForEnumNoParams(AST::EnumDecl& target, AST::VarDecl& ctor)",
+      "description": "",
+      "visibility": "public",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetterWrapper",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateGetterWrapper(AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSetterWrapper",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateSetterWrapper(AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetterWrapper",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateGetterWrapper(AST::VarDecl& field, const Native::FFI::GenericConfigInfo* genericConfig = nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateSetterWrapper",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateSetterWrapper(AST::VarDecl& field)",
+      "description": "",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThrowUnreachableCodeExpr",
+      "signature": "OwnedPtr<AST::ThrowExpr> CreateThrowUnreachableCodeExpr(AST::File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThrowOptionalMethodUnimplemented",
+      "signature": "OwnedPtr<AST::ThrowExpr> CreateThrowOptionalMethodUnimplemented(AST::File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThrowStaticMethodCallOnInterfaceExpr",
+      "signature": "OwnedPtr<AST::ThrowExpr> CreateThrowStaticMethodCallOnInterfaceExpr(AST::File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllParentCtors",
+      "signature": "std::set<Ptr<AST::FuncDecl>> GetAllParentCtors(AST::ClassDecl& target) const",
+      "description": "",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateImplCtor",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateImplCtor(AST::FuncDecl& from)",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBaseCtorDecl",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateBaseCtorDecl(AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedMember",
+      "signature": "bool IsGeneratedMember(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedNativeHandleField",
+      "signature": "bool IsGeneratedNativeHandleField(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedGetObjCClassFunction",
+      "signature": "bool IsGeneratedGetObjCClassFunction(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedHasInitedField",
+      "signature": "bool IsGeneratedHasInitedField(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedCtor",
+      "signature": "bool IsGeneratedCtor(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedBaseCtor",
+      "signature": "bool IsGeneratedBaseCtor(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedNativeHandleGetter",
+      "signature": "bool IsGeneratedNativeHandleGetter(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneratedBaseCtor",
+      "signature": "Ptr<AST::FuncDecl> GetGeneratedBaseCtor(AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneratedImplCtor",
+      "signature": "Ptr<AST::FuncDecl> GetGeneratedImplCtor(const AST::Decl& declArg, const AST::FuncDecl& origin)",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetInstanceVariableCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateGetInstanceVariableCall(const AST::PropDecl& field, OwnedPtr<AST::Expr> nativeHandle)",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRegisterNameCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateRegisterNameCall(OwnedPtr<AST::Expr> selectorExpr)",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRegisterNameCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateRegisterNameCall(const std::string& selector, Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetClassCall",
+      "signature": "OwnedPtr<AST::Expr> CreateGetClassCall(const AST::ClassLikeDecl& ty, Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetClassCall",
+      "signature": "OwnedPtr<AST::Expr> CreateGetClassCall(AST::ClassLikeTy& ty, Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateObjCRespondsToSelectorCall",
+      "signature": "OwnedPtr<AST::Expr> CreateObjCRespondsToSelectorCall(OwnedPtr<AST::Expr> id, OwnedPtr<AST::Expr> sel, Ptr<AST::File> file)",
+      "description": "",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetSuperClassExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateGetSuperClassExpr(OwnedPtr<AST::Expr> objCSuper, Ptr<AST::File> file)",
+      "description": "",
+      "visibility": "public",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAllocCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateAllocCall(OwnedPtr<AST::Expr> className)",
+      "description": "alloc($classHandle)",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAllocCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateAllocCall(AST::Decl& decl, Ptr<AST::File> curFile)",
+      "description": "alloc(decl)",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMethodCallViaMsgSend",
+      "signature": "OwnedPtr<AST::Expr> CreateMethodCallViaMsgSend(AST::FuncDecl& fd, OwnedPtr<AST::Expr> handle)",
+      "description": "Creates method call of `fd` passing exact parameters mapping with  unwrapping and `handle`.",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAllocInitCall",
+      "signature": "OwnedPtr<AST::Expr> CreateAllocInitCall(AST::FuncDecl& fd)",
+      "description": "Creates alloc-init chain over $fd.outerDecl as native handle with corresponding parameters passed",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAutoreleasePoolScope",
+      "signature": "OwnedPtr<AST::Expr> CreateAutoreleasePoolScope(Ptr<AST::Ty> ty, std::vector<OwnedPtr<AST::Node>> actions)",
+      "description": "",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFinalizer",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateFinalizer(AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateHasInitedField",
+      "signature": "OwnedPtr<AST::VarDecl> CreateHasInitedField(AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateUnsafePointerCast",
+      "signature": "OwnedPtr<AST::Expr> CreateUnsafePointerCast(OwnedPtr<AST::Expr> expr, Ptr<AST::Ty> elementType)",
+      "description": "",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDesugarExpr",
+      "signature": "void SetDesugarExpr(Ptr<AST::Expr> original, OwnedPtr<AST::Expr> desugared)",
+      "description": "",
+      "visibility": "public",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateObjCobjectNull",
+      "signature": "OwnedPtr<AST::Expr> CreateObjCobjectNull()",
+      "description": "",
+      "visibility": "public",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjCTy",
+      "signature": "Ptr<AST::Ty> GetObjCTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetObjcEntityOrNullCall",
+      "signature": "OwnedPtr<AST::Expr> CreateGetObjcEntityOrNullCall(AST::VarDecl& entity, Ptr<AST::File> file)",
+      "description": "",
+      "visibility": "public",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionCast",
+      "signature": "OwnedPtr<AST::Expr> CreateOptionCast(Ptr<AST::VarDecl> jObjectVar, AST::ClassLikeDecl castDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnwrapObjCMirrorOption",
+      "signature": "OwnedPtr<AST::Expr> UnwrapObjCMirrorOption(OwnedPtr<AST::Expr> entity, Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleGetterDecl",
+      "signature": "OwnedPtr<AST::FuncDecl> CreateNativeHandleGetterDecl(AST::ClassLikeDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeHandleFieldExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateNativeHandleFieldExpr(AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateObjCReleaseCall",
+      "signature": "OwnedPtr<AST::Expr> CreateObjCReleaseCall(OwnedPtr<AST::Expr> nativeHandle)",
+      "description": "objCRelease($obj)",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePutToRegistryCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreatePutToRegistryCall(OwnedPtr<AST::Expr> expr)",
+      "description": "putToRegistry(expr)",
+      "visibility": "public",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetFromRegistryByIdCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateGetFromRegistryByIdCall(OwnedPtr<AST::Expr> registryId, OwnedPtr<AST::Type> typeArg)",
+      "description": "getFromRegistry<typeArg>(registryId)",
+      "visibility": "public",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParamLists",
+      "signature": "static std::vector<OwnedPtr<AST::FuncParamList>> CreateParamLists(std::vector<OwnedPtr<AST::FuncParam>>&& params)",
+      "description": "",
+      "visibility": "public",
+      "line": 226,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParams",
+      "signature": "static std::vector<OwnedPtr<AST::FuncParam>>& GetParams(const AST::FuncDecl& fn)",
+      "description": "",
+      "visibility": "public",
+      "line": 227,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVar",
+      "signature": "static OwnedPtr<AST::VarDecl> CreateVar(const std::string& name, Ptr<AST::Ty> ty, bool isVar, OwnedPtr<AST::Expr> initializer = nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 228,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFunc",
+      "signature": "static OwnedPtr<AST::FuncDecl> CreateFunc(const std::string& name, Ptr<AST::FuncTy> fnTy, std::vector<OwnedPtr<AST::FuncParam>>&& params, std::vector<OwnedPtr<AST::Node>>&& nodes)",
+      "description": "",
+      "visibility": "public",
+      "line": 229,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParenExpr",
+      "signature": "static OwnedPtr<AST::ParenExpr> CreateParenExpr(OwnedPtr<AST::Expr> expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 230,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNativeLambdaForBlockType",
+      "signature": "OwnedPtr<AST::Expr> CreateNativeLambdaForBlockType(AST::Ty& ty, Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateObjCBlockFromLambdaCall",
+      "signature": "OwnedPtr<AST::Expr> CreateObjCBlockFromLambdaCall(OwnedPtr<AST::Expr> funcExpr)",
+      "description": "",
+      "visibility": "public",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateObjectGetClassCall",
+      "signature": "OwnedPtr<AST::Expr> CreateObjectGetClassCall(OwnedPtr<AST::Expr> id, Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutDeclToClassLikeBody",
+      "signature": "void PutDeclToClassLikeBody(AST::Decl& decl, AST::ClassLikeDecl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutDeclToClassBody",
+      "signature": "void PutDeclToClassBody(AST::Decl& decl, AST::ClassDecl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutDeclToInterfaceBody",
+      "signature": "void PutDeclToInterfaceBody(AST::Decl& decl, AST::InterfaceDecl& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutDeclToFile",
+      "signature": "void PutDeclToFile(AST::Decl& decl, AST::File& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRemoveFromRegistryCall",
+      "signature": "OwnedPtr<AST::CallExpr> CreateRemoveFromRegistryCall(OwnedPtr<AST::Expr> registryId)",
+      "description": "removeFromRegistry(registryId)",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

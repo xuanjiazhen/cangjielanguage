@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "VArray",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Generate a VArray object by `[]`.  Cangjie Code: var x: VArray<Int64 ,$2> = [0, 1]",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSize",
+      "signature": "int64_t GetSize() const",
+      "description": "Retrieves element quantity in VArray",
+      "visibility": "public",
+      "line": 1653,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VArray",
+      "signature": "explicit VArray(std::vector<Value*> elements, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1656,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~VArray",
+      "signature": "~VArray() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1657,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "VArray* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1659,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1643
+}

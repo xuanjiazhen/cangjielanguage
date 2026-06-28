@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "RefType",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "Represents a reference type.",
+  "baseClasses": [
+    "Type"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 729,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConverVector",
+      "signature": "return ConverVector(typeArguments)",
+      "description": "",
+      "visibility": "private",
+      "line": 732,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGenericThisType",
+      "signature": "bool IsGenericThisType() const",
+      "description": "Check if type target is generic ThisType.",
+      "visibility": "private",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 715
+}

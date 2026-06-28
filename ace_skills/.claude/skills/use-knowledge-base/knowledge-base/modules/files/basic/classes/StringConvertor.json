@@ -1,0 +1,123 @@
+{
+  "moduleId": "basic",
+  "className": "StringConvertor",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/StringConvertor.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "StrEncoding"
+  ],
+  "methods": [
+    {
+      "name": "Normalize",
+      "signature": "static std::string Normalize(const std::string& str, bool isRawString = false)",
+      "description": "Normalize function is used to deal with escape characters and convert raw string into string which can be processed in codegen directly.",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Recover",
+      "signature": "static std::string Recover(const std::string& str)",
+      "description": "convert string into raw string which contains escape characters.",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UTF8ToCodepoint",
+      "signature": "static std::vector<uint32_t> UTF8ToCodepoint(const std::string& str)",
+      "description": "Convert utf-8 string to codepoint vector.  UTF-8 Binary                         |  codepoint Binary 0xxxxxxx                             |  00000000 000000000 00000000 0xxxxxxx 110xxxxx 10xxxxxx                    |  00000000 000000000 00000xxx xxxxxxxx 1110xxxx 10xxxxxx 10xxxxxx           |  00000000 000000000 xxxxxxxx xxxxxxxx 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx  |  00000000 0000xxxxx xxxxxxxx xxxxxxxx",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CodepointToUTF8",
+      "signature": "static std::string CodepointToUTF8(const uint32_t pointValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnicodeAndToUTF8",
+      "signature": "static std::string GetUnicodeAndToUTF8(std::string::const_iterator& it, const std::string::const_iterator& strEnd)",
+      "description": "Read a hex number from \\ref it and convert it to a unicode point, forward \\ref it past the end of the read hex value, and returns a string that represents the unicode point The behaviour is erroneous if the input number is not a unicode point",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "EscapeToJsonString",
+      "signature": "static std::string EscapeToJsonString(const std::string& str)",
+      "description": "Convert escape sequences to literal from. e.g., \"\\b\" is converted to \"\\\\b\", so a literal \"\\b\" is in the result",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStringEncoding",
+      "signature": "static StrEncoding GetStringEncoding(const std::string& data)",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GBKToUTF8",
+      "signature": "static std::optional<std::string> GBKToUTF8(const std::string& gbkStr)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UTF8ToGBK",
+      "signature": "static std::optional<std::string> UTF8ToGBK(const std::string& utf8Str)",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NormalizeStringToUTF8",
+      "signature": "static std::optional<std::string> NormalizeStringToUTF8(const std::string& data)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NormalizeStringToGBK",
+      "signature": "static std::optional<std::string> NormalizeStringToGBK(const std::string& data)",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "StringToWString",
+      "signature": "static std::optional<std::wstring> StringToWString(const std::string& data)",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "IntrinsicBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IntrinsicBase",
+      "signature": "explicit IntrinsicBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IntrinsicBase",
+      "signature": "explicit IntrinsicBase(const Intrinsic* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IntrinsicBase",
+      "signature": "explicit IntrinsicBase(const IntrinsicWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIntrinsicKind",
+      "signature": "IntrinsicKind GetIntrinsicKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "std::vector<Type*> GetInstantiatedTypeArgs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 151
+}

@@ -1,0 +1,33 @@
+{
+  "moduleId": "ast",
+  "className": "LitConstExpr",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "There should not be a need to treat literals of different primitives types as different C++ classes instead, just fill the type in Expr during parsing, which is the only field that needs any testing",
+  "baseClasses": [
+    "Expr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumLitTypeKind",
+      "signature": "TypeKind GetNumLitTypeKind()",
+      "description": "",
+      "visibility": "private",
+      "line": 2303,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2260
+}

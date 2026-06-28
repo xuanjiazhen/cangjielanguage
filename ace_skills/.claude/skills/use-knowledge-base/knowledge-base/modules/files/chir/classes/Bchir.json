@@ -1,0 +1,659 @@
+{
+  "moduleId": "chir",
+  "className": "Bchir",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/BCHIR.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "BCHIRLinker",
+    "CodePosition",
+    "Definition",
+    "DefaultFunctionKind",
+    "SClassInfo",
+    "ClassInfo"
+  ],
+  "methods": [
+    {
+      "name": "Clone",
+      "signature": "Bchir Clone() const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Push",
+      "signature": "void Push(OpCode opcode)",
+      "description": "pushes opcode into the bytecode",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Push",
+      "signature": "void Push(Bchir::ByteCodeContent value)",
+      "description": "pushes value into the bytecode",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Push8bytes",
+      "signature": "void Push8bytes(uint64_t value)",
+      "description": "push a 8 bytes value",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Set",
+      "signature": "void Set(ByteCodeIndex index, Bchir::ByteCodeContent value)",
+      "description": "sets value at index in the bytecode",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOp",
+      "signature": "void SetOp(ByteCodeIndex index, OpCode opcode)",
+      "description": "sets opcode at index in the bytecode",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index < bytecode.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index + 1 < bytecode.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Size",
+      "signature": "size_t Size() const",
+      "description": "get size of bytecode",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NextIndex",
+      "signature": "ByteCodeIndex NextIndex() const",
+      "description": "next available index (same as Size, but returns ByteCodeIndex)",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Resize",
+      "signature": "void Resize(size_t newSize)",
+      "description": "resizes the bytecode array",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetByteCode",
+      "signature": "const std::vector<ByteCodeContent>& GetByteCode() const",
+      "description": "get a reference to the bytecode array",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNumLVars",
+      "signature": "void SetNumLVars(ByteCodeContent num)",
+      "description": "set total number of local vars (including arguments)",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumLVars",
+      "signature": "ByteCodeContent GetNumLVars() const",
+      "description": "get total number of local vars",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNumArgs",
+      "signature": "void SetNumArgs(ByteCodeContent num)",
+      "description": "set number of arguments",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMangledNameAnnotation",
+      "signature": "void AddMangledNameAnnotation(ByteCodeIndex idx, const std::string& mangledName)",
+      "description": "associate `nameIdx` mangled name to `idx` in mangledNames",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCodePositionAnnotation",
+      "signature": "void AddCodePositionAnnotation(ByteCodeIndex idx, const CodePosition& pos)",
+      "description": "associate `pos` to `idx` in codePositions",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMangledNameAnnotation",
+      "signature": "const std::string& GetMangledNameAnnotation(ByteCodeIndex idx) const",
+      "description": "get mangled name of `idx`",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCodePositionAnnotation",
+      "signature": "const CodePosition& GetCodePositionAnnotation(ByteCodeIndex idx) const",
+      "description": "get code position of `idx`",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMangledNamesAnnotations",
+      "signature": "const std::unordered_map<ByteCodeIndex, std::string>& GetMangledNamesAnnotations() const",
+      "description": "get all the mangled names",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCodePositionsAnnotations",
+      "signature": "const std::unordered_map<ByteCodeIndex, CodePosition>& GetCodePositionsAnnotations() const",
+      "description": "get all the code positions",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDefaultFunctionPointer",
+      "signature": "ByteCodeIndex GetDefaultFunctionPointer(DefaultFunctionKind f) const",
+      "description": "Get function pointer",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDefaultFuncPtrs",
+      "signature": "const std::vector<ByteCodeIndex>& GetDefaultFuncPtrs() const",
+      "description": "Return the vector of pointers to the default functions",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinkDefaultFunctions",
+      "signature": "void LinkDefaultFunctions(const std::unordered_map<std::string, Bchir::ByteCodeIndex>& mangle2ptr)",
+      "description": "Generate `defaultFuncPtrs` from `defaultFuncMangledNames` and `mangle2ptr`",
+      "visibility": "private",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMainMangledName",
+      "signature": "const std::string& GetMainMangledName() const",
+      "description": "get main function mangled name",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetMainMangledName",
+      "signature": "void SetMainMangledName(const std::string& mangledName)",
+      "description": "Set main function mangled name",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMainExpectedArgs",
+      "signature": "size_t GetMainExpectedArgs() const",
+      "description": "returns the number of arguments the main function expects, or 0 if package does not contain a main function",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetMainExpectedArgs",
+      "signature": "void SetMainExpectedArgs(size_t v)",
+      "description": "sets the number of arguments the main function expects",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAsCore",
+      "signature": "void SetAsCore()",
+      "description": "sets this package as bchir for core package",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCore",
+      "signature": "bool IsCore() const",
+      "description": "true if this bchir for core package",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLinkedByteCode",
+      "signature": "const Definition& GetLinkedByteCode() const",
+      "description": "get linkedByteCode",
+      "visibility": "private",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Set",
+      "signature": "void Set(ByteCodeIndex index, Bchir::ByteCodeContent value)",
+      "description": "sets value at index in the linkedByteCode",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOp",
+      "signature": "void SetOp(ByteCodeIndex index, OpCode opcode)",
+      "description": "sets opcode at index in the linkedByteCode",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Resize",
+      "signature": "void Resize(size_t newSize)",
+      "description": "resize linked bytecode array",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddString",
+      "signature": "size_t AddString(std::string str)",
+      "description": "add a string to the string section",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetString",
+      "signature": "const std::string& GetString(size_t index) const",
+      "description": "get string at index from the string section",
+      "visibility": "private",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStrings",
+      "signature": "const std::vector<std::string>& GetStrings() const",
+      "description": "get all strings",
+      "visibility": "private",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreStringArray",
+      "signature": "IVal* StoreStringArray(IArray&& array)",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypes",
+      "signature": "const std::vector<Cangjie::CHIR::Type*>& GetTypes() const",
+      "description": "get types section",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddType",
+      "signature": "size_t AddType(Cangjie::CHIR::Type& ty)",
+      "description": "Adds a new type to the types section and returns its index",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeAt",
+      "signature": "const Cangjie::CHIR::Type* GetTypeAt(size_t idx) const",
+      "description": "Retrieves a type from the types section Index must be smaller than type vector",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFunction",
+      "signature": "void AddFunction(std::string mangledName, Definition&& def)",
+      "description": "add a function definition",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFunctions",
+      "signature": "const std::map<std::string, Definition>& GetFunctions() const",
+      "description": "get all functions",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGlobalVar",
+      "signature": "void AddGlobalVar(std::string mangledName, Definition&& def)",
+      "description": "add global variable",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalVars",
+      "signature": "const std::map<std::string, Definition>& GetGlobalVars() const",
+      "description": "get all global variables",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFileName",
+      "signature": "size_t AddFileName(const std::string& name)",
+      "description": "Add a new file name to the file names section",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileName",
+      "signature": "const std::string& GetFileName(size_t idx) const",
+      "description": "Get the file name at index `idx` from the file names section",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileNames",
+      "signature": "const std::vector<std::string>& GetFileNames() const",
+      "description": "Get the file names section",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFileNames",
+      "signature": "void SetFileNames(std::vector<std::string>&& names)",
+      "description": "Set the file names section",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumGlobalVars",
+      "signature": "size_t GetNumGlobalVars() const",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNumGlobalVars",
+      "signature": "void SetNumGlobalVars(size_t num)",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGlobalInitFunc",
+      "signature": "void SetGlobalInitFunc(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalInitFunc",
+      "signature": "const std::string& GetGlobalInitFunc() const",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGlobalInitLiteralFunc",
+      "signature": "void SetGlobalInitLiteralFunc(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalInitLiteralFunc",
+      "signature": "const std::string& GetGlobalInitLiteralFunc() const",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSClass",
+      "signature": "void AddSClass(const std::string& mangledName, SClassInfo&& classInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSClass",
+      "signature": "const SClassInfo* GetSClass(const std::string& mangledName) const",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSClass",
+      "signature": "SClassInfo* GetSClass(const std::string& mangledName)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSClassTable",
+      "signature": "const SClassTable& GetSClassTable() const",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddClass",
+      "signature": "void AddClass(ByteCodeContent id, ClassInfo&& classInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClass",
+      "signature": "const ClassInfo& GetClass(ByteCodeContent id) const",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClassExists",
+      "signature": "bool ClassExists(ByteCodeContent id) const",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVtableEntry",
+      "signature": "void SetVtableEntry(ByteCodeContent classId, ByteCodeContent mId, ByteCodeIndex idx)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetClassFinalizer",
+      "signature": "void SetClassFinalizer(ByteCodeContent classId, ByteCodeIndex idx)",
+      "description": "set the class finalizer",
+      "visibility": "private",
+      "line": 294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassFinalizer",
+      "signature": "ByteCodeIndex GetClassFinalizer(ByteCodeContent classId)",
+      "description": "",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassTable",
+      "signature": "const ClassTable& GetClassTable() const",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateDefaultCoreClassesAndFunctions",
+      "signature": "void InstantiateDefaultCoreClassesAndFunctions()",
+      "description": "Instantiate important types and functions from core. To be used only when we don't want to link core",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveFunction",
+      "signature": "void RemoveFunction(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveGlobalVar",
+      "signature": "void RemoveGlobalVar(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveClass",
+      "signature": "void RemoveClass(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveDefinition",
+      "signature": "void RemoveDefinition(const std::string& name)",
+      "description": "remove the function/variable/class with the provided mangled name",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

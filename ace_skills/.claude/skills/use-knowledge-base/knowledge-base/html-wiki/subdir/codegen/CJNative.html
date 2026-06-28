@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CJNative - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / CJNative</div>
+<h1>CJNative</h1><div class="desc-badge">仓颉原生后端代码生成，生成 CJNative 目标代码</div><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a></div><div class="stats">
+<div class="stat"><div class="n">13</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">27</div><div class="l">类</div></div>
+<div class="stat"><div class="n">54</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="CJNative_CGTypes.html">CGTypes</a></h3>
+<div class="desc">CJNative 后端类型映射</div>
+<div class="meta"><span>3 文件</span><span>4 类</span></div></div></div><h2>类 (27)</h2><div class="card">
+<h3><a href="../../class/codegen/ABIArgInfo.html">ABIArgInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/ByteArrayInfo.html">ByteArrayInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CJNativeIRBuilder.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/CGCFFI.html">CGCFFI</a></h3>
+<div class="desc">A class used for generating code related to the CFFI feature.</div>
+<div class="meta">4 方法 · src/CodeGen/CJNative/CGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRSplitter.html">CHIRSplitter</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 · src/CodeGen/CJNative/CHIRSplitter.h</div></div><div class="card">
+<h3><a href="../../class/codegen/ChirTypeDefCmp.html">ChirTypeDefCmp</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/CJNative/CHIRSplitter.h</div></div><div class="card">
+<h3><a href="../../class/codegen/ChirValueCmp.html">ChirValueCmp</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/CJNative/CHIRSplitter.h</div></div><div class="card">
+<h3><a href="../../class/codegen/ClassMetadataInfo.html">ClassMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/EnumMetadataInfo.html">EnumMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/GFMetadataInfo.html">GFMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/GVMetadataInfo.html">GVMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/LinuxAarch64CJNativeCGCFFI.html">LinuxAarch64CJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/LinuxAmd64CJNativeCGCFFI.html">LinuxAmd64CJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/LinuxCJNativeCGCFFI.html">LinuxCJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/LinuxOhosArm32CJNativeCGCFFI.html">LinuxOhosArm32CJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/MacAArch64CJNativeCGCFFI.html">MacAArch64CJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><div class="card">
+<h3><a href="../../class/codegen/MetadataInfo.html">MetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/MetadataTypeItem.html">MetadataTypeItem</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/MetadataVector.html">MetadataVector</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/OverflowCalcAllocaInsts.html">OverflowCalcAllocaInsts</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CJNativeGenOverflow.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/OverflowHandler.html">OverflowHandler</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 · src/CodeGen/CJNative/CJNativeGenOverflow.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/PkgMetadataInfo.html">PkgMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/StructInfo.html">StructInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CJNativeGenOverflow.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/StructMetadataInfo.html">StructMetadataInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · src/CodeGen/CJNative/CJNativeMetadata.h</div></div><div class="card">
+<h3><a href="../../class/codegen/SubCHIRPackage.html">SubCHIRPackage</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/CJNative/CHIRSplitter.h</div></div><div class="card">
+<h3><a href="../../class/codegen/SubCHIRPackageCmp.html">SubCHIRPackageCmp</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CHIRSplitter.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/SubCHIRPackagesCache.html">SubCHIRPackagesCache</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/CJNative/CHIRSplitter.h</div></div><div class="card">
+<h3><a href="../../class/codegen/WindowsAmd64CJNativeCGCFFI.html">WindowsAmd64CJNativeCGCFFI</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · src/CodeGen/CJNative/CJNativeCGCFFI.h</div></div><h2>函数 (54)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/AsBits.html">AsBits</a></span>
+<div class="desc"></div>
+<div class="sig">static inline size_t AsBits(size_t bytes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CallDependentPackageGlobalResetCall.html">CallDependentPackageGlobalResetCall</a></span>
+<div class="desc"></div>
+<div class="sig">void CallDependentPackageGlobalResetCall(IRBuilder2 &amp; irBuilder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CollectDependentPackages.html">CollectDependentPackages</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectDependentPackages(llvm::Function&amp; func, std::vector&lt;std::string&gt;&amp; giList)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/ConvertArgsType.html">ConvertArgsType</a></span>
+<div class="desc"></div>
+<div class="sig">void ConvertArgsType(llvm::IRBuilder&lt;&gt;&amp; irBuilder, const llvm::Function* func, std::vector&lt;llvm::Value*&gt;&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateArrayMemSet.html">CreateArrayMemSet</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateArrayMemSet(IRBuilder2&amp; irBuilder, const ByteArrayInfo&amp; arrInfo, llvm::Value* value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateExceptionAndThrow.html">CreateExceptionAndThrow</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline void CreateExceptionAndThrow(IRBuilder2&amp; irBuilder, const std::string&amp; exceptionClassName, const std::string&amp; exc</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateImplicitUsedFuncCall.html">CreateImplicitUsedFuncCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline void CreateImplicitUsedFuncCall(IRBuilder2&amp; irBuilder, const std::string&amp; funcMangledName, const std::vector&lt;llvm</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateLLVMUsedGVs.html">CreateLLVMUsedGVs</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateLLVMUsedGVs(const CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreatePackageInitFlagResetFunction.html">CreatePackageInitFlagResetFunction</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Function* CreatePackageInitFlagResetFunction(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreatePackageInitResetFunction.html">CreatePackageInitResetFunction</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreatePackageInitResetFunction(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreatePrintStackTraceCall.html">CreatePrintStackTraceCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreatePrintStackTraceCall(IRBuilder2&amp; irBuilder, llvm::Value* exceptionValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateSRetGeneric.html">CreateSRetGeneric</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Value* CreateSRetGeneric(IRBuilder2&amp; irBuilder, const CGType&amp; returnCGType, const CHIR::Type&amp; retValType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/DoSimpleCast.html">DoSimpleCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* DoSimpleCast(IRBuilder2&amp; irBuilder, const CGValue&amp; srcValue, const CGType&amp; destType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/EmitMain.html">EmitMain</a></span>
+<div class="desc">生成/发射</div>
+<div class="sig">void EmitMain(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/FillWithMemory.html">FillWithMemory</a></span>
+<div class="desc"></div>
+<div class="sig">static inline void FillWithMemory(std::vector&lt;WordClass&gt;&amp; wordClasses)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/FindTargetSubCHIRPackage.html">FindTargetSubCHIRPackage</a></span>
+<div class="desc"></div>
+<div class="sig">auto FindTargetSubCHIRPackage(const CHIR::Value&amp; chirValue,
+    const std::set&lt;SubCHIRPackage, SubCHIRPackageCmp&gt;&amp; subCH</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenFieldsFnsOfTypeTemplate.html">GenFieldsFnsOfTypeTemplate</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Constant* GenFieldsFnsOfTypeTemplate(CGModule&amp; cgMod, const std::string&amp; funcPrefixName, const std::vector&lt;llvm::C</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenFieldsFnsOfTypeTemplate.html">GenFieldsFnsOfTypeTemplate</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Constant* GenFieldsFnsOfTypeTemplate(CGModule&amp; cgMod,
+    const std::string&amp; funcPrefixName, const std::vector&lt;CHI</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenSuperFnOfTypeTemplate.html">GenSuperFnOfTypeTemplate</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Constant* GenSuperFnOfTypeTemplate(CGModule&amp; cgMod, const std::string&amp; funcName, const CHIR::Type&amp; superType,
+    </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenTypeInfoFns.html">GenTypeInfoFns</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Function* GenTypeInfoFns(llvm::FunctionType* fieldFnType, CGModule&amp; cgMod, const std::string&amp; funcName,
+    const </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBinarySectionInfo.html">GenerateBinarySectionInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateBinarySectionInfo(const CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateEntryFunction.html">GenerateEntryFunction</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Function* GenerateEntryFunction(CGModule&amp; cgMod, llvm::Function&amp; userMain)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntrinsicFunctionDecl.html">GenerateIntrinsicFunctionDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline llvm::Function* GenerateIntrinsicFunctionDecl(IRBuilder2&amp; irBuilder, llvm::Type* retType, const std::string&amp; name</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateTupleTypeCast.html">GenerateTupleTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateTupleTypeCast(IRBuilder2&amp; irBuilder, const CGValue&amp; srcCGValue, const CGType&amp; targetCGType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetArgType.html">GetArgType</a></span>
+<div class="desc"></div>
+<div class="sig">inline llvm::Type* GetArgType(const llvm::Function* func, unsigned idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetAssociatedNonRefEnumAssociatedValue.html">GetAssociatedNonRefEnumAssociatedValue</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetAssociatedNonRefEnumAssociatedValue(IRBuilder2&amp; irBuilder, const CHIR::Field&amp; field, const CGValue&amp; cgEn</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetCGType.html">GetCGType</a></span>
+<div class="desc"></div>
+<div class="sig">CGType* GetCGType(CGModule&amp; cgMod, const llvm::Type&amp; llvmTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetCommonEnumAssociatedValue.html">GetCommonEnumAssociatedValue</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetCommonEnumAssociatedValue(IRBuilder2&amp; irBuilder, const CHIR::Field&amp; field, const CGValue&amp; cgEnum)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetEnumKindName.html">GetEnumKindName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetEnumKindName(CGModule&amp; cgMod, const CHIR::EnumDef&amp; ed)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetGCIntrinsicAlloc.html">GetGCIntrinsicAlloc</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Function* GetGCIntrinsicAlloc(const CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetGVResetCallBack.html">GetGVResetCallBack</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Function* GetGVResetCallBack(CGModule&amp; cgMod, llvm::FunctionType* callBackFuncType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetOptionLikeNonRefAssociatedValue.html">GetOptionLikeNonRefAssociatedValue</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetOptionLikeNonRefAssociatedValue(IRBuilder2&amp; irBuilder, const CHIR::Type&amp; enumType,
+    const CHIR::Type&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetReadOnlyArrayKlassInfo.html">GetReadOnlyArrayKlassInfo</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Constant* GetReadOnlyArrayKlassInfo(const CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetRealUUIDForAutoEnvClass.html">GetRealUUIDForAutoEnvClass</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetRealUUIDForAutoEnvClass(IRBuilder2&amp; irBuilder, llvm::Value* obj)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetSRetMode.html">GetSRetMode</a></span>
+<div class="desc"></div>
+<div class="sig">uint8_t GetSRetMode(const CHIR::Type&amp; retTy, const CodeGen::CGFunction&amp; cgFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetSubCHIRPackageIdx.html">GetSubCHIRPackageIdx</a></span>
+<div class="desc"></div>
+<div class="sig">std::size_t GetSubCHIRPackageIdx(std::size_t splitNum)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetZeroSizeEnumAssociatedValue.html">GetZeroSizeEnumAssociatedValue</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetZeroSizeEnumAssociatedValue(IRBuilder2&amp; irBuilder, const CHIR::Field&amp; field, const CGValue&amp; cgEnum)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InitArrayData.html">InitArrayData</a></span>
+<div class="desc"></div>
+<div class="sig">void InitArrayData(IRBuilder2&amp; irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value, llvm::Type* ar</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InitArrayDataUG.html">InitArrayDataUG</a></span>
+<div class="desc"></div>
+<div class="sig">void InitArrayDataUG(IRBuilder2&amp; irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value,
+    llvm::Ty</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InitByteArrayData.html">InitByteArrayData</a></span>
+<div class="desc">Initialize an array with `memset`. Since the restriction of `memset`, we have to split the array as small chunks if the array size &gt;= 2GB, and initialize each chunk. -------------- Pseudocode in Cangjie ------------- var iterator = 0 while(iterator + 2GB) &lt; arrayLen) { memset(arrayPtr, // address of the array 2GB,       // size to memset iterator, // start index to memset of the array value)    // value to fill into the array iterator += 2GB } memset(arrayPtr, arrayLen - iterator, iterator, value)</div>
+<div class="sig">void InitByteArrayData(IRBuilder2&amp; irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value, llvm::Type</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InitializeCjStringLiteral.html">InitializeCjStringLiteral</a></span>
+<div class="desc"></div>
+<div class="sig">void InitializeCjStringLiteral(const CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InlineFunction.html">InlineFunction</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">void InlineFunction(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsClassForBoxType.html">IsClassForBoxType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsClassForBoxType(const std::string&amp; className)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsLoadExprForAllocatedGenericRef.html">IsLoadExprForAllocatedGenericRef</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLoadExprForAllocatedGenericRef(const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsMetCType.html">IsMetCType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMetCType(const CHIR::Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsPlatformDependent.html">IsPlatformDependent</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsPlatformDependent(CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsStructPtrTy.html">IsStructPtrTy</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsStructPtrTy(llvm::Type* type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/RegisterExceptionRaiser.html">RegisterExceptionRaiser</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterExceptionRaiser(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/ReplaceFunction.html">ReplaceFunction</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceFunction(CGModule&amp; cgMod)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/SplitForeign.html">SplitForeign</a></span>
+<div class="desc"></div>
+<div class="sig">void SplitForeign(const CHIR::Package&amp; chirPkg, std::set&lt;SubCHIRPackage, SubCHIRPackageCmp&gt;&amp; subCHIRPackagesSet,
+    std</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/SplitNormalFunc.html">SplitNormalFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void SplitNormalFunc(const std::multimap&lt;std::size_t, CHIR::Func*&gt;&amp; sortedChirFuncs,
+    std::set&lt;SubCHIRPackage, SubCHI</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/SplitSpecialFuncs.html">SplitSpecialFuncs</a></span>
+<div class="desc"></div>
+<div class="sig">void SplitSpecialFuncs(CHIR::Func&amp; globalInitFunc, CHIR::Func&amp; globalInitLiteralFunc,
+    const std::vector&lt;CHIR::Func*&gt;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/TraverseAndGenerateCallSetFrom.html">TraverseAndGenerateCallSetFrom</a></span>
+<div class="desc"></div>
+<div class="sig">void TraverseAndGenerateCallSetFrom(std::set&lt;llvm::CallGraphNode*&gt;&amp; ret, llvm::CallGraphNode* root)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/UnifyWordClass.html">UnifyWordClass</a></span>
+<div class="desc"></div>
+<div class="sig">static void UnifyWordClass(std::vector&lt;WordClass&gt;::iterator wordi, WordClass newClass)</div></div><h2>源文件 (13)</h2><div class="fl"><div class="fi">src/CodeGen/CJNative/CGCFFI.h</div><div class="fi">src/CodeGen/CJNative/CGTypeInfo.cpp</div><div class="fi">src/CodeGen/CJNative/CHIRSplitter.cpp</div><div class="fi">src/CodeGen/CJNative/CHIRSplitter.h</div><div class="fi">src/CodeGen/CJNative/CJNativeCGCFFI.cpp</div><div class="fi">src/CodeGen/CJNative/CJNativeCGCFFI.h</div><div class="fi">src/CodeGen/CJNative/CJNativeGenMetadata.cpp</div><div class="fi">src/CodeGen/CJNative/CJNativeGenOverflow.cpp</div><div class="fi">src/CodeGen/CJNative/CJNativeIRBuilder.cpp</div><div class="fi">src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp</div><div class="fi">src/CodeGen/CJNative/CJNativeMetadata.h</div><div class="fi">src/CodeGen/CJNative/CJNativeTypeCastImpl.cpp</div><div class="fi">src/CodeGen/CJNative/EmitPackageIR.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

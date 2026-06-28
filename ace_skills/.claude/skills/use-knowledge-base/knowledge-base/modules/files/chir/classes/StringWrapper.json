@@ -1,0 +1,76 @@
+{
+  "moduleId": "chir",
+  "className": "StringWrapper",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/StringWrapper.h",
+  "implFiles": [],
+  "description": "Extend api for std::string",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "StringWrapper",
+      "signature": "explicit StringWrapper(const std::string& initVal = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Str",
+      "signature": "const std::string& Str() const",
+      "description": "Return current object as a string",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Append",
+      "signature": "void Append(const std::string& newValue)",
+      "description": "Append new content to the old one",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Append",
+      "signature": "void Append(const std::string& newValue, const std::string& delimiter)",
+      "description": "Append new content to the old one",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveLastNChars",
+      "signature": "void RemoveLastNChars(const size_t n)",
+      "description": "Remove the last N characters",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDelimiterOrNot",
+      "signature": "StringWrapper& AddDelimiterOrNot(const std::string& delimiter)",
+      "description": "If current object has content, then append delimiter to the content, otherwise, not append",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendOrClear",
+      "signature": "StringWrapper& AppendOrClear(const std::string& newValue)",
+      "description": "If the `newValue` is empty, then clear current object's content, if not, append the `newValue` to current object's content",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaDesugarManager - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_Java.html">Java</a> / <a href="../../subdir/sema/NativeFFI_Java_AfterTypeCheck.html">AfterTypeCheck</a> / JavaDesugarManager</div>
+<h1>JavaDesugarManager</h1><p>解糖处理</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h</div><h2>嵌套类型</h2><p>decl</p><h2>Public 方法 (16)</h2><div class="mi pub" id="DesugarInCJMapping">
+<span class="nm">DesugarInCJMapping</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 4: desugar in CJMapping data structure</div>
+<div class="sig">void DesugarInCJMapping(File&amp; file)</div>
+
+</div><div class="mi pub" id="DesugarInJavaImpls">
+<span class="nm">DesugarInJavaImpls</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 5: desugar in</div>
+<div class="sig">void DesugarInJavaImpls(File&amp; file)</div>
+
+</div><div class="mi pub" id="DesugarJavaImpl">
+<span class="nm">DesugarJavaImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DesugarJavaImpl(ClassDecl&amp; jimpl)</div>
+
+</div><div class="mi pub" id="DesugarJavaMirror">
+<span class="nm">DesugarJavaMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DesugarJavaMirror(ClassDecl&amp; mirror)</div>
+
+</div><div class="mi pub" id="DesugarJavaMirror">
+<span class="nm">DesugarJavaMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DesugarJavaMirror(InterfaceDecl&amp; mirror)</div>
+
+</div><div class="mi pub" id="DesugarMirrors">
+<span class="nm">DesugarMirrors</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 3: desugar constructors, methods, etc</div>
+<div class="sig">void DesugarMirrors(File&amp; file)</div>
+
+</div><div class="mi pub" id="DesugarTypechecks">
+<span class="nm">DesugarTypechecks</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 6: desugar `as`, `is` where type operand is Java class</div>
+<div class="sig">void DesugarTypechecks(File&amp; file)</div>
+
+</div><div class="mi pub" id="GenerateFwdClassInCJMapping">
+<span class="nm">GenerateFwdClassInCJMapping</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 2: generate forward class for CJMapping data structure</div>
+<div class="sig">void GenerateFwdClassInCJMapping(File&amp; file)</div>
+
+</div><div class="mi pub" id="GenerateInCJMapping">
+<span class="nm">GenerateInCJMapping</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 3: generate constructors and native init/deinit/method call functions (callable from java) for CJMapping data structure</div>
+<div class="sig">void GenerateInCJMapping(File&amp; file)</div>
+
+</div><div class="mi pub" id="GenerateInJavaImpls">
+<span class="nm">GenerateInJavaImpls</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 4: generate constructors and native init/deinit/method call functions (callable from java) for</div>
+<div class="sig">void GenerateInJavaImpls(File&amp; file)</div>
+
+</div><div class="mi pub" id="GenerateInMirror">
+<span class="nm">GenerateInMirror</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateInMirror(ClassDecl&amp; classDecl, bool doStub)</div>
+
+</div><div class="mi pub" id="GenerateInMirrors">
+<span class="nm">GenerateInMirrors</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Stage 1-2: constructors generation and javaref field insertion. The first step: generate members in `JObject` and insert empty constructor in other mirrors. ([doStub] = `false`) The second step: fill pregenerated bodies ([doStub] = `false`)</div>
+<div class="sig">void GenerateInMirrors(File&amp; file, bool doStub)</div>
+
+</div><div class="mi pub" id="GenerateInSynthetic">
+<span class="nm">GenerateInSynthetic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateInSynthetic(ClassDecl&amp; cd)</div>
+
+</div><div class="mi pub" id="GenerateTuplesGlueCode">
+<span class="nm">GenerateTuplesGlueCode</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generates glue code for CJMapping tuples:  (Int32, Int32) is configured after:</div>
+<div class="sig">void GenerateTuplesGlueCode(Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="ProcessCJImplStage">
+<span class="nm">ProcessCJImplStage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ProcessCJImplStage(DesugarCJImplStage stage, File&amp; file)</div>
+
+</div><div class="mi pub" id="ProcessJavaMirrorImplStage">
+<span class="nm">ProcessJavaMirrorImplStage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ProcessJavaMirrorImplStage(DesugarJavaMirrorImplStage stage, File&amp; file)</div>
+
+</div><h2>Private 方法 (39)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AddJavaMirrorMethodBody">
+<span class="nm">AddJavaMirrorMethodBody</span> <span class="tag tag-priv">private</span>
+<div class='desc'>used in DesugarJavaMirrorMethod for method&#x27;s body generation</div>
+<div class="sig">void AddJavaMirrorMethodBody(ClassLikeDecl&amp; mirror, FuncDecl&amp; fun, OwnedPtr&lt;Expr&gt; javaRefCall, GenericConfigInfo *config = nullptr)</div>
+
+</div><div class="mi priv" id="CreateIsInstanceCall">
+<span class="nm">CreateIsInstanceCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateIsInstanceCall(Ptr&lt;VarDecl&gt; jObjectVar, Ptr&lt;Ty&gt; classTy, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi priv" id="CreateJObjectCast">
+<span class="nm">CreateJObjectCast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJObjectCast(Ptr&lt;VarDecl&gt; jObjectVar, Ptr&lt;ClassLikeDecl&gt; castDecl, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi priv" id="DesugarIsExpression">
+<span class="nm">DesugarIsExpression</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Transforms `x is T` expressions, where T is Java class into and x is class or interface:  match (x) { case x : JObject =&gt; Java_CFFI_isInstanceOf(Java_CFFI_get_env(), x.javaref, [Name of T Java class]) case _ =&gt; false }</div>
+<div class="sig">void DesugarIsExpression(IsExpr&amp; ie)</div>
+
+</div><div class="mi priv" id="DesugarJavaImplConstructor">
+<span class="nm">DesugarJavaImplConstructor</span> <span class="tag tag-priv">private</span>
+<div class='desc'>This constructor could be called from cangjie before [ctor]: init(a1: A, a2: B, ..., an: N) { &lt;super(...)&gt; // optional ...body... } -------------------------------- after: init(a1: A, a2: B, ..., an: N) { super({ let jniEnv = Java_CFFI_get_env() Java_CFFI_newGlobalReference( jniEnv, Java_CFFI_newJavaObject(jniEnv, typeSignature, &quot;(&lt;argsSignature&gt;)V&quot;, [ Java_CFFI_JavaEntity(a1), Java_CFFI_JavaEntity(a2), ..., Java_CFFI_JavaEntity(an), Java_CFFI_JavaEntity(null) // mark argument for generated java constructor // of Type $$NativeConstructorMarker ]), true // isWeak ) }) //</div>
+<div class="sig">void DesugarJavaImplConstructor(FuncDecl&amp; ctor, FuncDecl&amp; parentCtor)</div>
+
+</div><div class="mi priv" id="DesugarJavaImplSuperCall">
+<span class="nm">DesugarJavaImplSuperCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; DesugarJavaImplSuperCall(const FuncDecl&amp; ctor, Decl&amp; jniEnvVar)</div>
+
+</div><div class="mi priv" id="DesugarJavaMirrorConstructor">
+<span class="nm">DesugarJavaMirrorConstructor</span> <span class="tag tag-priv">private</span>
+<div class='desc'>before [ctor]: init(a1: A, a2: B, ..., an: N) { // empty body generated on the previous compilation steps } -------- after: init(a1: A, a2: B, ..., an: N) { this({ let jniEnv = Java_CFFI_get_env() Java_CFFI_newJavaObject(jniEnv, typeSignature, &quot;(&lt;argsSignature&gt;)V&quot;, [ Java_CFFI_JavaEntity(a1), Java_CFFI_JavaEntity(a2), ..., Java_CFFI_JavaEntity(an)]) }) }</div>
+<div class="sig">void DesugarJavaMirrorConstructor(FuncDecl&amp; ctor, FuncDecl&amp; generatedCtor)</div>
+
+</div><div class="mi priv" id="DesugarJavaMirrorMethod">
+<span class="nm">DesugarJavaMirrorMethod</span> <span class="tag tag-priv">private</span>
+<div class='desc'>for func [fun]: func foo(args): Ret  the following will be generated: func foo(args): Ret {  UnwrapJavaEntity ( Java_CFFI_callMethod_raw( Java_CFFI_get_env(), this.javaref, // or getJavaref if mirror is an interface typeSignature, &quot;foo&quot;, &quot;(&lt;argsSignature&gt;)Ret&quot;, [Java_CFFI_JavaEntity(args[0]), ... Java_CFFI_JavaEntity(args[n])] ) }  where UnwrapJavaEntity - generated unwrapper for Ret type value.</div>
+<div class="sig">void DesugarJavaMirrorMethod(FuncDecl&amp; fun, ClassLikeDecl&amp; mirror, GenericConfigInfo *config = nullptr)</div>
+
+</div><div class="mi priv" id="DesugarJavaMirrorProp">
+<span class="nm">DesugarJavaMirrorProp</span> <span class="tag tag-priv">private</span>
+<div class='desc'>for prop [prop]: mut prop p: Ret  the following will be generated: mut prop p: Ret { get() {  UnwrapJavaEntity ( Java_CFFI_getField_raw( Java_CFFI_get_env(), this.javaref, typeSignature, &quot;p&quot;, &quot;Ret&quot; )) } set(v) { Java_CFFI_setField_raw( Java_CFFI_get_env(), this.javaref, typeSignature, &quot;p&quot;, &quot;Ret&quot;, Java_CFFI_JavaEntity(v) ) } }</div>
+<div class="sig">void DesugarJavaMirrorProp(PropDecl&amp; prop)</div>
+
+</div><div class="mi priv" id="GenerateCJMappingNativeDeleteCjObjectFunc">
+<span class="nm">GenerateCJMappingNativeDeleteCjObjectFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Decl&gt; GenerateCJMappingNativeDeleteCjObjectFunc(Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateCJMappingNativeDetachCjObjectFunc">
+<span class="nm">GenerateCJMappingNativeDetachCjObjectFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Decl&gt; GenerateCJMappingNativeDetachCjObjectFunc(ClassDecl&amp; fwdDecl, ClassDecl&amp; classDecl)</div>
+
+</div><div class="mi priv" id="GenerateJavaImplConstructor">
+<span class="nm">GenerateJavaImplConstructor</span> <span class="tag tag-priv">private</span>
+<div class='desc'>This contructor could be called from java for constructor [sampleCtor]: init(a1: A, a2: B, ..., an: N) { // or primary constructor &lt;super(...)&gt; // optional ...body... }  the following will be generated: init(obj: Java_CFFI_JavaEntity, a1: A, a2: B, ..., an: N) { super(obj) ...body... }</div>
+<div class="sig">OwnedPtr&lt;FuncDecl&gt; GenerateJavaImplConstructor(FuncDecl&amp; sampleCtor, ClassLikeDecl&amp; parent)</div>
+
+</div><div class="mi priv" id="GenerateNativeDeleteCjObjectFunc">
+<span class="nm">GenerateNativeDeleteCjObjectFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Decl&gt; GenerateNativeDeleteCjObjectFunc(ClassLikeDecl&amp; javaImpl, VarDecl&amp; javaWeakRefField)</div>
+
+</div><div class="mi priv" id="GenerateNativeInitCJObjectEnumCtor">
+<span class="nm">GenerateNativeInitCJObjectEnumCtor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateNativeInitCJObjectEnumCtor(AST::EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="GenerateNativeInitCjObjectFunc">
+<span class="nm">GenerateNativeInitCjObjectFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Decl&gt; GenerateNativeInitCjObjectFunc(const Ptr&lt;TupleTy&gt;&amp; tuple, Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="GenerateNativeInitCjObjectFuncForEnumCtorNoParams">
+<span class="nm">GenerateNativeInitCjObjectFuncForEnumCtorNoParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Decl&gt; GenerateNativeInitCjObjectFuncForEnumCtorNoParams(AST::EnumDecl&amp; enumDecl, AST::VarDecl&amp; ctor)</div>
+
+</div><div class="mi priv" id="GetFwdClassInstance">
+<span class="nm">GetFwdClassInstance</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; GetFwdClassInstance(OwnedPtr&lt;RefExpr&gt; paramRef, Decl&amp; fwdClassDecl)</div>
+
+</div><div class="mi priv" id="GetJNITy">
+<span class="nm">GetJNITy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>For CType ty, ty is returned. For mirrors, impls and CJMapping jobject is returned</div>
+<div class="sig">Ptr&lt;Ty&gt; GetJNITy(Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi priv" id="GetJniDeleteCjObjectFuncName">
+<span class="nm">GetJniDeleteCjObjectFuncName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniDeleteCjObjectFuncName(const Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="GetJniDetachCjObjectFuncName">
+<span class="nm">GetJniDetachCjObjectFuncName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniDetachCjObjectFuncName(const Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="GetJniInitCjObjectFuncName">
+<span class="nm">GetJniInitCjObjectFuncName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniInitCjObjectFuncName(const Ptr&lt;TupleTy&gt;&amp; tupleTy, Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="GetJniInitCjObjectFuncNameForVarDecl">
+<span class="nm">GetJniInitCjObjectFuncNameForVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniInitCjObjectFuncNameForVarDecl(const VarDecl&amp; ctor) const</div>
+
+</div><div class="mi priv" id="GetJniMethodName">
+<span class="nm">GetJniMethodName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniMethodName(const FuncDecl&amp; method, const std::string* genericActualName = nullptr)</div>
+
+</div><div class="mi priv" id="GetJniSuperArgFuncName">
+<span class="nm">GetJniSuperArgFuncName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniSuperArgFuncName(const ClassLikeDecl&amp; outer, const std::string&amp; id) const</div>
+
+</div><div class="mi priv" id="GetJniTupleItemName">
+<span class="nm">GetJniTupleItemName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetJniTupleItemName(const Ptr&lt;TupleTy&gt;&amp; tupleTy, Package&amp; pkg, size_t index)</div>
+
+</div><div class="mi priv" id="InsertAbstractJavaRefGetter">
+<span class="nm">InsertAbstractJavaRefGetter</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generates and inserts javaref getter as javaref field will be in synthetic class that implements current interface.  abstract getter public func $getJavaRef(): Java_CFFI_JavaEntity</div>
+<div class="sig">void InsertAbstractJavaRefGetter(ClassLikeDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="InsertArrayJavaEntityGet">
+<span class="nm">InsertArrayJavaEntityGet</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertArrayJavaEntityGet(ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="InsertArrayJavaEntitySet">
+<span class="nm">InsertArrayJavaEntitySet</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertArrayJavaEntitySet(ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="InsertJavaMirrorCtor">
+<span class="nm">InsertJavaMirrorCtor</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generates and inserts constructor in java mirror:  public init($ref: Java_CFFI_JavaEntity) { this.javaref = ref // for JObject // super($ref) // for other mirrors }</div>
+<div class="sig">void InsertJavaMirrorCtor(ClassDecl&amp; decl, bool doStub)</div>
+
+</div><div class="mi priv" id="InsertJavaMirrorFinalizer">
+<span class="nm">InsertJavaMirrorFinalizer</span> <span class="tag tag-priv">private</span>
+<div class='desc'>~init() { Java_CFFI_deleteGlobalReference(this.javaref) }</div>
+<div class="sig">void InsertJavaMirrorFinalizer(ClassDecl&amp; mirror)</div>
+
+</div><div class="mi priv" id="InsertJavaMirrorHasInited">
+<span class="nm">InsertJavaMirrorHasInited</span> <span class="tag tag-priv">private</span>
+<div class='desc'>var $hasInited: Bool = false</div>
+<div class="sig">void InsertJavaMirrorHasInited(ClassDecl&amp; mirror)</div>
+
+</div><div class="mi priv" id="InsertJavaMirrorPropGetter">
+<span class="nm">InsertJavaMirrorPropGetter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertJavaMirrorPropGetter(PropDecl&amp; prop)</div>
+
+</div><div class="mi priv" id="InsertJavaMirrorPropSetter">
+<span class="nm">InsertJavaMirrorPropSetter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertJavaMirrorPropSetter(PropDecl&amp; prop)</div>
+
+</div><div class="mi priv" id="InsertJavaRefGetterWithBody">
+<span class="nm">InsertJavaRefGetterWithBody</span> <span class="tag tag-priv">private</span>
+<div class='desc'>public override func $getJavaRef(): Java_CFFI_JavaEntity { return $javaref }</div>
+<div class="sig">void InsertJavaRefGetterWithBody(ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="InsertJavaRefVarDecl">
+<span class="nm">InsertJavaRefVarDecl</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Inserts javaref decl to the class decl:  let javaref: Java_CFFI_JavaEntity</div>
+<div class="sig">void InsertJavaRefVarDecl(ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="PushEnvParams">
+<span class="nm">PushEnvParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PushEnvParams(std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params, std::string name = &quot;env&quot;)</div>
+
+</div><div class="mi priv" id="PushObjParams">
+<span class="nm">PushObjParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PushObjParams(std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params, std::string name = &quot;obj&quot;)</div>
+
+</div><div class="mi priv" id="PushSelfParams">
+<span class="nm">PushSelfParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PushSelfParams(std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params, std::string name = &quot;self&quot;)</div>
+
+</div><div class="mi priv" id="UnwrapRefExpr">
+<span class="nm">UnwrapRefExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Unwrap a refExpr of native func param into Cangjie type. ref: jobject -&gt; @JavaMirror/</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; UnwrapRefExpr(OwnedPtr&lt;RefExpr&gt; ref, Ptr&lt;Ty&gt; targetTy, const ClassLikeDecl&amp; decl)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

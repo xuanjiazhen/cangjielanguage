@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "FlatForInExpr",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/FlatForInExpr.h",
+  "implFiles": [],
+  "description": "CHIR normaol Pass: mainly flat ForIn Expression, generate standard CHIR IR to replace ForIn Expr.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FlatForInExpr",
+      "signature": "explicit FlatForInExpr(CHIRBuilder& builder)",
+      "description": "constructor to flat ForIn Expression",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Package& package)",
+      "description": "Main process to flat ForIn Expression",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnBlockGroup",
+      "signature": "void RunOnBlockGroup(BlockGroup& blockGroup)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlatternForInExpr",
+      "signature": "void FlatternForInExpr(ExprIt it, ExprIt end)",
+      "description": "\\param it the iterator to forIn \\param end the iterator of the end of the block containing the forIn expression",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlatternForInClosedRange",
+      "signature": "void FlatternForInClosedRange(ExprIt it, ExprIt end)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

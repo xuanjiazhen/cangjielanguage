@@ -1,0 +1,598 @@
+{
+  "moduleId": "chir",
+  "className": "BCHIRInterpreter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/BCHIRInterpreter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Run",
+      "signature": "IResult Run(size_t baseIdx, bool expectsReturn = true)",
+      "description": "runt the interpreter",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBchir",
+      "signature": "const Bchir& GetBchir() const",
+      "description": "access the Bchir being evaluated",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToArena",
+      "signature": "IPointer ToArena(IVal&& value)",
+      "description": "Moves a value to the arena, and returns the pointer",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PeekValueOfGlobal",
+      "signature": "const IVal& PeekValueOfGlobal(Bchir::VarIdx id) const",
+      "description": "get the value of a global variable",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGlobalVars",
+      "signature": "void SetGlobalVars(std::unordered_map<Bchir::ByteCodeIndex, IVal>&& gVarInitIVals)",
+      "description": "set the global vars in the environment according to `gVarInitVals`",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLastResult",
+      "signature": "const IResult& GetLastResult() const",
+      "description": "returns the result of the previous run, or INotRun if interpreter never ran",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DebugGetPosition",
+      "signature": "std::string DebugGetPosition(Bchir::ByteCodeIndex index)",
+      "description": "Debug utility. Return a string with the code position for a bytecode operation index",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DebugGetMangledName",
+      "signature": "std::string DebugGetMangledName(Bchir::ByteCodeIndex index) const",
+      "description": "Debug utility. Return a string with the mangled for a bytecode operation index",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareRuntimeDebug",
+      "signature": "void PrepareRuntimeDebug(const GlobalOptions& options)",
+      "description": "Check if writing debug data to a file is enabled. If so, create output file for PrintDebugInfo",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintDebugInfo",
+      "signature": "void PrintDebugInfo(Bchir::ByteCodeIndex currentPc)",
+      "description": "Debug utility. Write information about current pc to file (if enabled)",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Interpret",
+      "signature": "void Interpret()",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretString",
+      "signature": "void InterpretString()",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretDeref",
+      "signature": "void InterpretDeref()",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretSyscall",
+      "signature": "void InterpretSyscall()",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretIntrinsic0",
+      "signature": "bool InterpretIntrinsic0()",
+      "description": "Returns true if exception is raised",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretIntrinsic1",
+      "signature": "bool InterpretIntrinsic1()",
+      "description": "Returns true if exception is raised",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretArrayBuilder",
+      "signature": "void InterpretArrayBuilder()",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretRawArrayInitByValue",
+      "signature": "void InterpretRawArrayInitByValue()",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretAllocateRawArray",
+      "signature": "template <bool isLiteral, bool isExc> void InterpretAllocateRawArray()",
+      "description": "",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretSwitch",
+      "signature": "void InterpretSwitch()",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretStoreInRef",
+      "signature": "void InterpretStoreInRef()",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretGetRef",
+      "signature": "void InterpretGetRef()",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretFieldTpl",
+      "signature": "void InterpretFieldTpl()",
+      "description": "",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretReturn",
+      "signature": "void InterpretReturn()",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AllocateValue",
+      "signature": "IVal* AllocateValue(IVal&& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindMethod",
+      "signature": "Bchir::ByteCodeIndex FindMethod(Bchir::ByteCodeContent classId, Bchir::ByteCodeContent nameId)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretSwitchWithType",
+      "signature": "template <typename Ty> void InterpretSwitchWithType()",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSubclass",
+      "signature": "bool IsSubclass(Bchir::ByteCodeContent lhs, Bchir::ByteCodeContent rhs)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseArithmeticException",
+      "signature": "void RaiseArithmeticException(Bchir::ByteCodeIndex sourcePc)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseOverflowException",
+      "signature": "void RaiseOverflowException(Bchir::ByteCodeIndex sourcePc)",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseIndexOutOfBoundsException",
+      "signature": "void RaiseIndexOutOfBoundsException(Bchir::ByteCodeIndex sourcePc)",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseNegativeArraySizeException",
+      "signature": "void RaiseNegativeArraySizeException(Bchir::ByteCodeIndex sourcePc)",
+      "description": "",
+      "visibility": "private",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseArithmeticExceptionMsg",
+      "signature": "void RaiseArithmeticExceptionMsg(Bchir::ByteCodeIndex sourcePc, const std::string& str)",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseOutOfMemoryError",
+      "signature": "void RaiseOutOfMemoryError(Bchir::ByteCodeIndex sourcePc)",
+      "description": "",
+      "visibility": "private",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseError",
+      "signature": "void RaiseError(Bchir::ByteCodeIndex, const std::string&)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOp",
+      "signature": "template <OpCode op> void BinOp()",
+      "description": "Perform binary operation",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpTyKindAndOverflowStrat",
+      "signature": "template <OpCode op> bool BinOpTyKindAndOverflowStrat(CHIR::Type::TypeKind kind, Cangjie::OverflowStrategy strat)",
+      "description": "Binary operation for TypeKind and Overflow strategy. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpFixedBool",
+      "signature": "template <OpCode op> void BinOpFixedBool()",
+      "description": "Perform binary operation with a fixed boolean type",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpInt",
+      "signature": "template <OpCode op, typename T, typename S> bool BinOpInt(Cangjie::OverflowStrategy strat)",
+      "description": "Perform binary operation auxiliar for integral types. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinExpOpInt",
+      "signature": "bool BinExpOpInt(Cangjie::OverflowStrategy strat)",
+      "description": "Binary exponential. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinRegOpInt",
+      "signature": "template <OpCode op, typename T, typename S> bool BinRegOpInt(Cangjie::OverflowStrategy strat)",
+      "description": "Perform regular arithmetic operations: ADD, SUB, MUL, DIV, MOD, BITAND, BITOR, BITXOR, LT, LE, GT, GE, EQ, NEQ. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinShiftOpIntCase",
+      "signature": "template <typename Type, typename T, typename S, OpCode op> bool BinShiftOpIntCase()",
+      "description": "Perform shift operation. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinShiftOpInt",
+      "signature": "template <OpCode op, typename T, typename S> bool BinShiftOpInt()",
+      "description": "Perform shift operation. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushIfNotOverflow",
+      "signature": "template <typename T, typename S> bool PushIfNotOverflow(bool overflow, S res, Cangjie::OverflowStrategy strat)",
+      "description": "Adds res to the argument stack or raises exception. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpFloat",
+      "signature": "template <OpCode op, typename T, typename S> bool BinOpFloat()",
+      "description": "Perform binary operation auxiliar for floating point types. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpBool",
+      "signature": "template <OpCode op> bool BinOpBool()",
+      "description": "Perform binary operation for bools. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpRune",
+      "signature": "template <OpCode op> bool BinOpRune()",
+      "description": "Perform binary operation for Rune. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpUnit",
+      "signature": "template <OpCode op> bool BinOpUnit()",
+      "description": "Perform binary operation for Unit. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinOpCompare",
+      "signature": "template <OpCode op, typename T> bool BinOpCompare(T x, T y)",
+      "description": "Perform binary compare operation. Returns true if excetion is raised",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SizeOfFFIType",
+      "signature": "unsigned long SizeOfFFIType(const CHIR::Type& ty)",
+      "description": "Calculates the size required to store the C type corresponding to `ty`",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AlignOfFFIType",
+      "signature": "unsigned long AlignOfFFIType(const CHIR::Type& ty)",
+      "description": "Calculates the alignment of the C type corresponding to `ty`",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExecuteSyscall",
+      "signature": "bool ExecuteSyscall(void (*func) (void), size_t numberOfArgs, void* execResult)",
+      "description": "we just pass the resultSize to make the code quality check happy",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "void",
+      "signature": "const std::string& name, Bchir::ByteCodeIndex opIdx, void(*func) (void), size_t args, const CHIR::Type& resTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretIntrinsic",
+      "signature": "template <OpCode op> void InterpretIntrinsic()",
+      "description": "Intrinsic functions",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretVArrayGet",
+      "signature": "void InterpretVArrayGet()",
+      "description": "Returns true if exception is raised",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretArrayGetIntrinsic",
+      "signature": "bool InterpretArrayGetIntrinsic(Bchir::ByteCodeIndex idx, bool indexCheck)",
+      "description": "Returns true if exception is raised",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretArrayGet",
+      "signature": "bool InterpretArrayGet(Bchir::ByteCodeIndex idx, bool indexCheck, IPointer& arrayPtr, int64_t argIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretRawArrayLiteralInit",
+      "signature": "void InterpretRawArrayLiteralInit()",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretRefEq",
+      "signature": "void InterpretRefEq()",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretCJCodeCanUseSIMD",
+      "signature": "void InterpretCJCodeCanUseSIMD()",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportConstEvalException",
+      "signature": "void ReportConstEvalException(Bchir::ByteCodeIndex opIdx, std::string exceptionName)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastOrRaiseExceptionForInt",
+      "signature": "bool CastOrRaiseExceptionForInt(SourceTyRaw v, OverflowStrategy strategy, Bchir::ByteCodeIndex opIdx)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastOrRaiseExceptionForFloat",
+      "signature": "bool CastOrRaiseExceptionForFloat(SourceTyRaw floatVal, Bchir::ByteCodeIndex opIdx)",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InterpretTypeCastForFloat",
+      "signature": "bool InterpretTypeCastForFloat(T floatVal, CHIR::Type::TypeKind targetKind, Bchir::ByteCodeIndex opIdx)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseError",
+      "signature": "RaiseError(opIdx, excErrorMsg)",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 61
+}

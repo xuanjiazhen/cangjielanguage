@@ -1,0 +1,627 @@
+{
+  "moduleId": "chir",
+  "className": "ClosureConversion",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/ClosureConversion.h",
+  "implFiles": [],
+  "description": "CHIR Normal Pass: mainly change lambda to normal global func and deal with related issues.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "PrintType"
+  ],
+  "methods": [
+    {
+      "name": "Convert",
+      "signature": "void Convert()",
+      "description": "Main process to do closure conversion",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCCOutFuncsRawMangle",
+      "signature": "std::set<std::string> GetCCOutFuncsRawMangle() const",
+      "description": "Get mangle name from functions generated from closure conversion",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUselessClassDef",
+      "signature": "std::unordered_set<ClassDef*> GetUselessClassDef() const",
+      "description": "Get useless class def after closure conversion, will delete in remove useless pass",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUselessLambda",
+      "signature": "std::unordered_set<Func*> GetUselessLambda() const",
+      "description": "Get useless lambda after closure conversion, will delete in remove useless pass",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertGlobalFunctions",
+      "signature": "void ConvertGlobalFunctions()",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNestedFunctions",
+      "signature": "std::vector<Lambda*> CollectNestedFunctions()",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InlineLambda",
+      "signature": "void InlineLambda(const std::vector<Lambda*>& funcs)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertNestedFunctions",
+      "signature": "void ConvertNestedFunctions(const std::vector<Lambda*>& funcs)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertImportedFunctions",
+      "signature": "void ConvertImportedFunctions()",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LiftType",
+      "signature": "void LiftType()",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LiftGenericTypes",
+      "signature": "void LiftGenericTypes()",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertTypeToClosureType",
+      "signature": "Type* ConvertTypeToClosureType(Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertCompositionalType",
+      "signature": "Type* ConvertCompositionalType(const Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertFuncArgsAndRetType",
+      "signature": "FuncType* ConvertFuncArgsAndRetType(const FuncType& oldFuncTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BoxAllMutableVars",
+      "signature": "std::vector<Value*> BoxAllMutableVars(const std::vector<Value*>& rawEnvs)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BoxMutableVar",
+      "signature": "Value* BoxMutableVar(LocalVar& env)",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxClassDef",
+      "signature": "ClassDef* CreateBoxClassDef(Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxClassObj",
+      "signature": "LocalVar* CreateBoxClassObj(const LocalVar& env, const ClassDef& classDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceEnvWithBoxObjMemberVar",
+      "signature": "void ReplaceEnvWithBoxObjMemberVar(LocalVar& env, LocalVar& boxObj, LocalVar& lValue)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LiftNestedFunctionWithCFuncType",
+      "signature": "void LiftNestedFunctionWithCFuncType(Lambda& nestedFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBoxClassAsMutableVar",
+      "signature": "std::pair<LocalVar*, LocalVar*> SetBoxClassAsMutableVar(LocalVar& rValue, const std::string& srcCodeIdentifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordDuplicateLambdaName",
+      "signature": "void RecordDuplicateLambdaName(const Lambda& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGlobalFuncIdentifier",
+      "signature": "std::string GenerateGlobalFuncIdentifier(const Lambda& lambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInstantiatedClassType",
+      "signature": "ClassType* GenerateInstantiatedClassType(ClassType& autoEnvImplType, const Expression& user, Value& srcFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertArgsType",
+      "signature": "std::vector<Type*> ConvertArgsType(const std::vector<Type*>& types)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertTupleType",
+      "signature": "Type* ConvertTupleType(const TupleType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertFuncType",
+      "signature": "Type* ConvertFuncType(const FuncType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertEnumType",
+      "signature": "Type* ConvertEnumType(const EnumType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertStructType",
+      "signature": "Type* ConvertStructType(const StructType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertClassType",
+      "signature": "Type* ConvertClassType(const ClassType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertRawArrayType",
+      "signature": "Type* ConvertRawArrayType(const RawArrayType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertVArrayType",
+      "signature": "Type* ConvertVArrayType(const VArrayType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertCPointerType",
+      "signature": "Type* ConvertCPointerType(const CPointerType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertRefType",
+      "signature": "Type* ConvertRefType(const RefType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertBoxType",
+      "signature": "Type* ConvertBoxType(const BoxType& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateGenericAutoEnvBaseDef",
+      "signature": "ClassDef* GetOrCreateGenericAutoEnvBaseDef(size_t paramNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateAutoEnvBaseDef",
+      "signature": "ClassDef* GetOrCreateAutoEnvBaseDef(const FuncType& funcType)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateAutoEnvImplDef",
+      "signature": "ClassDef* GetOrCreateAutoEnvImplDef(FuncBase& func, ClassDef& superClassDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateAutoEnvImplDef",
+      "signature": "ClassDef* GetOrCreateAutoEnvImplDef(Lambda& func, ClassDef& superClassDef, const std::vector<Value*>& boxedEnvs)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceUserPoint",
+      "signature": "void ReplaceUserPoint(FuncBase& srcFunc, Expression& user, ClassDef& autoEnvImplDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertExpressions",
+      "signature": "void ConvertExpressions()",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertApplyWithExceptionToInvokeWithException",
+      "signature": "void ConvertApplyWithExceptionToInvokeWithException(ApplyWithException& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertApplyToInvoke",
+      "signature": "void ConvertApplyToInvoke(Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVTableForAutoEnvDef",
+      "signature": "void CreateVTableForAutoEnvDef()",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LambdaCanBeInlined",
+      "signature": "bool LambdaCanBeInlined(const Expression& user, const FuncBase& lambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoFunctionInlineForLambda",
+      "signature": "void DoFunctionInlineForLambda()",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateInstAutoEnvBaseDef",
+      "signature": "ClassDef* GetOrCreateInstAutoEnvBaseDef(const FuncType& funcType, ClassDef& superClass)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ModifyTypeMismatchInExpr",
+      "signature": "void ModifyTypeMismatchInExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastApplyArgAndRetIfNeed",
+      "signature": "void CastApplyArgAndRetIfNeed(Apply& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapApplyRetVal",
+      "signature": "void WrapApplyRetVal(Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastApplyWithExceptionArgAndRetIfNeed",
+      "signature": "void CastApplyWithExceptionArgAndRetIfNeed(ApplyWithException& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapApplyWithExceptionRetVal",
+      "signature": "void WrapApplyWithExceptionRetVal(ApplyWithException& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastInvokeRetIfNeed",
+      "signature": "void CastInvokeRetIfNeed(DynamicDispatch& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapInvokeRetVal",
+      "signature": "void WrapInvokeRetVal(DynamicDispatch& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastInvokeWithExceptionRetIfNeed",
+      "signature": "void CastInvokeWithExceptionRetIfNeed(DynamicDispatchWithException& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapInvokeWithExceptionRetVal",
+      "signature": "void WrapInvokeWithExceptionRetVal(DynamicDispatchWithException& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastGetElementRefRetIfNeed",
+      "signature": "void CastGetElementRefRetIfNeed(GetElementRef& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapGetElementRefRetVal",
+      "signature": "void WrapGetElementRefRetVal(GetElementRef& getEleRef)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapFieldRetVal",
+      "signature": "void WrapFieldRetVal(Field& field)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastRawArrayInitByValueArgIfNeed",
+      "signature": "void CastRawArrayInitByValueArgIfNeed(RawArrayInitByValue& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastTypeCastArgIfNeed",
+      "signature": "void CastTypeCastArgIfNeed(TypeCast& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapTypeCastSrcVal",
+      "signature": "void WrapTypeCastSrcVal(TypeCast& typecast)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastSpawnArgIfNeed",
+      "signature": "void CastSpawnArgIfNeed(Spawn& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateAutoEnvWrapper",
+      "signature": "ClassDef* GetOrCreateAutoEnvWrapper(ClassType& instAutoEnvBaseType)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAutoEnvWrapper",
+      "signature": "ClassDef* CreateAutoEnvWrapper(const std::string& className, ClassType& superClassType)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMemberVarInAutoEnvWrapper",
+      "signature": "void CreateMemberVarInAutoEnvWrapper(ClassDef& autoEnvWrapperDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGenericMethodInAutoEnvWrapper",
+      "signature": "Func* CreateGenericMethodInAutoEnvWrapper(ClassDef& autoEnvWrapperDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInstMethodInAutoEnvWrapper",
+      "signature": "void CreateInstMethodInAutoEnvWrapper(ClassDef& autoEnvWrapperDef, Func& genericFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

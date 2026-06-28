@@ -1,0 +1,14 @@
+{
+  "moduleId": "chir",
+  "className": "AnnoInfo",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/IR/AnnoInfo.h",
+  "implFiles": [],
+  "description": "generate an instance of user defined annotation class, e.g  @JsonName[\"worker_name\"] public let name: String, @JsonName[\"worker_age\"] public let age: Int64 ){} }  here class Worker has two member vars: name and age, and both use user-defined annotation `JsonName`, so each of two member var has `AnnoInfo` to indicate a compiler-added function that is used to create instance of `class JsonName`, the `mangledName` in `AnnoInfo` record the mangledName of the compiler-added function.  respectively, the two compiler-added funcs are $Anno_CN7default6Worker4nameE and $Anno_CN7default6Worker3ageE.  the former will create `JsonName` and pass \"worker_name\" as argument to `JsonName`'s constructor, similarly, the latter will pass \"worker_age\" to `JsonName`'s constructor.  finally, the mangledName is used to generate metadata in CodeGen.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "AnnoPair"
+  ],
+  "methods": [],
+  "line": 47
+}

@@ -1,0 +1,688 @@
+{
+  "moduleId": "ast",
+  "className": "Ty",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Base type.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IsInteger",
+      "signature": "bool IsInteger() const",
+      "description": "Return whether a ty is integer. U: ImportManager, Sema, CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIntegerSubType",
+      "signature": "bool IsIntegerSubType() const",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSignedInteger",
+      "signature": "bool IsSignedInteger() const",
+      "description": "Return whether a ty is signed integer. U: Sema, AST2CHIR, CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnsignedInteger",
+      "signature": "bool IsUnsignedInteger() const",
+      "description": "Return whether a ty is unsigned integer. U: Sema, AST2CHIR, CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFloating",
+      "signature": "bool IsFloating() const",
+      "description": "Return whether a ty is float. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFloatingSubType",
+      "signature": "bool IsFloatingSubType() const",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBoolean",
+      "signature": "bool IsBoolean() const",
+      "description": "Return whether a ty is bool. U: Sema, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBooleanSubType",
+      "signature": "bool IsBooleanSubType() const",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRune",
+      "signature": "bool IsRune() const",
+      "description": "Return whether a ty is char. U: Sema.",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIdeal",
+      "signature": "bool IsIdeal() const",
+      "description": "Return whether a ty is ideal. U: Sema.",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInvalid",
+      "signature": "bool IsInvalid() const",
+      "description": "Return whether a ty is invalid. U: Sema, AST2CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnit",
+      "signature": "bool IsUnit() const",
+      "description": "Return whether a ty is unit. U: Sema, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnitOrNothing",
+      "signature": "bool IsUnitOrNothing() const",
+      "description": "Return whether a ty is unit or nothing. U: Sema, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsQuest",
+      "signature": "bool IsQuest() const",
+      "description": "Return whether a ty is quest. U: Sema.",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimitive",
+      "signature": "bool IsPrimitive() const",
+      "description": "Return whether a ty is primitive. U: ImportManager, Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimitiveSubType",
+      "signature": "bool IsPrimitiveSubType() const",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExtendable",
+      "signature": "bool IsExtendable() const",
+      "description": "Return whether a ty can be extend. U: Sema.",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNumeric",
+      "signature": "bool IsNumeric() const",
+      "description": "Return whether a ty is numeric. U: Sema.",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNative",
+      "signature": "bool IsNative() const",
+      "description": "Return whether a ty is native. U: Sema.",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBuiltin",
+      "signature": "bool IsBuiltin() const",
+      "description": "Return whether a ty is builtin. U: Sema, AST2CHIR.",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImmutableType",
+      "signature": "bool IsImmutableType() const",
+      "description": "Return whether a ty is immutable. U: Sema.",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneric",
+      "signature": "bool IsGeneric() const",
+      "description": "Return whether a ty is generic. U: Sema, GenericInstantiator, AST2CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPlaceholder",
+      "signature": "bool IsPlaceholder() const",
+      "description": "Return whether a ty is a placeholder type variable. U: Sema.",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStruct",
+      "signature": "bool IsStruct() const",
+      "description": "Return whether a ty is struct. U: Sema, AST2CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnum",
+      "signature": "bool IsEnum() const",
+      "description": "Return whether a ty is enum. U: Sema, GenericInstantiator, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCoreOptionType",
+      "signature": "bool IsCoreOptionType() const",
+      "description": "Return whether a ty is option. U: Sema, CodeGen",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClass",
+      "signature": "bool IsClass() const",
+      "description": "Return whether a ty is class. U: Sema.",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInterface",
+      "signature": "bool IsInterface() const",
+      "description": "Return whether a ty is interface. U: Sema.",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIntersection",
+      "signature": "bool IsIntersection() const",
+      "description": "Return whether a ty is intersection. U: Sema.",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnion",
+      "signature": "bool IsUnion() const",
+      "description": "Return whether a ty is union. U: Sema.",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNominal",
+      "signature": "bool IsNominal() const",
+      "description": "Return whether a ty is nominal. U: Sema.",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsArray",
+      "signature": "bool IsArray() const",
+      "description": "Return whether a ty is built-in RawArray. U: Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen, Utils.",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStructArray",
+      "signature": "bool IsStructArray() const",
+      "description": "Return whether a ty is struct Array that defined in core package. U: Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen, Utils.",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointer",
+      "signature": "bool IsPointer() const",
+      "description": "Return whether a ty is CPointer. U: Sema, HLIRCodeGen, LLVMCodeGen, CHIR.",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCString",
+      "signature": "bool IsCString() const",
+      "description": "Return whether a ty is C char . U: Sema, CodeGen, AST, CHIR",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEraseGeneric",
+      "signature": "bool IsEraseGeneric() const",
+      "description": "Return whether a ty is erase generic. U: Sema.",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassLike",
+      "signature": "bool IsClassLike() const",
+      "description": "Return whether a ty is class like. U: Sema, AST2CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFunc",
+      "signature": "bool IsFunc() const",
+      "description": "Return whether a ty is func. U: Sema, AST2CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTuple",
+      "signature": "bool IsTuple() const",
+      "description": "Return whether a ty is tuple. U: Sema, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClosureType",
+      "signature": "bool IsClosureType() const",
+      "description": "Return whether a ty is closure. U: AST2CHIR, CodeGen",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObject",
+      "signature": "bool IsObject() const",
+      "description": "Return whether a ty is object. U: Sema.",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAny",
+      "signature": "bool IsAny() const",
+      "description": "Return whether a ty is any. U: Sema.",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCType",
+      "signature": "bool IsCType() const",
+      "description": "Return whether a ty is CType interface. U: Sema.",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNothing",
+      "signature": "bool IsNothing() const",
+      "description": "Return whether a ty is nothing. U: Sema.",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsString",
+      "signature": "bool IsString() const",
+      "description": "Return whether a ty is string. U: Sema, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRange",
+      "signature": "bool IsRange() const",
+      "description": "Return whether a ty is range. U: Sema.",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Contains",
+      "signature": "bool Contains(Ptr<Ty> ty) const",
+      "description": "Return whether a ty contains given",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasInvalidTy",
+      "signature": "bool HasInvalidTy() const",
+      "description": "Return whether a ty has InvalidTy. U: Sema, GenericInstantiator.",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasIdealTy",
+      "signature": "bool HasIdealTy() const",
+      "description": "Return whether a ty has IdealTy. U: Sema, GenericInstantiator.",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasQuestTy",
+      "signature": "bool HasQuestTy() const",
+      "description": "Return whether a ty has QuestTy. U: Sema.",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasGeneric",
+      "signature": "bool HasGeneric() const",
+      "description": "Return whether a ty has Generic. U: Sema, GenericInstantiator, AST2CHIR.",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasIntersectionTy",
+      "signature": "bool HasIntersectionTy() const",
+      "description": "Return whether a ty has IntersectionTy. U: Sema.",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasPlaceholder",
+      "signature": "bool HasPlaceholder() const",
+      "description": "Return whether a ty has placeholder ty var. U: Sema.",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasAliasTy",
+      "signature": "bool HasAliasTy() const",
+      "description": "Return whether a ty has alias ty. U: ImportManager.",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimitiveUpperBound",
+      "signature": "static Ptr<Ty> GetPrimitiveUpperBound(Ptr<Ty> ty)",
+      "description": "Return the upper bound of a primitive type. U: Sema.",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyArgsSizeEqual",
+      "signature": "static bool IsTyArgsSizeEqual(const Ty& ty1, const Ty& ty2)",
+      "description": "Return whether two tys has the same typeArgs number. U: Sema.",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyCorrect",
+      "signature": "static bool IsTyCorrect(Ptr<const Ty> ty) noexcept",
+      "description": "A correct type does not contain InvalidTy or nullptr. U: Sema, GenericInstantiator, AST2CHIR.",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMetCType",
+      "signature": "static bool IsMetCType(const AST::Ty& ty)",
+      "description": "APIs to check given",
+      "visibility": "private",
+      "line": 324,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCTypeConstraint",
+      "signature": "static bool IsCTypeConstraint(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 330,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimitiveCType",
+      "signature": "static bool IsPrimitiveCType(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 331,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCStructType",
+      "signature": "static bool IsCStructType(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ExistGeneric",
+      "signature": "static bool ExistGeneric(const std::vector<Ptr<Ty>>& tySet)",
+      "description": "Return whether some tys has Generic. U: GenericInstantiator.",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "static std::string ToString(Ptr<const Ty> ty)",
+      "description": "Return the unique name of a ty if not null, otherwise return \"Invalid\". U: Sema.",
+      "visibility": "private",
+      "line": 341,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypesToStableStr",
+      "signature": "static std::string GetTypesToStableStr(const Container& tys, const std::string& delimiter)",
+      "description": "",
+      "visibility": "private",
+      "line": 346,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTyOfInsTy",
+      "signature": "static Ptr<AST::Ty> GetGenericTyOfInsTy(const AST::Ty& ty)",
+      "description": "Get instantiated ty's corresponding generic ty.",
+      "visibility": "private",
+      "line": 370,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInitialTy",
+      "signature": "static Ptr<AST::Ty> GetInitialTy()",
+      "description": "",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NominalTyEqualTo",
+      "signature": "template <typename TypeDeclT> static bool NominalTyEqualTo(const TypeDeclT& base, const Ty& other)",
+      "description": "",
+      "visibility": "private",
+      "line": 373,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInitialTy",
+      "signature": "static bool IsInitialTy(Ptr<const AST::Ty> ty)",
+      "description": "Return whether this ty is an initial ty value.",
+      "visibility": "private",
+      "line": 375,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTyArgs",
+      "signature": "std::set<Ptr<Ty>> GetGenericTyArgs()",
+      "description": "Return generic typeArgs (among the candidates) of a ty. U: Sema.",
+      "visibility": "private",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTyArgs",
+      "signature": "std::set<Ptr<AST::GenericsTy>> GetGenericTyArgs(const std::set<Ptr<AST::GenericsTy>>& candidates)",
+      "description": "",
+      "visibility": "private",
+      "line": 380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyArgsSingleton",
+      "signature": "bool IsTyArgsSingleton() const",
+      "description": "Return whether the typeArgs of a ty is only one. U: Sema.",
+      "visibility": "private",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "String",
+      "signature": "virtual std::string String() const = 0",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 388,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "KindName",
+      "signature": "static std::string KindName(TypeKind k)",
+      "description": "",
+      "visibility": "private",
+      "line": 389,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintTypeArgs",
+      "signature": "std::string PrintTypeArgs() const",
+      "description": "Print typeArgs of a ty. U: Sema.",
+      "visibility": "private",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "virtual size_t Hash() const",
+      "description": "Hash current ty. For nominal type, hash with typeArgs' address and associated decl's address. For other types, hash with typeArgs' address, members and typeKind. For basic implementation, hash with current ty's address.",
+      "visibility": "private",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 68
+}

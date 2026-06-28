@@ -1,0 +1,67 @@
+{
+  "moduleId": "driver",
+  "className": "GCCPathScanner",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Toolchains/GCCPathScanner.h",
+  "implFiles": [],
+  "description": "GCCPathScanner searches some default paths in system for an available gcc installation.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "tripleTarget",
+      "signature": ": tripleTarget(tripleTarget) , forFiles(files), searchPaths(searchPaths)",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GCCPathScanner",
+      "signature": "~GCCPathScanner() = default",
+      "description": "The destructor of class GCCPathScanner",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Scan",
+      "signature": "std::optional<GCCPath> Scan()",
+      "description": "Scan some possible directories where gcc may be installed",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StrToGCCVersion",
+      "signature": "static std::optional<GCCVersion> StrToGCCVersion(const std::string& versionStr)",
+      "description": "To convert the string to GCCVersion",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "AllForFilesExist",
+      "signature": "bool AllForFilesExist(const std::string& path)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCompatiableTripleName",
+      "signature": "static bool IsCompatiableTripleName(const Triple::Info& info, const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 66
+}

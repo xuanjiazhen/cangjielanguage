@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OverflowHandler - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / <a href="../../subdir/codegen/CJNative.html">CJNative</a> / OverflowHandler</div>
+<h1>OverflowHandler</h1><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a> · 文件: src/CodeGen/CJNative/CJNativeGenOverflow.cpp</div><h2>Public 方法 (14)</h2><div class="mi pub" id="GenerateCheckOverflowFlag">
+<span class="nm">GenerateCheckOverflowFlag</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::tuple&lt;llvm::BasicBlock*, llvm::BasicBlock*, llvm::BasicBlock*&gt; GenerateCheckOverflowFlag(llvm::Value* flag)</div>
+
+</div><div class="mi pub" id="GenerateExpectValueAsFalse">
+<span class="nm">GenerateExpectValueAsFalse</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GenerateExpectValueAsFalse(llvm::Value* val)</div>
+<span class="cr">调用 → <span>GenerateCallExpectFunction</span>, <span>GetBoolCGType</span>, <span>GetCGModule</span>, <span>GetFalse</span>, <span>getType</span>, <span>i1</span>, <span>isIntegerTy</span></span>
+</div><div class="mi pub" id="GenerateOverflowCheck">
+<span class="nm">GenerateOverflowCheck</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowCheck(const StructInfo&amp; valInfo)</div>
+<span class="cr">调用 → <span>CreateStore</span>, <span>GenerateOverflowCheckedFunc</span>, <span>GetLLVMValues</span></span>
+</div><div class="mi pub" id="GenerateOverflowCheckPow">
+<span class="nm">GenerateOverflowCheckPow</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowCheckPow(const StructInfo&amp; valInfo)</div>
+<span class="cr">调用 → <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowPowCalc</span>, <span>GenerateOverflowPowCheckParam</span>, <span>SetInsertPoint</span></span>
+</div><div class="mi pub" id="GenerateOverflowDivOrMod">
+<span class="nm">GenerateOverflowDivOrMod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GenerateOverflowDivOrMod()</div>
+<span class="cr">调用 → <span>CreateBr</span>, <span>CreateEntryAlloca</span>, <span>CreateICmpEQ</span>, <span>CreateICmpSLE</span>, <span>CreateLoad</span>, <span>CreateUnreachable</span>, <span>GenerateCheckOverflowFlag</span>, <span>GenerateOverflowElseBody</span>, <span>GenerateOverflowLogicCondition</span>, <span>GenerateOverflowOpKindOption</span>, <span>GenerateOverflowThenBody</span>, <span>GetCGModule</span>, <span>GetElemTy</span>, <a href="../../function/codegen/GetIntMaxOrMin.html">GetIntMaxOrMin</a>, <span>GetLLVMType</span>, <span>GetOptionTy</span>, <span>GetOrCreate</span>, <span>GetRawValue</span>, <span>IsChecked</span>, <span>IsSigned</span></span>
+</div><div class="mi pub" id="GenerateOverflowElseBody">
+<span class="nm">GenerateOverflowElseBody</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowElseBody(llvm::AllocaInst* ifValue, const StructInfo&amp; valInfo)</div>
+<span class="cr">调用 → <span>CreateLoad</span>, <span>CreateStore</span>, <span>CreateStructGEP</span>, <a href="../../function/codegen/GenerateArithmeticOperation.html">GenerateArithmeticOperation</a>, <span>GenerateOverflowOption</span>, <span>GetElemTy</span>, <span>IsChecked</span>, <span>Some</span></span>
+</div><div class="mi pub" id="GenerateOverflowOpKindOption">
+<span class="nm">GenerateOverflowOpKindOption</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GenerateOverflowOpKindOption()</div>
+<span class="cr">调用 → <span>CreateEntryAlloca</span>, <span>CreateLoad</span>, <a href="../../function/codegen/GenerateArithmeticOperation.html">GenerateArithmeticOperation</a>, <span>GenerateOverflowOption</span>, <a href="../../function/codegen/GenerateOverflowWrappingArithmeticOp.html">GenerateOverflowWrappingArithmeticOp</a>, <span>GetCGModule</span>, <span>GetElemTy</span>, <span>GetLLVMType</span>, <span>GetOptionTy</span>, <span>GetOrCreate</span>, <span>IsChecked</span>, <span>getAllocatedType</span></span>
+</div><div class="mi pub" id="GenerateOverflowOption">
+<span class="nm">GenerateOverflowOption</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowOption(bool isSome, llvm::Value* val, llvm::AllocaInst* ifValue)</div>
+<span class="cr">调用 → <span>CreateStore</span>, <span>CreateStructGEP</span>, <span>getAllocatedType</span>, <span>getFalse</span>, <span>getTrue</span></span>
+</div><div class="mi pub" id="GenerateOverflowPowCalc">
+<span class="nm">GenerateOverflowPowCalc</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generate the IR for the following code: var base = base(param) var exp = exponent(param) var acc: Int64 = 1 while (exp &gt; 1) { if ((exp &amp; 1) == 1) { let (ret, bOverflow) = overflowingMul(acc, base) if (bOverflow &amp;&amp; bRet) { return (ret, true) } acc = ret } exp /= 2 let (ret, bOverflow) = overflowingMul(base, base) if (bOverflow &amp;&amp; bRet) { return (ret, true) } base = ret } let (ret, bOverflow) = overflowingMul(acc, base) return (ret, bOverflow)</div>
+<div class="sig">void GenerateOverflowPowCalc(const StructInfo&amp; valInfo, llvm::BasicBlock* powEndBB)</div>
+<span class="cr">调用 → <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateEntryAlloca</span>, <span>CreateICmpUGT</span>, <span>CreateLoad</span>, <span>CreateStore</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowCalcPowBody</span>, <span>GenerateOverflowCheckedFunc</span>, <span>GetCGModule</span>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>GetRawValue</span>, <span>SetInsertPoint</span>, <a href="../../function/sema/get.html">get</a>, <span>getAllocatedType</span>, <span>getType</span></span>
+</div><div class="mi pub" id="GenerateOverflowPowCheckParamBaseEqNegOne">
+<span class="nm">GenerateOverflowPowCheckParamBaseEqNegOne</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generate the IR for the following code: if ((exp &amp; 1) == 1) { return (-1, false) } else { return (1, false) }</div>
+<div class="sig">void GenerateOverflowPowCheckParamBaseEqNegOne(const StructInfo&amp; valInfo, llvm::BasicBlock* powEndBB)</div>
+<span class="cr">调用 → <span>CreateAnd</span>, <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateICmpEQ</span>, <span>CreateStore</span>, <span>CreateStructGEP</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GetCGModule</span>, <span>GetFalse</span>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>GetRawValue</span>, <span>SetInsertPoint</span>, <a href="../../function/sema/get.html">get</a>, <span>getSigned</span></span>
+</div><div class="mi pub" id="GenerateOverflowSaturating">
+<span class="nm">GenerateOverflowSaturating</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowSaturating(llvm::AllocaInst* retValue)</div>
+<span class="cr">调用 → <span>CreateStore</span>, <span>GenerateOverflowSaturatingOp</span>, <span>GetCGModule</span>, <a href="../../function/codegen/GetIntMaxOrMin.html">GetIntMaxOrMin</a>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <a href="../../function/codegen/GetUIntMax.html">GetUIntMax</a>, <span>IsSigned</span>, <a href="../../function/sema/get.html">get</a>, <span>getSigned</span></span>
+</div><div class="mi pub" id="GenerateOverflowSaturatingOp">
+<span class="nm">GenerateOverflowSaturatingOp</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowSaturatingOp(llvm::AllocaInst* retValue)</div>
+<span class="cr">调用 → <span>CreateAnd</span>, <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateICmpEQ</span>, <span>CreateICmpSGE</span>, <span>CreateICmpSGT</span>, <span>CreateICmpSLT</span>, <span>CreateStore</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowLogicCondition</span>, <span>GetCGModule</span>, <a href="../../function/codegen/GetIntMaxOrMin.html">GetIntMaxOrMin</a>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>GetRawValue</span>, <span>SetInsertPoint</span>, <a href="../../function/sema/get.html">get</a>, <span>getSigned</span>, <span>size</span></span>
+</div><div class="mi pub" id="GenerateOverflowStrategy">
+<span class="nm">GenerateOverflowStrategy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowStrategy(llvm::AllocaInst* ifValue, bool&amp; needUnreachableTerminator)</div>
+<span class="cr">调用 → <span>CreateOverflowOrArithmeticException</span>, <span>CreateStore</span>, <span>GenerateOverflowSaturating</span>, <span>GenerateOverflowWrappingFunc</span>, <span>GetCGModule</span>, <span>GetLLVMType</span>, <span>GetLLVMValues</span>, <span>GetOrCreate</span>, <span>at</span>, <span>getSigned</span></span>
+</div><div class="mi pub" id="GenerateOverflowThenBody">
+<span class="nm">GenerateOverflowThenBody</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateOverflowThenBody(llvm::AllocaInst* ifValue, bool&amp; needUnreachableTerminator)</div>
+<span class="cr">调用 → <span>GenerateOverflowOption</span>, <span>GenerateOverflowStrategy</span>, <span>GetCGModule</span>, <span>GetElemTy</span>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>IsChecked</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><h2>Private 方法 (3)</h2><div class="mi priv" id="GenerateOverflowCalcMul">
+<span class="nm">GenerateOverflowCalcMul</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void OverflowHandler::GenerateOverflowCalcMul(const OverflowCalcAllocaInsts&amp; allocaInsts, bool isOddExp, const StructInfo&amp; valInfo, llvm::BasicBlock* powEndBB)</div>
+<span class="cr">调用 → <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateLoad</span>, <span>CreateStore</span>, <span>CreateStructGEP</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowCheckedFunc</span>, <span>SetInsertPoint</span>, <span>getAllocatedType</span></span>
+</div><div class="mi priv" id="GenerateOverflowCalcPowBody">
+<span class="nm">GenerateOverflowCalcPowBody</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate the IR for the following code: if ((exp &amp; 1) == 1) { let (ret, bOverflow) = overflowingMul(acc, base) if (bOverflow) { return (ret, true) } acc = ret } exp /= 2 let (ret, bOverflow) = overflowingMul(base, base) if (bOverflow) { return (ret, true) } base = ret</div>
+<div class="sig">void OverflowHandler::GenerateOverflowCalcPowBody(const OverflowCalcAllocaInsts&amp; allocaInsts, const StructInfo&amp; valInfo, llvm::BasicBlock* powEndBB)</div>
+<span class="cr">调用 → <span>CreateAnd</span>, <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateICmpEQ</span>, <span>CreateLoad</span>, <span>CreateStore</span>, <span>CreateUDiv</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowCalcMul</span>, <span>GetCGModule</span>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>SetInsertPoint</span>, <a href="../../function/sema/get.html">get</a>, <span>getAllocatedType</span></span>
+</div><div class="mi priv" id="GenerateOverflowPowCheckParam">
+<span class="nm">GenerateOverflowPowCheckParam</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate the IR for the following code: if (base == 1 || exp == 0) { return (1, false) } else if (base == 0) { return (0, false) } else if (base == -1) { if ((exp &amp; 1) == 1) { return (-1, false) } else { return (1, false) } }</div>
+<div class="sig">void OverflowHandler::GenerateOverflowPowCheckParam(const StructInfo&amp; valInfo, llvm::BasicBlock* powCalcBB, llvm::BasicBlock* powEndBB)</div>
+<span class="cr">调用 → <span>CreateAndInsertBasicBlocks</span>, <span>CreateBr</span>, <span>CreateCondBr</span>, <span>CreateICmpEQ</span>, <span>CreateStore</span>, <span>CreateStructGEP</span>, <a href="../../function/codegen/GenNameForBB.html">GenNameForBB</a>, <span>GenerateOverflowLogicCondition</span>, <span>GenerateOverflowPowCheckParamBaseEqNegOne</span>, <span>GetCGModule</span>, <span>GetFalse</span>, <span>GetLLVMType</span>, <span>GetOrCreate</span>, <span>GetRawValue</span>, <span>SetInsertPoint</span>, <a href="../../function/sema/get.html">get</a>, <span>getSigned</span></span>
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

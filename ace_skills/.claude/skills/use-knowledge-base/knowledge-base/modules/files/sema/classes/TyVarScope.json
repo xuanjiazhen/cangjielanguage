@@ -1,0 +1,51 @@
+{
+  "moduleId": "sema",
+  "className": "TyVarScope",
+  "type": "class",
+  "headerFile": "src/Sema/ExtraScopes.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TypeManager"
+  ],
+  "methods": [
+    {
+      "name": "TyVarScope",
+      "signature": "explicit TyVarScope(TypeManager& tyMgr)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TyVarScope",
+      "signature": "~TyVarScope()",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TyVarScope",
+      "signature": "TyVarScope(const TyVarScope& other) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddTyVar",
+      "signature": "void AddTyVar(Ptr<AST::GenericsTy> tyVar)",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

@@ -1,0 +1,215 @@
+{
+  "moduleId": "chir",
+  "className": "TranslateCondCtrlExpr",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DanglingBlock"
+  ],
+  "methods": [
+    {
+      "name": "TranslateCondition",
+      "signature": "return TranslateCondition(*p->expr, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLetPattern",
+      "signature": "return TranslateLetPattern(*let, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateBinary",
+      "signature": "return TranslateBinary(*bin, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateNormalCondition",
+      "signature": "return TranslateNormalCondition(cond, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*right, *left)",
+      "description": "",
+      "visibility": "protected",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*bl, *left.tb)",
+      "description": "",
+      "visibility": "protected",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*bl, *left.fb)",
+      "description": "",
+      "visibility": "protected",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLetPatternAsTable",
+      "signature": "return TranslateLetPatternAsTable(let, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLetPatternAsMatch",
+      "signature": "return TranslateLetPatternAsMatch(let, isRightmost)",
+      "description": "",
+      "visibility": "protected",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*tb, *patternTrueBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*fb, *patternFalseBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*tb, *res.tb)",
+      "description": "",
+      "visibility": "protected",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*fb, *res.fb)",
+      "description": "",
+      "visibility": "protected",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "context",
+      "signature": "Translator::ScopeContext context(tr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*tb, *block)",
+      "description": "",
+      "visibility": "protected",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!let.patterns.empty() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*tb, *patternBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateCondCtrlExpr",
+      "signature": "explicit TranslateCondCtrlExpr(Translator& trs) : tr",
+      "description": "",
+      "visibility": "protected",
+      "line": 374,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTrueBlock",
+      "signature": "virtual Block* TranslateTrueBlock() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 376,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "TranslateFalseBlock",
+      "signature": "virtual Block* TranslateFalseBlock() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetSourceExpr",
+      "signature": "virtual SourceExpr GetSourceExpr() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 378,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetExpr",
+      "signature": "virtual const Expr* GetExpr() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 55
+}

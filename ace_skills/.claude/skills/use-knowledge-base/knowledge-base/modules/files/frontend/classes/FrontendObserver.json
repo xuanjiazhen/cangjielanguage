@@ -1,0 +1,31 @@
+{
+  "moduleId": "frontend",
+  "className": "FrontendObserver",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/FrontendObserver.h",
+  "implFiles": [],
+  "description": "A simple observer of frontend actions.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FrontendObserver",
+      "signature": "FrontendObserver() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsedAST",
+      "signature": "virtual void ParsedAST(CompilerInstance& instance) = 0",
+      "description": "An event, triggerd when the frontend has parsed AST.",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 17
+}

@@ -1,0 +1,739 @@
+{
+  "moduleId": "codegen",
+  "className": "CGType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CGTypeMgr",
+    "DIBuilder",
+    "TypeExtraInfo",
+    "TypeExtraInfoHasher",
+    "CGGenericKind"
+  ],
+  "methods": [
+    {
+      "name": "CGType",
+      "signature": "CGType() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(llvmType)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateTypeInfo",
+      "signature": "virtual llvm::GlobalVariable* GetOrCreateTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetOrCreateTypeTemplate",
+      "signature": "llvm::GlobalVariable* GetOrCreateTypeTemplate()",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateGenericCustomTypeInfo",
+      "signature": "llvm::GlobalVariable* GetOrCreateGenericCustomTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfGenericCustomTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfGenericCustomTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLLVMType",
+      "signature": "return GetLLVMType() ->isStructTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLLVMType",
+      "signature": "return GetLLVMType() ->isArrayTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointerType",
+      "signature": "return IsPointerType() && GetPointerElementType()->GetLLVMType()->isStructTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsReference",
+      "signature": "bool IsReference() const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointerType",
+      "signature": "return IsPointerType() && GetPointerElementType()->GetLLVMType()->isFunctionTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOptionLikeRef",
+      "signature": "bool IsOptionLikeRef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLoadableCPointer",
+      "signature": "return IsLoadableCPointer()",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointerType",
+      "signature": "return llvmType && IsPointerType() && GetPointerElementType()->IsPointerType()",
+      "description": "",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStructPtrType",
+      "signature": "return IsStructPtrType() && GetLLVMType()->getPointerAddressSpace() == 1",
+      "description": "",
+      "visibility": "public",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointerType",
+      "signature": "return IsPointerType() && GetPointerElementType()->GetLLVMType()->isArrayTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(llvmType->isPointerTy() )",
+      "description": "",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(tmp.size() == 1)",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(idx < tmp.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize",
+      "signature": "std::optional<uint32_t> GetSize() const",
+      "description": "",
+      "visibility": "public",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeInfo",
+      "signature": "void GenTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSizeOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenSizeOfTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenAlignOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenAlignOfTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "virtual void CalculateSizeAndAlign() = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetUnitType",
+      "signature": "static llvm::Type* GetUnitType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 255,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRefType",
+      "signature": "static llvm::Type* GetRefType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 256,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLandingPadType",
+      "signature": "static llvm::Type* GetLandingPadType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 257,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayBaseType",
+      "signature": "static llvm::Type* GetArrayBaseType(CGContext& cgCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 258,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBitMapType",
+      "signature": "static llvm::Type* GetBitMapType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 259,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateTypeInfoType",
+      "signature": "static llvm::StructType* GetOrCreateTypeInfoType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 262,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateTypeInfoPtrType",
+      "signature": "static llvm::PointerType* GetOrCreateTypeInfoPtrType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 263,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateTypeTemplateType",
+      "signature": "static llvm::StructType* GetOrCreateTypeTemplateType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 264,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateExtensionDefType",
+      "signature": "static llvm::StructType* GetOrCreateExtensionDefType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 265,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateExtensionDefPtrType",
+      "signature": "static llvm::PointerType* GetOrCreateExtensionDefPtrType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 266,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRefTypeOf",
+      "signature": "static CHIR::RefType* GetRefTypeOf(CHIR::CHIRBuilder& chirBuilder, const CHIR::Type& typeOfCHIR)",
+      "description": "To get a RefType of chir",
+      "visibility": "public",
+      "line": 271,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRefTypeOfCHIRInt8",
+      "signature": "static CHIR::RefType* GetRefTypeOfCHIRInt8(CHIR::CHIRBuilder& chirBuilder)",
+      "description": "",
+      "visibility": "public",
+      "line": 272,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCGTI",
+      "signature": "static CGType* GetCGTI(CGModule& cgModule)",
+      "description": "",
+      "visibility": "public",
+      "line": 274,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateGenericTypeInfoType",
+      "signature": "static llvm::StructType* GetOrCreateGenericTypeInfoType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 277,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateGenericCustomTypeInfoType",
+      "signature": "static llvm::StructType* GetOrCreateGenericCustomTypeInfoType(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 278,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCGGenericKind",
+      "signature": "static CGGenericKind GetCGGenericKind(const CHIR::Type& chirType)",
+      "description": "",
+      "visibility": "public",
+      "line": 338,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreate",
+      "signature": "static CGType* GetOrCreate(CGModule& cgModule, const CHIR::Type* chirTy, const TypeExtraInfo& extraInfo = {})",
+      "description": "For any CHIRType",
+      "visibility": "public",
+      "line": 341,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjectCGType",
+      "signature": "static CGType* GetObjectCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 347,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInt8CGType",
+      "signature": "static CGType* GetInt8CGType(CGModule& cgMod)",
+      "description": "For specified numeric type",
+      "visibility": "public",
+      "line": 349,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInt16CGType",
+      "signature": "static CGType* GetInt16CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 350,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInt32CGType",
+      "signature": "static CGType* GetInt32CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 351,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInt64CGType",
+      "signature": "static CGType* GetInt64CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 352,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIntNativeCGType",
+      "signature": "static CGType* GetIntNativeCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 353,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUInt8CGType",
+      "signature": "static CGType* GetUInt8CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 354,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUInt16CGType",
+      "signature": "static CGType* GetUInt16CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 355,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUInt32CGType",
+      "signature": "static CGType* GetUInt32CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 356,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUInt64CGType",
+      "signature": "static CGType* GetUInt64CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 357,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFloat16CGType",
+      "signature": "static CGType* GetFloat16CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 358,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFloat32CGType",
+      "signature": "static CGType* GetFloat32CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 359,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFloat64CGType",
+      "signature": "static CGType* GetFloat64CGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 360,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetZeroSizedCGType",
+      "signature": "static CGType* GetZeroSizedCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 362,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnitCGType",
+      "signature": "static CGType* GetUnitCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 363,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNothingCGType",
+      "signature": "static CGType* GetNothingCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 364,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBoolCGType",
+      "signature": "static CGType* GetBoolCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 365,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCStringCGType",
+      "signature": "static CGType* GetCStringCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 367,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInt8PtrCGType",
+      "signature": "static CGType* GetInt8PtrCGType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 368,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNameOfTypeInfoGV",
+      "signature": "static std::string GetNameOfTypeInfoGV(const CHIR::Type& chirType)",
+      "description": "",
+      "visibility": "public",
+      "line": 370,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNameOfTypeTemplateGV",
+      "signature": "static std::string GetNameOfTypeTemplateGV(const CHIR::Type& chirType)",
+      "description": "",
+      "visibility": "public",
+      "line": 371,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassTTExtTypeVer1",
+      "signature": "static llvm::StructType* GetClassTTExtTypeVer1(llvm::LLVMContext& llvmCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 372,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CGType",
+      "signature": "CGType(CGModule& cgMod, CGContext& cgCtx, const CHIR::Type& chirType, CGTypeKind cgTypeKind = CGTypeKind::OTHERS)",
+      "description": "",
+      "visibility": "protected",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenNameOfTypeInfo",
+      "signature": "llvm::Constant* GenNameOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenInheritedClassNumOfTypeInfo",
+      "signature": "llvm::Constant* GenInheritedClassNumOfTypeInfo() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 378,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenExtensionDefPtrOfTypeInfo",
+      "signature": "llvm::Constant* GenExtensionDefPtrOfTypeInfo() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenMTableOfTypeInfo",
+      "signature": "llvm::Constant* GenMTableOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenKindOfTypeInfo",
+      "signature": "llvm::Constant* GenKindOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 381,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFlagOfTypeInfo",
+      "signature": "llvm::Constant* GenFlagOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 382,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLLVMType",
+      "signature": "virtual llvm::Type* GenLLVMType() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "virtual void GenContainedCGTypes() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 385,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenFieldsNumOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenFieldsNumOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenFieldsOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenFieldsOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 394,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenSourceGenericOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 395,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenTypeArgsNumOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenOffsetsOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenOffsetsOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenTypeArgsOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 398,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenSuperOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenSuperOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenReflectionOfTypeInfo",
+      "signature": "virtual llvm::Constant* GenReflectionOfTypeInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 44
+}

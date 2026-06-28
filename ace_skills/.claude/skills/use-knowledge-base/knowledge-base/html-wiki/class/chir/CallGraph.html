@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallGraph - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / CallGraph</div>
+<h1>CallGraph</h1><p>调用图，记录函数间的调用关系用于过程间分析</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/CallGraphAnalysis.h</div><h2>嵌套类型</h2><p>Node, Edge, Node, Edge, Kind, Node</p><h2>Public 方法 (13)</h2><div class="mi pub" id="AddCalledEdge">
+<span class="nm">AddCalledEdge</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Adds a edge to current node.</div>
+<div class="sig">void AddCalledEdge(const Edge&amp; edge)</div>
+
+</div><div class="mi pub" id="Begin">
+<span class="nm">Begin</span> <span class="tag tag-pub">public</span>
+<div class='desc'>iterator operation of call graph.</div>
+<div class="sig">Iterator Begin()</div>
+
+</div><div class="mi pub" id="Begin">
+<span class="nm">Begin</span> <span class="tag tag-pub">public</span>
+<div class='desc'>iterator operation of call graph.</div>
+<div class="sig">ConstIterator Begin() const</div>
+
+</div><div class="mi pub" id="DeleteCalledEdge">
+<span class="nm">DeleteCalledEdge</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Delete a edge from current node.</div>
+<div class="sig">void DeleteCalledEdge(const Edge&amp; edge)</div>
+
+</div><div class="mi pub" id="Edge">
+<span class="nm">Edge</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Edge() = default</div>
+
+</div><div class="mi pub" id="Edge">
+<span class="nm">Edge</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit Edge(Node* n, Kind k)</div>
+
+</div><div class="mi pub" id="Empty">
+<span class="nm">Empty</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool Empty() const</div>
+
+</div><div class="mi pub" id="End">
+<span class="nm">End</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Iterator End()</div>
+
+</div><div class="mi pub" id="End">
+<span class="nm">End</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ConstIterator End() const</div>
+
+</div><div class="mi pub" id="GetFunction">
+<span class="nm">GetFunction</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns the function that this call graph node represents.</div>
+<div class="sig">Func* GetFunction() const</div>
+
+</div><div class="mi pub" id="GetKind">
+<span class="nm">GetKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">inline Kind GetKind() const</div>
+
+</div><div class="mi pub" id="GetNode">
+<span class="nm">GetNode</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">inline Node* GetNode() const</div>
+
+</div><div class="mi pub" id="Node">
+<span class="nm">Node</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Node(const Node&amp;) = delete</div>
+
+</div><h2>Private 方法 (6)</h2><div class="mi priv" id="AddDirectEdgeToNode">
+<span class="nm">AddDirectEdgeToNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddDirectEdgeToNode(Node&amp; node, const Expression&amp; expression)</div>
+
+</div><div class="mi priv" id="AddToCallGraph">
+<span class="nm">AddToCallGraph</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Add a function to the call graph, and link the node to all of the functions that it calls.</div>
+<div class="sig">void AddToCallGraph(const Func&amp; func, bool isCalledByEntryNode)</div>
+
+</div><div class="mi priv" id="AddVirtualEdgeToNode">
+<span class="nm">AddVirtualEdgeToNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddVirtualEdgeToNode(Node&amp; node, const Expression&amp; expression)</div>
+
+</div><div class="mi priv" id="CallGraph">
+<span class="nm">CallGraph</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">explicit CallGraph(const Package* package, DevirtualizationInfo&amp; devirtFuncInfo)</div>
+
+</div><div class="mi priv" id="GetOrCreateNode">
+<span class="nm">GetOrCreateNode</span> <span class="tag tag-priv">private</span>
+<div class='desc'>This will insert a new call graph node for Func if one does not already exist.</div>
+<div class="sig">Node* GetOrCreateNode(const Func&amp; func)</div>
+
+</div><div class="mi priv" id="PopulateCallGraphNode">
+<span class="nm">PopulateCallGraphNode</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Populate call graph node based on the calls inside the associated function&#x27;s block group.</div>
+<div class="sig">void PopulateCallGraphNode(Node&amp; node, BlockGroup&amp; funcBlockGroup)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

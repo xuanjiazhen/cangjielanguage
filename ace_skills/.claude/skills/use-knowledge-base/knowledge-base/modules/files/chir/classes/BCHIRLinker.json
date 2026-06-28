@@ -1,0 +1,148 @@
+{
+  "moduleId": "chir",
+  "className": "BCHIRLinker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/BCHIRLinker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Run",
+      "signature": "std::unordered_map<Bchir::ByteCodeIndex, IVal> Run(std::vector<Bchir>& packages, const GlobalOptions& options)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGVARId",
+      "signature": "int GetGVARId(const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinkClasses",
+      "signature": "void LinkClasses(const Bchir& bchir)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinkClass",
+      "signature": "void LinkClass(const Bchir& bchir, const std::string& mangledName)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDummyAbortFunction",
+      "signature": "void GenerateDummyAbortFunction()",
+      "description": "Generates a dummy function that simply aborts interpretation",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinkFunctions",
+      "signature": "void LinkFunctions(const std::vector<Bchir>& packages)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCallsToConstInitFunctions",
+      "signature": "void GenerateCallsToConstInitFunctions(const std::vector<std::string>& constInitFuncs)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnlinkedFiles2LinkedFiles",
+      "signature": "std::vector<Bchir::ByteCodeContent> UnlinkedFiles2LinkedFiles(const std::vector<std::string>& fileNames)",
+      "description": "returns a map from that maps unliked files indexes to linked files indexes",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnlinkedTypes2LinkedTypes",
+      "signature": "std::vector<Bchir::ByteCodeContent> UnlinkedTypes2LinkedTypes(const std::vector<CHIR::Type*>& types)",
+      "description": "returns a map from that maps unliked types indexes to linked types indexes",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnlinkedStrings2LinkedStrings",
+      "signature": "std::vector<Bchir::ByteCodeContent> UnlinkedStrings2LinkedStrings(const std::vector<std::string>& strings)",
+      "description": "returns a map from that maps unliked strings indexes to strings types indexes",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreshGVarId",
+      "signature": "Bchir::ByteCodeIndex FreshGVarId()",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassId",
+      "signature": "Bchir::ByteCodeContent GetClassId(const std::string& classMangledName)",
+      "description": "get the class id of class `classMangledName`",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodId",
+      "signature": "Bchir::ByteCodeContent GetMethodId(const std::string& methodName)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddToMName2FuncBodyIdxPlaceHolder",
+      "signature": "void AddToMName2FuncBodyIdxPlaceHolder(const std::string& mName, Bchir::ByteCodeIndex idx)",
+      "description": "add `idx` to the set of locations that need to be set once function with mangled name `nName` is encoded",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveMName2FuncBodyIdxPlaceHolder",
+      "signature": "void ResolveMName2FuncBodyIdxPlaceHolder(const std::string& mName, Bchir::ByteCodeIndex idx)",
+      "description": "resolve all the indexes from `mName2FuncBodyIdxPlaceHolder`",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

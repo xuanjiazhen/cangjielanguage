@@ -1,0 +1,78 @@
+{
+  "moduleId": "ast",
+  "className": "QueryParser",
+  "type": "class",
+  "headerFile": "src/AST/QueryParser.h",
+  "implFiles": [],
+  "description": "The main class used for parsing query statements",
+  "baseClasses": [
+    "Parser"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Parse",
+      "signature": "std::unique_ptr<Query> Parse()",
+      "description": "The main parse entry",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseParenClause",
+      "signature": "std::unique_ptr<Query> ParseParenClause()",
+      "description": "Parse boolean clause with parens, like (a:b || c:d)",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseBooleanClause",
+      "signature": "std::unique_ptr<Query> ParseBooleanClause()",
+      "description": "Parse boolean clause, like a:b && c:d",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseNormalTerm",
+      "signature": "std::unique_ptr<Query> ParseNormalTerm()",
+      "description": "Parse normal term, like a:b",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePositionTerm",
+      "signature": "std::unique_ptr<Query> ParsePositionTerm()",
+      "description": "Parse position term, like _ < (1,2,3)",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseComparator",
+      "signature": "std::optional<std::string> ParseComparator()",
+      "description": "Parse comparator sign, '=', '>', '>=', '<', '<='",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTerm",
+      "signature": "std::unique_ptr<Query> ParseTerm()",
+      "description": "Parse term entry",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

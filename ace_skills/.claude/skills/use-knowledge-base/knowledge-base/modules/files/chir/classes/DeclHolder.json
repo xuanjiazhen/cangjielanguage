@@ -1,0 +1,17 @@
+{
+  "moduleId": "chir",
+  "className": "DeclHolder",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/Checker/ComputeAnnotations.cpp"
+  ],
+  "description": "Used to restore the original AST after consteval of const sub-AST. a DeclHolder is either a placeholder, meaning the original decl was selected into sub-AST. This is replaced with the original decl when restoring; or an OwnedPtr<Decl>, meaning the original decl was not selected.",
+  "baseClasses": [
+    "std::variant<std::monostate",
+    "OwnedPtr<Decl>>"
+  ],
+  "nestedTypes": [],
+  "methods": [],
+  "line": 397
+}

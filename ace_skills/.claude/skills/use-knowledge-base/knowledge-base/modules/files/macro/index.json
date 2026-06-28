@@ -1,0 +1,420 @@
+{
+  "moduleId": "macro",
+  "generatedAt": "2026-03-21T12:58:18.785132+00:00",
+  "fileCount": 22,
+  "totalClasses": 23,
+  "totalFreeFunctions": 105,
+  "files": [
+    {
+      "path": "include/cangjie/Macro/InvokeConfig.h",
+      "description": "",
+      "classes": [
+        "HeapParam",
+        "GCParam",
+        "LogParam",
+        "ConcurrencyParam",
+        "ConfigParam",
+        "CoroutineAttr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Lex/Token.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/InvokeUtil.h",
+      "description": "",
+      "classes": [
+        "UnsafePtrType",
+        "RuntimeInit",
+        "MacroProcMsger"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Macro/MacroCall.h",
+      "description": "",
+      "classes": [
+        "ItemInfo",
+        "ChildMessage",
+        "MacroCall"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/MacroCommon.h",
+      "description": "",
+      "classes": [
+        "MacroCollector",
+        "MacroFormatter"
+      ],
+      "freeFunctions": [
+        "GetTokenLength"
+      ],
+      "includes": [
+        "cangjie/Basic/Print.h",
+        "cangjie/Macro/MacroCall.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/MacroEvalMsgSerializer.h",
+      "description": "",
+      "classes": [
+        "MacroEvalMsgSerializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Macro/MacroCommon.h",
+        "flatbuffers/MacroMsgFormat_generated.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/MacroEvaluation.h",
+      "description": "",
+      "classes": [
+        "MacroEvaluation"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Macro/MacroCommon.h",
+        "cangjie/Macro/MacroEvalMsgSerializer.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/MacroExpansion.h",
+      "description": "",
+      "classes": [
+        "MacroExpansion"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Macro/InvokeUtil.h",
+        "cangjie/Macro/MacroCommon.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/NodeSerialization.h",
+      "description": "",
+      "classes": [
+        "NodeWriter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "flatbuffers/NodeFormat_generated.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Macro/TestEntryConstructor.h",
+      "description": "",
+      "classes": [
+        "TestPackage",
+        "TestModule",
+        "TestEntryConstructor"
+      ],
+      "freeFunctions": [
+        "MakeUniquePtr",
+        "MakeOwnedNode"
+      ],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Macro/InvokeUtilCJNative.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetSizeFromEnv",
+        "GetHeapSizeFromEnv",
+        "GetStackSizeFromEnv"
+      ],
+      "includes": [
+        "cangjie/Macro/InvokeUtil.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Macro/InvokeConfig.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroCallResolve.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectParentMacroName",
+        "InvokeMethod",
+        "FindMacroDefPkg"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroCall.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Macro/TokenSerialization.h",
+        "cangjie/Basic/DiagnosticEmitter.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroCommon.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsPreEscapeBackslash",
+        "ProcessQuotaMarksForSingle",
+        "RepeatString",
+        "GetMultiStringValue",
+        "GetMultiRawStringValue",
+        "AddSpace",
+        "CheckAddSpace",
+        "LineToString",
+        "GetTokensFromString",
+        "IsCurFile",
+        "MacroExpandFailed"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroCommon.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Lex/Lexer.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Macro/TokenSerialization.h",
+        "cangjie/Basic/DiagnosticEmitter.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateTokenVec",
+        "GetChildMessages",
+        "CreatItmeInfoVec",
+        "CreateDiagVec",
+        "CreateMacroCall",
+        "CreateItemsVecFromRecordMacroInfo",
+        "DeserializePositionFromPositionBuf",
+        "DeserializeTokenFromTokenBuf",
+        "DeserializeTokensFromOffsetTokenVec",
+        "DeserializeDiagFromDiagBuf",
+        "DeserializeDiagsFromOffsetDiagVec",
+        "DeserializeItemsFromItemsBuf"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroEvalMsgSerializer.h",
+        "cangjie/Macro/TokenSerialization.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroEvaluation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PreprocessTokens",
+        "IsInPrimaryFuncParam",
+        "GetMacroScopeKind",
+        "GetMacroScopeKindReEval",
+        "GetPrimaryName",
+        "HasMacroCallToEval",
+        "HasChildMacroCall",
+        "CalculateEndIdx",
+        "GetUnUsedThread",
+        "RefreshTokensPos",
+        "IsMacroDefUndeclared",
+        "RefreshMacroCallArgs",
+        "CheckMacroCallArgs",
+        "SetMacroCallEvalResult",
+        "HandleBeforeMacroCallEval",
+        "IsMacroCallReadyForEval",
+        "ExpandBuildInMacro",
+        "refreshNewTokensPosition"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroEvaluation.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Lex/Lexer.h",
+        "cangjie/Macro/InvokeUtil.h",
+        "cangjie/Macro/TokenSerialization.h",
+        "cangjie/Modules/PackageManager.h",
+        "cangjie/Parse/Parser.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroEvaluationCJNative.cpp",
+      "description": "",
+      "classes": [
+        "ResetNotify",
+        "MacroInvoke"
+      ],
+      "freeFunctions": [
+        "ResetVariableFinishNotify",
+        "InvokeMacroFunc",
+        "InvokeMacro"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroEvaluation.h",
+        "cangjie/Macro/TokenSerialization.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroEvaluationClient.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SignalHandler",
+        "SetExitSignal",
+        "IsResultForMacCall",
+        "WaitProcessExit",
+        "CloseBothEndsOfPipe",
+        "RedirectStdOutTOStdErr",
+        "WaitProcessExit",
+        "CreateJobObjectForMacroSrv",
+        "RedirectStdOutForMarcoSrv",
+        "CloseSrvPipe",
+        "CreateMacroMsgPipe",
+        "GetMacroSrvCmd"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroEvaluation.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroEvaluationSrv.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetMacroTaskType",
+        "RenameSrvProcess"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroEvaluation.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroExpansion.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HasNoMacros",
+        "HasNoMacroCalls",
+        "HasDefAndCallInSamePkg",
+        "HasMacroCallInNode",
+        "CollectMacroEachFile",
+        "CheckUnhandledMacroCall",
+        "CheckWhenAfterMacroExpand"
+      ],
+      "includes": [
+        "cangjie/Macro/MacroExpansion.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/ConditionalCompilation/ConditionalCompilation.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Macro/MacroEvaluation.h",
+        "cangjie/Macro/TestEntryConstructor.h",
+        "cangjie/Parse/Parser.h",
+        "MacroUpdateInfo.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroProcess.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsSpecialToken",
+        "ReportMappingFailedDiag",
+        "GetTokenLenth",
+        "CollectMacroDebugPosition",
+        "HandleInterplationStringPosMap",
+        "RefreshNewTokensPos",
+        "RefreshTokensPosMap",
+        "WriteStringToFile",
+        "RemoveMacroCallFile",
+        "GenerateMacroCallFile",
+        "IsPureCustomAnnotation",
+        "EraseFirstNLAndLastEndToken",
+        "ProcessCombinedToken"
+      ],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Macro/MacroEvaluation.h",
+        "cangjie/Macro/MacroExpansion.h",
+        "cangjie/Lex/Lexer.h"
+      ]
+    },
+    {
+      "path": "src/Macro/MacroUpdateInfo.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "UpdateExpr",
+        "UpdateContainer",
+        "UpdateSingleMacroInfo",
+        "UpdateMacroInfo"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "src/Macro/TestEntryConstructor.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateMethodCall",
+        "CreateSuiteVarDecl",
+        "IsValidTestSuiteRegisterFunction",
+        "GetTestSuiteRegisterFunctions",
+        "GetDeclNode",
+        "GetMacroDecl",
+        "GetTopLevelFuncDcl",
+        "FindTopLevelFunc",
+        "FindFuncModifier",
+        "FindClassModifier",
+        "FindMacro",
+        "IsRightClassConstructor",
+        "IsUnitFunction"
+      ],
+      "includes": [
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/Macro/TestEntryConstructor.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h"
+      ]
+    },
+    {
+      "path": "src/Macro/TokenSerialization.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetStringFromBytes"
+      ],
+      "includes": [
+        "cangjie/Macro/TokenSerialization.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/Macro/MacroCommon.h"
+      ]
+    }
+  ]
+}

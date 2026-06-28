@@ -1,0 +1,734 @@
+{
+  "moduleId": "macro",
+  "functionCount": 104,
+  "functions": [
+    {
+      "name": "GetTokenLength",
+      "signature": "inline size_t GetTokenLength(size_t originalSize, TokenKind kind, unsigned delimiterNum)",
+      "description": "",
+      "file": "include/cangjie/Macro/MacroCommon.h",
+      "line": 89
+    },
+    {
+      "name": "MakeUniquePtr",
+      "signature": "template <typename T> inline std::unique_ptr<T> MakeUniquePtr()",
+      "description": "",
+      "file": "include/cangjie/Macro/TestEntryConstructor.h",
+      "line": 20
+    },
+    {
+      "name": "MakeOwnedNode",
+      "signature": "template <typename T> inline OwnedPtr<T> MakeOwnedNode()",
+      "description": "",
+      "file": "include/cangjie/Macro/TestEntryConstructor.h",
+      "line": 26
+    },
+    {
+      "name": "GetSizeFromEnv",
+      "signature": "size_t GetSizeFromEnv(std::string& str)",
+      "description": "",
+      "file": "src/Macro/InvokeUtilCJNative.cpp",
+      "line": 42
+    },
+    {
+      "name": "GetHeapSizeFromEnv",
+      "signature": "size_t GetHeapSizeFromEnv(std::unordered_map<std::string, std::string>& envs)",
+      "description": "Get heap size from environment variable. The unit must be added when configuring \"cjHeapSize\", it supports \"kb\", \"mb\", \"gb\". Valid heap size must >= 4MB. for example: export cjHeapSize = 16GB",
+      "file": "src/Macro/InvokeUtilCJNative.cpp",
+      "line": 91
+    },
+    {
+      "name": "GetStackSizeFromEnv",
+      "signature": "size_t GetStackSizeFromEnv(std::unordered_map<std::string, std::string>& envs)",
+      "description": "Get stack size from environment variable. The unit must be added when configuring \"cjStackSize\", it supports \"kb\", \"mb\", \"gb\". Valid stack size range is [64KB, 1GB]. for example: export cjStackSize = 128kb",
+      "file": "src/Macro/InvokeUtilCJNative.cpp",
+      "line": 115
+    },
+    {
+      "name": "CollectParentMacroName",
+      "signature": "void CollectParentMacroName(MacroCall& mc)",
+      "description": "Collect parentName for assertParentContext",
+      "file": "src/Macro/MacroCallResolve.cpp",
+      "line": 22
+    },
+    {
+      "name": "InvokeMethod",
+      "signature": "bool InvokeMethod(MacroCall& macCall, CompilerInstance* ci)",
+      "description": "",
+      "file": "src/Macro/MacroCallResolve.cpp",
+      "line": 34
+    },
+    {
+      "name": "FindMacroDefPkg",
+      "signature": "void FindMacroDefPkg(MacroCall& macCall, CompilerInstance* ci)",
+      "description": "",
+      "file": "src/Macro/MacroCallResolve.cpp",
+      "line": 42
+    },
+    {
+      "name": "IsPreEscapeBackslash",
+      "signature": "bool IsPreEscapeBackslash(const std::string& value)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 41
+    },
+    {
+      "name": "ProcessQuotaMarksForSingle",
+      "signature": "std::string ProcessQuotaMarksForSingle(const std::string& value)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 57
+    },
+    {
+      "name": "RepeatString",
+      "signature": "std::string RepeatString(const std::string str, int times)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 96
+    },
+    {
+      "name": "GetMultiStringValue",
+      "signature": "std::string GetMultiStringValue(const Token& tk)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 105
+    },
+    {
+      "name": "GetMultiRawStringValue",
+      "signature": "std::string GetMultiRawStringValue(const Token& tk)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 111
+    },
+    {
+      "name": "AddSpace",
+      "signature": "bool AddSpace(TokenVector& line, size_t column)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 119
+    },
+    {
+      "name": "CheckAddSpace",
+      "signature": "bool CheckAddSpace(Token curToken, Token nextToken)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 132
+    },
+    {
+      "name": "LineToString",
+      "signature": "std::string LineToString(TokenVector& line)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 250
+    },
+    {
+      "name": "GetTokensFromString",
+      "signature": "std::vector<Token> GetTokensFromString(const std::string& source, DiagnosticEngine& diag, const Position pos)",
+      "description": "Use Lexer to get the tokens from the string.",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 283
+    },
+    {
+      "name": "IsCurFile",
+      "signature": "bool IsCurFile(const SourceManager& sm, const Token& tk, unsigned int fileID)",
+      "description": "",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 292
+    },
+    {
+      "name": "MacroExpandFailed",
+      "signature": "bool MacroExpandFailed(const std::vector<Token>& retTokens)",
+      "description": "MacroExpand failed with return TokenKind::ILLEGAL, this function is used to check it.",
+      "file": "src/Macro/MacroCommon.cpp",
+      "line": 326
+    },
+    {
+      "name": "CreateTokenVec",
+      "signature": "static auto CreateTokenVec(FlatBufferBuilder& builder, const std::vector<Cangjie::Token>& tks)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 21
+    },
+    {
+      "name": "GetChildMessages",
+      "signature": "static void GetChildMessages(std::vector<ChildMessage>& childMessages, const Cangjie::MacroCall& macCall)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 33
+    },
+    {
+      "name": "CreatItmeInfoVec",
+      "signature": "static auto CreatItmeInfoVec(FlatBufferBuilder& builder, const std::vector<Cangjie::ItemInfo>& items)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 43
+    },
+    {
+      "name": "CreateDiagVec",
+      "signature": "static auto CreateDiagVec(FlatBufferBuilder& builder, const std::vector<Cangjie::Diagnostic>& diags)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 75
+    },
+    {
+      "name": "CreateMacroCall",
+      "signature": "static auto CreateMacroCall(FlatBufferBuilder& builder, const Cangjie::MacroCall& macCall)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 93
+    },
+    {
+      "name": "CreateItemsVecFromRecordMacroInfo",
+      "signature": "static auto CreateItemsVecFromRecordMacroInfo(FlatBufferBuilder& builder, const std::vector<InvokeRuntime::HANDLE>& recordMacroInfo)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 129
+    },
+    {
+      "name": "DeserializePositionFromPositionBuf",
+      "signature": "static void DeserializePositionFromPositionBuf(Cangjie::Position& pos, const MacroMsgFormat::Position& posBuf)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 180
+    },
+    {
+      "name": "DeserializeTokenFromTokenBuf",
+      "signature": "static void DeserializeTokenFromTokenBuf(Cangjie::Token& tk, const MacroMsgFormat::Token& tkBuffer)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 187
+    },
+    {
+      "name": "DeserializeTokensFromOffsetTokenVec",
+      "signature": "static void DeserializeTokensFromOffsetTokenVec(std::vector<Cangjie::Token>& tks, const Vector<Offset<MacroMsgFormat::Token>>& offsetVec)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 197
+    },
+    {
+      "name": "DeserializeDiagFromDiagBuf",
+      "signature": "static void DeserializeDiagFromDiagBuf(Cangjie::Diagnostic& diag, const MacroMsgFormat::Diagnostic& diagBuffer)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 209
+    },
+    {
+      "name": "DeserializeDiagsFromOffsetDiagVec",
+      "signature": "static void DeserializeDiagsFromOffsetDiagVec(std::vector<Cangjie::Diagnostic>& diags, const Vector<Offset<MacroMsgFormat::Diagnostic>>& offsetVec)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 218
+    },
+    {
+      "name": "DeserializeItemsFromItemsBuf",
+      "signature": "static void DeserializeItemsFromItemsBuf(std::vector<Cangjie::ItemInfo>& items, const Vector<Offset<MacroMsgFormat::ItemInfo>>& itemsBuf)",
+      "description": "",
+      "file": "src/Macro/MacroEvalMsgSerializer.cpp",
+      "line": 230
+    },
+    {
+      "name": "PreprocessTokens",
+      "signature": "bool PreprocessTokens(TokenVector& inputTokens, std::vector<Position>& escapePosVec)",
+      "description": "Preprocess Tokens to deal with escape for @.",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 35
+    },
+    {
+      "name": "IsInPrimaryFuncParam",
+      "signature": "bool IsInPrimaryFuncParam(const OwnedPtr<Decl>& decl, const Position& mcPos)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 57
+    },
+    {
+      "name": "GetMacroScopeKind",
+      "signature": "auto GetMacroScopeKind(MacroInvocation& invocation, const Position& mcPos)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 78
+    },
+    {
+      "name": "GetMacroScopeKindReEval",
+      "signature": "auto GetMacroScopeKindReEval(MacroInvocation& invocation)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 106
+    },
+    {
+      "name": "GetPrimaryName",
+      "signature": "std::string GetPrimaryName(const MacroInvocation& invocation)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 119
+    },
+    {
+      "name": "HasMacroCallToEval",
+      "signature": "bool HasMacroCallToEval(const std::string& moduleName, const TokenVector& inputTokens, size_t curIndex,\n    size_t tokenSize, std::vector<Position>& escapePosVec)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 131
+    },
+    {
+      "name": "HasChildMacroCall",
+      "signature": "bool HasChildMacroCall(MacroCall& macCall)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 150
+    },
+    {
+      "name": "CalculateEndIdx",
+      "signature": "size_t CalculateEndIdx(const TokenVector& tks, const Position& targetPos)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 161
+    },
+    {
+      "name": "GetUnUsedThread",
+      "signature": "size_t GetUnUsedThread(std::vector<bool>& isThreadUseds)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 178
+    },
+    {
+      "name": "RefreshTokensPos",
+      "signature": "void RefreshTokensPos(std::vector<Token>& inputTokens, const Position pos, SourceManager& sm)",
+      "description": "Refresh the tokens position for nestedMacro, Macro invocation without parentheses: we need to parse if \"EvaluateTokens\" generates new tokens.",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 194
+    },
+    {
+      "name": "IsMacroDefUndeclared",
+      "signature": "bool IsMacroDefUndeclared(const MacroCall& macCall)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 214
+    },
+    {
+      "name": "RefreshMacroCallArgs",
+      "signature": "void RefreshMacroCallArgs(MacroCall& macCall, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 228
+    },
+    {
+      "name": "CheckMacroCallArgs",
+      "signature": "void CheckMacroCallArgs(MacroCall& macCall, DiagnosticEngine& diag, bool compileCjd)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 297
+    },
+    {
+      "name": "SetMacroCallEvalResult",
+      "signature": "void SetMacroCallEvalResult(MacroCall& macCall, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 321
+    },
+    {
+      "name": "HandleBeforeMacroCallEval",
+      "signature": "bool HandleBeforeMacroCallEval(MacroCall& macCall, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 333
+    },
+    {
+      "name": "IsMacroCallReadyForEval",
+      "signature": "bool IsMacroCallReadyForEval(MacroCall& macCall, DiagnosticEngine& diag, bool compileCjd)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 366
+    },
+    {
+      "name": "ExpandBuildInMacro",
+      "signature": "void ExpandBuildInMacro(TokenVector& attrTokens, MacroCall& macCall)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 396
+    },
+    {
+      "name": "refreshNewTokensPosition",
+      "signature": "void refreshNewTokensPosition(std::vector<Position>& originPos, TokenVector& tokensToParse)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluation.cpp",
+      "line": 437
+    },
+    {
+      "name": "ResetVariableFinishNotify",
+      "signature": "void ResetVariableFinishNotify(void* mi)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationCJNative.cpp",
+      "line": 45
+    },
+    {
+      "name": "InvokeMacroFunc",
+      "signature": "HANDLE InvokeMacroFunc(HANDLE mc)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationCJNative.cpp",
+      "line": 55
+    },
+    {
+      "name": "InvokeMacro",
+      "signature": "HANDLE InvokeMacro(HANDLE mi)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationCJNative.cpp",
+      "line": 80
+    },
+    {
+      "name": "SignalHandler",
+      "signature": "void SignalHandler(int)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 42
+    },
+    {
+      "name": "SetExitSignal",
+      "signature": "void SetExitSignal(void)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 48
+    },
+    {
+      "name": "IsResultForMacCall",
+      "signature": "inline bool IsResultForMacCall(const std::string& id, const Position& pos, const MacroInvocation& mi)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 56
+    },
+    {
+      "name": "WaitProcessExit",
+      "signature": "static void WaitProcessExit(pid_t pid)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 471
+    },
+    {
+      "name": "CloseBothEndsOfPipe",
+      "signature": "static void CloseBothEndsOfPipe(int* pipe)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 480
+    },
+    {
+      "name": "RedirectStdOutTOStdErr",
+      "signature": "inline void RedirectStdOutTOStdErr()",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 488
+    },
+    {
+      "name": "CreateJobObjectForMacroSrv",
+      "signature": "void CreateJobObjectForMacroSrv()",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 576
+    },
+    {
+      "name": "RedirectStdOutForMarcoSrv",
+      "signature": "void RedirectStdOutForMarcoSrv(STARTUPINFO& si)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 595
+    },
+    {
+      "name": "CloseSrvPipe",
+      "signature": "void CloseSrvPipe()",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 603
+    },
+    {
+      "name": "CreateMacroMsgPipe",
+      "signature": "bool CreateMacroMsgPipe()",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 621
+    },
+    {
+      "name": "GetMacroSrvCmd",
+      "signature": "std::string GetMacroSrvCmd(bool enableParallelMacro, std::string& cjcPath)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationClient.cpp",
+      "line": 642
+    },
+    {
+      "name": "GetMacroTaskType",
+      "signature": "inline TaskType GetMacroTaskType(const std::vector<uint8_t>& msg)",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationSrv.cpp",
+      "line": 34
+    },
+    {
+      "name": "RenameSrvProcess",
+      "signature": "inline void RenameSrvProcess()",
+      "description": "",
+      "file": "src/Macro/MacroEvaluationSrv.cpp",
+      "line": 140
+    },
+    {
+      "name": "HasNoMacros",
+      "signature": "bool HasNoMacros(const MacroCollector& mc)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 28
+    },
+    {
+      "name": "HasNoMacroCalls",
+      "signature": "bool HasNoMacroCalls(const std::vector<MacroCall>& macCalls)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 33
+    },
+    {
+      "name": "HasDefAndCallInSamePkg",
+      "signature": "bool HasDefAndCallInSamePkg(const MacroCollector& macroCollector, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 38
+    },
+    {
+      "name": "HasMacroCallInNode",
+      "signature": "bool HasMacroCallInNode(const OwnedPtr<Node>& node, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 55
+    },
+    {
+      "name": "CollectMacroEachFile",
+      "signature": "void CollectMacroEachFile(File& file, MacroCollector& collector)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 72
+    },
+    {
+      "name": "CheckUnhandledMacroCall",
+      "signature": "void CheckUnhandledMacroCall(Package& package, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 89
+    },
+    {
+      "name": "CheckWhenAfterMacroExpand",
+      "signature": "void CheckWhenAfterMacroExpand(Ptr<const Node> curNode, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroExpansion.cpp",
+      "line": 117
+    },
+    {
+      "name": "IsSpecialToken",
+      "signature": "bool IsSpecialToken(TokenKind prevTokenKind, TokenKind curTokenKind)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 20
+    },
+    {
+      "name": "ReportMappingFailedDiag",
+      "signature": "void ReportMappingFailedDiag(std::vector<Token>& oldTokens, std::vector<Token>& newTokens, const Position mcPos, CompilerInstance& ci)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 32
+    },
+    {
+      "name": "GetTokenLenth",
+      "signature": "size_t GetTokenLenth(const Token& token)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 57
+    },
+    {
+      "name": "CollectMacroDebugPosition",
+      "signature": "void CollectMacroDebugPosition(MacroInvocation& invocation, const Token& token, unsigned int lastColumn)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 62
+    },
+    {
+      "name": "HandleInterplationStringPosMap",
+      "signature": "static void HandleInterplationStringPosMap(Token& strToken, Position newStartPos,\n                                           const Ptr<MacroInvocation> pMacroInvocation,\n                                           const CompilerInstance& ci,\n                                           bool isMacroMap = false)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 84
+    },
+    {
+      "name": "RefreshNewTokensPos",
+      "signature": "void RefreshNewTokensPos(Node& node, SourceManager& sm, const CompilerInstance& ci)",
+      "description": "Update positions of generated Tokens after macro expansion.  // Before",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 151
+    },
+    {
+      "name": "RefreshTokensPosMap",
+      "signature": "void RefreshTokensPosMap(Node& node, SourceManager& sm, CompilerInstance& ci)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 221
+    },
+    {
+      "name": "WriteStringToFile",
+      "signature": "bool WriteStringToFile(const std::string& filePath, const std::string& str)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 267
+    },
+    {
+      "name": "RemoveMacroCallFile",
+      "signature": "void RemoveMacroCallFile(File& file)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 278
+    },
+    {
+      "name": "GenerateMacroCallFile",
+      "signature": "void GenerateMacroCallFile(const std::vector<Ptr<File>>& fileSucVec,\n    std::map<Ptr<File>, std::vector<Ptr<Node>>>& macroCallMap, CompilerInstance& ci)",
+      "description": "Append to SourceManager and save file.",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 289
+    },
+    {
+      "name": "IsPureCustomAnnotation",
+      "signature": "bool IsPureCustomAnnotation(MacroInvocation& invocation, CompilerInstance& ci)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 334
+    },
+    {
+      "name": "EraseFirstNLAndLastEndToken",
+      "signature": "void EraseFirstNLAndLastEndToken(std::list<Token>& retTokens)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 354
+    },
+    {
+      "name": "ProcessCombinedToken",
+      "signature": "void ProcessCombinedToken(std::vector<Token>& newTokens, const Token& tk, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Macro/MacroProcess.cpp",
+      "line": 368
+    },
+    {
+      "name": "UpdateExpr",
+      "signature": "template <typename T> void UpdateExpr(OwnedPtr<T>& item, const Ptr<Node> parent, MacroCollector& collector)",
+      "description": "",
+      "file": "src/Macro/MacroUpdateInfo.h",
+      "line": 24
+    },
+    {
+      "name": "UpdateContainer",
+      "signature": "template <typename T> void UpdateContainer(PtrVector<T>& container, const Ptr<Node> parent, MacroCollector& collector)",
+      "description": "",
+      "file": "src/Macro/MacroUpdateInfo.h",
+      "line": 43
+    },
+    {
+      "name": "UpdateSingleMacroInfo",
+      "signature": "template <ASTKind kind>\nvoid UpdateSingleMacroInfo([[maybe_unused]] Node& curNode, [[maybe_unused]] MacroCollector& collector)",
+      "description": "",
+      "file": "src/Macro/MacroUpdateInfo.h",
+      "line": 60
+    },
+    {
+      "name": "UpdateMacroInfo",
+      "signature": "void UpdateMacroInfo(const Ptr<AST::Node> node, MacroCollector& collector)",
+      "description": "",
+      "file": "src/Macro/MacroUpdateInfo.h",
+      "line": 158
+    },
+    {
+      "name": "CreateMethodCall",
+      "signature": "OwnedPtr<CallExpr> CreateMethodCall(const std::string& refName, Ptr<FuncDecl> decl, std::vector<OwnedPtr<FuncArg>>&& args)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 22
+    },
+    {
+      "name": "CreateSuiteVarDecl",
+      "signature": "OwnedPtr<VarDecl> CreateSuiteVarDecl(const std::string& varName, const std::string& suiteName, const std::string& suiteKind)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 33
+    },
+    {
+      "name": "IsValidTestSuiteRegisterFunction",
+      "signature": "bool IsValidTestSuiteRegisterFunction(Ptr<Decl> decl)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 51
+    },
+    {
+      "name": "GetTestSuiteRegisterFunctions",
+      "signature": "std::vector<Ptr<FuncDecl>> GetTestSuiteRegisterFunctions(Node& pkg)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 78
+    },
+    {
+      "name": "GetDeclNode",
+      "signature": "Ptr<Node> GetDeclNode(const MacroExpandDecl& med, ASTKind dclKind)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 106
+    },
+    {
+      "name": "GetMacroDecl",
+      "signature": "Ptr<MacroExpandDecl> GetMacroDecl(MacroExpandDecl& med, const std::string& target)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 121
+    },
+    {
+      "name": "GetTopLevelFuncDcl",
+      "signature": "void GetTopLevelFuncDcl(Node& pkg, std::vector<Ptr<AST::FuncDecl>>& results)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 133
+    },
+    {
+      "name": "FindTopLevelFunc",
+      "signature": "bool FindTopLevelFunc(const std::vector<Ptr<AST::FuncDecl>>& funcs, Ptr<const FuncDecl> fd)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 159
+    },
+    {
+      "name": "FindFuncModifier",
+      "signature": "bool FindFuncModifier(const FuncDecl& fd, const std::string& target)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 170
+    },
+    {
+      "name": "FindClassModifier",
+      "signature": "bool FindClassModifier(const ClassDecl& cd, const std::string& target)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 183
+    },
+    {
+      "name": "FindMacro",
+      "signature": "bool FindMacro(const MacroExpandDecl& med, const std::string& target)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 196
+    },
+    {
+      "name": "IsRightClassConstructor",
+      "signature": "bool IsRightClassConstructor(const ClassDecl& cd)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 208
+    },
+    {
+      "name": "IsUnitFunction",
+      "signature": "bool IsUnitFunction(const FuncDecl& fd)",
+      "description": "",
+      "file": "src/Macro/TestEntryConstructor.cpp",
+      "line": 257
+    },
+    {
+      "name": "GetStringFromBytes",
+      "signature": "std::string GetStringFromBytes(const uint8_t* pBuffer, uint32_t strLen)",
+      "description": "",
+      "file": "src/Macro/TokenSerialization.cpp",
+      "line": 24
+    }
+  ]
+}

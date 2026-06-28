@@ -1,0 +1,24 @@
+{
+  "moduleId": "sema",
+  "className": "UseEdge",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/LegalityOfUsage/GlobalVarChecker.cpp"
+  ],
+  "description": "A wrapper of `DefNode` with `RefExpr`. The `RefExpr` records the position where the `DefNode` is used and it's used for a better error reporting.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UseEdge",
+      "signature": "explicit UseEdge(DefNode& n)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 108
+}

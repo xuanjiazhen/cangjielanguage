@@ -1,0 +1,69 @@
+{
+  "moduleId": "chir",
+  "className": "BoolRange",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ValueRange"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BoolRange",
+      "signature": "explicit BoolRange(BoolDomain domain)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~BoolRange",
+      "signature": "~BoolRange() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "std::optional<std::unique_ptr<ValueRange>> Join(const ValueRange& rhs) const override",
+      "description": "join two range, return nullopt if no change happened.",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "std::unique_ptr<ValueRange> Clone() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVal",
+      "signature": "const BoolDomain& GetVal() const",
+      "description": "get range kind, get BOOL for this range type.",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 42
+}

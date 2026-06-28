@@ -1,0 +1,522 @@
+{
+  "moduleId": "modules",
+  "className": "ImportManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Modules/ImportManager.h",
+  "implFiles": [],
+  "description": "ImportManager is used to manage all imported packages. It can do these things: 1. Load a saved package to a",
+  "baseClasses": [],
+  "nestedTypes": [
+    "A",
+    "ParsedPackageContext",
+    "PackageManager",
+    "DependencyGraph"
+  ],
+  "methods": [
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cjoManager)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(dependencyGraph)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ImportManager",
+      "signature": "~ImportManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExportASTSignature",
+      "signature": "std::vector<uint8_t> ExportASTSignature(const AST::Package& pkg)",
+      "description": "Export all decls signature of a Package AST to a buffer.",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExportDeclsWithContent",
+      "signature": "void ExportDeclsWithContent(bool saveFileWithAbsPath, AST::Package& package)",
+      "description": "Pre-save full exporting decls after sema's desugar before generic instantiation. NOTE: avoid export boxed decl creation.",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllImportedPackages",
+      "signature": "std::vector<Ptr<AST::PackageDecl>> GetAllImportedPackages(bool includeMacroPkg = false) const",
+      "description": "Get all imported package decls.",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurImportedPackages",
+      "signature": "const std::vector<Ptr<AST::PackageDecl>>& GetCurImportedPackages(const std::string& fullPackageName) const",
+      "description": "Get all imported packageDecls of current node, LSP will call it to get all imported packages in",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageMembersByName",
+      "signature": "const AST::OrderedDeclSet& GetPackageMembersByName(const AST::Package& package, const std::string& name) const",
+      "description": "This should not be used for source package.",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDecls",
+      "signature": "std::vector<std::pair<std::string, std::vector<Ptr<AST::Decl>>>> GetImportedDecls(const AST::File& file) const",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllImportedDecls",
+      "signature": "std::vector<Ptr<AST::Decl>> GetAllImportedDecls(const AST::File& file) const",
+      "description": "Get all imported decls as a flat vector (without grouping by name). This is more efficient when you only need all decls without name grouping.",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDeclsByName",
+      "signature": "std::vector<Ptr<AST::Decl>> GetImportedDeclsByName(const AST::File& file, const std::string& name) const",
+      "description": "Get all accessible decls by",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllDependentPackageNames",
+      "signature": "const std::set<std::string>& GetAllDependentPackageNames(const std::string& fullPackageName) const",
+      "description": "Get direct and indirect imported package names by",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePkgDepInfo",
+      "signature": "std::vector<std::string> GeneratePkgDepInfo(const std::vector<Ptr<AST::Package>>& packages) const",
+      "description": "Get information of dependent packages of",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePkgDepInfoByCjo",
+      "signature": "std::vector<std::string> GeneratePkgDepInfoByCjo(const std::string& cjoPath)",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDirectDepPkg",
+      "signature": "std::set<std::string> CollectDirectDepPkg(const AST::Package& package) const",
+      "description": "Get direct imported package names by",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageFromCjo",
+      "signature": "Ptr<AST::Package> LoadPackageFromCjo(const std::string& fullPkgName, const std::string& cjoPath) const",
+      "description": "Load package from package name and cjo path. Note: The function is used by lsp.",
+      "visibility": "public",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDecl",
+      "signature": "Ptr<AST::Decl> GetImportedDecl(const std::string& fullPackageName, const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDecl",
+      "signature": "return GetImportedDecl(AST_PACKAGE_NAME, name)",
+      "description": "",
+      "visibility": "public",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDecl",
+      "signature": "return GetImportedDecl(CORE_PACKAGE_NAME, name)",
+      "description": "",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedDecl",
+      "signature": "return GetImportedDecl(SYNC_PACKAGE_NAME, name)",
+      "description": "",
+      "visibility": "public",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveImports",
+      "signature": "void ResolveImports(const AST::Package& pkg)",
+      "description": "Resolve imports for 'curPackage'",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMacroRelatedPackageName",
+      "signature": "bool IsMacroRelatedPackageName(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateFileNodeImportInfo",
+      "signature": "void UpdateFileNodeImportInfo(AST::Package& package, const AST::File& file, OwnedPtr<AST::File>& newFile)",
+      "description": "Use for macro debug: Update File Node Import info.",
+      "visibility": "public",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearPackageCjoCache",
+      "signature": "void ClearPackageCjoCache() const",
+      "description": "For LSP, clear all cached cjo data.",
+      "visibility": "public",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageBchirCache",
+      "signature": "void SetPackageBchirCache(const std::string& fullPackageName, const std::vector<uint8_t>& bchirData)",
+      "description": "Set the BCHIR data for package. Used by LSP",
+      "visibility": "public",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBchirCache",
+      "signature": "const std::vector<uint8_t>* GetBchirCache(const std::string& fullPackageName)",
+      "description": "Returns a pointer for the cached BCHIR data for fullPackageName if it exists or nullptr otherwise",
+      "visibility": "public",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageDecl",
+      "signature": "Ptr<AST::PackageDecl> GetPackageDecl(const std::string& fullPackageName) const",
+      "description": "Find packageDecl from the map which contains both source and imported packages.",
+      "visibility": "public",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackage",
+      "signature": "Ptr<AST::Package> GetPackage(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportedPackageFromASTNode",
+      "signature": "void SetImportedPackageFromASTNode(std::vector<OwnedPtr<AST::Package>>& pkgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMainPartPkgNameForTestPkg",
+      "signature": "static std::string GetMainPartPkgNameForTestPkg(const std::string& testPkgName)",
+      "description": "",
+      "visibility": "public",
+      "line": 316,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTestPackage",
+      "signature": "static bool IsTestPackage(const std::string& pkgName)",
+      "description": "",
+      "visibility": "public",
+      "line": 317,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyAccessible",
+      "signature": "bool IsTyAccessible(const AST::File& file, const AST::Ty& ty) const",
+      "description": "",
+      "visibility": "public",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddUsedMacroDecls",
+      "signature": "void AddUsedMacroDecls(const Ptr<const AST::File> file, Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUsedMacroDecls",
+      "signature": "std::map<std::string, std::set<Ptr<const AST::Decl>, AST::CmpNodeByPos>>& GetUsedMacroDecls(const AST::File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteASTWriters",
+      "signature": "void DeleteASTWriters() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteASTLoaders",
+      "signature": "void DeleteASTLoaders() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 348,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDirectDependencyPackageDecls",
+      "signature": "const std::vector<Ptr<AST::PackageDecl>>& GetDirectDependencyPackageDecls(const std::string& fullPackageName)",
+      "description": "",
+      "visibility": "public",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependenciesForPackage",
+      "signature": "void AddDependenciesForPackage(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "",
+      "visibility": "public",
+      "line": 494,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAlreadyParsedPackage",
+      "signature": "void HandleAlreadyParsedPackage(const ParsedPackageContext& context, bool& success)",
+      "description": "Handle already parsed package logic.",
+      "visibility": "private",
+      "line": 426,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveDepPkgCjoPath",
+      "signature": "void SaveDepPkgCjoPath(const std::string& fullPackageName, const std::string& cjoPath)",
+      "description": "",
+      "visibility": "private",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveImportedPackages",
+      "signature": "bool ResolveImportedPackages(const std::vector<Ptr<AST::Package>>& packages)",
+      "description": "Resolve all packages imported.",
+      "visibility": "private",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveImportedPackageHeaders",
+      "signature": "bool ResolveImportedPackageHeaders(const AST::Package& package, bool isRecursive = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 442,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveImportedPackageForFile",
+      "signature": "bool ResolveImportedPackageForFile(AST::File& file, bool isRecursive = false)",
+      "description": "Resolve all packages imported for file.",
+      "visibility": "private",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleStdPackage",
+      "signature": "void HandleStdPackage(const std::string& fullPackageName, const std::string& cjoPath, bool isRecursive = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedDeclsForSourcePackage",
+      "signature": "void AddImportedDeclsForSourcePackage(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 451,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePkgDepInfo",
+      "signature": "std::string GeneratePkgDepInfo(const AST::Package& pkg, bool exportCJO = true) const",
+      "description": "Get information of dependency packages of",
+      "visibility": "private",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateMacroPackageUsage",
+      "signature": "void UpdateMacroPackageUsage(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImports",
+      "signature": "void CheckImports(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRedefinition",
+      "signature": "void CheckRedefinition(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTypeAccessible",
+      "signature": "bool IsTypeAccessible(const AST::File& file, const AST::Type& type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 465,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeclAccessible",
+      "signature": "bool IsDeclAccessible(const AST::File& file, AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasBuildIndex",
+      "signature": "bool HasBuildIndex() const",
+      "description": "Check if BuildIndex has been called.",
+      "visibility": "private",
+      "line": 474,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearCachesForRebuild",
+      "signature": "void ClearCachesForRebuild()",
+      "description": "Clear all caches for rebuild index in LSP.",
+      "visibility": "private",
+      "line": 479,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependenciesForImport",
+      "signature": "void AddDependenciesForImport(AST::Package& pkg, const AST::ImportSpec& import)",
+      "description": "",
+      "visibility": "private",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependency",
+      "signature": "void AddDependency(const std::string& u, const std::string& v, const AST::ImportSpec& import)",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 54
+}

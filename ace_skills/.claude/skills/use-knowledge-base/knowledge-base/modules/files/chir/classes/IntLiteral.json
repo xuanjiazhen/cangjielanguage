@@ -1,0 +1,71 @@
+{
+  "moduleId": "chir",
+  "className": "IntLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "IntLiteral in CHIR.  Define signed or unsigned integer literal value. The integer literal value can be Int8, Int16, Int32, Int64, IntNative, UInt8, UInt16, UInt32, UInt64, UIntNative type",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSignedVal",
+      "signature": "int64_t GetSignedVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnsignedVal",
+      "signature": "uint64_t GetUnsignedVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSigned",
+      "signature": "bool IsSigned() const",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IntLiteral",
+      "signature": "explicit IntLiteral(Type* ty, uint64_t val)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IntLiteral",
+      "signature": "~IntLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 116
+}

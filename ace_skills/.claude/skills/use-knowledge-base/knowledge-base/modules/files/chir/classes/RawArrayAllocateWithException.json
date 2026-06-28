@@ -1,0 +1,74 @@
+{
+  "moduleId": "chir",
+  "className": "RawArrayAllocateWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`RawArrayAllocate` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSize",
+      "signature": "Value* GetSize() const",
+      "description": "",
+      "visibility": "public",
+      "line": 741,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetElementType",
+      "signature": "Type* GetElementType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 743,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 748,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RawArrayAllocateWithException",
+      "signature": "explicit RawArrayAllocateWithException(Type* eleTy, Value* size, Block* normal, Block* exception, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 751,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RawArrayAllocateWithException",
+      "signature": "~RawArrayAllocateWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 752,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "RawArrayAllocateWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 754,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 732
+}

@@ -1,0 +1,53 @@
+{
+  "moduleId": "chir",
+  "className": "RuneLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "Rune Literal in CHIR.  Define char literal value (with char32_t unicode character)",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetVal",
+      "signature": "char32_t GetVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RuneLiteral",
+      "signature": "explicit RuneLiteral(Type* ty, char32_t val)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RuneLiteral",
+      "signature": "~RuneLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 74
+}

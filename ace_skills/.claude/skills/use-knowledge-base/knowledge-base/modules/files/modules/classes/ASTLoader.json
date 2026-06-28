@@ -1,0 +1,991 @@
+{
+  "moduleId": "modules",
+  "className": "ASTLoader",
+  "type": "class",
+  "headerFile": "include/cangjie/Modules/ASTSerialization.h",
+  "implFiles": [
+    "src/Modules/ASTSerialization/ASTLoaderImpl.h"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":ASTLoaderImpl"
+  ],
+  "nestedTypes": [
+    "ASTLoaderImpl"
+  ],
+  "methods": [
+    {
+      "name": "InitializeTypeLoader",
+      "signature": "InitializeTypeLoader()",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadImportSpecs",
+      "signature": "std::vector<OwnedPtr<AST::ImportSpec>> LoadImportSpecs(const PackageFormat::Imports* imports)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ASTLoader",
+      "signature": "~ASTLoader()",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageDependencies",
+      "signature": "OwnedPtr<AST::Package> LoadPackageDependencies() const",
+      "description": "",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageDecls",
+      "signature": "void LoadPackageDecls() const",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPackageDepInfo",
+      "signature": "std::string LoadPackageDepInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadRefs",
+      "signature": "void LoadRefs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedPackageName",
+      "signature": "std::string GetImportedPackageName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImportSourceCode",
+      "signature": "void SetImportSourceCode(bool enable) const",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDependentPackageNames",
+      "signature": "const std::vector<std::string> GetDependentPackageNames() const",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreloadCommonPartOfPackage",
+      "signature": "bool PreloadCommonPartOfPackage(AST::Package& pkg) const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadFileNames",
+      "signature": "std::vector<std::string> ReadFileNames() const",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadType",
+      "signature": "Ptr<AST::Ty> LoadType(FormattedIndex type) const",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIsChirNow",
+      "signature": "void SetIsChirNow(bool isChirNow = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasInlineDefaultParamFunc",
+      "signature": "bool HasInlineDefaultParamFunc(const PackageFormat::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VerifyForData",
+      "signature": "bool VerifyForData(const std::string& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareForLoadTypeCache",
+      "signature": "void PrepareForLoadTypeCache(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectRemovedDecls",
+      "signature": "void CollectRemovedDecls(const PackageFormat::Decl& decl, std::unordered_set<std::string>& needRemoved) const",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadDesugarDecl",
+      "signature": "template <class DeclT> void LoadDesugarDecl(DeclT& decl, uoffset_t index)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadInheritedTypes",
+      "signature": "void LoadInheritedTypes(const PackageFormat::Decl& decl, AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadGenericConstraintsRef",
+      "signature": "void LoadGenericConstraintsRef(const PackageFormat::Generic* genericRef, Ptr<AST::Generic> generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadAnnotationBaseExpr",
+      "signature": "void LoadAnnotationBaseExpr(const PackageFormat::Anno& rawAnno, AST::Annotation& anno)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadNominalDeclRef",
+      "signature": "template <typename DeclT> void LoadNominalDeclRef(const PackageFormat::Decl& decl, DeclT& astDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTypeAliasDeclRef",
+      "signature": "void LoadTypeAliasDeclRef(const PackageFormat::Decl& decl, AST::TypeAliasDecl& tad)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadDeclDependencies",
+      "signature": "void LoadDeclDependencies(const PackageFormat::Decl& decl, AST::Decl& astDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadDeclRefs",
+      "signature": "void LoadDeclRefs(const PackageFormat::Decl& declObj, AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadFuncParam",
+      "signature": "OwnedPtr<AST::Decl> LoadFuncParam(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPropDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadPropDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadVarDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadVarDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadVarWithPatternDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadVarWithPatternDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadNominalDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadNominalDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTypeAliasDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadTypeAliasDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadBuiltInDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadBuiltInDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadGenericParamDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadGenericParamDecl(const PackageFormat::Decl& decl, int64_t declIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadInvalidDecl",
+      "signature": "OwnedPtr<AST::Decl> LoadInvalidDecl(const PackageFormat::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadGeneric",
+      "signature": "OwnedPtr<AST::Generic> LoadGeneric(AST::Decl& decl, const PackageFormat::Generic* generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadDeclBasicInfo",
+      "signature": "void LoadDeclBasicInfo(const PackageFormat::Decl& decl, AST::Decl& astDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadFuncDeclAdvancedInfo",
+      "signature": "void LoadFuncDeclAdvancedInfo(const PackageFormat::Decl& decl, AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadEnumDeclAdvancedInfo",
+      "signature": "void LoadEnumDeclAdvancedInfo(const PackageFormat::Decl& decl, AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadInheritableDeclAdvancedInfo",
+      "signature": "void LoadInheritableDeclAdvancedInfo(const PackageFormat::Decl& decl, AST::InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDeclToImportedPackage",
+      "signature": "void AddDeclToImportedPackage(AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclFromIndex",
+      "signature": "Ptr<AST::Decl> GetDeclFromIndex(const PackageFormat::FullId* fullId)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_base_of<AST::Expr, NodeT>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadNodePos",
+      "signature": "LoadNodePos(nodeObj, *node)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "bitSets",
+      "signature": "std::vector<std::bitset<AST::ATTR_SIZE>> bitSets(rawAttrs->size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAttributes",
+      "signature": "return GetAttributes(decl.attributes() )",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(declIndex != INVALID_FORMAT_INDEX)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadFuncParamList",
+      "signature": "OwnedPtr<AST::FuncParamList> LoadFuncParamList(const PackageFormat::FuncParamList* funcParamList)",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPos",
+      "signature": "Position LoadPos(const PackageFormat::Position* posObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadImportContent",
+      "signature": "void LoadImportContent(AST::ImportContent& content, const PackageFormat::ImportSpec& is) const",
+      "description": "",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTypeArgs",
+      "signature": "std::vector<Ptr<AST::Ty>> LoadTypeArgs(const PackageFormat::SemaTy& typeObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGenericTy",
+      "signature": "void SetGenericTy(FormattedIndex type, const PackageFormat::SemaTy& typeObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimitiveTy",
+      "signature": "bool GetPrimitiveTy(FormattedIndex type, const PackageFormat::SemaTy* typeObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetTypeTy",
+      "signature": "void SetTypeTy(FormattedIndex type, const PackageFormat::SemaTy& typeObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreLoadImportedPackageNode",
+      "signature": "OwnedPtr<AST::Package> PreLoadImportedPackageNode()",
+      "description": "",
+      "visibility": "private",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreloadCommonFile",
+      "signature": "OwnedPtr<AST::File> PreloadCommonFile(uoffset_t indexOfFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadCachedTypeForDecl",
+      "signature": "void LoadCachedTypeForDecl(const PackageFormat::Decl& decl, AST::Decl& astDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadInvalidExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadInvalidExpr(const PackageFormat::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadWildcardExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadWildcardExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPrimitiveTypeExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadPrimitiveTypeExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadReturnExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadReturnExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadJumpExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadJumpExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMemberAccess",
+      "signature": "OwnedPtr<AST::Expr> LoadMemberAccess(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadRefExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadRefExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadCallExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadCallExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadUnaryExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadUnaryExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadIncOrDecExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadIncOrDecExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadLitConstExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadLitConstExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadBinaryExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadBinaryExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadSubscriptExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadSubscriptExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadAssignExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadAssignExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadArrayExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadArrayExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPointerExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadPointerExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTypeConvExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadTypeConvExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadThrowExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadThrowExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPerformExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadPerformExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadResumeExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadResumeExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadSpawnExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadSpawnExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadArrayLit",
+      "signature": "OwnedPtr<AST::Expr> LoadArrayLit(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTupleLit",
+      "signature": "OwnedPtr<AST::Expr> LoadTupleLit(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadIfExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadIfExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTryExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadTryExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadWhileExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadWhileExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadDoWhileExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadDoWhileExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadLambdaExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadLambdaExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadBlock",
+      "signature": "OwnedPtr<AST::Expr> LoadBlock(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMatchExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadMatchExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadLetPatternDestructor",
+      "signature": "OwnedPtr<AST::Expr> LoadLetPatternDestructor(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadForInExpr",
+      "signature": "OwnedPtr<AST::Expr> LoadForInExpr(const PackageFormat::Expr& expr, int64_t exprIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadFuncArg",
+      "signature": "OwnedPtr<AST::FuncArg> LoadFuncArg(FormattedIndex index)",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMatchCase",
+      "signature": "OwnedPtr<AST::MatchCase> LoadMatchCase(FormattedIndex index)",
+      "description": "",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMatchCaseOther",
+      "signature": "OwnedPtr<AST::MatchCaseOther> LoadMatchCaseOther(FormattedIndex index)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadPattern(const PackageFormat::Pattern& pattern)",
+      "description": "Main entrance of 'LoadPattern' is only from 'LoadExpr' and 'LoadVarWithPatternDecl' .",
+      "visibility": "private",
+      "line": 351,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadConstPattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadConstPattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadWildcardPattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadWildcardPattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadVarPattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadVarPattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTuplePattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadTuplePattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadTypePattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadTypePattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadEnumPattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadEnumPattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadExceptTypePattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadExceptTypePattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadCommandTypePattern",
+      "signature": "OwnedPtr<AST::Pattern> LoadCommandTypePattern(const PackageFormat::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 359,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadExprRefs",
+      "signature": "void LoadExprRefs(const PackageFormat::Expr& exprObj, AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 361,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadSubNodeRefs",
+      "signature": "void LoadSubNodeRefs(const PackageFormat::Expr& exprObj, AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadSubNodeRefs2",
+      "signature": "void LoadSubNodeRefs2(const PackageFormat::Expr& exprObj, AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 363,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadPatternRefs",
+      "signature": "void LoadPatternRefs(const PackageFormat::Pattern& pObj, AST::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 364,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMatchCaseRef",
+      "signature": "void LoadMatchCaseRef(FormattedIndex index, AST::MatchCase& mc, AST::Expr& selector)",
+      "description": "",
+      "visibility": "private",
+      "line": 365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadAnnotation",
+      "signature": "OwnedPtr<AST::Annotation> LoadAnnotation(const PackageFormat::Anno& rawAnno)",
+      "description": "",
+      "visibility": "private",
+      "line": 367,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadAnnotationArgs",
+      "signature": "std::vector<OwnedPtr<AST::FuncArg>> LoadAnnotationArgs(const PackageFormat::Anno& rawAnno)",
+      "description": "",
+      "visibility": "private",
+      "line": 368,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 69
+}

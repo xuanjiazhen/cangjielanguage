@@ -1,0 +1,1167 @@
+{
+  "moduleId": "sema",
+  "className": "TypeManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Sema/TypeManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TyVarScope",
+    "InstCtxScope",
+    "TyGeneralizer",
+    "TypePointer",
+    "TypeHash",
+    "TypeInfo",
+    "TypeInfoHash",
+    "TypeInfoEqual",
+    "SubtypeCacheKey",
+    "SubtypeCacheKeyHash"
+  ],
+  "methods": [
+    {
+      "name": "TypeManager",
+      "signature": "TypeManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypeManager",
+      "signature": "~TypeManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimitiveTy",
+      "signature": "static Ptr<AST::PrimitiveTy> GetPrimitiveTy(AST::TypeKind kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimitiveTy",
+      "signature": "return GetPrimitiveTy(AST::TypeKind::TYPE_NOTHING)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimitiveTy",
+      "signature": "return GetPrimitiveTy(AST::TypeKind::TYPE_BOOLEAN)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNonNullTy",
+      "signature": "static Ptr<AST::Ty> GetNonNullTy(Ptr<AST::Ty> ty)",
+      "description": "Check if there are generic types in ty.",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCoreFutureType",
+      "signature": "static bool IsCoreFutureType(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericsTy",
+      "signature": "Ptr<AST::GenericsTy> GetGenericsTy(AST::GenericParamDecl& gpd)",
+      "description": "APIs to generate new type or get existed type from cache.",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumTy",
+      "signature": "Ptr<AST::EnumTy> GetEnumTy(AST::EnumDecl& ed, const std::vector<Ptr<AST::Ty>>& typeArgs = {})",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRefEnumTy",
+      "signature": "Ptr<AST::RefEnumTy> GetRefEnumTy(AST::EnumDecl& ed, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructTy",
+      "signature": "Ptr<AST::StructTy> GetStructTy(AST::StructDecl& sd, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTupleTy",
+      "signature": "Ptr<AST::TupleTy> GetTupleTy(const std::vector<Ptr<AST::Ty>>& typeArgs, bool isClosureTy = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayTy",
+      "signature": "Ptr<AST::ArrayTy> GetArrayTy(Ptr<AST::Ty> elemTy, unsigned int dims)",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVArrayTy",
+      "signature": "Ptr<AST::VArrayTy> GetVArrayTy(AST::Ty& elemTy, int64_t size)",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPointerTy",
+      "signature": "Ptr<AST::PointerTy> GetPointerTy(Ptr<AST::Ty> elemTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArrayTy",
+      "signature": "Ptr<AST::ArrayTy> GetArrayTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassTy",
+      "signature": "Ptr<AST::ClassTy> GetClassTy(AST::ClassDecl& cd, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassThisTy",
+      "signature": "Ptr<AST::ClassThisTy> GetClassThisTy(AST::ClassDecl& cd, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInterfaceTy",
+      "signature": "Ptr<AST::InterfaceTy> GetInterfaceTy(AST::InterfaceDecl& id, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeAliasTy",
+      "signature": "Ptr<AST::TypeAliasTy> GetTypeAliasTy(AST::TypeAliasDecl& tad, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIntersectionTy",
+      "signature": "Ptr<AST::Ty> GetIntersectionTy(const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnionTy",
+      "signature": "Ptr<AST::Ty> GetUnionTy(const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTys",
+      "signature": "std::set<Ptr<AST::Ty>> GetInstantiatedTys(Ptr<AST::Ty> ty, const MultiTypeSubst& mts)",
+      "description": "Instantiate the",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBestInstantiatedTy",
+      "signature": "Ptr<AST::Ty> GetBestInstantiatedTy(Ptr<AST::Ty> ty, const MultiTypeSubst& mts)",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedTy(Ptr<AST::Ty> ty, const TypeSubst& typeMapping)",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ApplyTypeSubstForTys",
+      "signature": "std::set<Ptr<AST::Ty>> ApplyTypeSubstForTys(const TypeSubst& subst, const std::set<Ptr<TyVar>>& tys)",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ApplySubstPack",
+      "signature": "Ptr<AST::Ty> ApplySubstPack(const Ptr<AST::Ty> declaredTy, const SubstPack& maps, bool ignoreUnsolved = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstOf",
+      "signature": "Ptr<AST::Ty> InstOf(Ptr<AST::Ty> ty)",
+      "description": "instantiate using the current InstCtxScope",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecoverUnivTyVar",
+      "signature": "Ptr<AST::Ty> RecoverUnivTyVar(Ptr<AST::Ty> ty)",
+      "description": "recover instance ty vars back to universal ty vars for err reporting",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMapping",
+      "signature": "SubstPack GetInstMapping()",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PackMapping",
+      "signature": "void PackMapping(SubstPack& maps, const MultiTypeSubst m)",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PackMapping",
+      "signature": "void PackMapping(SubstPack& maps, const TypeSubst m)",
+      "description": "",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PackMapping",
+      "signature": "void PackMapping(SubstPack& maps, AST::GenericsTy& tv, AST::Ty& instTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ZipSubstPack",
+      "signature": "MultiTypeSubst ZipSubstPack(const SubstPack& mapping)",
+      "description": "Flatten the two-step substitution of SubstPack into one-step. Mainly for places where updating to SubstPack is too much work. An example: input: u2i = [T |-> T'], inst = [T' |-> {Int64 | String}] output: [T |-> {Int64 | String}]",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeInstTyVar",
+      "signature": "void MakeInstTyVar(SubstPack& maps, AST::GenericsTy& uTv)",
+      "description": "",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeInstTyVar",
+      "signature": "void MakeInstTyVar(SubstPack& maps, const AST::Decl& d)",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeArgs",
+      "signature": "std::vector<Ptr<AST::Ty>> GetTypeArgs(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBlockRealTy",
+      "signature": "Ptr<AST::Ty> GetBlockRealTy(const AST::Block& block) const",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRealExtendedTy",
+      "signature": "Ptr<AST::Ty> GetRealExtendedTy(AST::Ty& child, const AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasSuperTy",
+      "signature": "bool HasSuperTy(AST::Ty& ty, AST::Ty& superTy, const TypeSubst& typeMapping, bool withExtended = true)",
+      "description": "Use this instead of GetAllSuperTys whenever possible.",
+      "visibility": "public",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCommonSuperTys",
+      "signature": "std::unordered_set<Ptr<AST::Ty>> GetAllCommonSuperTys(const std::unordered_set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "public",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSubstituteMapping",
+      "signature": "TypeSubst GetSubstituteMapping(const AST::Ty& nominalTy, const TypeSubst& typeMapping)",
+      "description": "",
+      "visibility": "public",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllSuperInterfaceTysBFS",
+      "signature": "std::vector<Ptr<AST::InterfaceTy>> GetAllSuperInterfaceTysBFS(const AST::InheritableDecl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSubtype",
+      "signature": "bool IsSubtype(Ptr<AST::Ty> leaf, Ptr<AST::Ty> root, bool implicitBoxed = true, bool allowOptionBox = true)",
+      "description": "APIs to check type relations.",
+      "visibility": "public",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncSubtype",
+      "signature": "bool IsFuncSubtype(const AST::Ty& leaf, const AST::Ty& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncParametersSubtype",
+      "signature": "bool IsFuncParametersSubtype(const AST::FuncTy& leaf, const AST::FuncTy& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTupleSubtype",
+      "signature": "bool IsTupleSubtype(const AST::Ty& leaf, const AST::Ty& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyEqual",
+      "signature": "bool IsTyEqual(Ptr<AST::Ty> subTy, Ptr<AST::Ty> baseTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPlaceholderEqual",
+      "signature": "bool IsPlaceholderEqual(AST::Ty& leaf, AST::Ty& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLitBoxableType",
+      "signature": "bool IsLitBoxableType(Ptr<AST::Ty> leaf, Ptr<AST::Ty> root)",
+      "description": "",
+      "visibility": "public",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasExtensionRelation",
+      "signature": "bool HasExtensionRelation(AST::Ty& childTy, AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncParameterTypesIdentical",
+      "signature": "bool IsFuncParameterTypesIdentical(const AST::FuncTy& t1, const AST::FuncTy& t2)",
+      "description": "Check if two function types have the same parameter type. This is used for checking function overloading and function overriding.",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericDeclInstantiation",
+      "signature": "bool CheckGenericDeclInstantiation(Ptr<const AST::Decl> d, const std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendWithConstraint",
+      "signature": "bool CheckExtendWithConstraint(const AST::Ty& ty, Ptr<AST::ExtendDecl> extend)",
+      "description": "",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStructDeclGenericMapping",
+      "signature": "void GenerateStructDeclGenericMapping(MultiTypeSubst& m, const AST::InheritableDecl& decl, const AST::Ty& targetTy)",
+      "description": "Use the base ty of memberAccess to get the map of all the generic ty to instant ty, use to handle generic param pass.",
+      "visibility": "public",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeMappingForUpperBounds",
+      "signature": "void GenerateTypeMappingForUpperBounds(MultiTypeSubst& m, const AST::MemberAccess& ma, AST::Decl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeMappingForUpperBounds",
+      "signature": "void GenerateTypeMappingForUpperBounds(SubstPack& m, const AST::MemberAccess& ma, AST::Decl& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericMapping",
+      "signature": "void GenerateGenericMapping(MultiTypeSubst& m, AST::Ty& baseType)",
+      "description": "",
+      "visibility": "public",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericMapping",
+      "signature": "void GenerateGenericMapping(SubstPack& m, AST::Ty& baseType)",
+      "description": "",
+      "visibility": "public",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericMappingFromGeneric",
+      "signature": "TypeSubst GenerateGenericMappingFromGeneric(const AST::Decl& parentDecl, const AST::Decl& childDecl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStructDeclTypeMapping",
+      "signature": "MultiTypeSubst GenerateStructDeclTypeMapping(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceIdealTy",
+      "signature": "void ReplaceIdealTy(Ptr<AST::Ty>* ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreJavaGenericsTy",
+      "signature": "void RestoreJavaGenericsTy(AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllExtendInterfaceTy",
+      "signature": "std::unordered_set<Ptr<AST::Ty>> GetAllExtendInterfaceTy(AST::Ty& ty)",
+      "description": "Get all extend interface types.",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasExtendedInterfaceTy",
+      "signature": "bool HasExtendedInterfaceTy(AST::Ty& ty, AST::Ty& superTy, const TypeSubst& typeMapping)",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTyForExtendMap",
+      "signature": "Ptr<AST::Ty> GetTyForExtendMap(AST::Ty& ty)",
+      "description": "Get the ty used for getting related extends.",
+      "visibility": "public",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBuiltinTyExtends",
+      "signature": "std::set<Ptr<AST::ExtendDecl>> GetBuiltinTyExtends(AST::Ty& ty)",
+      "description": "Get builtin ty extends. For array ty & cpointer ty, will only return instantiated extends.",
+      "visibility": "public",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclExtends",
+      "signature": "std::set<Ptr<AST::ExtendDecl>> GetDeclExtends(const AST::InheritableDecl& decl)",
+      "description": "Get extends for given generic/instantiated",
+      "visibility": "public",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllExtendsByTy",
+      "signature": "std::set<Ptr<AST::ExtendDecl>> GetAllExtendsByTy(AST::Ty& ty)",
+      "description": "Get origin extends for given builtin ty. For array ty & cpointer ty, will only return generic extends.",
+      "visibility": "public",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllExtendedDecls",
+      "signature": "std::unordered_set<Ptr<const AST::InheritableDecl>> GetAllExtendedDecls()",
+      "description": "",
+      "visibility": "public",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllExtendedBuiltIn",
+      "signature": "std::unordered_set<Ptr<AST::Ty>> GetAllExtendedBuiltIn()",
+      "description": "",
+      "visibility": "public",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateBuiltInTyExtendDecl",
+      "signature": "void UpdateBuiltInTyExtendDecl(AST::Ty& builtinTy, AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordUsedExtend",
+      "signature": "void RecordUsedExtend(AST::Ty& child, AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordUsedGenericExtend",
+      "signature": "void RecordUsedGenericExtend(AST::Ty& boxedTy, Ptr<AST::ExtendDecl> extend = nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveExtendFromMap",
+      "signature": "void RemoveExtendFromMap(AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "public",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "",
+      "visibility": "public",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearRecordUsedExtends",
+      "signature": "ClearRecordUsedExtends()",
+      "description": "",
+      "visibility": "public",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateTopOverriddenFuncDeclMap",
+      "signature": "void UpdateTopOverriddenFuncDeclMap(const AST::Decl* src, const AST::Decl* target)",
+      "description": "",
+      "visibility": "public",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopOverriddenFuncDecl",
+      "signature": "Ptr<const AST::FuncDecl> GetTopOverriddenFuncDecl(const AST::FuncDecl* funcDecl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncDeclSubType",
+      "signature": "bool IsFuncDeclSubType(const AST::FuncDecl& decl, const AST::FuncDecl& funcDecl)",
+      "description": "whether the decl is override the funcDecl.",
+      "visibility": "public",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncTySubType",
+      "signature": "bool IsFuncTySubType(const AST::FuncTy& type1, const AST::FuncTy& type2)",
+      "description": "",
+      "visibility": "public",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncDeclEqualType",
+      "signature": "bool IsFuncDeclEqualType(const AST::FuncDecl& decl, const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExtendInheritRelation",
+      "signature": "std::pair<bool, bool> IsExtendInheritRelation(const AST::ExtendDecl& r, const AST::ExtendDecl& l)",
+      "description": "Determine whether the interfaces implemented by two extension declarations have inheritance relationships.",
+      "visibility": "public",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstrainByCtor",
+      "signature": "Ptr<AST::Ty> ConstrainByCtor(AST::GenericsTy& tv, AST::Ty& tyCtor)",
+      "description": "",
+      "visibility": "public",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSumByCtor",
+      "signature": "Ptr<AST::Ty> AddSumByCtor(AST::GenericsTy& tv, AST::Ty& tyCtor, std::vector<Ptr<AST::GenericsTy>>& tyArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OfSameCtor",
+      "signature": "bool OfSameCtor(Ptr<AST::Ty> ty, Ptr<AST::Ty> tyCtor)",
+      "description": "",
+      "visibility": "public",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDummyBuiltInDecl",
+      "signature": "Ptr<AST::Decl> GetDummyBuiltInDecl(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendDeclByInterface",
+      "signature": "std::optional<Ptr<AST::ExtendDecl>> GetExtendDeclByInterface(AST::Ty& baseTy, AST::Ty& interfaceTy)",
+      "description": "Get extend decls that extend",
+      "visibility": "public",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendDeclByMember",
+      "signature": "Ptr<AST::ExtendDecl> GetExtendDeclByMember(const AST::Decl& member, AST::Ty& baseTy)",
+      "description": "Get extend decls that extend",
+      "visibility": "public",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScopeDepthOfTyVar",
+      "signature": "size_t ScopeDepthOfTyVar(const AST::GenericsTy& tyVar)",
+      "description": "",
+      "visibility": "public",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TyVarHasNoSum",
+      "signature": "bool TyVarHasNoSum(TyVar& tv) const",
+      "description": "",
+      "visibility": "public",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnsolvedTyVars",
+      "signature": "const std::set<Ptr<TyVar>>& GetUnsolvedTyVars()",
+      "description": "",
+      "visibility": "public",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkAsUnsolvedTyVar",
+      "signature": "void MarkAsUnsolvedTyVar(AST::GenericsTy& tv)",
+      "description": "",
+      "visibility": "public",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInnermostUnsolvedTyVars",
+      "signature": "std::set<Ptr<TyVar>> GetInnermostUnsolvedTyVars()",
+      "description": "",
+      "visibility": "public",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryGreedySubst",
+      "signature": "Ptr<AST::Ty> TryGreedySubst(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceThisTy",
+      "signature": "Ptr<AST::Ty> ReplaceThisTy(Ptr<AST::Ty> now)",
+      "description": "recursively replace This in type args",
+      "visibility": "public",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetThisRealTy",
+      "signature": "Ptr<AST::Ty> GetThisRealTy(Ptr<AST::Ty> now)",
+      "description": "get the class ty that This refers to if it is a This ty",
+      "visibility": "public",
+      "line": 344,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ObtainsAliasType",
+      "signature": "Ptr<AST::Ty> ObtainsAliasType(Ptr<const AST::Node> node)",
+      "description": "Obtains the alias type of node if node's ty have alias type reference",
+      "visibility": "public",
+      "line": 351,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReleaseTyVar",
+      "signature": "void ReleaseTyVar(Ptr<AST::GenericsTy> genTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypePointer",
+      "signature": "~TypePointer() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassTyEqual",
+      "signature": "bool IsClassTyEqual(AST::Ty& leaf, AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 565,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendInterfaceSuperTy",
+      "signature": "Ptr<AST::Ty> GetExtendInterfaceSuperTy(AST::ClassTy& classTy, const AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TyInstantiator",
+      "signature": "~TyInstantiator() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Instantiate",
+      "signature": "Ptr<AST::Ty> Instantiate(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 583,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedStructTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedStructTy(AST::StructTy& structTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedClassTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedClassTy(AST::ClassTy& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 585,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedInterfaceTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedInterfaceTy(AST::InterfaceTy& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 586,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedEnumTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedEnumTy(AST::EnumTy& enumTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 587,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedArrayTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedArrayTy(AST::ArrayTy& arrayTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedPointerTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedPointerTy(AST::PointerTy& cptrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedSetTy",
+      "signature": "template <typename SetTy> Ptr<AST::Ty> GetInstantiatedSetTy(SetTy& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedGenericTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedGenericTy(AST::GenericsTy& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 592,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasNominalSuperTy",
+      "signature": "bool HasNominalSuperTy(AST::Ty& nominalTy, AST::Ty& superTy, const TypeSubst& typeMapping)",
+      "description": "",
+      "visibility": "private",
+      "line": 600,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPlaceholderSubtype",
+      "signature": "bool IsPlaceholderSubtype(AST::Ty& leaf, AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 602,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGenericSubtype",
+      "signature": "bool IsGenericSubtype(AST::Ty& leaf, AST::Ty& root, bool implicitBoxed, bool allowOptionBox)",
+      "description": "",
+      "visibility": "private",
+      "line": 603,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassLikeSubtype",
+      "signature": "bool IsClassLikeSubtype(AST::Ty& leaf, AST::Ty& root, bool implicitBoxed, bool allowOptionBox)",
+      "description": "",
+      "visibility": "private",
+      "line": 604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStructOrEnumSubtype",
+      "signature": "bool IsStructOrEnumSubtype(AST::Ty& leaf, AST::Ty& root, bool implicitBoxed, bool allowOptionBox)",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsArraySubtype",
+      "signature": "bool IsArraySubtype(const AST::Ty& leaf, const AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 606,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsVArraySubtype",
+      "signature": "bool IsVArraySubtype(const AST::Ty& leaf, const AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 607,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPointerSubtype",
+      "signature": "bool IsPointerSubtype(const AST::Ty& leaf, const AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 608,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimitiveSubtype",
+      "signature": "bool IsPrimitiveSubtype(const AST::Ty& leaf, AST::Ty& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 609,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTyExtendInterface",
+      "signature": "bool IsTyExtendInterface(const AST::Ty& classTy, const AST::Ty& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 610,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericType",
+      "signature": "bool CheckGenericType(Ptr<AST::Ty> lvalue, Ptr<AST::Ty> rvalue, bool implicitBoxed = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 612,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericMappingVisit",
+      "signature": "void GenerateGenericMappingVisit(MultiTypeSubst& m, AST::Ty& baseType, std::unordered_set<Ptr<AST::Ty>>& visited)",
+      "description": "",
+      "visibility": "private",
+      "line": 618,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubstituteTypeArgs",
+      "signature": "Ptr<AST::Ty> SubstituteTypeArgs(Ptr<AST::Ty> baseTy, std::vector<Ptr<AST::Ty>>& typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 634,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ObtainsAliasTypeOfRefType",
+      "signature": "Ptr<AST::Ty> ObtainsAliasTypeOfRefType(Ptr<const AST::RefType> rt)",
+      "description": "",
+      "visibility": "private",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ObtainsAliasTypeOfFuncDecl",
+      "signature": "Ptr<AST::Ty> ObtainsAliasTypeOfFuncDecl(Ptr<const AST::FuncDecl> fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 640,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 35
+}

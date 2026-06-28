@@ -1,0 +1,60 @@
+{
+  "moduleId": "codegen",
+  "className": "CHIRInvokeStaticWrapper",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CHIRExprWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CHIRInvokeExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CHIRInvokeStaticWrapper",
+      "signature": "~CHIRInvokeStaticWrapper() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 429,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(IsCalleeStatic() )",
+      "description": "",
+      "visibility": "public",
+      "line": 503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "Errorln(\"Should not get a nullptr:\\n\", chirExpr.ToString() )",
+      "description": "",
+      "visibility": "public",
+      "line": 513,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "public",
+      "line": 515,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false && \"InvokeStatic doesn't have this param.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 522,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 417
+}

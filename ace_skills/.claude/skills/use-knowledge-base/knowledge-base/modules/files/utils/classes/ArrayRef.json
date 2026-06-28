@@ -1,0 +1,94 @@
+{
+  "moduleId": "utils",
+  "className": "ArrayRef",
+  "type": "struct",
+  "headerFile": "include/cangjie/Utils/Unicode.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ArrayRef",
+      "signature": "ArrayRef(const ArrayRef& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ArrayRef",
+      "signature": "ArrayRef(ArrayRef&& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ArrayRef",
+      "signature": "constexpr ArrayRef(T (&arr) [Length]) : beginv",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ArrayRef",
+      "signature": "constexpr ArrayRef(const T* v, int s) : beginv",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ArrayRef",
+      "signature": "ArrayRef(const std::vector<T>& v) : beginv",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Size",
+      "signature": "int Size() const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Empty",
+      "signature": "bool Empty() const",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "begin",
+      "signature": "const T* begin() const",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "end",
+      "signature": "const T* end() const",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 31
+}

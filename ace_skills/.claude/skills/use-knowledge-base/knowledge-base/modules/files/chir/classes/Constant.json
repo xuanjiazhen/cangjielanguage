@@ -1,0 +1,207 @@
+{
+  "moduleId": "chir",
+  "className": "Constant",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Constant expression in CHIR. There are Bool, Rune, String, Int, Float, Unit literal in Cangjie  Cangjie Code: var x = 1 // `x` is Int literal",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetValue",
+      "signature": "LiteralValue* GetValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBoolLitVal",
+      "signature": "bool GetBoolLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFloatLitVal",
+      "signature": "double GetFloatLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 437,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRuneLitVal",
+      "signature": "char32_t GetRuneLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 438,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSignedIntLitVal",
+      "signature": "int64_t GetSignedIntLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStringLitVal",
+      "signature": "std::string GetStringLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUnsignedIntLitVal",
+      "signature": "uint64_t GetUnsignedIntLitVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBoolLit",
+      "signature": "bool IsBoolLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 443,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFloatLit",
+      "signature": "bool IsFloatLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIntLit",
+      "signature": "bool IsIntLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsJString",
+      "signature": "bool IsJString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNullLit",
+      "signature": "bool IsNullLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRuneLit",
+      "signature": "bool IsRuneLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 448,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSignedIntLit",
+      "signature": "bool IsSignedIntLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnSignedIntLit",
+      "signature": "bool IsUnSignedIntLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStringLit",
+      "signature": "bool IsStringLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 451,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnitLit",
+      "signature": "bool IsUnitLit() const",
+      "description": "",
+      "visibility": "public",
+      "line": 452,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Constant",
+      "signature": "~Constant() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 460,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constant",
+      "signature": "explicit Constant(LiteralValue* val, Block* parent) : Expression(ExprKind::CONSTANT,",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Constant* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 467,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 424
+}

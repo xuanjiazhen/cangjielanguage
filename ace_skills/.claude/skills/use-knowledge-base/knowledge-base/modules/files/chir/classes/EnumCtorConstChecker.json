@@ -1,0 +1,33 @@
+{
+  "moduleId": "chir",
+  "className": "EnumCtorConstChecker",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/Checker/ComputeAnnotations.cpp"
+  ],
+  "description": "The spec states that enum ctor call with all args const expression is a const expression, but does not state which ctors are const expressions. We suppose if a ctor is possibly called in a enum ctor call is a const ctor.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IsConstEnumCtor",
+      "signature": "return IsConstEnumCtor(cons)",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConst",
+      "signature": "return IsConst(*StaticCast<InheritableDecl>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 311
+}

@@ -1,0 +1,96 @@
+{
+  "moduleId": "chir",
+  "className": "RangePropagation",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/RangePropagation.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: do optimization with analysis results of range analysis.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "RewriteInfo"
+  ],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Ptr<const Package>& package, bool isDebug)",
+      "description": "Main process to do range propagation",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<const Func>& func, bool isDebug)",
+      "description": "Main process to do const propagation per func",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEffectMap",
+      "signature": "const OptEffectCHIRMap& GetEffectMap() const",
+      "description": "Get effect map after this pass",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncsNeedRemoveBlocks",
+      "signature": "const std::vector<const Func*>& GetFuncsNeedRemoveBlocks() const",
+      "description": "Get all funcs need to remove unreachable blocks",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateConstExpr",
+      "signature": "Ptr<LiteralValue> GenerateConstExpr(const Ptr<Type>& type, const Ptr<const ValueRange>& rangeVal)",
+      "description": "This function will generate a literal value based on the range information from",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteToConstExpr",
+      "signature": "void RewriteToConstExpr(const RewriteInfo& rewriteInfo, bool isDebug) const",
+      "description": "This function will rewrite an expression based on the",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteBranchTerminator",
+      "signature": "void RewriteBranchTerminator(const Ptr<Terminator>& branch, const Ptr<Block>& targetSucc, bool isDebug)",
+      "description": "This function will rewrite a Branch terminator or a MultiBranch terminator to a GoTo terminator. The new successor will be",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordEffectMap",
+      "signature": "void RecordEffectMap(const Expression* expr, const Func* func) const",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVarrayIndex",
+      "signature": "void CheckVarrayIndex(const Ptr<Intrinsic>& intrin, const RangeDomain& state) const",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

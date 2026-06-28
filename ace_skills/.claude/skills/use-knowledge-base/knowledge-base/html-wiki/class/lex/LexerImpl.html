@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LexerImpl - Lex (词法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html" class="active">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/lex.html">Lex (词法分析)</a> / LexerImpl</div>
+<h1>LexerImpl</h1><p>词法分析器实现，Lexer 的内部实现类</p><div class="meta">模块: <a href="../../module/lex.html">Lex (词法分析)</a> · 文件: src/Lex/LexerImpl.h</div><h2>嵌套类型</h2><p>Lexer, PositionHash32, LexerContext</p><h2>Public 方法 (16)</h2><div class="mi pub" id="EnterNormalMod">
+<span class="nm">EnterNormalMod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">EnterNormalMod()</div>
+
+</div><div class="mi pub" id="EnterNormalMod">
+<span class="nm">EnterNormalMod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">EnterNormalMod()</div>
+
+</div><div class="mi pub" id="GetCollectTokens">
+<span class="nm">GetCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Token&gt; GetCollectTokens() const</div>
+
+</div><div class="mi pub" id="GetCurrentToken">
+<span class="nm">GetCurrentToken</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::size_t GetCurrentToken() const</div>
+
+</div><div class="mi pub" id="GetStrParts">
+<span class="nm">GetStrParts</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;StringPart&gt;&amp; GetStrParts(const Token&amp; t)</div>
+
+</div><div class="mi pub" id="GetTokens">
+<span class="nm">GetTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Token&gt; GetTokens()</div>
+
+</div><div class="mi pub" id="LookAhead">
+<span class="nm">LookAhead</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::list&lt;Token&gt;&amp; LookAhead(size_t num)</div>
+
+</div><div class="mi pub" id="LookAheadSkipNL">
+<span class="nm">LookAheadSkipNL</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::list&lt;Token&gt; LookAheadSkipNL(size_t num)</div>
+
+</div><div class="mi pub" id="Next">
+<span class="nm">Next</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Token Next()</div>
+
+</div><div class="mi pub" id="ReserveToken">
+<span class="nm">ReserveToken</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ReserveToken(size_t num, bool skipNewline, bool skipComments)</div>
+
+</div><div class="mi pub" id="Reset">
+<span class="nm">Reset</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Reset()</div>
+
+</div><div class="mi pub" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool Seeing(const std::vector&lt;TokenKind&gt;&amp; kinds, bool skipNewline = false, bool skipComments = true)</div>
+
+</div><div class="mi pub" id="SetResetPoint">
+<span class="nm">SetResetPoint</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetResetPoint()</div>
+
+</div><div class="mi pub" id="StartCollectTokens">
+<span class="nm">StartCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool StartCollectTokens()</div>
+
+</div><div class="mi pub" id="StopCollectTokens">
+<span class="nm">StopCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void StopCollectTokens(bool bStart)</div>
+
+</div><div class="mi pub" id="tempLexer">
+<span class="nm">tempLexer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Lexer tempLexer(tk.Value() , diag, sm, tk.Begin())</div>
+
+</div><h2>Private 方法 (102)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="Back">
+<span class="nm">Back</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Back()</div>
+
+</div><div class="mi priv" id="CheckArraySize">
+<span class="nm">CheckArraySize</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckArraySize(size_t len, int32_t&amp; ch)</div>
+
+</div><div class="mi priv" id="CheckIllegalUTF8InStringLiteral">
+<span class="nm">CheckIllegalUTF8InStringLiteral</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">inline void CheckIllegalUTF8InStringLiteral(uint32_t byte)</div>
+
+</div><div class="mi priv" id="CheckUnicodeSecurity">
+<span class="nm">CheckUnicodeSecurity</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUnicodeSecurity(const int32_t&amp; c) const</div>
+
+</div><div class="mi priv" id="CheckUnsecureUnicodeValue">
+<span class="nm">CheckUnsecureUnicodeValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnsecureUnicodeValue(const int32_t&amp; ch)</div>
+
+</div><div class="mi priv" id="CollectToken">
+<span class="nm">CollectToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectToken(const Token&amp; token)</div>
+
+</div><div class="mi priv" id="ConsumeNChar">
+<span class="nm">ConsumeNChar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConsumeNChar(uint32_t n)</div>
+
+</div><div class="mi priv" id="ConvertCurrentChar">
+<span class="nm">ConvertCurrentChar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string ConvertCurrentChar()</div>
+
+</div><div class="mi priv" id="CountTerminator">
+<span class="nm">CountTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">size_t CountTerminator(const std::string&amp; str)</div>
+
+</div><div class="mi priv" id="DiagCharactersOverflow">
+<span class="nm">DiagCharactersOverflow</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagCharactersOverflow(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagExpectedDigit">
+<span class="nm">DiagExpectedDigit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagExpectedDigit(const char base)</div>
+
+</div><div class="mi priv" id="DiagExpectedExponentPart">
+<span class="nm">DiagExpectedExponentPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagExpectedExponentPart(const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="DiagExpectedRightBracket">
+<span class="nm">DiagExpectedRightBracket</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagExpectedRightBracket(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagExpectedRightBracketOrHexadecimal">
+<span class="nm">DiagExpectedRightBracketOrHexadecimal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagExpectedRightBracketOrHexadecimal(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagIllegalSymbol">
+<span class="nm">DiagIllegalSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagIllegalSymbol(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagIllegalUnicode">
+<span class="nm">DiagIllegalUnicode</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Diagnose illegal unicode using \p currentChar</div>
+<div class="sig">void DiagIllegalUnicode()</div>
+
+</div><div class="mi priv" id="DiagSmallExpectedDigit">
+<span class="nm">DiagSmallExpectedDigit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">inline void DiagSmallExpectedDigit(const bool&amp; hasDigit, const char base)</div>
+
+</div><div class="mi priv" id="DiagUnexpectedDecimalPoint">
+<span class="nm">DiagUnexpectedDecimalPoint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnexpectedDecimalPoint(const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="DiagUnexpectedDigit">
+<span class="nm">DiagUnexpectedDigit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnexpectedDigit(const int&amp; base, const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="DiagUnexpectedDollarIdentifier">
+<span class="nm">DiagUnexpectedDollarIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnexpectedDollarIdentifier(const Token&amp; t)</div>
+
+</div><div class="mi priv" id="DiagUnexpectedExponentPart">
+<span class="nm">DiagUnexpectedExponentPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnexpectedExponentPart(const char exp, const char prefix, const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="DiagUnexpectedFloatLiteralTypeSuffix">
+<span class="nm">DiagUnexpectedFloatLiteralTypeSuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnexpectedFloatLiteralTypeSuffix(const char* pSuffixStart, const std::string&amp; suffix)</div>
+
+</div><div class="mi priv" id="DiagUnknownStartOfToken">
+<span class="nm">DiagUnknownStartOfToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnknownStartOfToken(const Position curPos)</div>
+
+</div><div class="mi priv" id="DiagUnrecognizedEscape">
+<span class="nm">DiagUnrecognizedEscape</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnrecognizedEscape(const char* pStart, bool isInString, bool isByteLiteral)</div>
+
+</div><div class="mi priv" id="DiagUnterminatedInterpolation">
+<span class="nm">DiagUnterminatedInterpolation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnterminatedInterpolation()</div>
+
+</div><div class="mi priv" id="DiagUnterminatedMultiLineString">
+<span class="nm">DiagUnterminatedMultiLineString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnterminatedMultiLineString(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagUnterminatedRawString">
+<span class="nm">DiagUnterminatedRawString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnterminatedRawString(const char* pStart)</div>
+
+</div><div class="mi priv" id="DiagUnterminatedSingleLineString">
+<span class="nm">DiagUnterminatedSingleLineString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnterminatedSingleLineString(const char* pStart, bool isMatchEnd, bool isJString = false)</div>
+
+</div><div class="mi priv" id="EnterNormalMod">
+<span class="nm">EnterNormalMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnterNormalMod()</div>
+
+</div><div class="mi priv" id="EnterQuoteMod">
+<span class="nm">EnterQuoteMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnterQuoteMod()</div>
+
+</div><div class="mi priv" id="ExitNormalMod">
+<span class="nm">ExitNormalMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExitNormalMod()</div>
+
+</div><div class="mi priv" id="ExitQuoteMod">
+<span class="nm">ExitQuoteMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExitQuoteMod()</div>
+
+</div><div class="mi priv" id="GetPos">
+<span class="nm">GetPos</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Position GetPos(const char* current)</div>
+
+</div><div class="mi priv" id="GetSuffix">
+<span class="nm">GetSuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetSuffix(const char* pSuffixStart)</div>
+
+</div><div class="mi priv" id="GetSymbolToken">
+<span class="nm">GetSymbolToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token GetSymbolToken(const char* pStart)</div>
+
+</div><div class="mi priv" id="IsCharOrString">
+<span class="nm">IsCharOrString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsCharOrString() const</div>
+
+</div><div class="mi priv" id="IsCurrentCharLineTerminator">
+<span class="nm">IsCurrentCharLineTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsCurrentCharLineTerminator() const</div>
+
+</div><div class="mi priv" id="IsIllegalStartDecimalPart">
+<span class="nm">IsIllegalStartDecimalPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsIllegalStartDecimalPart(const char* pStart, const char* pEnd) const</div>
+
+</div><div class="mi priv" id="IsQuoteContext">
+<span class="nm">IsQuoteContext</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsQuoteContext() const</div>
+
+</div><div class="mi priv" id="LookupKeyword">
+<span class="nm">LookupKeyword</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">TokenKind LookupKeyword(const std::string&amp; literal)</div>
+
+</div><div class="mi priv" id="PrefixName">
+<span class="nm">PrefixName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const char* PrefixName(const char prefix) const</div>
+
+</div><div class="mi priv" id="ProcessDigits">
+<span class="nm">ProcessDigits</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ProcessDigits(const int&amp; base, bool&amp; hasDigit, const char* reasonPoint, bool* isFloat = nullptr)</div>
+
+</div><div class="mi priv" id="ProcessEscape">
+<span class="nm">ProcessEscape</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessEscape(const char* pStart, bool isInString, bool isByteLiteral)</div>
+
+</div><div class="mi priv" id="ProcessFloatSuffix">
+<span class="nm">ProcessFloatSuffix</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if there are f32, f64 after a float literal</div>
+<div class="sig">void ProcessFloatSuffix(char prefix)</div>
+
+</div><div class="mi priv" id="ProcessIllegalCharValue">
+<span class="nm">ProcessIllegalCharValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ProcessIllegalCharValue(const char* pStart, size_t beginOffset)</div>
+
+</div><div class="mi priv" id="ProcessIllegalRightQuotation">
+<span class="nm">ProcessIllegalRightQuotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ProcessIllegalRightQuotation(const char* pStart, int32_t quote)</div>
+
+</div><div class="mi priv" id="ProcessIllegalToken">
+<span class="nm">ProcessIllegalToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ProcessIllegalToken(bool needStringParts, bool multiLine, const char* pStart, bool isJString = false)</div>
+
+</div><div class="mi priv" id="ProcessIntegerSuffix">
+<span class="nm">ProcessIntegerSuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessIntegerSuffix()</div>
+
+</div><div class="mi priv" id="ProcessInterpolationStringLiteralLineBreak">
+<span class="nm">ProcessInterpolationStringLiteralLineBreak</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ProcessInterpolationStringLiteralLineBreak(bool allowNewline)</div>
+
+</div><div class="mi priv" id="ProcessNumberExponentPart">
+<span class="nm">ProcessNumberExponentPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessNumberExponentPart(char prefix, const char* reasonPoint, bool&amp; isFloat)</div>
+
+</div><div class="mi priv" id="ProcessNumberFloatSuffix">
+<span class="nm">ProcessNumberFloatSuffix</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if there a f32, f64 after a float literal. After that, this float is completed; if there are excessive &#x27;.&#x27; and chars following it without space between, check whether the following chars are possibly valid. The valid cases are 1.3f32.. -&gt; .. is range operator 1.3f32.什么 -&gt; .什么 is a member prop/func access (in this case Float32/Float64 is extended)</div>
+<div class="sig">void ProcessNumberFloatSuffix(const char&amp; prefix, bool isFloat, bool hasDot)</div>
+
+</div><div class="mi priv" id="ProcessUnicodeEscape">
+<span class="nm">ProcessUnicodeEscape</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessUnicodeEscape()</div>
+
+</div><div class="mi priv" id="ProcessXdigit">
+<span class="nm">ProcessXdigit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ProcessXdigit(const int&amp; base, bool&amp; hasDigit, const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="ReadUTF8Char">
+<span class="nm">ReadUTF8Char</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get an UTF-8 character, skipping spaces. \param diagUnsafe when true, issue a diagnostic error on unsafe Unicode values</div>
+<div class="sig">void ReadUTF8Char()</div>
+
+</div><div class="mi priv" id="ReadUTF8CharFromMultiBytes">
+<span class="nm">ReadUTF8CharFromMultiBytes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReadUTF8CharFromMultiBytes(int32_t&amp; ch)</div>
+
+</div><div class="mi priv" id="Scan">
+<span class="nm">Scan</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token Scan()</div>
+
+</div><div class="mi priv" id="ScanBackquotedIdentifier">
+<span class="nm">ScanBackquotedIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanBackquotedIdentifier(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanBase">
+<span class="nm">ScanBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanBase()</div>
+
+</div><div class="mi priv" id="ScanByteUInt8">
+<span class="nm">ScanByteUInt8</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanByteUInt8(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanChar">
+<span class="nm">ScanChar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanChar(const char* pStart, bool isByteLiteral = false)</div>
+
+</div><div class="mi priv" id="ScanCharDiagUnterminated">
+<span class="nm">ScanCharDiagUnterminated</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanCharDiagUnterminated(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanCharOrString">
+<span class="nm">ScanCharOrString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanCharOrString(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanComment">
+<span class="nm">ScanComment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanComment(const char* pStart, bool allowNewLine = true)</div>
+
+</div><div class="mi priv" id="ScanDivOrComment">
+<span class="nm">ScanDivOrComment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanDivOrComment(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanDotPrefixSymbol">
+<span class="nm">ScanDotPrefixSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanDotPrefixSymbol()</div>
+
+</div><div class="mi priv" id="ScanFromTokens">
+<span class="nm">ScanFromTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanFromTokens()</div>
+
+</div><div class="mi priv" id="ScanIdentifierContinue">
+<span class="nm">ScanIdentifierContinue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Continue to scan identifier after scanning one ascii id char. \p pStart points to the next identfier char to scan, which is one unicode character past #pCurrent; #pCurrent points to the start of this identifier.</div>
+<div class="sig">void ScanIdentifierContinue(Token&amp; res, const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanIdentifierOrKeyword">
+<span class="nm">ScanIdentifierOrKeyword</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanIdentifierOrKeyword(Token&amp; res, const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanIllegalSymbol">
+<span class="nm">ScanIllegalSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanIllegalSymbol(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanInterpolationString">
+<span class="nm">ScanInterpolationString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ScanInterpolationString(const char* pStart, bool allowNewLine)</div>
+
+</div><div class="mi priv" id="ScanInterpolationStringLiteralHoleBalancedText">
+<span class="nm">ScanInterpolationStringLiteralHoleBalancedText</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ScanInterpolationStringLiteralHoleBalancedText(const char* pStart, char endingChar, bool allowNewline = false)</div>
+
+</div><div class="mi priv" id="ScanInterpolationStringLiteralHoleBalancedTextString">
+<span class="nm">ScanInterpolationStringLiteralHoleBalancedTextString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ScanInterpolationStringLiteralHoleBalancedTextString()</div>
+
+</div><div class="mi priv" id="ScanInterpolationStringLiteralHoleComment">
+<span class="nm">ScanInterpolationStringLiteralHoleComment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ScanInterpolationStringLiteralHoleComment(bool allowNewline)</div>
+
+</div><div class="mi priv" id="ScanMultiLineComment">
+<span class="nm">ScanMultiLineComment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanMultiLineComment(const char* pStart, bool allowNewLine)</div>
+
+</div><div class="mi priv" id="ScanMultiLineRawString">
+<span class="nm">ScanMultiLineRawString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanMultiLineRawString(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanMultiLineString">
+<span class="nm">ScanMultiLineString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanMultiLineString(const char* pStart, bool needStringParts = true)</div>
+
+</div><div class="mi priv" id="ScanNumber">
+<span class="nm">ScanNumber</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanNumber(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanNumberDecimalPart">
+<span class="nm">ScanNumberDecimalPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanNumberDecimalPart(int base, char prefix, bool&amp; hasDigit, bool&amp; isFloat, const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="ScanNumberExponentPart">
+<span class="nm">ScanNumberExponentPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanNumberExponentPart(const char* reasonPoint)</div>
+
+</div><div class="mi priv" id="ScanNumberIntegerPart">
+<span class="nm">ScanNumberIntegerPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ScanNumberIntegerPart(const char* pStart, int&amp; base, char&amp; prefix, bool&amp; hasDigit, const char*&amp; reasonPoint)</div>
+
+</div><div class="mi priv" id="ScanNumberOrDotPrefixSymbol">
+<span class="nm">ScanNumberOrDotPrefixSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanNumberOrDotPrefixSymbol(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanSingleOrMultiLineString">
+<span class="nm">ScanSingleOrMultiLineString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanSingleOrMultiLineString(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanStringOrJString">
+<span class="nm">ScanStringOrJString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Token, bool&gt; ScanStringOrJString(const char* pStart, bool needStringParts = true, bool isJString = false)</div>
+
+</div><div class="mi priv" id="ScanSymbol">
+<span class="nm">ScanSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token ScanSymbol(const char* pStart)</div>
+
+</div><div class="mi priv" id="ScanSymbolAmpersand">
+<span class="nm">ScanSymbolAmpersand</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolAmpersand()</div>
+
+</div><div class="mi priv" id="ScanSymbolAsterisk">
+<span class="nm">ScanSymbolAsterisk</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolAsterisk()</div>
+
+</div><div class="mi priv" id="ScanSymbolAt">
+<span class="nm">ScanSymbolAt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolAt()</div>
+
+</div><div class="mi priv" id="ScanSymbolCaret">
+<span class="nm">ScanSymbolCaret</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolCaret()</div>
+
+</div><div class="mi priv" id="ScanSymbolColon">
+<span class="nm">ScanSymbolColon</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolColon()</div>
+
+</div><div class="mi priv" id="ScanSymbolEqual">
+<span class="nm">ScanSymbolEqual</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolEqual()</div>
+
+</div><div class="mi priv" id="ScanSymbolExclamation">
+<span class="nm">ScanSymbolExclamation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolExclamation()</div>
+
+</div><div class="mi priv" id="ScanSymbolGreaterThan">
+<span class="nm">ScanSymbolGreaterThan</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolGreaterThan()</div>
+
+</div><div class="mi priv" id="ScanSymbolHyphen">
+<span class="nm">ScanSymbolHyphen</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolHyphen()</div>
+
+</div><div class="mi priv" id="ScanSymbolLessThan">
+<span class="nm">ScanSymbolLessThan</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolLessThan()</div>
+
+</div><div class="mi priv" id="ScanSymbolPercentSign">
+<span class="nm">ScanSymbolPercentSign</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolPercentSign()</div>
+
+</div><div class="mi priv" id="ScanSymbolPlus">
+<span class="nm">ScanSymbolPlus</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolPlus()</div>
+
+</div><div class="mi priv" id="ScanSymbolQuest">
+<span class="nm">ScanSymbolQuest</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolQuest()</div>
+
+</div><div class="mi priv" id="ScanSymbolTilde">
+<span class="nm">ScanSymbolTilde</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolTilde()</div>
+
+</div><div class="mi priv" id="ScanSymbolVerticalBar">
+<span class="nm">ScanSymbolVerticalBar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ScanSymbolVerticalBar()</div>
+
+</div><div class="mi priv" id="ScanUnicodeIdentifierStart">
+<span class="nm">ScanUnicodeIdentifierStart</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Scan a unicode identifier at \p pStart, with first unicode char \p codePoint. \p codePoint may not be a valid unicode value, issue a diagnostic in that case.</div>
+<div class="sig">void ScanUnicodeIdentifierStart(Token&amp; res, unsigned codePoint, const char* pStart)</div>
+
+</div><div class="mi priv" id="TryConsumeIdentifierUTF8Char">
+<span class="nm">TryConsumeIdentifierUTF8Char</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Try to consume a unicode character. Returns true if unicode character read succeeded, and advance #pCurrent and #pNext in this case; otherwise, #pCurrent and #pNext is untouched.</div>
+<div class="sig">bool TryConsumeIdentifierUTF8Char()</div>
+
+</div><div class="mi priv" id="TryRegisterLineOffset">
+<span class="nm">TryRegisterLineOffset</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TryRegisterLineOffset()</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

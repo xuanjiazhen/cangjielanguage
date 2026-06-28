@@ -1,0 +1,458 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "PollutionAnalyzer",
+  "type": "class",
+  "headerFile": "src/IncrementalCompilation/PollutionAnalyzer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "PollutedCommonChangeRecord",
+    "PollutedTypeChangeRecord",
+    "PollutedOtherUseRecord"
+  ],
+  "methods": [
+    {
+      "name": "Get",
+      "signature": "static PollutionResult Get(PollutionAnalyseArgs&& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "AddToPollutedDecls",
+      "signature": "void AddToPollutedDecls(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForAddedDecl",
+      "signature": "void PollutionForAddedDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForAddedTypeDecl",
+      "signature": "void PollutionForAddedTypeDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForAddedNonTypeDecl",
+      "signature": "void PollutionForAddedNonTypeDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForAddedNonTypeDeclImpl",
+      "signature": "void PollutionForAddedNonTypeDeclImpl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AdditionPollutionForAddedExtendDecl",
+      "signature": "void AdditionPollutionForAddedExtendDecl(const AST::ExtendDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AdditionPollutionAPIOfExtendDecl",
+      "signature": "void AdditionPollutionAPIOfExtendDecl(const AST::ExtendDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AdditionPollutionAPIOfExtendedDecl",
+      "signature": "void AdditionPollutionAPIOfExtendedDecl(const AST::ExtendDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AdditionPollutionForBodyChangedExtendDecl",
+      "signature": "void AdditionPollutionForBodyChangedExtendDecl(const AST::ExtendDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AdditionPollutionAPIOfDirectExtendDecls",
+      "signature": "void AdditionPollutionAPIOfDirectExtendDecls(const RawMangledName& mangle)",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForConstDecl",
+      "signature": "void PollutionForConstDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForOrderChangeDecl",
+      "signature": "void PollutionForOrderChangeDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForDeletedDecl",
+      "signature": "void PollutionForDeletedDecl(const RawMangledName& mangle)",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForChangedNonTypeDecl",
+      "signature": "void PollutionForChangedNonTypeDecl(const CommonChange& c)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForBodyChangedDecl",
+      "signature": "void PollutionForBodyChangedDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedDecl",
+      "signature": "void PollutionForSigChangedDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedFuncDecl",
+      "signature": "void PollutionForSigChangedFuncDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedVarDecl",
+      "signature": "void PollutionForSigChangedVarDecl(const AST::VarDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedVarWithPatternDecl",
+      "signature": "void PollutionForSigChangedVarWithPatternDecl(const AST::VarWithPatternDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedPropDecl",
+      "signature": "void PollutionForSigChangedPropDecl(const AST::PropDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSigChangedInheritableDecl",
+      "signature": "void PollutionForSigChangedInheritableDecl(const AST::InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForSrcUseChangedDecl",
+      "signature": "void PollutionForSrcUseChangedDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForChangedTypeDecl",
+      "signature": "void PollutionForChangedTypeDecl(const AST::InheritableDecl& decl, const TypeChange& c)",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteBoxUsesFromDecl",
+      "signature": "void PolluteBoxUsesFromDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForLayoutChangedDecl",
+      "signature": "void PollutionForLayoutChangedDecl(const AST::InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutionForVTableChangedDecl",
+      "signature": "void PollutionForVTableChangedDecl(const AST::InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteBodyOfDecl",
+      "signature": "void PolluteBodyOfDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindAllExtendDeclsOfType",
+      "signature": "std::set<Ptr<const AST::Decl>> FindAllExtendDeclsOfType(const RawMangledName& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendedTypeRawMangleNameImpl",
+      "signature": "std::optional<std::string> GetExtendedTypeRawMangleNameImpl(const AST::Type& extendedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendedTypeRawMangleName",
+      "signature": "std::optional<std::string> GetExtendedTypeRawMangleName(const AST::ExtendDecl& extend)",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteAPIOfDecl",
+      "signature": "void PolluteAPIOfDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPollutionResult",
+      "signature": "std::unordered_set<Ptr<AST::Decl>> GetPollutionResult() const",
+      "description": "",
+      "visibility": "private",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeletedResult",
+      "signature": "std::list<RawMangledName> GetDeletedResult() const",
+      "description": "",
+      "visibility": "private",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedPollutedInstantiationChange",
+      "signature": "bool NeedPollutedInstantiationChange(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutedInstantiationChangeFromDecl",
+      "signature": "void PollutedInstantiationChangeFromDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteCHIROptAffectDecl",
+      "signature": "void PolluteCHIROptAffectDecl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutedToBoxUses",
+      "signature": "void PollutedToBoxUses(const RawMangledName& mangle)",
+      "description": "",
+      "visibility": "private",
+      "line": 340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteToConstructors",
+      "signature": "void PolluteToConstructors(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutedToExprUsages",
+      "signature": "void PollutedToExprUsages(const std::set<Ptr<const AST::Decl>>& usages)",
+      "description": "",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutePreciseUsages",
+      "signature": "void PollutePreciseUsages(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutePreciseUsages",
+      "signature": "void PollutePreciseUsages(const RawMangledName& mangled)",
+      "description": "",
+      "visibility": "private",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteDownStreamTypes",
+      "signature": "void PolluteDownStreamTypes(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 348,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteDownStreamTypes",
+      "signature": "void PolluteDownStreamTypes(const RawMangledName& mangled)",
+      "description": "",
+      "visibility": "private",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutedUnqualifiedUses",
+      "signature": "void PollutedUnqualifiedUses(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PolluteGlobalChangeToQualifiedUses",
+      "signature": "void PolluteGlobalChangeToQualifiedUses(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PollutedGlobalChangeToPackageQualifiedUses",
+      "signature": "void PollutedGlobalChangeToPackageQualifiedUses(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FallBack",
+      "signature": "bool FallBack() const",
+      "description": "",
+      "visibility": "private",
+      "line": 360,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintFallbackInfo",
+      "signature": "void PrintFallbackInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 362,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 247
+}

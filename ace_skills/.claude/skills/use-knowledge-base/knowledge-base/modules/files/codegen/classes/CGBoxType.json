@@ -1,0 +1,71 @@
+{
+  "moduleId": "codegen",
+  "className": "CGBoxType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGBoxType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 18,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGBoxType",
+      "signature": "CGBoxType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGBoxType",
+      "signature": "explicit CGBoxType(CGModule& cgMod, CGContext& cgCtx, const CHIR::BoxType& chirType)",
+      "description": "",
+      "visibility": "private",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

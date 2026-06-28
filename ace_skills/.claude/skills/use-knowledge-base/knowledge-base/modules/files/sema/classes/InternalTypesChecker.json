@@ -1,0 +1,96 @@
+{
+  "moduleId": "sema",
+  "className": "InternalTypesChecker",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/Test/MockUtils.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "if",
+      "signature": "if(visitedGenerics.count(ty) > 0)",
+      "description": "",
+      "visibility": "private",
+      "line": 772,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(auto decl = Ty::GetDeclOfTy(ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 776,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(decl->linkage == Linkage::INTERNAL)",
+      "description": "",
+      "visibility": "private",
+      "line": 777,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(decl->outerDecl && Check(decl->outerDecl->ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 780,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "for",
+      "signature": "for(auto paramTy : ty->typeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 785,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(Check(paramTy) )",
+      "description": "",
+      "visibility": "private",
+      "line": 786,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(auto genericTy = DynamicCast<GenericsTy>(ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 791,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "for",
+      "signature": "for(auto upperBound : genericTy->upperBounds)",
+      "description": "",
+      "visibility": "private",
+      "line": 793,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "if",
+      "signature": "if(Check(upperBound) )",
+      "description": "",
+      "visibility": "private",
+      "line": 794,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 768
+}

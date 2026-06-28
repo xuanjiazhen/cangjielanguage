@@ -1,0 +1,112 @@
+{
+  "moduleId": "parse",
+  "className": "MPParserImpl",
+  "type": "class",
+  "headerFile": "src/Parse/MPParserImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~MPParserImpl",
+      "signature": "~MPParserImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompileOptions",
+      "signature": "void SetCompileOptions(const GlobalOptions& opts)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMPModifiers",
+      "signature": "bool CheckCJMPModifiers(const std::set<AST::Modifier> &modifiers) const",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMPDecl",
+      "signature": "void CheckCJMPDecl(AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasCJMPModifiers",
+      "signature": "bool HasCJMPModifiers(const AST::Modifier& modifier) const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMPCtorPresence",
+      "signature": "void CheckCJMPCtorPresence(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMPModifiersOf",
+      "signature": "bool CheckCJMPModifiersOf(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCJMPModifiersBetween",
+      "signature": "bool CheckCJMPModifiersBetween(const AST::Decl& inner, const AST::Decl& outer) const",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpecificInterface",
+      "signature": "void CheckSpecificInterface(const AST::InterfaceDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompileCommon",
+      "signature": "bool CompileCommon() const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompilePlatform",
+      "signature": "bool CompilePlatform() const",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNodeWalker - Parse (语法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html" class="active">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/parse.html">Parse (语法分析)</a> / CNodeWalker</div>
+<h1>CNodeWalker</h1><p>遍历器</p><div class="meta">模块: <a href="../../module/parse.html">Parse (语法分析)</a> · 文件: src/Parse/AttachComment.cpp</div><h2>Private 方法 (444)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(const_cast&lt;Modifier*&gt;(&amp;mod) )</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(&amp;pos)</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(ann.get() )</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(node.get() )</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(&amp;is-&gt;content)</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(&amp;fSet-&gt;content[i])</div>
+
+</div><div class="mi priv" id="Visit">
+<span class="nm">Visit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Visit(fd-&gt;featuresSet.get() )</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(v-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(f-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(p-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(c-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(e-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(ex-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(vp-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(mp-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(m-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(md-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(pc-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(e-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(d-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(is-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(fd-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(p-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(t-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(c-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitAnnotations">
+<span class="nm">VisitAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAnnotations(s-&gt;annotations)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e.constructors[c])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(v-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(v-&gt;initializer)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(f-&gt;funcBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(g)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(s)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(it)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(c-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(d)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(l)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(fb-&gt;retType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(fb-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(n)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(d)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(d)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(it)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(m)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ex-&gt;extendedType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(m)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(vp-&gt;irrefutablePattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(vp-&gt;initializer)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mp-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mp-&gt;assignment)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(m-&gt;funcBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(md-&gt;funcBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(pc-&gt;funcBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;condExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;thenBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;elseBody)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;patterns[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;initializer)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mc-&gt;patterns[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mc-&gt;patternGuard)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mc-&gt;exprOrDecls)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mco-&gt;matchExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(mco-&gt;exprOrDecls)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(me-&gt;selector)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(c)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(c)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(te-&gt;resourceSpec[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(te-&gt;tryBlock)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(te-&gt;catchPatterns[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(te-&gt;catchBlocks[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(te-&gt;finallyBlock)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(h.commandPattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(h.block)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;withExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;throwingExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;pattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;inExpression)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;patternGuard)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;condExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;condExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;leftValue)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;rightExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;leftExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;rightExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;leftExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;isType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;leftExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;asType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;startExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;stopExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;stepExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;baseExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;indexExprs[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;block)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;siExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ex)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(part)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(l)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ex)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;lambda)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;baseExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;children[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;args[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;arg)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;children[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ta)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;baseExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ta)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;baseFunc)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(a)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(a-&gt;expr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;arg)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;task)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;mutex)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;literal)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;varDecl)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;patterns[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;pattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;constructor)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;patterns[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;pattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;pattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;types[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;pattern)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;types[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ta)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;baseType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ta)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;componentType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;constantExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;typeArgument)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;constantType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(pt)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;retType)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;fieldTypes[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(e-&gt;invocation.decl)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(n)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(d-&gt;invocation.decl)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(is-&gt;modifier)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(ps-&gt;modifier)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(gc-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(gc-&gt;upperBounds[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(p-&gt;assignment)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(t-&gt;type)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(it)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(c-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(it)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(s-&gt;body)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(f-&gt;feature)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(f-&gt;package)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(i)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(d)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(a-&gt;condExpr)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(a-&gt;args[i])</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(tp)</div>
+
+</div><div class="mi priv" id="VisitChild">
+<span class="nm">VisitChild</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChild(gc)</div>
+
+</div><div class="mi priv" id="VisitChildren">
+<span class="nm">VisitChildren</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitChildren(*n)</div>
+
+</div><div class="mi priv" id="VisitEnumCtors">
+<span class="nm">VisitEnumCtors</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitEnumCtors(*e)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(c-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(fb-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(e-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(ex-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(c-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericConstraints">
+<span class="nm">VisitGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericConstraints(s-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(c-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(fb-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(e-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(ex-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(c-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitGenericParams">
+<span class="nm">VisitGenericParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitGenericParams(s-&gt;generic)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(v-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(f-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(p-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(c-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(e-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(ex-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(vp-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(mp-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(m-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(md-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(pc-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(e-&gt;field)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(p-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(t-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(c-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(s-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitIdentifier">
+<span class="nm">VisitIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitIdentifier(a-&gt;identifier)</div>
+
+</div><div class="mi priv" id="VisitInvocation">
+<span class="nm">VisitInvocation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitInvocation(mp-&gt;invocation)</div>
+
+</div><div class="mi priv" id="VisitInvocation">
+<span class="nm">VisitInvocation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitInvocation(e-&gt;invocation)</div>
+
+</div><div class="mi priv" id="VisitInvocation">
+<span class="nm">VisitInvocation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitInvocation(d-&gt;invocation)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(v-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(f-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(p-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(c-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(e-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(ex-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(vp-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(mp-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(m-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(md-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(pc-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(p-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(t-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(c-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitModifiers">
+<span class="nm">VisitModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitModifiers(s-&gt;modifiers)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(id.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e.bitOrPosVector[b++])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e.bitOrPosVector[b++])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e.bitOrPosVector[b++])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e.ellipsisPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(v-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(v-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(v-&gt;assignPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(f-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(c-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(it-&gt;bitAndPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(pl-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(pl-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fb-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;unsafePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(b-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(it-&gt;bitAndPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ex-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ex-&gt;wherePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ex-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ex-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(vp-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(vp-&gt;assignPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mp-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mp-&gt;notMarkPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mp-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(m-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(md-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(pc-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;ifPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;elsePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;orPos[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;backarrowPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mc-&gt;bitOrPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mc-&gt;wherePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mc-&gt;arrowPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(mco-&gt;arrowPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(me-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(me-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(me-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(me-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;tryPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;lParen)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;resourceSpecCommaPos[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;rParen)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;catchPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;catchLParenPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;catchRParenPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(te-&gt;finallyPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(h.pos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;throwPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;performPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;resumePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;withPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;throwingPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;returnPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;inPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;wherePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;whilePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;doPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;whilePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;assignPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;operatorPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;operatorPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;operatorPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;isPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;asPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rangePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;commaPos[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;dollarPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;begin)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(tk.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;quotePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fb-&gt;body-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fb-&gt;doubleArrowPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fb-&gt;body-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;questPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftSquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightSquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;dotPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;name.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;inoutPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;spawnPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;syncPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;leftBracePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;rightBracePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;bitOrPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;patternPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;bitOrPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;dotPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(q)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;dollarPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;varrayPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;typeArgument-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(pt-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;arrowPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;leftParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;commaPosVector[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(e-&gt;invocation.rightParenPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(d)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;identifier.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;asPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;aliasName.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;leftCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;items[i].begin)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;commaPoses[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ic-&gt;rightCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(is-&gt;importPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ps-&gt;macroPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ps-&gt;packagePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ps-&gt;prefixPoses[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ps-&gt;prefixDotPoses[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(ps-&gt;packageName.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fid-&gt;identifiers[i].Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fid-&gt;dotPoses[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fSet-&gt;lCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fSet-&gt;commaPoses[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fSet-&gt;rCurlPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(fd-&gt;featuresPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(gc-&gt;wherePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(gc-&gt;operatorPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(gc-&gt;bitAndPos[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;notMarkPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(p-&gt;colonPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(t-&gt;assignPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(c-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(it-&gt;bitAndPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(s-&gt;keywordPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(it-&gt;bitAndPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;begin)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;lsquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;attrs[i].Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;attrCommas[i])</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;rsquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(a-&gt;args[i]-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(node-&gt;begin)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(g-&gt;leftAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(g-&gt;rightAnglePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(gc-&gt;commaPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(invocation.atPos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(invocation.macroNamePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(invocation.leftSquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(tok.Begin() )</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(invocation.rightSquarePos)</div>
+
+</div><div class="mi priv" id="VisitToken">
+<span class="nm">VisitToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitToken(invocation.leftParenPos)</div>
+
+</div><div class="mi priv" id="enterFunc">
+<span class="nm">enterFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">enterFunc(node)</div>
+
+</div><div class="mi priv" id="exitFunc">
+<span class="nm">exitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">exitFunc(node)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

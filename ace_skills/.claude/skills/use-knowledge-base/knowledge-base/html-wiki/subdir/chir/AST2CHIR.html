@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AST2CHIR - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / AST2CHIR</div>
+<h1>AST2CHIR</h1><div class="desc-badge">AST 到 CHIR 的转换，将类型检查后的 AST 降级为高层中间表示</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">12</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">14</div><div class="l">类</div></div>
+<div class="stat"><div class="n">107</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="AST2CHIR_CollectLocalConstDecl.html">CollectLocalConstDecl</a></h3>
+<div class="desc">收集局部常量声明，为 AST 到 CHIR 转换做准备</div>
+<div class="meta"><span>2 文件</span><span>1 类</span></div></div><div class="subdir-card">
+<h3><a href="AST2CHIR_TranslateASTNode.html">TranslateASTNode</a></h3>
+<div class="desc">AST 节点翻译，将各类 AST 节点转换为对应的 CHIR 指令</div>
+<div class="meta"><span>15 文件</span><span>15 类</span></div></div></div><h2>类 (14)</h2><div class="card">
+<h3><a href="../../class/chir/A.html">A</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/AST2CHIR.html">AST2CHIR</a></h3>
+<div class="desc">AST 到 CHIR 的主转换器，遍历 AST 节点生成对应 CHIR 指令</div>
+<div class="meta">68 方法 · include/cangjie/CHIR/AST2CHIR/AST2CHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/AST2CHIRBuilder.html">AST2CHIRBuilder</a></h3>
+<div class="desc">构建器</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/AST2CHIR/AST2CHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/CA.html">CA</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/AST2CHIR/AST2CHIR.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/CA.html">CA</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CHIR/AST2CHIR/MarkClassHasInited.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/CA.html">CA</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CHIR/AST2CHIR/MarkClassHasInited.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/CA.html">CA</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CHIR/AST2CHIR/MarkClassHasInited.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/FileCirDepsChecker.html">FileCirDepsChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/GlobalDeclAnalysis.html">GlobalDeclAnalysis</a></h3>
+<div class="desc"></div>
+<div class="meta">10 方法 · include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h</div></div><div class="card">
+<h3><a href="../../class/chir/GlobalVarInitializer.html">GlobalVarInitializer</a></h3>
+<div class="desc"></div>
+<div class="meta">28 方法 · include/cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h</div></div><div class="card">
+<h3><a href="../../class/chir/ImplicitImportedFunc.html">ImplicitImportedFunc</a></h3>
+<div class="desc">The information structure of the imported functions that are implicitly called only in CodeGen.</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h</div></div><div class="card">
+<h3><a href="../../class/chir/ImplicitImportedFuncMgr.html">ImplicitImportedFuncMgr</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h</div></div><div class="card">
+<h3><a href="../../class/chir/ImplicitImportedFuncRegister.html">ImplicitImportedFuncRegister</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h</div></div><div class="card">
+<h3><a href="../../class/chir/VarCirDepsChecker.html">VarCirDepsChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h</div></div><h2>函数 (107)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AST2CHIRCheckCustomTypeDef.html">AST2CHIRCheckCustomTypeDef</a></span>
+<div class="desc"></div>
+<div class="sig">bool AST2CHIRCheckCustomTypeDef(const AST::Node&amp; astNode, const CustomTypeDef&amp; chirNode, const AST2CHIRNodeMap&lt;Value&gt;&amp; g</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AST2CHIRCheckValue.html">AST2CHIRCheckValue</a></span>
+<div class="desc"></div>
+<div class="sig">bool AST2CHIRCheckValue(const AST::Node&amp; astNode, const Value&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AST2CHIRNodeMap.html">AST2CHIRNodeMap</a></span>
+<div class="desc"></div>
+<div class="sig">public: AST2CHIRNodeMap()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddDeps.html">AddDeps</a></span>
+<div class="desc"></div>
+<div class="sig">void AddDeps(DepsUnit&amp; unit)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddRefIfFuncIsMutOrClass.html">AddRefIfFuncIsMutOrClass</a></span>
+<div class="desc"></div>
+<div class="sig">Type* AddRefIfFuncIsMutOrClass(Type&amp; thisType, const AST::FuncDecl&amp; funcDecl, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddUsers.html">AddUsers</a></span>
+<div class="desc"></div>
+<div class="sig">void AddUsers(DepsUnit&amp; unit)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AdjustFuncType.html">AdjustFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* AdjustFuncType(FuncType&amp; funcType, const AST::FuncDecl&amp; funcDecl, CHIRBuilder&amp; builder, CHIRType&amp; chirType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AdjustVarInitType.html">AdjustVarInitType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* AdjustVarInitType(const FuncType&amp; funcType, const AST::Decl&amp; outerDecl, CHIRBuilder&amp; builder, CHIRType&amp; chirTy</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuildAttr.html">BuildAttr</a></span>
+<div class="desc"></div>
+<div class="sig">AttributeInfo BuildAttr(const AST::AttributePack&amp; attr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuildPackageAccessLevel.html">BuildPackageAccessLevel</a></span>
+<div class="desc"></div>
+<div class="sig">static Package::AccessLevel BuildPackageAccessLevel(const AST::AccessLevel&amp; level)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuildVarDeclAttr.html">BuildVarDeclAttr</a></span>
+<div class="desc"></div>
+<div class="sig">AttributeInfo BuildVarDeclAttr(const AST::VarDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CanBeIntegerType.html">CanBeIntegerType</a></span>
+<div class="desc">Check whether a type can be integer type. This may change when spec changes.</div>
+<div class="sig">bool CanBeIntegerType(const Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CanInitBeGenerated.html">CanInitBeGenerated</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanInitBeGenerated(const AST::VarDeclAbstract&amp; varDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckAbstractMethod.html">CheckAbstractMethod</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckAbstractMethod(const Cangjie::AST::Decl&amp; decl, const CustomTypeDef&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckCPointerType.html">CheckCPointerType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCPointerType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckClass.html">CheckClass</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckClass(const Cangjie::AST::ClassDecl&amp; decl, const ClassDef&amp; classDef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckClassLike.html">CheckClassLike</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckClassLike(const Cangjie::AST::ClassLikeDecl&amp; decl, const CustomTypeDef&amp; chirNode, const AST2CHIRNodeMap&lt;Value&gt;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckClassType.html">CheckClassType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckClassType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckEnum.html">CheckEnum</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckEnum(const Cangjie::AST::EnumDecl&amp; decl, const CustomTypeDef&amp; chirNode, const AST2CHIRNodeMap&lt;Value&gt;&amp; globalCa</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckEnumType.html">CheckEnumType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckEnumType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckFunc.html">CheckFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckFunc(const Cangjie::AST::FuncDecl&amp; decl, const Value&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckFuncType.html">CheckFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckFuncType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckInheritDeclGlobalMember.html">CheckInheritDeclGlobalMember</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInheritDeclGlobalMember(const Cangjie::AST::Decl&amp; decl, const CustomTypeDef&amp; chirNode, const AST2CHIRNodeMap&lt;V</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckInheritDeclMembers.html">CheckInheritDeclMembers</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInheritDeclMembers(const Cangjie::AST::InheritableDecl&amp; decl, const CustomTypeDef&amp; chirNode, const AST2CHIRNod</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckInterface.html">CheckInterface</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInterface(const ClassDef&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckInterfaceType.html">CheckInterfaceType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInterfaceType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckLocalVar.html">CheckLocalVar</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckLocalVar(const Cangjie::AST::Decl&amp; decl, const CustomTypeDef&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckMethodType.html">CheckMethodType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckMethodType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckPrimitiveType.html">CheckPrimitiveType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckPrimitiveType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckRawArrayType.html">CheckRawArrayType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckRawArrayType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckStruct.html">CheckStruct</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckStruct(const Cangjie::AST::StructDecl&amp; decl, const CustomTypeDef&amp; chirNode, const AST2CHIRNodeMap&lt;Value&gt;&amp; glob</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckStructType.html">CheckStructType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckStructType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckTupleType.html">CheckTupleType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckTupleType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckType.html">CheckType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckTypeArgs.html">CheckTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckTypeArgs(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckVArrayType.html">CheckVArrayType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckVArrayType(const Cangjie::AST::Ty&amp; astTy, const Type&amp; chirTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckVar.html">CheckVar</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckVar(const Cangjie::AST::VarDecl&amp; decl, const Value&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectCommonMatchedDecls.html">CollectCommonMatchedDecls</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt; CollectCommonMatchedDecls(const std::vector&lt;std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&gt;&amp; declCo</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectFrozenFuncDecl.html">CollectFrozenFuncDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool CollectFrozenFuncDecl(const AST::FuncDecl&amp; funcDecl, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectMethodNames.html">CollectMethodNames</a></span>
+<div class="desc"></div>
+<div class="sig">static std::unordered_set&lt;std::string&gt; CollectMethodNames(const ExtendDef&amp; extend)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ConvertImportedFunctionType.html">ConvertImportedFunctionType</a></span>
+<div class="desc"></div>
+<div class="sig">void ConvertImportedFunctionType(ImportedFunc&amp; fn, const AST::FuncDecl&amp; funcDecl, CHIRType&amp; chirType, CHIRBuilder&amp; build</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ConvertSpecificMemberMethods.html">ConvertSpecificMemberMethods</a></span>
+<div class="desc"></div>
+<div class="sig"> ConvertSpecificMemberMethods(package, builder, [this, &amp;commonGenericTy2specificGenericTy](Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DepsUnit.html">DepsUnit</a></span>
+<div class="desc"></div>
+<div class="sig">explicit DepsUnit(T ele)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DoNotGenerateInitForImport.html">DoNotGenerateInitForImport</a></span>
+<div class="desc"></div>
+<div class="sig">bool DoNotGenerateInitForImport(AST::PackageDecl&amp; dep)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DoesStaticInitDependOnStaticVar.html">DoesStaticInitDependOnStaticVar</a></span>
+<div class="desc">Static member variable is a dependency if it&#x27;s initialized in another file. This is required because of all direct initializers must be applied before static init, so files with direct initializers are dependencies for file with static init.</div>
+<div class="sig">static bool DoesStaticInitDependOnStaticVar(const Ptr&lt;const AST::FuncDecl&gt;&amp; staticInit,
+    Ptr&lt;Cangjie::AST::VarDecl&gt; &amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DropExitNodeOfInitializer.html">DropExitNodeOfInitializer</a></span>
+<div class="desc">Looking for a Block with Attribute::INITIALIZER, remove its Exit node.</div>
+<div class="sig">inline Ptr&lt;Block&gt; DropExitNodeOfInitializer(const Func&amp; packageInit)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Erase.html">Erase</a></span>
+<div class="desc"></div>
+<div class="sig">void Erase(const Cangjie::AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Errorln.html">Errorln</a></span>
+<div class="desc"></div>
+<div class="sig">void Errorln(const std::string&amp; info)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FindApplyIn.html">FindApplyIn</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;Apply&gt; FindApplyIn(const Block&amp; block, FuncBase&amp; applyCallee)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FlattenPatternName.html">FlattenPatternName</a></span>
+<div class="desc"></div>
+<div class="sig">void FlattenPatternName(const AST::Pattern&amp; pattern, std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GenerateWildcardVarIdent.html">GenerateWildcardVarIdent</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GenerateWildcardVarIdent(const AST::Pattern&amp; pattern)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Get.html">Get</a></span>
+<div class="desc"></div>
+<div class="sig">T* Get(const Cangjie::AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBlockWithInitializers.html">GetBlockWithInitializers</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;Block&gt; GetBlockWithInitializers(const BlockGroup&amp; blockGroup)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetDeclLoc.html">GetDeclLoc</a></span>
+<div class="desc"></div>
+<div class="sig">DebugLocation GetDeclLoc(const CHIRContext&amp; cctx, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFileInitFuncName.html">GetFileInitFuncName</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetFileInitFuncName(const std::string&amp; pkgName, const std::string&amp; fileName, const std::string_view s</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncLinkage.html">GetFuncLinkage</a></span>
+<div class="desc"></div>
+<div class="sig">Linkage GetFuncLinkage(const GlobalOptions&amp; opts, const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGVInitFuncName.html">GetGVInitFuncName</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetGVInitFuncName(const std::string&amp; gvName, const std::string&amp; pkgName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGVInitNameForPattern.html">GetGVInitNameForPattern</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetGVInitNameForPattern(const AST::VarWithPatternDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGenericParamType.html">GetGenericParamType</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;GenericType*&gt; GetGenericParamType(const AST::Decl&amp; decl, CHIRType&amp; chirType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstMemberTypeByName.html">GetInstMemberTypeByName</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetInstMemberTypeByName(const CustomType&amp; rootType, const std::vector&lt;std::string&gt;&amp; names, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetMemberVarByName.html">GetMemberVarByName</a></span>
+<div class="desc"></div>
+<div class="sig">MemberVarInfo GetMemberVarByName(const CustomTypeDef&amp; def, const std::string&amp; varName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetNameOfDefinedPackage.html">GetNameOfDefinedPackage</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetNameOfDefinedPackage(const AST::FuncDecl&amp; funcDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetOuterDecl.html">GetOuterDecl</a></span>
+<div class="desc"></div>
+<div class="sig">AST::Decl* GetOuterDecl(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetPackageInitFuncName.html">GetPackageInitFuncName</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetPackageInitFuncName(const std::string&amp; pkgName, const std::string&amp; suffix = &quot;&quot;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetParentCustomTypeDef.html">GetParentCustomTypeDef</a></span>
+<div class="desc"></div>
+<div class="sig">const CustomTypeDef* GetParentCustomTypeDef(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVarInitName.html">GetVarInitName</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetVarInitName(const AST::VarDecl&amp; var)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Has.html">Has</a></span>
+<div class="desc"></div>
+<div class="sig">bool Has(const Cangjie::AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsJavaMirror.html">IsJavaMirror</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJavaMirror(const ClassDef&amp; classDef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsLocalConstFuncInStaticMember.html">IsLocalConstFuncInStaticMember</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLocalConstFuncInStaticMember(const AST::FuncDecl&amp; astFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsLocalFunc.html">IsLocalFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLocalFunc(const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsLocalVarDecl.html">IsLocalVarDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLocalVarDecl(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsMirror.html">IsMirror</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMirror(const ClassDef&amp; classDef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsObjCMirror.html">IsObjCMirror</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsObjCMirror(const ClassDef&amp; classDef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOverflowOperator.html">IsOverflowOperator</a></span>
+<div class="desc">@{ These two functions are used by TranslateNonStaticMemberFuncCall Any operator that has different behaviours on integer types when @Overflow changes, if defined in an interface that can be extended by integer types, needs to be split into three operator funcs, so that when called, the integer overflow strategy of this overloaded operator can be match the call site overflow strategy. Operators to be split: +, -, *, /(only in MIN/-1) Definition: when can an interface be implemented by integer types? The current definition is that any interface can, but it may change when spec changes, e.g. interface with This as return type cannot be implemented by structs (to which all integer types belong), but for now that feature has not been implemented.</div>
+<div class="sig">bool IsOverflowOperator(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOverflowOperator.html">IsOverflowOperator</a></span>
+<div class="desc">@{ These two functions are used by TranslateNonStaticMemberFuncCall Any operator that has different behaviours on integer types when @Overflow changes, if defined in an interface that can be extended by integer types, needs to be split into three operator funcs, so that when called, the integer overflow strategy of this overloaded operator can be match the call site overflow strategy. Operators to be split: +, -, *, /(only in MIN/-1) Definition: when can an interface be implemented by integer types? The current definition is that any interface can, but it may change when spec changes, e.g. interface with This as return type cannot be implemented by structs (to which all integer types belong), but for now that feature has not been implemented.</div>
+<div class="sig">bool IsOverflowOperator(const std::string&amp; name, const FuncType&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSimpleLiteralValue.html">IsSimpleLiteralValue</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsSimpleLiteralValue(const AST::Expr&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSrcCodeImportedGlobalDecl.html">IsSrcCodeImportedGlobalDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSrcCodeImportedGlobalDecl(const AST::Decl&amp; decl, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSrcImportedDecl.html">IsSrcImportedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSrcImportedDecl(const AST::Decl&amp; decl, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsStructMutFunction.html">IsStructMutFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStructMutFunction(const AST::FuncDecl&amp; function)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsSymbolImportedDecl.html">IsSymbolImportedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSymbolImportedDecl(const AST::Decl&amp; decl, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NeedInitGlobalVarByInitFunc.html">NeedInitGlobalVarByInitFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedInitGlobalVarByInitFunc(const AST::VarDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/OverflowStrategyPrefix.html">OverflowStrategyPrefix</a></span>
+<div class="desc"></div>
+<div class="sig">std::string OverflowStrategyPrefix(OverflowStrategy ovf)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ParentIsOtherExtendGrandParent.html">ParentIsOtherExtendGrandParent</a></span>
+<div class="desc"></div>
+<div class="sig">static bool ParentIsOtherExtendGrandParent(const ClassType&amp; parent, ExtendDef&amp; curDef, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ProcessExtends.html">ProcessExtends</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;ExtendDef*&gt; ProcessExtends(std::vector&lt;ExtendDef*&gt;&amp;&amp; extends)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ProcessExtendsByCommonDecl.html">ProcessExtendsByCommonDecl</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;ExtendDef*&gt; ProcessExtendsByCommonDecl(std::vector&lt;ExtendDef*&gt;&amp;&amp; extends,
+    const std::vector&lt;Ptr&lt;c</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RemoveUnusedCJMPExtends.html">RemoveUnusedCJMPExtends</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveUnusedCJMPExtends(CHIR::Package&amp; chirPkg, const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; commonDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceCommonDependenciesWithSpecific.html">ReplaceCommonDependenciesWithSpecific</a></span>
+<div class="desc"></div>
+<div class="sig">static void ReplaceCommonDependenciesWithSpecific(std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; dependencies)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RestoreCJMPDependencies.html">RestoreCJMPDependencies</a></span>
+<div class="desc"></div>
+<div class="sig">static void RestoreCJMPDependencies(Ptr&lt;const AST::Decl&gt; decl, std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; dependencies)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SaveCJMPDependencies.html">SaveCJMPDependencies</a></span>
+<div class="desc"></div>
+<div class="sig">static void SaveCJMPDependencies(Ptr&lt;const AST::Decl&gt; decl, std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; dependencies)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Set.html">Set</a></span>
+<div class="desc"></div>
+<div class="sig">void Set(const Cangjie::AST::Node&amp; node, T&amp; chirNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetCompileTimeValueFlagRecursivly.html">SetCompileTimeValueFlagRecursivly</a></span>
+<div class="desc"></div>
+<div class="sig">void SetCompileTimeValueFlagRecursivly(Func&amp; initFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetCustomTypeDefAttr.html">SetCustomTypeDefAttr</a></span>
+<div class="desc"></div>
+<div class="sig">static void SetCustomTypeDefAttr(CustomTypeDef&amp; def, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetGlobalVarLinkageType.html">SetGlobalVarLinkageType</a></span>
+<div class="desc"></div>
+<div class="sig">void SetGlobalVarLinkageType(Value&amp; var, const AST::VarDecl&amp; decl, bool isLiftedLocalConst, bool isWin)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TranslateFunctionGenericUpperBounds.html">TranslateFunctionGenericUpperBounds</a></span>
+<div class="desc"></div>
+<div class="sig">void TranslateFunctionGenericUpperBounds(CHIRType&amp; chirTy, const AST::FuncDecl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TranslateLocationWithoutScope.html">TranslateLocationWithoutScope</a></span>
+<div class="desc"></div>
+<div class="sig">DebugLocation TranslateLocationWithoutScope(const CHIRContext&amp; context, const Cangjie::Position&amp; beginPos, const Cangjie</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryGet.html">TryGet</a></span>
+<div class="desc"></div>
+<div class="sig">T* TryGet(const Cangjie::AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/builder.html">builder</a></span>
+<div class="desc">构建器</div>
+<div class="sig">: builder(builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_base_of_v&lt;FuncBase, T&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;T, AST::VarDecl&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">func foo(c!:T = a, b!:Int64 = 2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">var a:T init(b:T)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">var hasInited: Bool init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">var hasInited: Bool init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*      var x: Int64                            var x: Int64
+     * init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/packageName.html">packageName</a></span>
+<div class="desc"></div>
+<div class="sig"> packageName(pkg.fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/pkg_init_suffix.html">pkg_init_suffix</a></span>
+<div class="desc"></div>
+<div class="sig">func pkg_init_suffix()</div></div><h2>源文件 (12)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/AST2CHIR/AST2CHIR.h</div><div class="fi">include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h</div><div class="fi">include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h</div><div class="fi">include/cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h</div><div class="fi">include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h</div><div class="fi">src/CHIR/AST2CHIR/AST2CHIR.cpp</div><div class="fi">src/CHIR/AST2CHIR/AST2CHIRChecker.cpp</div><div class="fi">src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp</div><div class="fi">src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp</div><div class="fi">src/CHIR/AST2CHIR/GlobalVarInitializer.cpp</div><div class="fi">src/CHIR/AST2CHIR/MarkClassHasInited.cpp</div><div class="fi">src/CHIR/AST2CHIR/Utils.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

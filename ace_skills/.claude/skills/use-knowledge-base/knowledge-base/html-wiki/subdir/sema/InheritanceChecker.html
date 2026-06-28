@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InheritanceChecker - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / InheritanceChecker</div>
+<h1>InheritanceChecker</h1><div class="desc-badge">继承检查，验证类继承关系、接口实现的正确性</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">6</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">3</div><div class="l">类</div></div>
+<div class="stat"><div class="n">24</div><div class="l">函数</div></div>
+</div><h2>类 (3)</h2><div class="card">
+<h3><a href="../../class/sema/InstantiatedContext.html">InstantiatedContext</a></h3>
+<div class="desc">Used for store &amp; re-store context info for checking declaration status in instantiated status.</div>
+<div class="meta">0 方法 · src/Sema/InheritanceChecker/StructInheritanceChecker.h</div></div><div class="card">
+<h3><a href="../../class/sema/MemberSignature.html">MemberSignature</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/InheritanceChecker/MemberSignature.h</div></div><div class="card">
+<h3><a href="../../class/sema/StructInheritanceChecker.html">StructInheritanceChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">44 方法 · src/Sema/InheritanceChecker/StructInheritanceChecker.h</div></div><h2>函数 (24)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/AreFuncParameterNameIdentical.html">AreFuncParameterNameIdentical</a></span>
+<div class="desc"></div>
+<div class="sig">bool AreFuncParameterNameIdentical(const FuncDecl&amp; parent, const FuncDecl&amp; child)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckGenericTypeBoundsMapped.html">CheckGenericTypeBoundsMapped</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckGenericTypeBoundsMapped(const Decl&amp; parent, const Decl&amp; child,
+    std::vector&lt;std::unordered_set&lt;Ptr&lt;Ty&gt;&gt;&gt; pa</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CompMemberSignatureByPosAndTy.html">CompMemberSignatureByPosAndTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool CompMemberSignatureByPosAndTy(Ptr&lt;const MemberSignature&gt; m1, Ptr&lt;const MemberSignature&gt; m2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagWeakVisibility.html">DiagWeakVisibility</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagWeakVisibility(DiagnosticEngine&amp; diag, const Decl&amp; parent, const Decl&amp; child, const Decl&amp; diagNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagnoseParameterName.html">DiagnoseParameterName</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagnoseParameterName(DiagnosticEngine&amp; diag, const FuncDecl&amp; parent, const FuncDecl&amp; child)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenericsCount.html">GenericsCount</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t GenericsCount(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetAllGenericUpperBounds.html">GetAllGenericUpperBounds</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::unordered_set&lt;Ptr&lt;Ty&gt;&gt;&gt; GetAllGenericUpperBounds(TypeManager&amp; tyMgr, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetConstraintNodeByIndex.html">GetConstraintNodeByIndex</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Node&gt; GetConstraintNodeByIndex(size_t index, Generic&amp; generic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetSmallestClassTy.html">GetSmallestClassTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetSmallestClassTy(TypeManager&amp; tyMgr, const std::set&lt;Ptr&lt;Ty&gt;&gt;&amp; uppers)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInvisibleMember.html">IsInvisibleMember</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInvisibleMember(const Decl&amp; member, const std::string&amp; currentPkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MarkUpperBoundIgnored.html">MarkUpperBoundIgnored</a></span>
+<div class="desc"></div>
+<div class="sig">void MarkUpperBoundIgnored(const Node&amp; node, Generic&amp; generic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MergeUpperBounds.html">MergeUpperBounds</a></span>
+<div class="desc"></div>
+<div class="sig">void MergeUpperBounds(TypeManager&amp; tyMgr, MemberSignature&amp; src, const MemberSignature&amp; other, bool shouldMerge)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/NeedCheck.html">NeedCheck</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedCheck(Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/NeedRecheck.html">NeedRecheck</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedRecheck(InheritableDecl&amp; id)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/RemoveInvisibleMember.html">RemoveInvisibleMember</a></span>
+<div class="desc">Remove members which is only visible in defined package.</div>
+<div class="sig">void RemoveInvisibleMember(MemberMap&amp; members, const std::string&amp; currentPkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/RemoveMembersShouldNotInherit.html">RemoveMembersShouldNotInherit</a></span>
+<div class="desc">Remove members which cannot be inherited.</div>
+<div class="sig">void RemoveMembersShouldNotInherit(MemberMap&amp; members)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/SetPossibleInconsistentType.html">SetPossibleInconsistentType</a></span>
+<div class="desc"></div>
+<div class="sig">void SetPossibleInconsistentType(const MemberSignature&amp; target, const MemberSignature&amp; src, std::vector&lt;Ptr&lt;const Ty&gt;&gt;&amp; </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/StringifyInconsistentTypes.html">StringifyInconsistentTypes</a></span>
+<div class="desc"></div>
+<div class="sig">std::string StringifyInconsistentTypes(const std::unordered_set&lt;Ptr&lt;const Ty&gt;&gt;&amp; inconsistentTypes, Ptr&lt;const Ty&gt; childTy</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateInconsistentTypes.html">UpdateInconsistentTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateInconsistentTypes(MemberSignature&amp; member, const MemberSignature&amp; parent, const std::vector&lt;Ptr&lt;const Ty&gt;&gt;&amp; i</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateUpperBoundsSet.html">UpdateUpperBoundsSet</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::unordered_set&lt;Ptr&lt;Ty&gt;&gt;&gt; UpdateUpperBoundsSet(TypeManager&amp; tyMgr, const std::vector&lt;std::unordered_set&lt;P</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [&amp;genericsWithConstraint](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(target, [this](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;decl, [this](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [&amp;structDecls, &amp;extendDecls, this](auto node)</div></div><h2>源文件 (6)</h2><div class="fl"><div class="fi">src/Sema/InheritanceChecker/GenericInheritanceChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/InstantiatedChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/MemberSignature.h</div><div class="fi">src/Sema/InheritanceChecker/MergeInheritedMemberHelper.cpp</div><div class="fi">src/Sema/InheritanceChecker/StructInheritanceChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/StructInheritanceChecker.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

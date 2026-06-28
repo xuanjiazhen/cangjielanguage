@@ -1,0 +1,35 @@
+{
+  "moduleId": "ast",
+  "className": "FuncTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Function type.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [
+    "Config"
+  ],
+  "methods": [
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 727,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 666
+}

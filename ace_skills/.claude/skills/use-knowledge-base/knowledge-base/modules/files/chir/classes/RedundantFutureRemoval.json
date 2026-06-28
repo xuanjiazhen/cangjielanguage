@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "RedundantFutureRemoval",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/RedundantFutureRemoval.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: replace future object with closure call in spawn expression.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RedundantFutureRemoval",
+      "signature": "RedundantFutureRemoval(const Package& pkg, bool isDebug)",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage()",
+      "description": "Main process to do future remove in spawn expression",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExecureClosureFunc",
+      "signature": "FuncBase* GetExecureClosureFunc() const",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpawnWithFuture",
+      "signature": "std::pair<LocalVar*, Apply*> CheckSpawnWithFuture(Expression& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteSpawnWithOutFuture",
+      "signature": "void RewriteSpawnWithOutFuture(Spawn& spawnExpr, LocalVar& futureValue, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

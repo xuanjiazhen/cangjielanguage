@@ -1,0 +1,525 @@
+{
+  "moduleId": "utils",
+  "generatedAt": "2026-03-21T12:58:19.010653+00:00",
+  "fileCount": 28,
+  "totalClasses": 28,
+  "totalFreeFunctions": 182,
+  "files": [
+    {
+      "path": "include/cangjie/Utils/CastingTemplate.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "constexpr",
+        "IsVirtualBaseImpl",
+        "IsVirtualBaseImpl",
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/CheckUtils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "to_cstring",
+        "to_cstring"
+      ],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Utils/FileUtil.h",
+      "description": "",
+      "classes": [
+        "Directory"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Print.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/ICEUtil.h",
+      "description": "",
+      "classes": [
+        "TriggerPointSetter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Color.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/ParallelUtil.h",
+      "description": "",
+      "classes": [
+        "ParallelUtil"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/PartiallyPersistent.h",
+      "description": "",
+      "classes": [
+        "PData",
+        "PSet",
+        "Log"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/ProfileRecorder.h",
+      "description": "",
+      "classes": [
+        "ProfileRecorder"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Utils/SafePointer.h",
+      "description": "",
+      "classes": [
+        "NullPointerException"
+      ],
+      "freeFunctions": [
+        "get",
+        "reset",
+        "release",
+        "bool",
+        "Swap",
+        "StaticPointerCast",
+        "Ptr",
+        "get",
+        "StaticCast",
+        "bool"
+      ],
+      "includes": [
+        "CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/Semaphore.h",
+      "description": "",
+      "classes": [
+        "Semaphore"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Utils/SipHash.h",
+      "description": "",
+      "classes": [
+        "SipHash"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/TaskQueue.h",
+      "description": "",
+      "classes": [
+        "Task",
+        "TaskQueue"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Utils/Unicode.h",
+      "description": "",
+      "classes": [
+        "ArrayRef",
+        "StringRef",
+        "UnicodeCharRange",
+        "UnicodeCharSet"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Utils/Utils.h",
+      "description": "",
+      "classes": [
+        "HashPair",
+        "Out64"
+      ],
+      "freeFunctions": [
+        "hash_combine",
+        "FillZero",
+        "FillZero",
+        "ltrim",
+        "rtrim",
+        "TrimString",
+        "TrimStringVector",
+        "VecToSet",
+        "In",
+        "In",
+        "In",
+        "In",
+        "In",
+        "NotIn",
+        "RemoveFromVec",
+        "StrToLower",
+        "HashString64"
+      ],
+      "includes": [
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/SipHash.h",
+        "cangjie/Utils/PartiallyPersistent.h"
+      ]
+    },
+    {
+      "path": "src/Utils/FileUtil.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Mkdir",
+        "Mkdir",
+        "FindLastOfDirSplit",
+        "IsLastCharDirSplit",
+        "AppendPath",
+        "FindLastOfDot",
+        "HasDirSplit",
+        "CanExecute",
+        "RemoveDirRecursivelyInternal",
+        "RemoveDirRecursively",
+        "RemoveDirRecursively",
+        "IsSlash",
+        "CheckCommandLineInjection",
+        "TransferEscapeBacktick",
+        "GetFileName",
+        "GetQuoted",
+        "GetDirName",
+        "GetDirPath",
+        "GetFileExtension",
+        "HasExtension",
+        "HasCJDExtension",
+        "GetFileExtensionSeparatorPos",
+        "GetFileNameWithoutExtension",
+        "GetFileBase",
+        "Normalize",
+        "IsDir",
+        "IsAbsolutePath",
+        "Remove",
+        "RemoveDirectoryRecursively",
+        "ReadBinaryFileToBuffer",
+        "WriteToFile",
+        "WriteBufferToASTFile",
+        "ReadFileContent",
+        "AppendExtension",
+        "IsAbsolutePathAboveLengthLimit",
+        "GetAbsPath",
+        "GetRelativePath",
+        "GetAllDirsUnderCurrentPath",
+        "GetFileSize",
+        "AddFileIfNeeded",
+        "GetAllDirsUnderCurrentPath",
+        "GetAllFilesUnderCurrentPath",
+        "GetDirectories",
+        "GetAllFilesUnderCurrentPath",
+        "GetDirectories",
+        "JoinPath",
+        "GetShortHash",
+        "SplitStr",
+        "IdenticalFunc",
+        "GetPkgNameFromRelativePath",
+        "IsKeyword",
+        "IsIdentifier",
+        "NormalizePath",
+        "ConvertPackageNameToLibCangjieBaseFormat",
+        "ConvertFilenameToLibCangjieBaseFormat",
+        "ConvertFilenameToLibCangjieFormat",
+        "ConvertFilenameToLtoLibCangjieFormat",
+        "AccessWithResult",
+        "Access",
+        "FileExist",
+        "FindFileByName",
+        "FindProgramByName",
+        "CreateDirs",
+        "FindSerializationFile",
+        "SplitEnvironmentPaths",
+        "CanWrite",
+        "RemovePathPrefix",
+        "HideFile",
+        "ToCjoFileName",
+        "ToPackageName"
+      ],
+      "includes": [
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Driver/StdlibMap.h",
+        "cangjie/Lex/Lexer.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/Utils/FloatFormat.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Float32ToFloat16",
+        "IsUnderFlowFloat"
+      ],
+      "includes": [
+        "cangjie/Utils/FloatFormat.h"
+      ]
+    },
+    {
+      "path": "src/Utils/ICEUtil.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetTriggerPoint",
+        "CanWriteOnceICEMessage",
+        "PrintVersionFromError",
+        "RemoveTempFile"
+      ],
+      "includes": [
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "src/Utils/SignalUnix.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SignalHandler",
+        "CreateAltSignalStack",
+        "RegisterCrashSignalHandler",
+        "SigintHandler",
+        "RegisterCrtlCSignalHandler"
+      ],
+      "includes": [
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Macro/InvokeUtil.h",
+        "SignalUtil.h"
+      ]
+    },
+    {
+      "path": "src/Utils/SignalUtil.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AsyncSigSafeReverse",
+        "AsyncSigSafeItoa",
+        "AsyncSigSafeWriteToError",
+        "CloseTempFileHandle"
+      ],
+      "includes": [
+        "SignalUtil.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Driver/TempFileManager.h"
+      ]
+    },
+    {
+      "path": "src/Utils/SignalWin.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "WindowsExceptionHandler",
+        "SignalHandler",
+        "RegisterCrashExceptionHandler",
+        "RegisterCrashSignalHandler",
+        "LLVMConsoleCtrlHandler",
+        "RegisterCrtlCSignalHandler"
+      ],
+      "includes": [
+        "cangjie/Driver/TempFileManager.h",
+        "SignalUtil.h"
+      ]
+    },
+    {
+      "path": "src/Utils/StdUtils/StdUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Stoui",
+        "Stoi",
+        "Stol",
+        "Stoul",
+        "Stoll",
+        "Stoull",
+        "Stod",
+        "Stold"
+      ],
+      "includes": [
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/Utils/Unicode.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsASCII",
+        "IsAlnum",
+        "IsDigit",
+        "IsXDigit",
+        "IsASCIIIdStart",
+        "IsASCIIIdContinue",
+        "ConvertUTF8toUTF32",
+        "ReadOneUnicodeChar",
+        "ConvertUTF32toUTF8",
+        "ConvertUTF32ToUTF8String",
+        "ConvertUTF32ToUTF8String",
+        "ConvertCodepointToUTF8",
+        "IsXIDStart",
+        "IsCJXIDStart",
+        "IsXIDContinue",
+        "IsAllowed",
+        "GetCanonicalCombiningClass",
+        "NfcQuickCheck",
+        "IsNFC",
+        "NFC",
+        "IsLegalUnicode"
+      ],
+      "includes": [
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Utils/CheckUtils.h",
+        "llvm/Support/ConvertUTF.h",
+        "llvm/Support/SwapByteOrder.h"
+      ]
+    },
+    {
+      "path": "src/Utils/UnicodeNFC.cpp",
+      "description": "",
+      "classes": [
+        "Range",
+        "Decompositions",
+        "RecompositionState",
+        "Recompositions"
+      ],
+      "freeFunctions": [
+        "MyHash",
+        "PairLookupFk",
+        "PairLookupFvOpt",
+        "CompositionTable",
+        "IsHangulSyllable",
+        "ComposeHangul",
+        "DecomposeCanonical",
+        "Compose",
+        "CanonicalDecompose",
+        "CanonicalRecompose",
+        "CanonicalRecompose"
+      ],
+      "includes": [
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Utils/CheckUtils.h",
+        "UnicodeTables/NormalisationData.generated.inc"
+      ]
+    },
+    {
+      "path": "src/Utils/UnicodeWidth.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LookupWidth",
+        "StrWidth",
+        "SingleCharWidth",
+        "DisplayWidth",
+        "DisplayWidth"
+      ],
+      "includes": [
+        "cangjie/Utils/Unicode.h",
+        "UnicodeTables/WidthData.generated.inc"
+      ]
+    },
+    {
+      "path": "src/Utils/UserBase.h",
+      "description": "",
+      "classes": [
+        "UserBase"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "src/Utils/UserCodeInfo.h",
+      "description": "",
+      "classes": [
+        "UserCodeInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "UserBase.h"
+      ]
+    },
+    {
+      "path": "src/Utils/UserMemoryUsage.h",
+      "description": "",
+      "classes": [
+        "UserMemoryUsage",
+        "Info"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "UserBase.h"
+      ]
+    },
+    {
+      "path": "src/Utils/UserTimer.h",
+      "description": "",
+      "classes": [
+        "UserTimer",
+        "Info"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "UserBase.h"
+      ]
+    },
+    {
+      "path": "src/Utils/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "StringToOverflowStrategy",
+        "ValidOverflowStrategy",
+        "OverflowStrategyName",
+        "GenerateRandomHexString",
+        "TryParseInt",
+        "GetMacroFuncName",
+        "StringifyArgumentVector",
+        "GetPathsFromEnvironmentVars",
+        "GetRootPackageName",
+        "GetApplicationPath",
+        "GetApplicationPath",
+        "FreeIdleMemoryToOS"
+      ],
+      "includes": [
+        "cangjie/Utils/Utils.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Parse/Parser.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    }
+  ]
+}

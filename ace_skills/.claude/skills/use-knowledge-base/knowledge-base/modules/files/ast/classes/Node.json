@@ -1,0 +1,184 @@
+{
+  "moduleId": "ast",
+  "className": "Node",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "Base struct for all nodes of the abstract syntax tree. All nodes contain position information marking the beginning of the corresponding source text segment.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TestAttr",
+      "signature": "return TestAttr(attr) && TestAttr(std::forward<Args>(args)...)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(sizeof...(args) != 0)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableAttr",
+      "signature": "DisableAttr(Attribute::INITIALIZED)",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableAttr",
+      "signature": "DisableAttr(Attribute::INITIALIZATION_CHECKED)",
+      "description": "",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableAttr",
+      "signature": "DisableAttr(Attribute::IS_CHECK_VISITED)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOpen",
+      "signature": "virtual bool IsOpen() const noexcept",
+      "description": "Whether the node has open semantics. That is, it is a open class or interface, or an open/abstract func. The behaviour is UNDEFINED if the node is invalid.",
+      "visibility": "private",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ShouldDiagnose",
+      "signature": "bool ShouldDiagnose(bool allowCompilerAdd = false) const",
+      "description": "Should diagnostic engine emit a diagnose message for this node. Common usage: Diagnose(node.ShouldDiagnose(), ...)",
+      "visibility": "private",
+      "line": 410,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSamePackage",
+      "signature": "bool IsSamePackage(const Node& other) const",
+      "description": "Check",
+      "visibility": "private",
+      "line": 415,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargets",
+      "signature": "std::vector<Ptr<Decl>> GetTargets() const",
+      "description": "Get node's targets decl.",
+      "visibility": "private",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTarget",
+      "signature": "Ptr<Decl> GetTarget() const",
+      "description": "Get node's target decl.",
+      "visibility": "private",
+      "line": 424,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetTarget",
+      "signature": "void SetTarget(Ptr<Decl> target)",
+      "description": "Set node's target decl.",
+      "visibility": "private",
+      "line": 428,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstInvocation",
+      "signature": "Ptr<const MacroInvocation> GetConstInvocation() const",
+      "description": "Get a MacroInvocation ptr.",
+      "visibility": "private",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInvocation",
+      "signature": "Ptr<MacroInvocation> GetInvocation()",
+      "description": "Get a MacroInvocation ptr.",
+      "visibility": "private",
+      "line": 442,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBegin",
+      "signature": "Position GetBegin() const",
+      "description": "Get the begin Position of the Node.",
+      "visibility": "private",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnd",
+      "signature": "Position GetEnd() const",
+      "description": "Get the end Position of the Node.",
+      "visibility": "private",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMacroCallPos",
+      "signature": "Position GetMacroCallPos(Position originPos, bool isLowerBound = false) const",
+      "description": "Get the sourcePos of macrocall by originPos in curfile.",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMacroCallNewPos",
+      "signature": "Position GetMacroCallNewPos(const Position& originPos)",
+      "description": "Get the new Position of macrocall in curfile by originPos before the macro is expanded, for lsp.",
+      "visibility": "private",
+      "line": 470,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDebugPos",
+      "signature": "Position GetDebugPos(const Position& curPos) const",
+      "description": "For debug, get the original Position of the node if it is from MacroCall in curfile, curPos otherwise.",
+      "visibility": "private",
+      "line": 477,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFullPackageName",
+      "signature": "const std::string& GetFullPackageName() const",
+      "description": "",
+      "visibility": "private",
+      "line": 479,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 109
+}

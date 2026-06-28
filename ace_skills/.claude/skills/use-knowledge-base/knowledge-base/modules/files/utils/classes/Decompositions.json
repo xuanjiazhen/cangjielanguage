@@ -1,0 +1,78 @@
+{
+  "moduleId": "utils",
+  "className": "Decompositions",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Utils/UnicodeNFC.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Decompositions",
+      "signature": "explicit Decompositions(const std::string& s) : begin",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Decompositions",
+      "signature": "Decompositions(const UTF8* b, const UTF8* e) : begin",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DecomposeCanonical",
+      "signature": "DecomposeCanonical(codepoint, [this](UTF32 p)",
+      "description": "",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortPending",
+      "signature": "SortPending()",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncrementNextReady",
+      "signature": "IncrementNextReady()",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortPending",
+      "signature": "SortPending()",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetBuffer",
+      "signature": "ResetBuffer()",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 206
+}

@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "InvokeWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Invoke` expression wroten in `try` block",
+  "baseClasses": [
+    "DynamicDispatchWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "PrivateTypeConverterNoInvokeOriginal",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetObject",
+      "signature": "Value* GetObject() const",
+      "description": "Retrieves the object of this InvokeWithException operation",
+      "visibility": "public",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves the call arguments of this InvokeWithException operation",
+      "visibility": "public",
+      "line": 479,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 484,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InvokeWithException",
+      "signature": "~InvokeWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "InvokeWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 492,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 456
+}

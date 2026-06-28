@@ -1,0 +1,4738 @@
+{
+  "generatedAt": "2026-03-21T12:58:19.293179+00:00",
+  "nodeCount": 293,
+  "edgeCount": 477,
+  "nodes": [
+    {
+      "id": "ast",
+      "type": "module",
+      "label": "AST (抽象语法树)",
+      "fileCount": 33,
+      "classCount": 182,
+      "methodCount": 429
+    },
+    {
+      "id": "basic",
+      "type": "module",
+      "label": "Basic (基础设施)",
+      "fileCount": 20,
+      "classCount": 39,
+      "methodCount": 390
+    },
+    {
+      "id": "chir",
+      "type": "module",
+      "label": "CHIR (高级IR)",
+      "fileCount": 199,
+      "classCount": 386,
+      "methodCount": 3140
+    },
+    {
+      "id": "codegen",
+      "type": "module",
+      "label": "CodeGen (代码生成)",
+      "fileCount": 81,
+      "classCount": 96,
+      "methodCount": 730
+    },
+    {
+      "id": "conditional-compilation",
+      "type": "module",
+      "label": "ConditionalCompilation (条件编译)",
+      "fileCount": 3,
+      "classCount": 2,
+      "methodCount": 21
+    },
+    {
+      "id": "driver",
+      "type": "module",
+      "label": "Driver (编译驱动)",
+      "fileCount": 27,
+      "classCount": 26,
+      "methodCount": 186
+    },
+    {
+      "id": "frontend",
+      "type": "module",
+      "label": "Frontend (前端协调)",
+      "fileCount": 9,
+      "classCount": 13,
+      "methodCount": 107
+    },
+    {
+      "id": "frontend-tool",
+      "type": "module",
+      "label": "FrontendTool",
+      "fileCount": 6,
+      "classCount": 4,
+      "methodCount": 50
+    },
+    {
+      "id": "incremental-compilation",
+      "type": "module",
+      "label": "IncrementalCompilation (增量编译)",
+      "fileCount": 17,
+      "classCount": 38,
+      "methodCount": 136
+    },
+    {
+      "id": "lex",
+      "type": "module",
+      "label": "Lex (词法分析)",
+      "fileCount": 4,
+      "classCount": 6,
+      "methodCount": 159
+    },
+    {
+      "id": "macro",
+      "type": "module",
+      "label": "Macro (宏展开)",
+      "fileCount": 22,
+      "classCount": 23,
+      "methodCount": 246
+    },
+    {
+      "id": "mangle",
+      "type": "module",
+      "label": "Mangle (名称修饰)",
+      "fileCount": 10,
+      "classCount": 13,
+      "methodCount": 62
+    },
+    {
+      "id": "meta-transformation",
+      "type": "module",
+      "label": "MetaTransformation (元变换)",
+      "fileCount": 1,
+      "classCount": 4,
+      "methodCount": 2
+    },
+    {
+      "id": "modules",
+      "type": "module",
+      "label": "Modules (模块系统)",
+      "fileCount": 20,
+      "classCount": 21,
+      "methodCount": 329
+    },
+    {
+      "id": "option",
+      "type": "module",
+      "label": "Option (编译选项)",
+      "fileCount": 5,
+      "classCount": 14,
+      "methodCount": 103
+    },
+    {
+      "id": "parse",
+      "type": "module",
+      "label": "Parse (语法分析)",
+      "fileCount": 23,
+      "classCount": 19,
+      "methodCount": 856
+    },
+    {
+      "id": "sema",
+      "type": "module",
+      "label": "Sema (语义分析)",
+      "fileCount": 175,
+      "classCount": 161,
+      "methodCount": 2304
+    },
+    {
+      "id": "utils",
+      "type": "module",
+      "label": "Utils (工具库)",
+      "fileCount": 28,
+      "classCount": 28,
+      "methodCount": 121
+    },
+    {
+      "id": "ast/ASTCloner",
+      "type": "class",
+      "label": "ASTCloner",
+      "module": "ast",
+      "methodCount": 83,
+      "description": ""
+    },
+    {
+      "id": "ast/Ty",
+      "type": "class",
+      "label": "Ty",
+      "module": "ast",
+      "methodCount": 75,
+      "description": "Base type."
+    },
+    {
+      "id": "ast/Searcher",
+      "type": "class",
+      "label": "Searcher",
+      "module": "ast",
+      "methodCount": 24,
+      "description": "AST Searcher will find the AST node by Query."
+    },
+    {
+      "id": "ast/ASTContext",
+      "type": "class",
+      "label": "ASTContext",
+      "module": "ast",
+      "methodCount": 22,
+      "description": "AST Context for sema and codegen."
+    },
+    {
+      "id": "ast/Node",
+      "type": "class",
+      "label": "Node",
+      "module": "ast",
+      "methodCount": 19,
+      "description": "Base struct for all nodes of the abstract syntax tree. All nodes contain position information marking the beginning of the corresponding source text segment."
+    },
+    {
+      "id": "ast/IntLiteral",
+      "type": "class",
+      "label": "IntLiteral",
+      "module": "ast",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "ast/Decl",
+      "type": "class",
+      "label": "Decl",
+      "module": "ast",
+      "methodCount": 10,
+      "description": "Base decl node."
+    },
+    {
+      "id": "ast/Identifier",
+      "type": "class",
+      "label": "Identifier",
+      "module": "ast",
+      "methodCount": 8,
+      "description": "Data class that stores the string value after NFC transformation, start location and length of a source code identifier. Note that the length of source code identifier may not equal to the length of \\ref value because of NFC transformation."
+    },
+    {
+      "id": "ast/Trie",
+      "type": "class",
+      "label": "Trie",
+      "module": "ast",
+      "methodCount": 8,
+      "description": ""
+    },
+    {
+      "id": "ast/QueryParser",
+      "type": "class",
+      "label": "QueryParser",
+      "module": "ast",
+      "methodCount": 7,
+      "description": "The main class used for parsing query statements"
+    },
+    {
+      "id": "ast/PosSearchApi",
+      "type": "class",
+      "label": "PosSearchApi",
+      "module": "ast",
+      "methodCount": 6,
+      "description": "Simplified range query realization."
+    },
+    {
+      "id": "ast/ClassTy",
+      "type": "class",
+      "label": "ClassTy",
+      "module": "ast",
+      "methodCount": 6,
+      "description": "Class type."
+    },
+    {
+      "id": "ast/EnumTy",
+      "type": "class",
+      "label": "EnumTy",
+      "module": "ast",
+      "methodCount": 6,
+      "description": "Enum type."
+    },
+    {
+      "id": "ast/ImportContent",
+      "type": "class",
+      "label": "ImportContent",
+      "module": "ast",
+      "methodCount": 5,
+      "description": "single import: a.b.c or a::b.c multi import: a.b.{c, d} or a::b.{c, d} or a::{c, d} alias import: a.b as ab or a::b as orgaB import all: a.b. or a::b. . a:: is invalid."
+    },
+    {
+      "id": "ast/InterfaceTy",
+      "type": "class",
+      "label": "InterfaceTy",
+      "module": "ast",
+      "methodCount": 5,
+      "description": "Interface type."
+    },
+    {
+      "id": "ast/StructTy",
+      "type": "class",
+      "label": "StructTy",
+      "module": "ast",
+      "methodCount": 5,
+      "description": "Struct type."
+    },
+    {
+      "id": "ast/ASTTypeValidator",
+      "type": "class",
+      "label": "ASTTypeValidator",
+      "module": "ast",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "ast/SrcIdentifier",
+      "type": "class",
+      "label": "SrcIdentifier",
+      "module": "ast",
+      "methodCount": 4,
+      "description": "A source identifier differs from its base class \\ref Identifier in that it can be a rawIdentifier (i.e. surrounded by a pair of backquotes)."
+    },
+    {
+      "id": "ast/Reference",
+      "type": "class",
+      "label": "Reference",
+      "module": "ast",
+      "methodCount": 4,
+      "description": "Reference represent a map of identifier and target, which is determined by sema."
+    },
+    {
+      "id": "ast/InvertedIndex",
+      "type": "class",
+      "label": "InvertedIndex",
+      "module": "ast",
+      "methodCount": 3,
+      "description": "Lucene like inverted index."
+    },
+    {
+      "id": "basic/Diagnostic",
+      "type": "class",
+      "label": "Diagnostic",
+      "module": "basic",
+      "methodCount": 146,
+      "description": "Diagnostic contains all diagnostic information. regular variable name: diagnostic"
+    },
+    {
+      "id": "basic/DiagnosticEngine",
+      "type": "class",
+      "label": "DiagnosticEngine",
+      "module": "basic",
+      "methodCount": 97,
+      "description": "DiagnosticEngine is main diagnostic processing center. It is responsible for handle diagnostics and emit diagnostic information. regular variable name: diag"
+    },
+    {
+      "id": "basic/DiagnosticEmitterImpl",
+      "type": "class",
+      "label": "DiagnosticEmitterImpl",
+      "module": "basic",
+      "methodCount": 24,
+      "description": ""
+    },
+    {
+      "id": "basic/DiagnosticEngineImpl",
+      "type": "class",
+      "label": "DiagnosticEngineImpl",
+      "module": "basic",
+      "methodCount": 24,
+      "description": ""
+    },
+    {
+      "id": "basic/DiagnosticBuilder",
+      "type": "class",
+      "label": "DiagnosticBuilder",
+      "module": "basic",
+      "methodCount": 18,
+      "description": "DiagnosticBuilder is a helper class which can add extra information (like highlight or fix) after Diagnose() and invoke DiagnosticEngine to notify diagnostic when it deconstructs."
+    },
+    {
+      "id": "basic/DiagnosticJsonFormatter",
+      "type": "class",
+      "label": "DiagnosticJsonFormatter",
+      "module": "basic",
+      "methodCount": 15,
+      "description": "Print diagnostic as json. Used when --diagnostic-format=json enabled."
+    },
+    {
+      "id": "basic/CompilerDiagnosticHandler",
+      "type": "class",
+      "label": "CompilerDiagnosticHandler",
+      "module": "basic",
+      "methodCount": 12,
+      "description": "CompilerDiagObserver is the default DiagObserver of the compiler, and the diagnostic message will output to stdout or stderr."
+    },
+    {
+      "id": "basic/StringConvertor",
+      "type": "class",
+      "label": "StringConvertor",
+      "module": "basic",
+      "methodCount": 12,
+      "description": ""
+    },
+    {
+      "id": "basic/SourceManager",
+      "type": "class",
+      "label": "SourceManager",
+      "module": "basic",
+      "methodCount": 7,
+      "description": "SourceManager manage all source files."
+    },
+    {
+      "id": "basic/DiagnosticCache",
+      "type": "class",
+      "label": "DiagnosticCache",
+      "module": "basic",
+      "methodCount": 6,
+      "description": "DiagnosticCache is a helper class that caches the stored diags in DiagnosticEngine and restores them later."
+    },
+    {
+      "id": "basic/InteropCJPackageConfigReader",
+      "type": "class",
+      "label": "InteropCJPackageConfigReader",
+      "module": "basic",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "basic/Position",
+      "type": "class",
+      "label": "Position",
+      "module": "basic",
+      "methodCount": 5,
+      "description": "A position in a source file. Line and column start at 1 (byte count for column)."
+    },
+    {
+      "id": "basic/SubDiagnostic",
+      "type": "class",
+      "label": "SubDiagnostic",
+      "module": "basic",
+      "methodCount": 4,
+      "description": "SubDiagnostic attach to diagnostic, like note attach to error or warning."
+    },
+    {
+      "id": "basic/ColorSingleton",
+      "type": "class",
+      "label": "ColorSingleton",
+      "module": "basic",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "basic/DiagnosticEmitter",
+      "type": "class",
+      "label": "DiagnosticEmitter",
+      "module": "basic",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "basic/DiagArgument",
+      "type": "class",
+      "label": "DiagArgument",
+      "module": "basic",
+      "methodCount": 2,
+      "description": "DiagArgument is a struct packing the argument of Diagnose function."
+    },
+    {
+      "id": "basic/DiagnosticHandler",
+      "type": "class",
+      "label": "DiagnosticHandler",
+      "module": "basic",
+      "methodCount": 2,
+      "description": "DiagnosticHandler is a abstract base class.It is responsible for handling diagnostic."
+    },
+    {
+      "id": "basic/StashDisableDiagnoseStatus",
+      "type": "class",
+      "label": "StashDisableDiagnoseStatus",
+      "module": "basic",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "basic/Range",
+      "type": "class",
+      "label": "Range",
+      "module": "basic",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "basic/IntegratedString",
+      "type": "class",
+      "label": "IntegratedString",
+      "module": "basic",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "chir/SInt",
+      "type": "class",
+      "label": "SInt",
+      "module": "chir",
+      "methodCount": 139,
+      "description": "SInt number to unify unsigned and signed number and its operator"
+    },
+    {
+      "id": "chir/CHIRChecker",
+      "type": "class",
+      "label": "CHIRChecker",
+      "module": "chir",
+      "methodCount": 134,
+      "description": ""
+    },
+    {
+      "id": "chir/ConstAnalysis",
+      "type": "class",
+      "label": "ConstAnalysis",
+      "module": "chir",
+      "methodCount": 78,
+      "description": ""
+    },
+    {
+      "id": "chir/Bchir",
+      "type": "class",
+      "label": "Bchir",
+      "module": "chir",
+      "methodCount": 71,
+      "description": ""
+    },
+    {
+      "id": "chir/AST2CHIR",
+      "type": "class",
+      "label": "AST2CHIR",
+      "module": "chir",
+      "methodCount": 68,
+      "description": ""
+    },
+    {
+      "id": "chir/ClosureConversion",
+      "type": "class",
+      "label": "ClosureConversion",
+      "module": "chir",
+      "methodCount": 68,
+      "description": "CHIR Normal Pass: mainly change lambda to normal global func and deal with related issues."
+    },
+    {
+      "id": "chir/ConstantRange",
+      "type": "class",
+      "label": "ConstantRange",
+      "module": "chir",
+      "methodCount": 67,
+      "description": "A constant range represents a set of integer values between an interval. It consists of two values of type SInt, representing the lower and upper bounds of the interval. It is to be noted that the bounds may  wrap around   the end of the numeric range.  e.g. for a set {0,1,2,3},  [0, 0) = {}          = Empty set [0, 1) = {0} [0, 2) = {0, 1} [0, 3) = {0, 1, 2}  [1, 1) = illegal [1, 2) = {1} [1, 3) = {1, 2} [1, 0) = {1, 2, 3}  [2, 2) = illegal [2, 3) = {2} [2, 0) = {2, 3} [2, 1) = {2, 3, 0}  [3, 3) = {3, 0, 1, 2} = Full set [3, 0) = {3} [3, 1) = {3, 0} [3, 2) = {3, 0, 1}  Note that ConstantRange can be used to represent either signed or unsigned ranges"
+    },
+    {
+      "id": "chir/BCHIRInterpreter",
+      "type": "class",
+      "label": "BCHIRInterpreter",
+      "module": "chir",
+      "methodCount": 65,
+      "description": ""
+    },
+    {
+      "id": "chir/ValueAnalysis",
+      "type": "class",
+      "label": "ValueAnalysis",
+      "module": "chir",
+      "methodCount": 64,
+      "description": ""
+    },
+    {
+      "id": "chir/CustomTypeDef",
+      "type": "class",
+      "label": "CustomTypeDef",
+      "module": "chir",
+      "methodCount": 64,
+      "description": ""
+    },
+    {
+      "id": "chir/Package",
+      "type": "class",
+      "label": "Package",
+      "module": "chir",
+      "methodCount": 53,
+      "description": ""
+    },
+    {
+      "id": "chir/ToCHIR",
+      "type": "class",
+      "label": "ToCHIR",
+      "module": "chir",
+      "methodCount": 52,
+      "description": ""
+    },
+    {
+      "id": "chir/Expression",
+      "type": "class",
+      "label": "Expression",
+      "module": "chir",
+      "methodCount": 49,
+      "description": "class `Expression` is a base class for all expression in CHIR"
+    },
+    {
+      "id": "chir/CHIR2BCHIR",
+      "type": "class",
+      "label": "CHIR2BCHIR",
+      "module": "chir",
+      "methodCount": 49,
+      "description": ""
+    },
+    {
+      "id": "chir/FuncBase",
+      "type": "class",
+      "label": "FuncBase",
+      "module": "chir",
+      "methodCount": 42,
+      "description": ""
+    },
+    {
+      "id": "chir/Value",
+      "type": "class",
+      "label": "Value",
+      "module": "chir",
+      "methodCount": 36,
+      "description": ""
+    },
+    {
+      "id": "chir/Translator",
+      "type": "class",
+      "label": "Translator",
+      "module": "chir",
+      "methodCount": 35,
+      "description": ""
+    },
+    {
+      "id": "chir/State",
+      "type": "class",
+      "label": "State",
+      "module": "chir",
+      "methodCount": 35,
+      "description": ""
+    },
+    {
+      "id": "chir/Block",
+      "type": "class",
+      "label": "Block",
+      "module": "chir",
+      "methodCount": 35,
+      "description": ""
+    },
+    {
+      "id": "chir/DeadCodeElimination",
+      "type": "class",
+      "label": "DeadCodeElimination",
+      "module": "chir",
+      "methodCount": 32,
+      "description": "CHIR Opt Pass: summary of useless code elimination pass."
+    },
+    {
+      "id": "codegen/IRBuilder2",
+      "type": "class",
+      "label": "IRBuilder2",
+      "module": "codegen",
+      "methodCount": 141,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGType",
+      "type": "class",
+      "label": "CGType",
+      "module": "codegen",
+      "methodCount": 80,
+      "description": ""
+    },
+    {
+      "id": "codegen/DIBuilder",
+      "type": "class",
+      "label": "DIBuilder",
+      "module": "codegen",
+      "methodCount": 60,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGModule",
+      "type": "class",
+      "label": "CGModule",
+      "module": "codegen",
+      "methodCount": 34,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGEnumType",
+      "type": "class",
+      "label": "CGEnumType",
+      "module": "codegen",
+      "methodCount": 22,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGCustomType",
+      "type": "class",
+      "label": "CGCustomType",
+      "module": "codegen",
+      "methodCount": 20,
+      "description": ""
+    },
+    {
+      "id": "codegen/IncrementalGen",
+      "type": "class",
+      "label": "IncrementalGen",
+      "module": "codegen",
+      "methodCount": 19,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGContext",
+      "type": "class",
+      "label": "CGContext",
+      "module": "codegen",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "codegen/LinuxAmd64CJNativeCGCFFI",
+      "type": "class",
+      "label": "LinuxAmd64CJNativeCGCFFI",
+      "module": "codegen",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "codegen/OverflowHandler",
+      "type": "class",
+      "label": "OverflowHandler",
+      "module": "codegen",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "codegen/EnumCtorTIOrTTGenerator",
+      "type": "class",
+      "label": "EnumCtorTIOrTTGenerator",
+      "module": "codegen",
+      "methodCount": 15,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGArrayType",
+      "type": "class",
+      "label": "CGArrayType",
+      "module": "codegen",
+      "methodCount": 14,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGPkgContext",
+      "type": "class",
+      "label": "CGPkgContext",
+      "module": "codegen",
+      "methodCount": 13,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGExtensionDef",
+      "type": "class",
+      "label": "CGExtensionDef",
+      "module": "codegen",
+      "methodCount": 13,
+      "description": ""
+    },
+    {
+      "id": "codegen/CHIRSplitter",
+      "type": "class",
+      "label": "CHIRSplitter",
+      "module": "codegen",
+      "methodCount": 13,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGClassType",
+      "type": "class",
+      "label": "CGClassType",
+      "module": "codegen",
+      "methodCount": 12,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGFunctionType",
+      "type": "class",
+      "label": "CGFunctionType",
+      "module": "codegen",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGTupleType",
+      "type": "class",
+      "label": "CGTupleType",
+      "module": "codegen",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "codegen/CGVArrayType",
+      "type": "class",
+      "label": "CGVArrayType",
+      "module": "codegen",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "codegen/CHIRApplyWrapper",
+      "type": "class",
+      "label": "CHIRApplyWrapper",
+      "module": "codegen",
+      "methodCount": 9,
+      "description": ""
+    },
+    {
+      "id": "conditional-compilation/ConditionalCompilationImpl",
+      "type": "class",
+      "label": "ConditionalCompilationImpl",
+      "module": "conditional-compilation",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "conditional-compilation/ConditionalCompilation",
+      "type": "class",
+      "label": "ConditionalCompilation",
+      "module": "conditional-compilation",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "driver/ToolChain",
+      "type": "class",
+      "label": "ToolChain",
+      "module": "driver",
+      "methodCount": 23,
+      "description": ""
+    },
+    {
+      "id": "driver/Gnu",
+      "type": "class",
+      "label": "Gnu",
+      "module": "driver",
+      "methodCount": 20,
+      "description": ""
+    },
+    {
+      "id": "driver/MachO",
+      "type": "class",
+      "label": "MachO",
+      "module": "driver",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "driver/TempFileManager",
+      "type": "class",
+      "label": "TempFileManager",
+      "module": "driver",
+      "methodCount": 16,
+      "description": ""
+    },
+    {
+      "id": "driver/Tool",
+      "type": "class",
+      "label": "Tool",
+      "module": "driver",
+      "methodCount": 16,
+      "description": ""
+    },
+    {
+      "id": "driver/MinGW_CJNATIVE",
+      "type": "class",
+      "label": "MinGW_CJNATIVE",
+      "module": "driver",
+      "methodCount": 13,
+      "description": ""
+    },
+    {
+      "id": "driver/CJNATIVEBackend",
+      "type": "class",
+      "label": "CJNATIVEBackend",
+      "module": "driver",
+      "methodCount": 12,
+      "description": "CJNATIVEBackend generates three different kind of tools representing three different compiling stages. The first stage is 'opt', which does some preprocessing on bitcode and outputs intermediate bitcode files. The second stage is 'llc', which compiles bitcode into object files. The final stage is 'ld', which links object files together and outputs an executable or a dynamic library. For each input bitcode file, an 'opt' and a 'llc' tool will be generated. Only one 'ld' linker will be used to create an executable file from all the object files (including those given as input)."
+    },
+    {
+      "id": "driver/DriverOptions",
+      "type": "class",
+      "label": "DriverOptions",
+      "module": "driver",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "driver/Android_CJNATIVE",
+      "type": "class",
+      "label": "Android_CJNATIVE",
+      "module": "driver",
+      "methodCount": 8,
+      "description": ""
+    },
+    {
+      "id": "driver/Linux_CJNATIVE",
+      "type": "class",
+      "label": "Linux_CJNATIVE",
+      "module": "driver",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "driver/Ohos_CJNATIVE",
+      "type": "class",
+      "label": "Ohos_CJNATIVE",
+      "module": "driver",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "driver/GCCPathScanner",
+      "type": "class",
+      "label": "GCCPathScanner",
+      "module": "driver",
+      "methodCount": 6,
+      "description": "GCCPathScanner searches some default paths in system for an available gcc installation."
+    },
+    {
+      "id": "driver/Backend",
+      "type": "class",
+      "label": "Backend",
+      "module": "driver",
+      "methodCount": 5,
+      "description": "Backend is an interface. An implementation of Backend generates one or more tools. A tool contains a tool name (e.g. llc, javac), some arguments (e.g. -O2, -static, -L.), and some necessary environment settings for generating an actual executable command. A tool represents a well-structured command. Backend itself does not execute any commands."
+    },
+    {
+      "id": "driver/Driver",
+      "type": "class",
+      "label": "Driver",
+      "module": "driver",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "driver/IOS_CJNATIVE",
+      "type": "class",
+      "label": "IOS_CJNATIVE",
+      "module": "driver",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "driver/Darwin_CJNATIVE",
+      "type": "class",
+      "label": "Darwin_CJNATIVE",
+      "module": "driver",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "driver/Job",
+      "type": "class",
+      "label": "Job",
+      "module": "driver",
+      "methodCount": 3,
+      "description": ""
+    },
+    {
+      "id": "driver/ThreadFuture",
+      "type": "class",
+      "label": "ThreadFuture",
+      "module": "driver",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "driver/WindowsProcessFuture",
+      "type": "class",
+      "label": "WindowsProcessFuture",
+      "module": "driver",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "driver/LinuxProcessFuture",
+      "type": "class",
+      "label": "LinuxProcessFuture",
+      "module": "driver",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "frontend/CompilerInstance",
+      "type": "class",
+      "label": "CompilerInstance",
+      "module": "frontend",
+      "methodCount": 50,
+      "description": "The base compiler instance, holds the data which has full compile lifetime."
+    },
+    {
+      "id": "frontend/CHIRData",
+      "type": "class",
+      "label": "CHIRData",
+      "module": "frontend",
+      "methodCount": 12,
+      "description": ""
+    },
+    {
+      "id": "frontend/CompileStrategy",
+      "type": "class",
+      "label": "CompileStrategy",
+      "module": "frontend",
+      "methodCount": 11,
+      "description": "Compile Strategy use different compilation unit to compile."
+    },
+    {
+      "id": "frontend/FullCompileStrategyImpl",
+      "type": "class",
+      "label": "FullCompileStrategyImpl",
+      "module": "frontend",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "frontend/SrcCodeCacheInfo",
+      "type": "class",
+      "label": "SrcCodeCacheInfo",
+      "module": "frontend",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "frontend/FullCompileStrategy",
+      "type": "class",
+      "label": "FullCompileStrategy",
+      "module": "frontend",
+      "methodCount": 4,
+      "description": "Full Compile Strategy will compile the whole module."
+    },
+    {
+      "id": "frontend/MetaTransformPlugin",
+      "type": "class",
+      "label": "MetaTransformPlugin",
+      "module": "frontend",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "frontend/CompilerInvocation",
+      "type": "class",
+      "label": "CompilerInvocation",
+      "module": "frontend",
+      "methodCount": 3,
+      "description": "All configuration for the compiler, options of all stages of translation."
+    },
+    {
+      "id": "frontend/FrontendObserver",
+      "type": "class",
+      "label": "FrontendObserver",
+      "module": "frontend",
+      "methodCount": 2,
+      "description": "A simple observer of frontend actions."
+    },
+    {
+      "id": "frontend/FrontendOptions",
+      "type": "class",
+      "label": "FrontendOptions",
+      "module": "frontend",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "frontend/MultiFrontendObserver",
+      "type": "class",
+      "label": "MultiFrontendObserver",
+      "module": "frontend",
+      "methodCount": 1,
+      "description": "List of FrontendObserver."
+    },
+    {
+      "id": "frontend/CHIRInfo",
+      "type": "class",
+      "label": "CHIRInfo",
+      "module": "frontend",
+      "methodCount": 0,
+      "description": "Infomation generated in CHIR stage"
+    },
+    {
+      "id": "frontend/DeclAndPackageNameHasher",
+      "type": "class",
+      "label": "DeclAndPackageNameHasher",
+      "module": "frontend",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "frontend-tool/DefaultCompilerInstance",
+      "type": "class",
+      "label": "DefaultCompilerInstance",
+      "module": "frontend-tool",
+      "methodCount": 19,
+      "description": ""
+    },
+    {
+      "id": "frontend-tool/IncrementalCompilerInstance",
+      "type": "class",
+      "label": "IncrementalCompilerInstance",
+      "module": "frontend-tool",
+      "methodCount": 16,
+      "description": ""
+    },
+    {
+      "id": "frontend-tool/DefaultCIImpl",
+      "type": "class",
+      "label": "DefaultCIImpl",
+      "module": "frontend-tool",
+      "methodCount": 13,
+      "description": ""
+    },
+    {
+      "id": "frontend-tool/CjdCompilerInstance",
+      "type": "class",
+      "label": "CjdCompilerInstance",
+      "module": "frontend-tool",
+      "methodCount": 2,
+      "description": "Compiler instance that compiles .cj.d file. This ci skips all stages after sema, except that it still produces a cjo file in CjoAndBchirSaving."
+    },
+    {
+      "id": "incremental-compilation/PollutionAnalyzer",
+      "type": "class",
+      "label": "PollutionAnalyzer",
+      "module": "incremental-compilation",
+      "methodCount": 49,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/ASTCacheCalculatorImpl",
+      "type": "class",
+      "label": "ASTCacheCalculatorImpl",
+      "module": "incremental-compilation",
+      "methodCount": 23,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/HashedASTWriter",
+      "type": "class",
+      "label": "HashedASTWriter",
+      "module": "incremental-compilation",
+      "methodCount": 15,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/ASTDiffImpl",
+      "type": "class",
+      "label": "ASTDiffImpl",
+      "module": "incremental-compilation",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/HashedASTLoader",
+      "type": "class",
+      "label": "HashedASTLoader",
+      "module": "incremental-compilation",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/ImportPackageWalker",
+      "type": "class",
+      "label": "ImportPackageWalker",
+      "module": "incremental-compilation",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/PollutionMapGen",
+      "type": "class",
+      "label": "PollutionMapGen",
+      "module": "incremental-compilation",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/OrderDiffCompare",
+      "type": "class",
+      "label": "OrderDiffCompare",
+      "module": "incremental-compilation",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/ASTCacheCalculator",
+      "type": "class",
+      "label": "ASTCacheCalculator",
+      "module": "incremental-compilation",
+      "methodCount": 3,
+      "description": "a class that computes the information necessary to be kept for further incremental compilation, and also data that may later be used to analyse changed decls since last compilation."
+    },
+    {
+      "id": "incremental-compilation/ModifiedDecls",
+      "type": "class",
+      "label": "ModifiedDecls",
+      "module": "incremental-compilation",
+      "methodCount": 3,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/TypeMap",
+      "type": "class",
+      "label": "TypeMap",
+      "module": "incremental-compilation",
+      "methodCount": 3,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/CachedMangleMap",
+      "type": "class",
+      "label": "CachedMangleMap",
+      "module": "incremental-compilation",
+      "methodCount": 1,
+      "description": "Describes which decls are new or removed compared to last compilation. The decls are recorded by their mangled names."
+    },
+    {
+      "id": "incremental-compilation/IncrementalCompilationLogger",
+      "type": "class",
+      "label": "IncrementalCompilationLogger",
+      "module": "incremental-compilation",
+      "methodCount": 1,
+      "description": "Log states of incremental compilation into log file"
+    },
+    {
+      "id": "incremental-compilation/IncreResult",
+      "type": "class",
+      "label": "IncreResult",
+      "module": "incremental-compilation",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/GlobalVarIndex",
+      "type": "class",
+      "label": "GlobalVarIndex",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": "Describes the file and decl index of a decl. Used to analyse if the relative order among top leve or member decls are changed since last compilation."
+    },
+    {
+      "id": "incremental-compilation/DeclCacheBase",
+      "type": "class",
+      "label": "DeclCacheBase",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": "Base class necessary to describe all info of a decl"
+    },
+    {
+      "id": "incremental-compilation/MemberDeclCache",
+      "type": "class",
+      "label": "MemberDeclCache",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/TopLevelDeclCache",
+      "type": "class",
+      "label": "TopLevelDeclCache",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/NameUsage",
+      "type": "class",
+      "label": "NameUsage",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "incremental-compilation/UseInfo",
+      "type": "class",
+      "label": "UseInfo",
+      "module": "incremental-compilation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "lex/LexerImpl",
+      "type": "class",
+      "label": "LexerImpl",
+      "module": "lex",
+      "methodCount": 118,
+      "description": ""
+    },
+    {
+      "id": "lex/Lexer",
+      "type": "class",
+      "label": "Lexer",
+      "module": "lex",
+      "methodCount": 27,
+      "description": ""
+    },
+    {
+      "id": "lex/Token",
+      "type": "class",
+      "label": "Token",
+      "module": "lex",
+      "methodCount": 14,
+      "description": ""
+    },
+    {
+      "id": "lex/StringPart",
+      "type": "class",
+      "label": "StringPart",
+      "module": "lex",
+      "methodCount": 0,
+      "description": "Split string literal into string content and string expression."
+    },
+    {
+      "id": "lex/LexerConfig",
+      "type": "class",
+      "label": "LexerConfig",
+      "module": "lex",
+      "methodCount": 0,
+      "description": "arg pack for creation of LexerImpl"
+    },
+    {
+      "id": "lex/PositionHash32",
+      "type": "class",
+      "label": "PositionHash32",
+      "module": "lex",
+      "methodCount": 0,
+      "description": "Hash function for Position using Hash32"
+    },
+    {
+      "id": "macro/NodeWriter",
+      "type": "class",
+      "label": "NodeWriter",
+      "module": "macro",
+      "methodCount": 119,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroEvaluation",
+      "type": "class",
+      "label": "MacroEvaluation",
+      "module": "macro",
+      "methodCount": 46,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroEvalMsgSerializer",
+      "type": "class",
+      "label": "MacroEvalMsgSerializer",
+      "module": "macro",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroProcMsger",
+      "type": "class",
+      "label": "MacroProcMsger",
+      "module": "macro",
+      "methodCount": 16,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroCall",
+      "type": "class",
+      "label": "MacroCall",
+      "module": "macro",
+      "methodCount": 14,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroExpansion",
+      "type": "class",
+      "label": "MacroExpansion",
+      "module": "macro",
+      "methodCount": 10,
+      "description": ""
+    },
+    {
+      "id": "macro/TestEntryConstructor",
+      "type": "class",
+      "label": "TestEntryConstructor",
+      "module": "macro",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "macro/RuntimeInit",
+      "type": "class",
+      "label": "RuntimeInit",
+      "module": "macro",
+      "methodCount": 6,
+      "description": ""
+    },
+    {
+      "id": "macro/MacroFormatter",
+      "type": "class",
+      "label": "MacroFormatter",
+      "module": "macro",
+      "methodCount": 5,
+      "description": "Helper class to convert Tokens to string."
+    },
+    {
+      "id": "macro/HeapParam",
+      "type": "class",
+      "label": "HeapParam",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/LogParam",
+      "type": "class",
+      "label": "LogParam",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/ConcurrencyParam",
+      "type": "class",
+      "label": "ConcurrencyParam",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/ConfigParam",
+      "type": "class",
+      "label": "ConfigParam",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/TestPackage",
+      "type": "class",
+      "label": "TestPackage",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/TestModule",
+      "type": "class",
+      "label": "TestModule",
+      "module": "macro",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "macro/GCParam",
+      "type": "class",
+      "label": "GCParam",
+      "module": "macro",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "macro/CoroutineAttr",
+      "type": "class",
+      "label": "CoroutineAttr",
+      "module": "macro",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "macro/UnsafePtrType",
+      "type": "class",
+      "label": "UnsafePtrType",
+      "module": "macro",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "macro/ItemInfo",
+      "type": "class",
+      "label": "ItemInfo",
+      "module": "macro",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "macro/ChildMessage",
+      "type": "class",
+      "label": "ChildMessage",
+      "module": "macro",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/BaseMangler",
+      "type": "class",
+      "label": "BaseMangler",
+      "module": "mangle",
+      "methodCount": 26,
+      "description": ""
+    },
+    {
+      "id": "mangle/Cangjie",
+      "type": "class",
+      "label": "Cangjie",
+      "module": "mangle",
+      "methodCount": 19,
+      "description": ""
+    },
+    {
+      "id": "mangle/ManglerContext",
+      "type": "class",
+      "label": "ManglerContext",
+      "module": "mangle",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "mangle/ASTMangler",
+      "type": "class",
+      "label": "ASTMangler",
+      "module": "mangle",
+      "methodCount": 6,
+      "description": "Name mangle class Class ASTMangler is designed to manage mangling rules during Parser"
+    },
+    {
+      "id": "mangle/CHIRMangler",
+      "type": "class",
+      "label": "CHIRMangler",
+      "module": "mangle",
+      "methodCount": 4,
+      "description": "Name mangle class Class CHIRMangler is designed to manage mangling rules during CHIR compilation."
+    },
+    {
+      "id": "mangle/Entity",
+      "type": "class",
+      "label": "Entity",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/CJType",
+      "type": "class",
+      "label": "CJType",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/FunctionEntity",
+      "type": "class",
+      "label": "FunctionEntity",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/DataEntity",
+      "type": "class",
+      "label": "DataEntity",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/ExtendEntity",
+      "type": "class",
+      "label": "ExtendEntity",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/CompositeType",
+      "type": "class",
+      "label": "CompositeType",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/FunctionType",
+      "type": "class",
+      "label": "FunctionType",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "mangle/TupleType",
+      "type": "class",
+      "label": "TupleType",
+      "module": "mangle",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "meta-transformation/MetaTransformPluginBuilder",
+      "type": "class",
+      "label": "MetaTransformPluginBuilder",
+      "module": "meta-transformation",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "meta-transformation/MetaTransformPluginInfo",
+      "type": "class",
+      "label": "MetaTransformPluginInfo",
+      "module": "meta-transformation",
+      "methodCount": 1,
+      "description": "Information of a MetaTransform."
+    },
+    {
+      "id": "meta-transformation/MetaTransformConcept",
+      "type": "class",
+      "label": "MetaTransformConcept",
+      "module": "meta-transformation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "meta-transformation/MetaKind",
+      "type": "class",
+      "label": "MetaKind",
+      "module": "meta-transformation",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/ASTLoader",
+      "type": "class",
+      "label": "ASTLoader",
+      "module": "modules",
+      "methodCount": 105,
+      "description": ""
+    },
+    {
+      "id": "modules/ASTWriter",
+      "type": "class",
+      "label": "ASTWriter",
+      "module": "modules",
+      "methodCount": 95,
+      "description": ""
+    },
+    {
+      "id": "modules/ImportManager",
+      "type": "class",
+      "label": "ImportManager",
+      "module": "modules",
+      "methodCount": 56,
+      "description": "ImportManager is used to manage all imported packages. It can do these things: 1. Load a saved package to a"
+    },
+    {
+      "id": "modules/CjoManager",
+      "type": "class",
+      "label": "CjoManager",
+      "module": "modules",
+      "methodCount": 37,
+      "description": ""
+    },
+    {
+      "id": "modules/ASTLoader",
+      "type": "class",
+      "label": "ASTLoader",
+      "module": "modules",
+      "methodCount": 12,
+      "description": ""
+    },
+    {
+      "id": "modules/CjoManagerImpl",
+      "type": "class",
+      "label": "CjoManagerImpl",
+      "module": "modules",
+      "methodCount": 8,
+      "description": ""
+    },
+    {
+      "id": "modules/ASTWriter",
+      "type": "class",
+      "label": "ASTWriter",
+      "module": "modules",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "modules/DependencyGraph",
+      "type": "class",
+      "label": "DependencyGraph",
+      "module": "modules",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "modules/PackageManager",
+      "type": "class",
+      "label": "PackageManager",
+      "module": "modules",
+      "methodCount": 4,
+      "description": "PackageManager is used to do module compilation by resolving package dependencies and generating build commands."
+    },
+    {
+      "id": "modules/ExportConfig",
+      "type": "class",
+      "label": "ExportConfig",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/Config",
+      "type": "class",
+      "label": "Config",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/ExternalLibCfg",
+      "type": "class",
+      "label": "ExternalLibCfg",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/ParsedPackageContext",
+      "type": "class",
+      "label": "ParsedPackageContext",
+      "module": "modules",
+      "methodCount": 0,
+      "description": "Parameters for handling already parsed packages"
+    },
+    {
+      "id": "modules/PackageInfo",
+      "type": "class",
+      "label": "PackageInfo",
+      "module": "modules",
+      "methodCount": 0,
+      "description": "PackageInfo stores information about the current package, including to packageName, package dir path, source files and dependencies."
+    },
+    {
+      "id": "modules/TarjanContext",
+      "type": "class",
+      "label": "TarjanContext",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/CacheLoadingStatus",
+      "type": "class",
+      "label": "CacheLoadingStatus",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/DeclInfo",
+      "type": "class",
+      "label": "DeclInfo",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/NodeInfo",
+      "type": "class",
+      "label": "NodeInfo",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/PackageInfo",
+      "type": "class",
+      "label": "PackageInfo",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "modules/CjoCacheInfo",
+      "type": "class",
+      "label": "CjoCacheInfo",
+      "module": "modules",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "option/GlobalOptions",
+      "type": "class",
+      "label": "GlobalOptions",
+      "module": "option",
+      "methodCount": 74,
+      "description": ""
+    },
+    {
+      "id": "option/OptionTable",
+      "type": "class",
+      "label": "OptionTable",
+      "module": "option",
+      "methodCount": 9,
+      "description": "Option table to handle raw options information, parse arguments."
+    },
+    {
+      "id": "option/Info",
+      "type": "class",
+      "label": "Info",
+      "module": "option",
+      "methodCount": 8,
+      "description": ""
+    },
+    {
+      "id": "option/WarningOptionMgr",
+      "type": "class",
+      "label": "WarningOptionMgr",
+      "module": "option",
+      "methodCount": 6,
+      "description": ""
+    },
+    {
+      "id": "option/SanitizerCoverageOptions",
+      "type": "class",
+      "label": "SanitizerCoverageOptions",
+      "module": "option",
+      "methodCount": 2,
+      "description": "Checks whether LTO is full enabled"
+    },
+    {
+      "id": "option/Option",
+      "type": "class",
+      "label": "Option",
+      "module": "option",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "option/InputArgInstance",
+      "type": "class",
+      "label": "InputArgInstance",
+      "module": "option",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "option/OptionArgInstance",
+      "type": "class",
+      "label": "OptionArgInstance",
+      "module": "option",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "option/ArgList",
+      "type": "class",
+      "label": "ArgList",
+      "module": "option",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "option/Path",
+      "type": "class",
+      "label": "Path",
+      "module": "option",
+      "methodCount": 0,
+      "description": "A help structure for storing paths. GlobalOptions checks whether a path is a directory or a file, we may use the structure to represent directory path and file path. As a result, we don't have to call IsDir() everywhere."
+    },
+    {
+      "id": "option/Environment",
+      "type": "class",
+      "label": "Environment",
+      "module": "option",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "option/OptionValue",
+      "type": "class",
+      "label": "OptionValue",
+      "module": "option",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "option/OptionInfo",
+      "type": "class",
+      "label": "OptionInfo",
+      "module": "option",
+      "methodCount": 0,
+      "description": "This struct is used to store all information in the definition of the OPTION, whose format is like: OPTION(NAME, ID, KIND, GROUP, ALIAS, FLAGS, HELPTEXT)."
+    },
+    {
+      "id": "option/ArgInstance",
+      "type": "class",
+      "label": "ArgInstance",
+      "module": "option",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/CNodeWalker",
+      "type": "class",
+      "label": "CNodeWalker",
+      "module": "parse",
+      "methodCount": 444,
+      "description": ""
+    },
+    {
+      "id": "parse/ParserImpl",
+      "type": "class",
+      "label": "ParserImpl",
+      "module": "parse",
+      "methodCount": 233,
+      "description": ""
+    },
+    {
+      "id": "parse/Parser",
+      "type": "class",
+      "label": "Parser",
+      "module": "parse",
+      "methodCount": 40,
+      "description": "The main class used for parsing."
+    },
+    {
+      "id": "parse/ASTHasherImpl",
+      "type": "class",
+      "label": "ASTHasherImpl",
+      "module": "parse",
+      "methodCount": 40,
+      "description": ""
+    },
+    {
+      "id": "parse/OCFFIParserImpl",
+      "type": "class",
+      "label": "OCFFIParserImpl",
+      "module": "parse",
+      "methodCount": 38,
+      "description": ""
+    },
+    {
+      "id": "parse/JFFIParserImpl",
+      "type": "class",
+      "label": "JFFIParserImpl",
+      "module": "parse",
+      "methodCount": 19,
+      "description": ""
+    },
+    {
+      "id": "parse/FFIParserImpl",
+      "type": "class",
+      "label": "FFIParserImpl",
+      "module": "parse",
+      "methodCount": 14,
+      "description": ""
+    },
+    {
+      "id": "parse/MPParserImpl",
+      "type": "class",
+      "label": "MPParserImpl",
+      "module": "parse",
+      "methodCount": 11,
+      "description": ""
+    },
+    {
+      "id": "parse/ASTHasher",
+      "type": "class",
+      "label": "ASTHasher",
+      "module": "parse",
+      "methodCount": 10,
+      "description": ""
+    },
+    {
+      "id": "parse/ASTChecker",
+      "type": "class",
+      "label": "ASTChecker",
+      "module": "parse",
+      "methodCount": 6,
+      "description": ""
+    },
+    {
+      "id": "parse/ParserScope",
+      "type": "class",
+      "label": "ParserScope",
+      "module": "parse",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "parse/ConflictArray",
+      "type": "class",
+      "label": "ConflictArray",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/CommentGroupsLocInfo",
+      "type": "class",
+      "label": "CommentGroupsLocInfo",
+      "module": "parse",
+      "methodCount": 0,
+      "description": "all comment groups in the token stream and location-related information"
+    },
+    {
+      "id": "parse/NoneAssoOpEntry",
+      "type": "class",
+      "label": "NoneAssoOpEntry",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/CombinatorInfo",
+      "type": "class",
+      "label": "CombinatorInfo",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/ChainScope",
+      "type": "class",
+      "label": "ChainScope",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/ConflictRule",
+      "type": "class",
+      "label": "ConflictRule",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/ScopeRuleEntry",
+      "type": "class",
+      "label": "ScopeRuleEntry",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "parse/DefRuleEntry",
+      "type": "class",
+      "label": "DefRuleEntry",
+      "module": "parse",
+      "methodCount": 0,
+      "description": ""
+    },
+    {
+      "id": "sema/TypeChecker",
+      "type": "class",
+      "label": "TypeChecker",
+      "module": "sema",
+      "methodCount": 578,
+      "description": ""
+    },
+    {
+      "id": "sema/TypeManager",
+      "type": "class",
+      "label": "TypeManager",
+      "module": "sema",
+      "methodCount": 127,
+      "description": ""
+    },
+    {
+      "id": "sema/InteropLibBridge",
+      "type": "class",
+      "label": "InteropLibBridge",
+      "module": "sema",
+      "methodCount": 111,
+      "description": ""
+    },
+    {
+      "id": "sema/ConstEvaluationChecker",
+      "type": "class",
+      "label": "ConstEvaluationChecker",
+      "module": "sema",
+      "methodCount": 83,
+      "description": ""
+    },
+    {
+      "id": "sema/ASTFactory",
+      "type": "class",
+      "label": "ASTFactory",
+      "module": "sema",
+      "methodCount": 76,
+      "description": ""
+    },
+    {
+      "id": "sema/PartialInstantiation",
+      "type": "class",
+      "label": "PartialInstantiation",
+      "module": "sema",
+      "methodCount": 71,
+      "description": ""
+    },
+    {
+      "id": "sema/InteropLibBridge",
+      "type": "class",
+      "label": "InteropLibBridge",
+      "module": "sema",
+      "methodCount": 65,
+      "description": ""
+    },
+    {
+      "id": "sema/SemanticUsageCollector",
+      "type": "class",
+      "label": "SemanticUsageCollector",
+      "module": "sema",
+      "methodCount": 57,
+      "description": ""
+    },
+    {
+      "id": "sema/GenericInstantiationManager",
+      "type": "class",
+      "label": "GenericInstantiationManager",
+      "module": "sema",
+      "methodCount": 56,
+      "description": ""
+    },
+    {
+      "id": "sema/JavaDesugarManager",
+      "type": "class",
+      "label": "JavaDesugarManager",
+      "module": "sema",
+      "methodCount": 55,
+      "description": ""
+    },
+    {
+      "id": "sema/ObjCGenerator",
+      "type": "class",
+      "label": "ObjCGenerator",
+      "module": "sema",
+      "methodCount": 51,
+      "description": ""
+    },
+    {
+      "id": "sema/JavaSourceCodeGenerator",
+      "type": "class",
+      "label": "JavaSourceCodeGenerator",
+      "module": "sema",
+      "methodCount": 45,
+      "description": ""
+    },
+    {
+      "id": "sema/StructInheritanceChecker",
+      "type": "class",
+      "label": "StructInheritanceChecker",
+      "module": "sema",
+      "methodCount": 44,
+      "description": ""
+    },
+    {
+      "id": "sema/MockSupportManager",
+      "type": "class",
+      "label": "MockSupportManager",
+      "module": "sema",
+      "methodCount": 44,
+      "description": ""
+    },
+    {
+      "id": "sema/LocalTypeArgumentSynthesis",
+      "type": "class",
+      "label": "LocalTypeArgumentSynthesis",
+      "module": "sema",
+      "methodCount": 40,
+      "description": ""
+    },
+    {
+      "id": "sema/TypeMapper",
+      "type": "class",
+      "label": "TypeMapper",
+      "module": "sema",
+      "methodCount": 37,
+      "description": ""
+    },
+    {
+      "id": "sema/TypeChecker",
+      "type": "class",
+      "label": "TypeChecker",
+      "module": "sema",
+      "methodCount": 36,
+      "description": ""
+    },
+    {
+      "id": "sema/Collector",
+      "type": "class",
+      "label": "Collector",
+      "module": "sema",
+      "methodCount": 34,
+      "description": ""
+    },
+    {
+      "id": "sema/MockUtils",
+      "type": "class",
+      "label": "MockUtils",
+      "module": "sema",
+      "methodCount": 33,
+      "description": ""
+    },
+    {
+      "id": "sema/TestManager",
+      "type": "class",
+      "label": "TestManager",
+      "module": "sema",
+      "methodCount": 31,
+      "description": ""
+    },
+    {
+      "id": "utils/PSet",
+      "type": "class",
+      "label": "PSet",
+      "module": "utils",
+      "methodCount": 17,
+      "description": ""
+    },
+    {
+      "id": "utils/SipHash",
+      "type": "class",
+      "label": "SipHash",
+      "module": "utils",
+      "methodCount": 12,
+      "description": ""
+    },
+    {
+      "id": "utils/Semaphore",
+      "type": "class",
+      "label": "Semaphore",
+      "module": "utils",
+      "methodCount": 9,
+      "description": ""
+    },
+    {
+      "id": "utils/ArrayRef",
+      "type": "class",
+      "label": "ArrayRef",
+      "module": "utils",
+      "methodCount": 9,
+      "description": ""
+    },
+    {
+      "id": "utils/UserBase",
+      "type": "class",
+      "label": "UserBase",
+      "module": "utils",
+      "methodCount": 9,
+      "description": ""
+    },
+    {
+      "id": "utils/ProfileRecorder",
+      "type": "class",
+      "label": "ProfileRecorder",
+      "module": "utils",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "utils/StringRef",
+      "type": "class",
+      "label": "StringRef",
+      "module": "utils",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "utils/Decompositions",
+      "type": "class",
+      "label": "Decompositions",
+      "module": "utils",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "utils/UserTimer",
+      "type": "class",
+      "label": "UserTimer",
+      "module": "utils",
+      "methodCount": 7,
+      "description": ""
+    },
+    {
+      "id": "utils/TaskQueue",
+      "type": "class",
+      "label": "TaskQueue",
+      "module": "utils",
+      "methodCount": 6,
+      "description": "A heuristic parallel task queue. Each task needs to be created with a specified weight. Each available thread selects the task at the head of the queue from the task queue to execute. This means tasks with higher weights can always be executed with higher priority.  Note that  adding tasks  and  executing tasks  are phased and it is not allowed to add tasks again after TaskQueue starts to execute. Therefore, make sure all tasks have been added before TaskQueue is executed. Otherwise, unintended behavior may occur."
+    },
+    {
+      "id": "utils/UserMemoryUsage",
+      "type": "class",
+      "label": "UserMemoryUsage",
+      "module": "utils",
+      "methodCount": 6,
+      "description": ""
+    },
+    {
+      "id": "utils/TriggerPointSetter",
+      "type": "class",
+      "label": "TriggerPointSetter",
+      "module": "utils",
+      "methodCount": 5,
+      "description": ""
+    },
+    {
+      "id": "utils/ParallelUtil",
+      "type": "class",
+      "label": "ParallelUtil",
+      "module": "utils",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "utils/PData",
+      "type": "class",
+      "label": "PData",
+      "module": "utils",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "utils/UserCodeInfo",
+      "type": "class",
+      "label": "UserCodeInfo",
+      "module": "utils",
+      "methodCount": 4,
+      "description": ""
+    },
+    {
+      "id": "utils/UnicodeCharSet",
+      "type": "class",
+      "label": "UnicodeCharSet",
+      "module": "utils",
+      "methodCount": 2,
+      "description": "Helper class that checks whether a give unicode codepoint is in the specific range."
+    },
+    {
+      "id": "utils/Recompositions",
+      "type": "class",
+      "label": "Recompositions",
+      "module": "utils",
+      "methodCount": 2,
+      "description": ""
+    },
+    {
+      "id": "utils/NullPointerException",
+      "type": "class",
+      "label": "NullPointerException",
+      "module": "utils",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "utils/Task",
+      "type": "class",
+      "label": "Task",
+      "module": "utils",
+      "methodCount": 1,
+      "description": ""
+    },
+    {
+      "id": "utils/Out64",
+      "type": "class",
+      "label": "Out64",
+      "module": "utils",
+      "methodCount": 1,
+      "description": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "ast",
+      "to": "ast/ASTCloner",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Ty",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Searcher",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/ASTContext",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Node",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/IntLiteral",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Decl",
+      "type": "contains"
+    },
+    {
+      "from": "ast/Decl",
+      "to": "Node",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Identifier",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Trie",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/QueryParser",
+      "type": "contains"
+    },
+    {
+      "from": "ast/QueryParser",
+      "to": "Parser",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/PosSearchApi",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/ClassTy",
+      "type": "contains"
+    },
+    {
+      "from": "ast/ClassTy",
+      "to": "ClassLikeTy",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/EnumTy",
+      "type": "contains"
+    },
+    {
+      "from": "ast/EnumTy",
+      "to": "Ty",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/ImportContent",
+      "type": "contains"
+    },
+    {
+      "from": "ast/ImportContent",
+      "to": "Node",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/InterfaceTy",
+      "type": "contains"
+    },
+    {
+      "from": "ast/InterfaceTy",
+      "to": "ClassLikeTy",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/StructTy",
+      "type": "contains"
+    },
+    {
+      "from": "ast/StructTy",
+      "to": "Ty",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/ASTTypeValidator",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/SrcIdentifier",
+      "type": "contains"
+    },
+    {
+      "from": "ast/SrcIdentifier",
+      "to": "Identifier",
+      "type": "inherits"
+    },
+    {
+      "from": "ast",
+      "to": "ast/Reference",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "ast/InvertedIndex",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/Diagnostic",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticEngine",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticEmitterImpl",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticEngineImpl",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticBuilder",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticJsonFormatter",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/CompilerDiagnosticHandler",
+      "type": "contains"
+    },
+    {
+      "from": "basic/CompilerDiagnosticHandler",
+      "to": "DiagnosticHandler",
+      "type": "inherits"
+    },
+    {
+      "from": "basic",
+      "to": "basic/StringConvertor",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/SourceManager",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticCache",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/InteropCJPackageConfigReader",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/Position",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/SubDiagnostic",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/ColorSingleton",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticEmitter",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagArgument",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/DiagnosticHandler",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/StashDisableDiagnoseStatus",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/Range",
+      "type": "contains"
+    },
+    {
+      "from": "basic",
+      "to": "basic/IntegratedString",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/SInt",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/CHIRChecker",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/ConstAnalysis",
+      "type": "contains"
+    },
+    {
+      "from": "chir/ConstAnalysis",
+      "to": "ValueAnalysis<ConstValueDomain",
+      "type": "inherits"
+    },
+    {
+      "from": "chir/ConstAnalysis",
+      "to": "ValueStatePool>",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Bchir",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/AST2CHIR",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/ClosureConversion",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/ConstantRange",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/BCHIRInterpreter",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/ValueAnalysis",
+      "type": "contains"
+    },
+    {
+      "from": "chir/ValueAnalysis",
+      "to": "Analysis<State<ValueDomain",
+      "type": "inherits"
+    },
+    {
+      "from": "chir/ValueAnalysis",
+      "to": "ValueStatePool>>",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/CustomTypeDef",
+      "type": "contains"
+    },
+    {
+      "from": "chir/CustomTypeDef",
+      "to": "Base",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Package",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/ToCHIR",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Expression",
+      "type": "contains"
+    },
+    {
+      "from": "chir/Expression",
+      "to": "Base",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/CHIR2BCHIR",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/FuncBase",
+      "type": "contains"
+    },
+    {
+      "from": "chir/FuncBase",
+      "to": "virtual Value",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Value",
+      "type": "contains"
+    },
+    {
+      "from": "chir/Value",
+      "to": "Base",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Translator",
+      "type": "contains"
+    },
+    {
+      "from": "chir",
+      "to": "chir/State",
+      "type": "contains"
+    },
+    {
+      "from": "chir/State",
+      "to": "AbstractDomain<State<ValueDomain",
+      "type": "inherits"
+    },
+    {
+      "from": "chir/State",
+      "to": "ValueStatePool>>",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/Block",
+      "type": "contains"
+    },
+    {
+      "from": "chir/Block",
+      "to": "Value",
+      "type": "inherits"
+    },
+    {
+      "from": "chir",
+      "to": "chir/DeadCodeElimination",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/IRBuilder2",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/IRBuilder2",
+      "to": "LLVMIRBuilder2",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/DIBuilder",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/DIBuilder",
+      "to": "LLVMDIBuilder",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGModule",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGEnumType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGEnumType",
+      "to": "CGCustomType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGCustomType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGCustomType",
+      "to": "CGType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/IncrementalGen",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGContext",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/LinuxAmd64CJNativeCGCFFI",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/LinuxAmd64CJNativeCGCFFI",
+      "to": "LinuxCJNativeCGCFFI",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/OverflowHandler",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/EnumCtorTIOrTTGenerator",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGArrayType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGArrayType",
+      "to": "CGType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGPkgContext",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGExtensionDef",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CHIRSplitter",
+      "type": "contains"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGClassType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGClassType",
+      "to": "CGCustomType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGFunctionType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGFunctionType",
+      "to": "CGType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGTupleType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGTupleType",
+      "to": "CGType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CGVArrayType",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CGVArrayType",
+      "to": "CGType",
+      "type": "inherits"
+    },
+    {
+      "from": "codegen",
+      "to": "codegen/CHIRApplyWrapper",
+      "type": "contains"
+    },
+    {
+      "from": "codegen/CHIRApplyWrapper",
+      "to": "CHIRCallExpr",
+      "type": "inherits"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "conditional-compilation/ConditionalCompilationImpl",
+      "type": "contains"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "conditional-compilation/ConditionalCompilation",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/ToolChain",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Gnu",
+      "type": "contains"
+    },
+    {
+      "from": "driver/Gnu",
+      "to": "ToolChain",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/MachO",
+      "type": "contains"
+    },
+    {
+      "from": "driver/MachO",
+      "to": "ToolChain",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/TempFileManager",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Tool",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/MinGW_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/MinGW_CJNATIVE",
+      "to": "Gnu",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/CJNATIVEBackend",
+      "type": "contains"
+    },
+    {
+      "from": "driver/CJNATIVEBackend",
+      "to": "Backend",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/DriverOptions",
+      "type": "contains"
+    },
+    {
+      "from": "driver/DriverOptions",
+      "to": "GlobalOptions",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Android_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/Android_CJNATIVE",
+      "to": "Linux_CJNATIVE",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Linux_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/Linux_CJNATIVE",
+      "to": "Gnu",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Ohos_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/Ohos_CJNATIVE",
+      "to": "Linux_CJNATIVE",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/GCCPathScanner",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Backend",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Driver",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/IOS_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/IOS_CJNATIVE",
+      "to": "Darwin_CJNATIVE",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Darwin_CJNATIVE",
+      "type": "contains"
+    },
+    {
+      "from": "driver/Darwin_CJNATIVE",
+      "to": "MachO",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/Job",
+      "type": "contains"
+    },
+    {
+      "from": "driver",
+      "to": "driver/ThreadFuture",
+      "type": "contains"
+    },
+    {
+      "from": "driver/ThreadFuture",
+      "to": "ToolFuture",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/WindowsProcessFuture",
+      "type": "contains"
+    },
+    {
+      "from": "driver/WindowsProcessFuture",
+      "to": "ToolFuture",
+      "type": "inherits"
+    },
+    {
+      "from": "driver",
+      "to": "driver/LinuxProcessFuture",
+      "type": "contains"
+    },
+    {
+      "from": "driver/LinuxProcessFuture",
+      "to": "ToolFuture",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/CompilerInstance",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/CHIRData",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/CompileStrategy",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/FullCompileStrategyImpl",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/SrcCodeCacheInfo",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/FullCompileStrategy",
+      "type": "contains"
+    },
+    {
+      "from": "frontend/FullCompileStrategy",
+      "to": "CompileStrategy",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/MetaTransformPlugin",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/CompilerInvocation",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/FrontendObserver",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/FrontendOptions",
+      "type": "contains"
+    },
+    {
+      "from": "frontend/FrontendOptions",
+      "to": "GlobalOptions",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/MultiFrontendObserver",
+      "type": "contains"
+    },
+    {
+      "from": "frontend/MultiFrontendObserver",
+      "to": "FrontendObserver",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/CHIRInfo",
+      "type": "contains"
+    },
+    {
+      "from": "frontend",
+      "to": "frontend/DeclAndPackageNameHasher",
+      "type": "contains"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "frontend-tool/DefaultCompilerInstance",
+      "type": "contains"
+    },
+    {
+      "from": "frontend-tool/DefaultCompilerInstance",
+      "to": "CompilerInstance",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "frontend-tool/IncrementalCompilerInstance",
+      "type": "contains"
+    },
+    {
+      "from": "frontend-tool/IncrementalCompilerInstance",
+      "to": "DefaultCompilerInstance",
+      "type": "inherits"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "frontend-tool/DefaultCIImpl",
+      "type": "contains"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "frontend-tool/CjdCompilerInstance",
+      "type": "contains"
+    },
+    {
+      "from": "frontend-tool/CjdCompilerInstance",
+      "to": "DefaultCompilerInstance",
+      "type": "inherits"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/PollutionAnalyzer",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/ASTCacheCalculatorImpl",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/HashedASTWriter",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/ASTDiffImpl",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/HashedASTLoader",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/ImportPackageWalker",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/PollutionMapGen",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/OrderDiffCompare",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/ASTCacheCalculator",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/ModifiedDecls",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/TypeMap",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/CachedMangleMap",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/IncrementalCompilationLogger",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/IncreResult",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/GlobalVarIndex",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/DeclCacheBase",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/MemberDeclCache",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation/MemberDeclCache",
+      "to": "DeclCacheBase",
+      "type": "inherits"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/TopLevelDeclCache",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation/TopLevelDeclCache",
+      "to": "DeclCacheBase",
+      "type": "inherits"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/NameUsage",
+      "type": "contains"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "incremental-compilation/UseInfo",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/LexerImpl",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/Lexer",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/Token",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/StringPart",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/LexerConfig",
+      "type": "contains"
+    },
+    {
+      "from": "lex",
+      "to": "lex/PositionHash32",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/NodeWriter",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroEvaluation",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroEvalMsgSerializer",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroProcMsger",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroCall",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroExpansion",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/TestEntryConstructor",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/RuntimeInit",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/MacroFormatter",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/HeapParam",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/LogParam",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/ConcurrencyParam",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/ConfigParam",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/TestPackage",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/TestModule",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/GCParam",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/CoroutineAttr",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/UnsafePtrType",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/ItemInfo",
+      "type": "contains"
+    },
+    {
+      "from": "macro",
+      "to": "macro/ChildMessage",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/BaseMangler",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/Cangjie",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/Cangjie",
+      "to": ":ASTManglerImpl",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/ManglerContext",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/ASTMangler",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/CHIRMangler",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/CHIRMangler",
+      "to": "BaseMangler",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/Entity",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/CJType",
+      "type": "contains"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/FunctionEntity",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/FunctionEntity",
+      "to": "Entity",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/DataEntity",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/DataEntity",
+      "to": "Entity",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/ExtendEntity",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/ExtendEntity",
+      "to": "Entity",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/CompositeType",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/CompositeType",
+      "to": "CJType",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/FunctionType",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/FunctionType",
+      "to": "CJType",
+      "type": "inherits"
+    },
+    {
+      "from": "mangle",
+      "to": "mangle/TupleType",
+      "type": "contains"
+    },
+    {
+      "from": "mangle/TupleType",
+      "to": "CJType",
+      "type": "inherits"
+    },
+    {
+      "from": "meta-transformation",
+      "to": "meta-transformation/MetaTransformPluginBuilder",
+      "type": "contains"
+    },
+    {
+      "from": "meta-transformation",
+      "to": "meta-transformation/MetaTransformPluginInfo",
+      "type": "contains"
+    },
+    {
+      "from": "meta-transformation",
+      "to": "meta-transformation/MetaTransformConcept",
+      "type": "contains"
+    },
+    {
+      "from": "meta-transformation",
+      "to": "meta-transformation/MetaKind",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ASTLoader",
+      "type": "contains"
+    },
+    {
+      "from": "modules/ASTLoader",
+      "to": ":ASTLoaderImpl",
+      "type": "inherits"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ASTWriter",
+      "type": "contains"
+    },
+    {
+      "from": "modules/ASTWriter",
+      "to": ":ASTWriterImpl",
+      "type": "inherits"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ImportManager",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/CjoManager",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ASTLoader",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/CjoManagerImpl",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ASTWriter",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/DependencyGraph",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/PackageManager",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ExportConfig",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/Config",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ExternalLibCfg",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/ParsedPackageContext",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/PackageInfo",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/TarjanContext",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/CacheLoadingStatus",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/DeclInfo",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/NodeInfo",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/PackageInfo",
+      "type": "contains"
+    },
+    {
+      "from": "modules",
+      "to": "modules/CjoCacheInfo",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/GlobalOptions",
+      "type": "contains"
+    },
+    {
+      "from": "option/GlobalOptions",
+      "to": "Option",
+      "type": "inherits"
+    },
+    {
+      "from": "option",
+      "to": "option/OptionTable",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/Info",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/WarningOptionMgr",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/SanitizerCoverageOptions",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/Option",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/InputArgInstance",
+      "type": "contains"
+    },
+    {
+      "from": "option/InputArgInstance",
+      "to": "ArgInstance",
+      "type": "inherits"
+    },
+    {
+      "from": "option",
+      "to": "option/OptionArgInstance",
+      "type": "contains"
+    },
+    {
+      "from": "option/OptionArgInstance",
+      "to": "ArgInstance",
+      "type": "inherits"
+    },
+    {
+      "from": "option",
+      "to": "option/ArgList",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/Path",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/Environment",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/OptionValue",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/OptionInfo",
+      "type": "contains"
+    },
+    {
+      "from": "option",
+      "to": "option/ArgInstance",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/CNodeWalker",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ParserImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/Parser",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ASTHasherImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/OCFFIParserImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/JFFIParserImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/FFIParserImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/MPParserImpl",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ASTHasher",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ASTChecker",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ParserScope",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ConflictArray",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/CommentGroupsLocInfo",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/NoneAssoOpEntry",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/CombinatorInfo",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ChainScope",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ConflictRule",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/ScopeRuleEntry",
+      "type": "contains"
+    },
+    {
+      "from": "parse",
+      "to": "parse/DefRuleEntry",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/TypeChecker",
+      "type": "contains"
+    },
+    {
+      "from": "sema/TypeChecker",
+      "to": ":TypeCheckerImpl",
+      "type": "inherits"
+    },
+    {
+      "from": "sema",
+      "to": "sema/TypeManager",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/InteropLibBridge",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/ConstEvaluationChecker",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/ASTFactory",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/PartialInstantiation",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/InteropLibBridge",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/SemanticUsageCollector",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/GenericInstantiationManager",
+      "type": "contains"
+    },
+    {
+      "from": "sema/GenericInstantiationManager",
+      "to": ":GenericInstantiationManagerImpl",
+      "type": "inherits"
+    },
+    {
+      "from": "sema",
+      "to": "sema/JavaDesugarManager",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/ObjCGenerator",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/JavaSourceCodeGenerator",
+      "type": "contains"
+    },
+    {
+      "from": "sema/JavaSourceCodeGenerator",
+      "to": "AbstractSourceCodeGenerator",
+      "type": "inherits"
+    },
+    {
+      "from": "sema",
+      "to": "sema/StructInheritanceChecker",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/MockSupportManager",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/LocalTypeArgumentSynthesis",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/TypeMapper",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/TypeChecker",
+      "type": "contains"
+    },
+    {
+      "from": "sema/TypeChecker",
+      "to": ":Synthesizer : public RefNodeWalker<SynResult>",
+      "type": "inherits"
+    },
+    {
+      "from": "sema",
+      "to": "sema/Collector",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/MockUtils",
+      "type": "contains"
+    },
+    {
+      "from": "sema",
+      "to": "sema/TestManager",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/PSet",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/SipHash",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/Semaphore",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/ArrayRef",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/UserBase",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/ProfileRecorder",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/StringRef",
+      "type": "contains"
+    },
+    {
+      "from": "utils/StringRef",
+      "to": "ArrayRef<UTF8>",
+      "type": "inherits"
+    },
+    {
+      "from": "utils",
+      "to": "utils/Decompositions",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/UserTimer",
+      "type": "contains"
+    },
+    {
+      "from": "utils/UserTimer",
+      "to": "UserBase",
+      "type": "inherits"
+    },
+    {
+      "from": "utils",
+      "to": "utils/TaskQueue",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/UserMemoryUsage",
+      "type": "contains"
+    },
+    {
+      "from": "utils/UserMemoryUsage",
+      "to": "UserBase",
+      "type": "inherits"
+    },
+    {
+      "from": "utils",
+      "to": "utils/TriggerPointSetter",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/ParallelUtil",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/PData",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/UserCodeInfo",
+      "type": "contains"
+    },
+    {
+      "from": "utils/UserCodeInfo",
+      "to": "UserBase",
+      "type": "inherits"
+    },
+    {
+      "from": "utils",
+      "to": "utils/UnicodeCharSet",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/Recompositions",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/NullPointerException",
+      "type": "contains"
+    },
+    {
+      "from": "utils/NullPointerException",
+      "to": "std::exception",
+      "type": "inherits"
+    },
+    {
+      "from": "utils",
+      "to": "utils/Task",
+      "type": "contains"
+    },
+    {
+      "from": "utils",
+      "to": "utils/Out64",
+      "type": "contains"
+    },
+    {
+      "from": "ast",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "ast",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "ast",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "ast",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "basic",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "basic",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "basic",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "basic",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "meta-transformation",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "sema",
+      "type": "depends"
+    },
+    {
+      "from": "chir",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "frontend-tool",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "codegen",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "conditional-compilation",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "driver",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "driver",
+      "to": "frontend-tool",
+      "type": "depends"
+    },
+    {
+      "from": "driver",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "driver",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "conditional-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "macro",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "meta-transformation",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "sema",
+      "type": "depends"
+    },
+    {
+      "from": "frontend",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "codegen",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "macro",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "sema",
+      "type": "depends"
+    },
+    {
+      "from": "frontend-tool",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "sema",
+      "type": "depends"
+    },
+    {
+      "from": "incremental-compilation",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "lex",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "lex",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "conditional-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "macro",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "mangle",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "sema",
+      "type": "depends"
+    },
+    {
+      "from": "modules",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "option",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "option",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "option",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "parse",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "incremental-compilation",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "macro",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "mangle",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "option",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "parse",
+      "type": "depends"
+    },
+    {
+      "from": "sema",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "frontend-tool",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "macro",
+      "type": "depends"
+    },
+    {
+      "from": "unknown",
+      "to": "utils",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "ast",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "basic",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "chir",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "driver",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "frontend",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "lex",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "macro",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "modules",
+      "type": "depends"
+    },
+    {
+      "from": "utils",
+      "to": "parse",
+      "type": "depends"
+    }
+  ]
+}

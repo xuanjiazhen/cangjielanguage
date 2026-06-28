@@ -1,0 +1,76 @@
+{
+  "moduleId": "basic",
+  "className": "SourceManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/SourceManager.h",
+  "implFiles": [],
+  "description": "SourceManager manage all source files.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SourceManager",
+      "signature": "SourceManager() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SourceManager",
+      "signature": "SourceManager(const SourceManager&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumberOfFiles",
+      "signature": "return GetNumberOfFiles() != 1",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSourceFileExist",
+      "signature": "bool IsSourceFileExist(const unsigned int id)",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLineEnd",
+      "signature": "int GetLineEnd(const Position& pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendSource",
+      "signature": "unsigned int AppendSource(const std::string& path, const std::string& buffer, bool isCjmpFile = false)",
+      "description": "Add source to SourceManager. Package name default to null.",
+      "visibility": "public",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddComments",
+      "signature": "void AddComments(const TokenVecMap& commentsMap)",
+      "description": "Overwrite commentsMap with \\ref commentsMap",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 71
+}

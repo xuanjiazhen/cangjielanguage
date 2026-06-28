@@ -1,0 +1,166 @@
+{
+  "moduleId": "ast",
+  "className": "IntLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/IntLiteral.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IntLiteral",
+      "signature": "IntLiteral() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitIntLiteral",
+      "signature": "InitIntLiteral(stringVal, kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcWrappingAndSaturatingVal",
+      "signature": "CalcWrappingAndSaturatingVal()",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcWrappingAndSaturatingVal",
+      "signature": "CalcWrappingAndSaturatingVal()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IntLiteral",
+      "signature": "~IntLiteral() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcWrappingAndSaturatingVal",
+      "signature": "void CalcWrappingAndSaturatingVal()",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetWrappingValue",
+      "signature": "void SetWrappingValue()",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSaturatingValue",
+      "signature": "void SetSaturatingValue()",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValue",
+      "signature": "std::string GetValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitIntLiteral",
+      "signature": "void InitIntLiteral(const std::string& stringVal, const TypeKind kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GreaterThanOrEqualBitLen",
+      "signature": "bool GreaterThanOrEqualBitLen(const TypeKind kind) const",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PowerOf",
+      "signature": "IntLiteral PowerOf(const IntLiteral& exponent) const",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EscapeCharacterToInt",
+      "signature": "static int EscapeCharacterToInt(char c)",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOutOfRange",
+      "signature": "void SetOutOfRange(Ptr<const Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOverflow",
+      "signature": "bool CheckOverflow()",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "QuickPow",
+      "signature": "uint64_t QuickPow(const uint64_t inBase, const uint64_t inExp, const uint64_t maxVal, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAbsValue",
+      "signature": "uint64_t GetAbsValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

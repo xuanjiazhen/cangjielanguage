@@ -1,0 +1,206 @@
+{
+  "moduleId": "frontend",
+  "generatedAt": "2026-03-21T12:58:18.753805+00:00",
+  "fileCount": 9,
+  "totalClasses": 13,
+  "totalFreeFunctions": 29,
+  "files": [
+    {
+      "path": "include/cangjie/Frontend/CompileStrategy.h",
+      "description": "",
+      "classes": [
+        "CompileStrategy",
+        "FullCompileStrategy"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Frontend/CompilerInstance.h",
+      "description": "",
+      "classes": [
+        "CHIRData",
+        "CompilerInstance",
+        "CHIRInfo",
+        "SrcCodeCacheInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/TypeAnalysis.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/Frontend/CompileStrategy.h",
+        "cangjie/Frontend/CompilerInvocation.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/MetaTransformation/MetaTransform.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Frontend/CompilerInvocation.h",
+      "description": "",
+      "classes": [
+        "CompilerInvocation"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Frontend/FrontendOptions.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Option/OptionTable.h",
+        "cangjie/Macro/InvokeUtil.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Frontend/FrontendObserver.h",
+      "description": "",
+      "classes": [
+        "FrontendObserver",
+        "MultiFrontendObserver"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Frontend/FrontendOptions.h",
+      "description": "",
+      "classes": [
+        "FrontendOptions"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/Frontend/CompileStrategy.cpp",
+      "description": "",
+      "classes": [
+        "FullCompileStrategyImpl"
+      ],
+      "freeFunctions": [
+        "ParseAndMergeCjd"
+      ],
+      "includes": [
+        "cangjie/Frontend/CompileStrategy.h",
+        "MergeAnnoFromCjd.h",
+        "cangjie/AST/PrintNode.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/ConditionalCompilation/ConditionalCompilation.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Macro/MacroExpansion.h",
+        "cangjie/Parse/Parser.h",
+        "cangjie/Parse/ASTChecker.h",
+        "cangjie/Sema/Desugar.h",
+        "cangjie/Sema/TypeChecker.h",
+        "cangjie/Utils/Signal.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "src/Frontend/CompilerInstance.cpp",
+      "description": "",
+      "classes": [
+        "MetaTransformPlugin",
+        "DeclAndPackageNameHasher"
+      ],
+      "freeFunctions": [
+        "DumpASTToScreen",
+        "DumpAST",
+        "IsNeedSaveIncrCompilationLogFile",
+        "UpdateMemberDeclMangleNameForCachedInfo",
+        "UpdateTopLevelDeclMangleNameForCachedInfo",
+        "DoNewMangling",
+        "DoMangling",
+        "Walker"
+      ],
+      "includes": [
+        "cangjie/Frontend/CompilerInstance.h",
+        "PrintSymbolTable.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h",
+        "cangjie/CHIR/Utils/CHIRPrinter.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Frontend/CompileStrategy.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Modules/PackageManager.h",
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Sema/TypeChecker.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/TaskQueue.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Mangle/CHIRMangler.h",
+        "cangjie/CHIR/Checker/ComputeAnnotations.h",
+        "cangjie/Utils/Signal.h"
+      ]
+    },
+    {
+      "path": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ExpandToAPILevel",
+        "IsSameType",
+        "IsSameType",
+        "IsSameGeneric",
+        "IsSameFuncByIdentifier",
+        "ColllectPattern",
+        "IsSameDeclByIdentifier",
+        "MergeTopLevelDecl",
+        "MergeMemberDecl"
+      ],
+      "includes": [
+        "MergeAnnoFromCjd.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/PrintNode.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Casting.h",
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/Frontend/PrintSymbolTable.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintPackage",
+        "PrintPackages",
+        "PrintPosition",
+        "PrintPackageSpecPart",
+        "PrintImportSpecPart",
+        "PrintDeclPart",
+        "PrintNode",
+        "PrintFile",
+        "PrintFiles",
+        "HandleFileNode",
+        "AddSymbolToInfo"
+      ],
+      "includes": [
+        "PrintSymbolTable.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/Basic/Print.h"
+      ]
+    }
+  ]
+}

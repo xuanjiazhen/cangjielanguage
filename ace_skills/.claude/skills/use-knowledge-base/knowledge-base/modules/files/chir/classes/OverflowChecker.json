@@ -1,0 +1,121 @@
+{
+  "moduleId": "chir",
+  "className": "OverflowChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Checker/OverflowChecking.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IsOverflow",
+      "signature": "template <typename T> static bool IsOverflow(T x, T y, ExprKind kind, const OverflowStrategy& strategy, T* res)",
+      "description": "Given two int/uint x and y, check if the operation is overflow and stores the result in res according to the overflow strategy.  @tparam T The data type of the operands",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExpOverflow",
+      "signature": "static bool IsExpOverflow(int64_t x, uint64_t y, OverflowStrategy strategy, int64_t* res)",
+      "description": "Checks for overflow during an exponential operation",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!(std::is_same<T, double>::value) && !(std::is_same<T, float>::value))",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(tmax > kmax)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(y != 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(res)",
+      "description": "",
+      "visibility": "public",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(y != 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

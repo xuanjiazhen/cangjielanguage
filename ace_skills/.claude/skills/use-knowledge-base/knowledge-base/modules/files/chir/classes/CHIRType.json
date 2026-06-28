@@ -1,0 +1,121 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/CHIRType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CHIRType",
+      "signature": "~CHIRType() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateType",
+      "signature": "Type* TranslateType(AST::Ty& ty)",
+      "description": "Translates an AST type to a CHIR type",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FillGenericArgType",
+      "signature": "void FillGenericArgType(AST::GenericsTy& ty)",
+      "description": "Fills the generic argument types",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTupleType",
+      "signature": "Type* TranslateTupleType(AST::TupleTy& tupleTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFuncType",
+      "signature": "Type* TranslateFuncType(const AST::FuncTy& fnTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateStructType",
+      "signature": "Type* TranslateStructType(AST::StructTy& structTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateClassType",
+      "signature": "Type* TranslateClassType(AST::ClassTy& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInterfaceType",
+      "signature": "Type* TranslateInterfaceType(AST::InterfaceTy& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateEnumType",
+      "signature": "Type* TranslateEnumType(AST::EnumTy& enumTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateArrayType",
+      "signature": "Type* TranslateArrayType(AST::ArrayTy& arrayTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateVArrayType",
+      "signature": "Type* TranslateVArrayType(AST::VArrayTy& varrayTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateCPointerType",
+      "signature": "Type* TranslateCPointerType(AST::PointerTy& pointerTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 34
+}

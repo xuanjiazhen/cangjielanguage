@@ -1,0 +1,22 @@
+{
+  "moduleId": "ast",
+  "className": "MacroInvocation",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "A MacroInvocation represents Macro Invocation Information.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IsIfAvailable",
+      "signature": "bool IsIfAvailable() const",
+      "description": "True if this is an @IfAvailable node. For compatibility, @IfAvailable node is tucked into a MacroExpandExpr and translated to IfExpr later.",
+      "visibility": "private",
+      "line": 2362,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2309
+}

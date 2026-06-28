@@ -1,0 +1,40 @@
+{
+  "moduleId": "ast",
+  "className": "WalkerT",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/Walker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Walk",
+      "signature": "Walk(node)",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNextWalkerID",
+      "signature": "static unsigned GetNextWalkerID()",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Walk",
+      "signature": "VisitAction Walk(Ptr<NodeT> curNode) const",
+      "description": "The function used internally for walking a certain AST node.",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 43
+}

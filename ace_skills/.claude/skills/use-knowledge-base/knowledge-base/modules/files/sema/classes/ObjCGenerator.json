@@ -1,0 +1,472 @@
+{
+  "moduleId": "sema",
+  "className": "ObjCGenerator",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Generate",
+      "signature": "void Generate()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OpenBlock",
+      "signature": "void OpenBlock()",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloseBlock",
+      "signature": "void CloseBlock(bool newLineBefore, bool newLineAfter)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddToPreamble",
+      "signature": "void AddToPreamble(const std::string& s)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateReturn",
+      "signature": "std::string GenerateReturn(const std::string& statement) const",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAssignment",
+      "signature": "std::string GenerateAssignment(const std::string& lhs, const std::string& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateIfStatement",
+      "signature": "std::string GenerateIfStatement(const std::string& lhs, const std::string& rhs, const std::string& op) const",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateObjCCall",
+      "signature": "std::string GenerateObjCCall(const std::string& lhs, const std::string& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateImport",
+      "signature": "std::string GenerateImport(const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateArgumentCast",
+      "signature": "std::string GenerateArgumentCast(const AST::Ty& retTy, std::string value) const",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MapCJTypeToObjCType",
+      "signature": "std::string MapCJTypeToObjCType(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MapCJTypeToObjCType",
+      "signature": "std::string MapCJTypeToObjCType(const OwnedPtr<AST::Type>& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MapCJTypeToObjCType",
+      "signature": "std::string MapCJTypeToObjCType(const OwnedPtr<AST::FuncParam>& param)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateSetterParamLists",
+      "signature": "std::string GenerateSetterParamLists(const std::string& type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapperCallByInitForCJMappingReturn",
+      "signature": "std::string WrapperCallByInitForCJMappingReturn(const AST::Ty& retTy, const std::string& nativeCall) const",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipSetterForValueTypeDecl",
+      "signature": "bool SkipSetterForValueTypeDecl(AST::Decl& declArg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNotThisActualTyFunc",
+      "signature": "bool IsNotThisActualTyFunc(const OwnedPtr<AST::Decl>& declPtr)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateImports",
+      "signature": "void GenerateImports(const std::string& objCDeclName)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateForwardDeclarations",
+      "signature": "void GenerateForwardDeclarations()",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStaticReferences",
+      "signature": "void GenerateStaticReferences()",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFunctionSymbolsInitialization",
+      "signature": "void GenerateFunctionSymbolsInitialization()",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFunctionSymInit",
+      "signature": "void GenerateFunctionSymInit(const std::string& fName)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInterfaceDecl",
+      "signature": "void GenerateInterfaceDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateProtocolDecl",
+      "signature": "void GenerateProtocolDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInitializer",
+      "signature": "void GenerateInitializer(const std::string& objCDeclName)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddProperties",
+      "signature": "void AddProperties()",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructors",
+      "signature": "void AddConstructors()",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDeleteObject",
+      "signature": "void GenerateDeleteObject()",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDealloc",
+      "signature": "void GenerateDealloc()",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMethods",
+      "signature": "void AddMethods()",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCallCangjieBeforeInitGuard",
+      "signature": "void AddCallCangjieBeforeInitGuard()",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToFile",
+      "signature": "void WriteToFile()",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToHeader",
+      "signature": "void WriteToHeader()",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToSource",
+      "signature": "void WriteToSource()",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertTypedefsToPreamble",
+      "signature": "void InsertTypedefsToPreamble()",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertPreambleInHeaderFront",
+      "signature": "void InsertPreambleInHeaderFront()",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateExternalDeclarations4CJMapping",
+      "signature": "void GenerateExternalDeclarations4CJMapping()",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructors4CJMapping",
+      "signature": "void AddConstructors4CJMapping()",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructor4CJMapping",
+      "signature": "void AddConstructor4CJMapping(AST::FuncDecl& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMethods4CJMapping",
+      "signature": "void GenerateMethods4CJMapping()",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMethod4CJMapping",
+      "signature": "void GenerateMethod4CJMapping(AST::FuncDecl& fn)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddProperties4CJMapping",
+      "signature": "void AddProperties4CJMapping()",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInitWithRegistryId",
+      "signature": "void AddInitWithRegistryId()",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddReinitWithRegistryId",
+      "signature": "void AddReinitWithRegistryId()",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddRelease",
+      "signature": "void AddRelease()",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCalcMask",
+      "signature": "void AddCalcMask(const std::vector<Ptr<AST::FuncDecl>>& overrides)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDeleteObject4CJMapping",
+      "signature": "bool GenerateDeleteObject4CJMapping()",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCtorsForCjMappingEnum",
+      "signature": "void AddCtorsForCjMappingEnum(AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteSeq",
+      "signature": "void WriteSeq(const std::vector<std::string>& statements)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteFunc",
+      "signature": "void WriteFunc(const std::string& signature, const std::function<void() > body)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteFor",
+      "signature": "void WriteFor(const std::string& header, const std::function<void() > loop)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

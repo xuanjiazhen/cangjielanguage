@@ -1,0 +1,76 @@
+{
+  "moduleId": "chir",
+  "className": "UpdateMemberVarPath",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/UpdateMemberVarPath.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UpdateMemberVarPath",
+      "signature": "UpdateMemberVarPath(Package& pkg, CHIRBuilder& builder)",
+      "description": "constructor for pass to update member var path",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "void Run()",
+      "description": "main process to update member var path",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateToField",
+      "signature": "void UpdateToField(FieldByName& rawExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateToStoreElementRef",
+      "signature": "void UpdateToStoreElementRef(StoreElementByName& rawExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateToGetElementRef",
+      "signature": "void UpdateToGetElementRef(GetElementByName& rawExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChangeNameToPath",
+      "signature": "std::vector<uint64_t> ChangeNameToPath(CustomType& rootType, const std::vector<std::string>& names)",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIndexByName",
+      "signature": "std::pair<Type*, uint64_t> GetIndexByName(const CustomType& baseType, const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 13
+}

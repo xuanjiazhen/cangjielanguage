@@ -1,0 +1,69 @@
+{
+  "moduleId": "ast",
+  "className": "EnumTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Enum type.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "EnumTy",
+      "signature": "EnumTy(const std::string& name, EnumDecl& ed, const std::vector<Ptr<Ty>>& typeArgs)",
+      "description": "Constructor. U: Sema.",
+      "visibility": "private",
+      "line": 1056,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 1060,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperInterfaceTys",
+      "signature": "std::set<Ptr<InterfaceTy>> GetSuperInterfaceTys() const",
+      "description": "Return all the super interface types. U: Sema, GenericInstantiator.",
+      "visibility": "private",
+      "line": 1064,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTy",
+      "signature": "Ptr<EnumTy> GetGenericTy() const",
+      "description": "Generic enum type pointer. W: ImportManager, Sema. R: Sema.",
+      "visibility": "private",
+      "line": 1070,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "virtual size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsNonExhaustive",
+      "signature": "bool IsNonExhaustive() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1079,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1033
+}

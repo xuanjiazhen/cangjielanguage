@@ -1,0 +1,44 @@
+{
+  "moduleId": "chir",
+  "className": "CPointerType",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "BuiltinType"
+  ],
+  "nestedTypes": [
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1052,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSrcCodeString",
+      "signature": "std::string ToSrcCodeString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1053,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtends",
+      "signature": "const std::vector<ExtendDef*>& GetExtends(CHIRBuilder* builder = nullptr) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1060,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1049
+}

@@ -1,0 +1,321 @@
+{
+  "moduleId": "codegen",
+  "className": "CGModule",
+  "type": "class",
+  "headerFile": "src/CodeGen/CGModule.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DIBuilder"
+  ],
+  "methods": [
+    {
+      "name": "CGModule",
+      "signature": "explicit CGModule(SubCHIRPackage& subCHIRPackage, CGPkgContext& cgPkgCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CGModule",
+      "signature": "~CGModule()",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(cgCtx && \"Should not be null.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(cffi && \"Should not be null.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(module && \"Should not be null.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitIncrementalGen",
+      "signature": "bool InitIncrementalGen()",
+      "description": "",
+      "visibility": "public",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenIncremental",
+      "signature": "void GenIncremental()",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenCodeGenAddedMetadata",
+      "signature": "void GenCodeGenAddedMetadata() const",
+      "description": "",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrInsertCGFunction",
+      "signature": "CGFunction* GetOrInsertCGFunction(const CHIR::Value* func, bool forWrapper = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrInsertGlobalVariable",
+      "signature": "CGValue* GetOrInsertGlobalVariable(const CHIR::Value* chirGV)",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateEnumCtorTIOrTT",
+      "signature": "llvm::GlobalVariable* GetOrCreateEnumCtorTIOrTT(const CHIR::EnumType& chirEnumType, std::size_t ctorIndex)",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumCaseClassName",
+      "signature": "std::string GetEnumCaseClassName(const CHIR::EnumType& chirEnumType, std::size_t ctorIndex)",
+      "description": "",
+      "visibility": "public",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrInsertFunction",
+      "signature": "llvm::Function* GetOrInsertFunction(const std::string& funcMangledName, llvm::FunctionType* funcType) const",
+      "description": "",
+      "visibility": "public",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMappedCGValue",
+      "signature": "CGValue* GetMappedCGValue(const Cangjie::CHIR::Value* chirValue)",
+      "description": "",
+      "visibility": "public",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseUselessInstsAndDeclarations",
+      "signature": "void EraseUselessInstsAndDeclarations()",
+      "description": "",
+      "visibility": "public",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseUselessGVAndFunctions",
+      "signature": "void EraseUselessGVAndFunctions()",
+      "description": "",
+      "visibility": "public",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Opt",
+      "signature": "void Opt()",
+      "description": "",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Verify",
+      "signature": "bool Verify() const",
+      "description": "Check the module for errors.",
+      "visibility": "public",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitDebugInfo",
+      "signature": "void InitDebugInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeNameConstantString",
+      "signature": "llvm::Constant* GenerateTypeNameConstantString(const std::string& typeMangledName, bool isWeakODR, const std::string& qualifiedName = \"\") const",
+      "description": "",
+      "visibility": "public",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateUnitTypeValue",
+      "signature": "llvm::Value* GenerateUnitTypeValue()",
+      "description": "",
+      "visibility": "public",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExceptionIntrinsicPersonality",
+      "signature": "llvm::Constant* GetExceptionIntrinsicPersonality()",
+      "description": "",
+      "visibility": "public",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitRawArrayUInt8Constants",
+      "signature": "std::vector<llvm::Constant*> InitRawArrayUInt8Constants() const",
+      "description": "",
+      "visibility": "public",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePrivateUnnamedAddrConstant",
+      "signature": "llvm::GlobalVariable* GeneratePrivateUnnamedAddrConstant(const std::string& name, llvm::Constant* constVal) const",
+      "description": "",
+      "visibility": "public",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLinkNameUsedInMeta",
+      "signature": "bool IsLinkNameUsedInMeta(const std::string& linkageName)",
+      "description": "",
+      "visibility": "public",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDataLayoutString",
+      "signature": "inline static std::string GetDataLayoutString(const Triple::Info& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 242,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTripleString",
+      "signature": "static std::string GetTargetTripleString(const Triple::Info& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 243,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCGExtensionDefs",
+      "signature": "const std::vector<std::unique_ptr<CGExtensionDef>>& GetAllCGExtensionDefs()",
+      "description": "",
+      "visibility": "public",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeInfo",
+      "signature": "void GenTypeInfo()",
+      "description": "",
+      "visibility": "public",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeTemplate",
+      "signature": "void GenTypeTemplate()",
+      "description": "",
+      "visibility": "public",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeUselessBBIntoPreds",
+      "signature": "void MergeUselessBBIntoPreds(llvm::Function* function) const",
+      "description": "",
+      "visibility": "private",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseUnusedFuncs",
+      "signature": "void EraseUnusedFuncs(const std::function<bool(const llvm::GlobalObject&) > extraCond)",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseUnusedGVs",
+      "signature": "void EraseUnusedGVs(const std::function<bool(const llvm::GlobalObject&) > extraCond)",
+      "description": "",
+      "visibility": "private",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnusedGV",
+      "signature": "bool CheckUnusedGV(const llvm::GlobalVariable* var, const std::set<std::string>& llvmUsed)",
+      "description": "",
+      "visibility": "private",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 79
+}

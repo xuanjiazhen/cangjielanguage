@@ -1,0 +1,157 @@
+{
+  "moduleId": "macro",
+  "className": "MacroProcMsger",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/InvokeUtil.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetInstance",
+      "signature": "static MacroProcMsger& GetInstance()",
+      "description": "",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "~MacroProcMsger",
+      "signature": "~MacroProcMsger() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloseMacroSrv",
+      "signature": "void CloseMacroSrv()",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendMsgToSrv",
+      "signature": "bool SendMsgToSrv(const std::vector<uint8_t>& msg)",
+      "description": "",
+      "visibility": "public",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadMsgFromSrv",
+      "signature": "bool ReadMsgFromSrv(std::vector<uint8_t>& msg)",
+      "description": "",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadAllMsgFromSrv",
+      "signature": "bool ReadAllMsgFromSrv(std::list<std::vector<uint8_t>>& msgVec)",
+      "description": "",
+      "visibility": "public",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloseClientResource",
+      "signature": "void CloseClientResource()",
+      "description": "",
+      "visibility": "public",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendMsgToClient",
+      "signature": "bool SendMsgToClient(const std::vector<uint8_t>& msg)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadMsgFromClient",
+      "signature": "bool ReadMsgFromClient(std::vector<uint8_t>& msg)",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSrvPipeHandle",
+      "signature": "void SetSrvPipeHandle(HANDLE hRead, HANDLE hWrite)",
+      "description": "",
+      "visibility": "public",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSrvPipeHandle",
+      "signature": "void SetSrvPipeHandle(int hRead, int hWrite)",
+      "description": "",
+      "visibility": "public",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MacroProcMsger",
+      "signature": "MacroProcMsger()",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToSrvPipe",
+      "signature": "bool WriteToSrvPipe(const uint8_t* buf, size_t size) const",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadFromSrvPipe",
+      "signature": "bool ReadFromSrvPipe(uint8_t* buf, size_t size) const",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToClientPipe",
+      "signature": "bool WriteToClientPipe(const uint8_t* buf, size_t size) const",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadFromClientPipe",
+      "signature": "bool ReadFromClientPipe(uint8_t* buf, size_t size) const",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 173
+}

@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "InvokeStaticWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`InvokeStatic` expression wroten in `try` block",
+  "baseClasses": [
+    "DynamicDispatchWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "PrivateTypeConverterNoInvokeOriginal",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetRTTIValue",
+      "signature": "Value* GetRTTIValue() const",
+      "description": "Retrieves the RTTI value",
+      "visibility": "public",
+      "line": 514,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves the call arguments of this InvokeStaticWithException operation",
+      "visibility": "public",
+      "line": 521,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 526,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InvokeStaticWithException",
+      "signature": "~InvokeStaticWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 532,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "InvokeStaticWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 498
+}

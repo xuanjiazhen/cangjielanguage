@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "Load",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Load a value from reference  Cangjie Code: var x = 1 println(x)  // Load `x` first",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetLocation",
+      "signature": "Value* GetLocation() const",
+      "description": "which reference to be load",
+      "visibility": "public",
+      "line": 526,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Load",
+      "signature": "~Load() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Load",
+      "signature": "explicit Load(Value* location, Block* parent) : Expression(ExprKind::LOAD,",
+      "description": "",
+      "visibility": "private",
+      "line": 532,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Load* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 536,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 514
+}

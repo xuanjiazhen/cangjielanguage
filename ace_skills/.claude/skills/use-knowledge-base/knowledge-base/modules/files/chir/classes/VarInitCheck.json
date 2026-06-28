@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "VarInitCheck",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Checker/VarInitCheck.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VarInitCheck",
+      "signature": "explicit VarInitCheck(DiagAdapter* diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Package* package, size_t threadNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Func* func)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLoadToUninitedAllocation",
+      "signature": "bool CheckLoadToUninitedAllocation(const MaybeUninitDomain& state, const Load& load) const",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMemberFuncCall",
+      "signature": "void CheckMemberFuncCall(const MaybeUninitDomain& state, const Func& initFunc, const TApply& apply) const",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseIllegalMemberFunCallError",
+      "signature": "void RaiseIllegalMemberFunCallError(const Expression* apply, const Func* memberFunc) const",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

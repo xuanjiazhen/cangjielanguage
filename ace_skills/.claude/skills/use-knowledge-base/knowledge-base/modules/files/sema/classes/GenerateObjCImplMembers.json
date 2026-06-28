@@ -1,0 +1,34 @@
+{
+  "moduleId": "sema",
+  "className": "GenerateObjCImplMembers",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Does generation inside impl body. Inserts: - A constructor (with extra handle parameter) for each user-defined constructor. It is callable from Objective-C",
+  "baseClasses": [
+    "Handler<GenerateObjCImplMembers",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCtor",
+      "signature": "void GenerateCtor(InteropContext& ctx, AST::ClassDecl& target, AST::FuncDecl& from)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 266
+}

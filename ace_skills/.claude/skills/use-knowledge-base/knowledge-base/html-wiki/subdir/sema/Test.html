@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / Test</div>
+<h1>Test</h1><div class="desc-badge">语义分析测试辅助，包括测试框架相关的语义处理</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">8</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">7</div><div class="l">类</div></div>
+<div class="stat"><div class="n">23</div><div class="l">函数</div></div>
+</div><h2>类 (7)</h2><div class="card">
+<h3><a href="../../class/sema/DeclsToPrepare.html">DeclsToPrepare</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/Test/MockSupportManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/GeneratedClassResult.html">GeneratedClassResult</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/Test/MockManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/InternalTypesChecker.html">InternalTypesChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">0 方法 · src/Sema/Test/MockUtils.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/MockContext.html">MockContext</a></h3>
+<div class="desc">Class to store dependencies needed for mocking transformations</div>
+<div class="meta">3 方法 · src/Sema/Test/MockContext.h</div></div><div class="card">
+<h3><a href="../../class/sema/MockManager.html">MockManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">27 方法 · src/Sema/Test/MockManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/MockSupportManager.html">MockSupportManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">44 方法 · src/Sema/Test/MockSupportManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/MockUtils.html">MockUtils</a></h3>
+<div class="desc"></div>
+<div class="meta">33 方法 · src/Sema/Test/MockUtils.h</div></div><h2>函数 (23)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateBoolMatch.html">CreateBoolMatch</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateBoolMatch(OwnedPtr&lt;Expr&gt; selector, OwnedPtr&lt;Expr&gt; trueBranch, OwnedPtr&lt;Expr&gt; falseBranch, Ptr&lt;Ty&gt; t</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateRefForFieldAccess.html">CreateRefForFieldAccess</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefForFieldAccess(Ptr&lt;Decl&gt; outerDecl, FuncBody&amp; funcBody, AccessorKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateThisRef.html">CreateThisRef</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateThisRef(ClassLikeDecl&amp; targetClass)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DeparenthesizeExpr.html">DeparenthesizeExpr</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Expr&gt; DeparenthesizeExpr(Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/EndsWith.html">EndsWith</a></span>
+<div class="desc"></div>
+<div class="sig">bool EndsWith(const std::string&amp; s, const std::string&amp; suffix)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ExtractLastDesugaredExpr.html">ExtractLastDesugaredExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">Ptr&lt;Expr&gt; ExtractLastDesugaredExpr(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FindInterfacesWithDefaults.html">FindInterfacesWithDefaults</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;InterfaceDecl&gt;&gt; FindInterfacesWithDefaults(Ptr&lt;InheritableDecl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetDeclFromMockPackage.html">GetDeclFromMockPackage</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; T* GetDeclFromMockPackage(const ImportManager&amp; importManager, const std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HasDefaults.html">HasDefaults</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasDefaults(Ptr&lt;InterfaceDecl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsAnyTypeParamUsedInTypeArgs.html">IsAnyTypeParamUsedInTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAnyTypeParamUsedInTypeArgs(std::vector&lt;OwnedPtr&lt;GenericParamDecl&gt;&gt;&amp; typeParams,
+    std::vector&lt;OwnedPtr&lt;Type&gt;&gt;&amp; </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsDeclAccessible.html">IsDeclAccessible</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsDeclAccessible(const Package&amp; currentPackage, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsFieldOrVariable.html">IsFieldOrVariable</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsFieldOrVariable(AccessorKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsLocalDecl.html">IsLocalDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLocalDecl(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsMemberOfGenericDecl.html">IsMemberOfGenericDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMemberOfGenericDecl(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsMockAnnotedLambda.html">IsMockAnnotedLambda</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMockAnnotedLambda(Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsStaticField.html">IsStaticField</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsStaticField(AccessorKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsTopLevelField.html">IsTopLevelField</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsTopLevelField(AccessorKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MarkFuncMockSupportedIfNeeded.html">MarkFuncMockSupportedIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">void MarkFuncMockSupportedIfNeeded(FuncDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ShouldHandleMockAnnotatedLambdaValue.html">ShouldHandleMockAnnotatedLambdaValue</a></span>
+<div class="desc"></div>
+<div class="sig">bool ShouldHandleMockAnnotatedLambdaValue(Ptr&lt;Decl&gt; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ShouldPrepareDecl.html">ShouldPrepareDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool ShouldPrepareDecl(Node&amp; node, const Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/exportForTest.html">exportForTest</a></span>
+<div class="desc"></div>
+<div class="sig"> exportForTest(compilationOptions.exportForTest)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/mockUtils.html">mockUtils</a></span>
+<div class="desc"></div>
+<div class="sig"> mockUtils(mockUtils)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/mockUtils.html">mockUtils</a></span>
+<div class="desc"></div>
+<div class="sig"> mockUtils(mockUtils)</div></div><h2>源文件 (8)</h2><div class="fl"><div class="fi">src/Sema/Test/MockContext.h</div><div class="fi">src/Sema/Test/MockManager.cpp</div><div class="fi">src/Sema/Test/MockManager.h</div><div class="fi">src/Sema/Test/MockSupportManager.cpp</div><div class="fi">src/Sema/Test/MockSupportManager.h</div><div class="fi">src/Sema/Test/MockUtils.cpp</div><div class="fi">src/Sema/Test/MockUtils.h</div><div class="fi">src/Sema/Test/TestManager.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

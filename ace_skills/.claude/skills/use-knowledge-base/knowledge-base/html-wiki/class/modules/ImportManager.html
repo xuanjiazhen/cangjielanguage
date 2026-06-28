@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ImportManager - Modules (模块系统) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html" class="active">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/modules.html">Modules (模块系统)</a> / ImportManager</div>
+<h1>ImportManager</h1><p>ImportManager is used to manage all imported packages. It can do these things: 1. Load a saved package to a</p><div class="meta">模块: <a href="../../module/modules.html">Modules (模块系统)</a> · 文件: include/cangjie/Modules/ImportManager.h</div><h2>嵌套类型</h2><p>A, ParsedPackageContext, PackageManager, DependencyGraph</p><h2>Public 方法 (39)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddDependenciesForPackage">
+<span class="nm">AddDependenciesForPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddDependenciesForPackage(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="AddUsedMacroDecls">
+<span class="nm">AddUsedMacroDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddUsedMacroDecls(const Ptr&lt;const AST::File&gt; file, Ptr&lt;const AST::Decl&gt; decl)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(cjoManager)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(dependencyGraph)</div>
+
+</div><div class="mi pub" id="Clear">
+<span class="nm">Clear</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Clear()</div>
+
+</div><div class="mi pub" id="ClearPackageCjoCache">
+<span class="nm">ClearPackageCjoCache</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For LSP, clear all cached cjo data.</div>
+<div class="sig">void ClearPackageCjoCache() const</div>
+
+</div><div class="mi pub" id="CollectDirectDepPkg">
+<span class="nm">CollectDirectDepPkg</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get direct imported package names by</div>
+<div class="sig">std::set&lt;std::string&gt; CollectDirectDepPkg(const AST::Package&amp; package) const</div>
+
+</div><div class="mi pub" id="DeleteASTLoaders">
+<span class="nm">DeleteASTLoaders</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DeleteASTLoaders() noexcept</div>
+
+</div><div class="mi pub" id="DeleteASTWriters">
+<span class="nm">DeleteASTWriters</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DeleteASTWriters() noexcept</div>
+
+</div><div class="mi pub" id="ExportASTSignature">
+<span class="nm">ExportASTSignature</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Export all decls signature of a Package AST to a buffer.</div>
+<div class="sig">std::vector&lt;uint8_t&gt; ExportASTSignature(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="ExportDeclsWithContent">
+<span class="nm">ExportDeclsWithContent</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Pre-save full exporting decls after sema&#x27;s desugar before generic instantiation. NOTE: avoid export boxed decl creation.</div>
+<div class="sig">void ExportDeclsWithContent(bool saveFileWithAbsPath, AST::Package&amp; package)</div>
+
+</div><div class="mi pub" id="GeneratePkgDepInfo">
+<span class="nm">GeneratePkgDepInfo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get information of dependent packages of</div>
+<div class="sig">std::vector&lt;std::string&gt; GeneratePkgDepInfo(const std::vector&lt;Ptr&lt;AST::Package&gt;&gt;&amp; packages) const</div>
+
+</div><div class="mi pub" id="GeneratePkgDepInfoByCjo">
+<span class="nm">GeneratePkgDepInfoByCjo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;std::string&gt; GeneratePkgDepInfoByCjo(const std::string&amp; cjoPath)</div>
+
+</div><div class="mi pub" id="GetAllDependentPackageNames">
+<span class="nm">GetAllDependentPackageNames</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get direct and indirect imported package names by</div>
+<div class="sig">const std::set&lt;std::string&gt;&amp; GetAllDependentPackageNames(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetAllImportedDecls">
+<span class="nm">GetAllImportedDecls</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get all imported decls as a flat vector (without grouping by name). This is more efficient when you only need all decls without name grouping.</div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::Decl&gt;&gt; GetAllImportedDecls(const AST::File&amp; file) const</div>
+
+</div><div class="mi pub" id="GetAllImportedPackages">
+<span class="nm">GetAllImportedPackages</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get all imported package decls.</div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::PackageDecl&gt;&gt; GetAllImportedPackages(bool includeMacroPkg = false) const</div>
+
+</div><div class="mi pub" id="GetBchirCache">
+<span class="nm">GetBchirCache</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns a pointer for the cached BCHIR data for fullPackageName if it exists or nullptr otherwise</div>
+<div class="sig">const std::vector&lt;uint8_t&gt;* GetBchirCache(const std::string&amp; fullPackageName)</div>
+
+</div><div class="mi pub" id="GetCurImportedPackages">
+<span class="nm">GetCurImportedPackages</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get all imported packageDecls of current node, LSP will call it to get all imported packages in</div>
+<div class="sig">const std::vector&lt;Ptr&lt;AST::PackageDecl&gt;&gt;&amp; GetCurImportedPackages(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetDirectDependencyPackageDecls">
+<span class="nm">GetDirectDependencyPackageDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;Ptr&lt;AST::PackageDecl&gt;&gt;&amp; GetDirectDependencyPackageDecls(const std::string&amp; fullPackageName)</div>
+
+</div><div class="mi pub" id="GetImportedDecl">
+<span class="nm">GetImportedDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetImportedDecl(const std::string&amp; fullPackageName, const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="GetImportedDecl">
+<span class="nm">GetImportedDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetImportedDecl(AST_PACKAGE_NAME, name)</div>
+
+</div><div class="mi pub" id="GetImportedDecl">
+<span class="nm">GetImportedDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetImportedDecl(CORE_PACKAGE_NAME, name)</div>
+
+</div><div class="mi pub" id="GetImportedDecl">
+<span class="nm">GetImportedDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetImportedDecl(SYNC_PACKAGE_NAME, name)</div>
+
+</div><div class="mi pub" id="GetImportedDecls">
+<span class="nm">GetImportedDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;std::pair&lt;std::string, std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&gt;&gt; GetImportedDecls(const AST::File&amp; file) const</div>
+
+</div><div class="mi pub" id="GetImportedDeclsByName">
+<span class="nm">GetImportedDeclsByName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get all accessible decls by</div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::Decl&gt;&gt; GetImportedDeclsByName(const AST::File&amp; file, const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="GetMainPartPkgNameForTestPkg">
+<span class="nm">GetMainPartPkgNameForTestPkg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::string GetMainPartPkgNameForTestPkg(const std::string&amp; testPkgName)</div>
+
+</div><div class="mi pub" id="GetPackage">
+<span class="nm">GetPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Package&gt; GetPackage(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetPackageDecl">
+<span class="nm">GetPackageDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Find packageDecl from the map which contains both source and imported packages.</div>
+<div class="sig">Ptr&lt;AST::PackageDecl&gt; GetPackageDecl(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetPackageMembersByName">
+<span class="nm">GetPackageMembersByName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>This should not be used for source package.</div>
+<div class="sig">const AST::OrderedDeclSet&amp; GetPackageMembersByName(const AST::Package&amp; package, const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="GetUsedMacroDecls">
+<span class="nm">GetUsedMacroDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::map&lt;std::string, std::set&lt;Ptr&lt;const AST::Decl&gt;, AST::CmpNodeByPos&gt;&gt;&amp; GetUsedMacroDecls(const AST::File&amp; file)</div>
+
+</div><div class="mi pub" id="IsMacroRelatedPackageName">
+<span class="nm">IsMacroRelatedPackageName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsMacroRelatedPackageName(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="IsTestPackage">
+<span class="nm">IsTestPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsTestPackage(const std::string&amp; pkgName)</div>
+
+</div><div class="mi pub" id="IsTyAccessible">
+<span class="nm">IsTyAccessible</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTyAccessible(const AST::File&amp; file, const AST::Ty&amp; ty) const</div>
+
+</div><div class="mi pub" id="LoadPackageFromCjo">
+<span class="nm">LoadPackageFromCjo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Load package from package name and cjo path. Note: The function is used by lsp.</div>
+<div class="sig">Ptr&lt;AST::Package&gt; LoadPackageFromCjo(const std::string&amp; fullPkgName, const std::string&amp; cjoPath) const</div>
+
+</div><div class="mi pub" id="ResolveImports">
+<span class="nm">ResolveImports</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Resolve imports for &#x27;curPackage&#x27;</div>
+<div class="sig">void ResolveImports(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="SetImportedPackageFromASTNode">
+<span class="nm">SetImportedPackageFromASTNode</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetImportedPackageFromASTNode(std::vector&lt;OwnedPtr&lt;AST::Package&gt;&gt;&amp; pkgs)</div>
+
+</div><div class="mi pub" id="SetPackageBchirCache">
+<span class="nm">SetPackageBchirCache</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Set the BCHIR data for package. Used by LSP</div>
+<div class="sig">void SetPackageBchirCache(const std::string&amp; fullPackageName, const std::vector&lt;uint8_t&gt;&amp; bchirData)</div>
+
+</div><div class="mi pub" id="UpdateFileNodeImportInfo">
+<span class="nm">UpdateFileNodeImportInfo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Use for macro debug: Update File Node Import info.</div>
+<div class="sig">void UpdateFileNodeImportInfo(AST::Package&amp; package, const AST::File&amp; file, OwnedPtr&lt;AST::File&gt;&amp; newFile)</div>
+
+</div><div class="mi pub" id="~ImportManager">
+<span class="nm">~ImportManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~ImportManager()</div>
+
+</div></div><h2>Private 方法 (17)</h2><div class="mi priv" id="AddDependenciesForImport">
+<span class="nm">AddDependenciesForImport</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddDependenciesForImport(AST::Package&amp; pkg, const AST::ImportSpec&amp; import)</div>
+
+</div><div class="mi priv" id="AddDependency">
+<span class="nm">AddDependency</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddDependency(const std::string&amp; u, const std::string&amp; v, const AST::ImportSpec&amp; import)</div>
+
+</div><div class="mi priv" id="AddImportedDeclsForSourcePackage">
+<span class="nm">AddImportedDeclsForSourcePackage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddImportedDeclsForSourcePackage(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="CheckImports">
+<span class="nm">CheckImports</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckImports(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="CheckRedefinition">
+<span class="nm">CheckRedefinition</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRedefinition(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="ClearCachesForRebuild">
+<span class="nm">ClearCachesForRebuild</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Clear all caches for rebuild index in LSP.</div>
+<div class="sig">void ClearCachesForRebuild()</div>
+
+</div><div class="mi priv" id="GeneratePkgDepInfo">
+<span class="nm">GeneratePkgDepInfo</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get information of dependency packages of</div>
+<div class="sig">std::string GeneratePkgDepInfo(const AST::Package&amp; pkg, bool exportCJO = true) const</div>
+
+</div><div class="mi priv" id="HandleAlreadyParsedPackage">
+<span class="nm">HandleAlreadyParsedPackage</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Handle already parsed package logic.</div>
+<div class="sig">void HandleAlreadyParsedPackage(const ParsedPackageContext&amp; context, bool&amp; success)</div>
+
+</div><div class="mi priv" id="HandleStdPackage">
+<span class="nm">HandleStdPackage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleStdPackage(const std::string&amp; fullPackageName, const std::string&amp; cjoPath, bool isRecursive = false)</div>
+
+</div><div class="mi priv" id="HasBuildIndex">
+<span class="nm">HasBuildIndex</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if BuildIndex has been called.</div>
+<div class="sig">bool HasBuildIndex() const</div>
+
+</div><div class="mi priv" id="IsDeclAccessible">
+<span class="nm">IsDeclAccessible</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsDeclAccessible(const AST::File&amp; file, AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="IsTypeAccessible">
+<span class="nm">IsTypeAccessible</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsTypeAccessible(const AST::File&amp; file, const AST::Type&amp; type) const</div>
+
+</div><div class="mi priv" id="ResolveImportedPackageForFile">
+<span class="nm">ResolveImportedPackageForFile</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Resolve all packages imported for file.</div>
+<div class="sig">bool ResolveImportedPackageForFile(AST::File&amp; file, bool isRecursive = false)</div>
+
+</div><div class="mi priv" id="ResolveImportedPackageHeaders">
+<span class="nm">ResolveImportedPackageHeaders</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ResolveImportedPackageHeaders(const AST::Package&amp; package, bool isRecursive = false)</div>
+
+</div><div class="mi priv" id="ResolveImportedPackages">
+<span class="nm">ResolveImportedPackages</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Resolve all packages imported.</div>
+<div class="sig">bool ResolveImportedPackages(const std::vector&lt;Ptr&lt;AST::Package&gt;&gt;&amp; packages)</div>
+
+</div><div class="mi priv" id="SaveDepPkgCjoPath">
+<span class="nm">SaveDepPkgCjoPath</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SaveDepPkgCjoPath(const std::string&amp; fullPackageName, const std::string&amp; cjoPath)</div>
+
+</div><div class="mi priv" id="UpdateMacroPackageUsage">
+<span class="nm">UpdateMacroPackageUsage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateMacroPackageUsage(const AST::Package&amp; pkg)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

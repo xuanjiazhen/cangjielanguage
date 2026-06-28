@@ -1,0 +1,24 @@
+{
+  "moduleId": "ast",
+  "className": "ClassLikeTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Base type for class and interface. Note: middle inherited type, does not need to set 'invalid' and 'generic' value.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetSuperInterfaceTys",
+      "signature": "virtual std::set<Ptr<InterfaceTy>> GetSuperInterfaceTys() const = 0",
+      "description": "Return all the super interface types. U: Sema, GenericInstantiator, CHIR.",
+      "visibility": "private",
+      "line": 829,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 803
+}

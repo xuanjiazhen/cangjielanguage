@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Func - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Value.html">Value</a> / Func</div>
+<h1>Func</h1><p>Func class in CHIR.  Func is an expression with a block group</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Value/Value.h</div><h2>继承</h2><p><a href="../../class/chir/FuncBase.html">FuncBase</a></p><h2>嵌套类型</h2><p>BlockGroup, CHIRBuilder, ValueTypeConverter, CHIRSerializer, CHIRDeserializer</p><h2>Public 方法 (20)</h2><div class="mi pub" id="AddParam">
+<span class="nm">AddParam</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddParam(Parameter&amp; param)</div>
+
+</div><div class="mi pub" id="DestroySelf">
+<span class="nm">DestroySelf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DestroySelf() override</div>
+
+</div><div class="mi pub" id="GenerateBlockGroupId">
+<span class="nm">GenerateBlockGroupId</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint64_t GenerateBlockGroupId()</div>
+
+</div><div class="mi pub" id="GenerateBlockId">
+<span class="nm">GenerateBlockId</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint64_t GenerateBlockId()</div>
+
+</div><div class="mi pub" id="GenerateLocalId">
+<span class="nm">GenerateLocalId</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">uint64_t GenerateLocalId()</div>
+
+</div><div class="mi pub" id="GetBody">
+<span class="nm">GetBody</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">BlockGroup* GetBody() const</div>
+
+</div><div class="mi pub" id="GetEntryBlock">
+<span class="nm">GetEntryBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Block* GetEntryBlock() const</div>
+
+</div><div class="mi pub" id="GetExpressionsNum">
+<span class="nm">GetExpressionsNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetExpressionsNum() const</div>
+
+</div><div class="mi pub" id="GetParam">
+<span class="nm">GetParam</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parameter* GetParam(size_t index) const</div>
+
+</div><div class="mi pub" id="GetParams">
+<span class="nm">GetParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;Parameter*&gt;&amp; GetParams() const</div>
+
+</div><div class="mi pub" id="GetPropLocation">
+<span class="nm">GetPropLocation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const DebugLocation&amp; GetPropLocation() const</div>
+
+</div><div class="mi pub" id="GetReturnValue">
+<span class="nm">GetReturnValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get a `LocalVar` represent the returned value of this Func</div>
+<div class="sig">LocalVar* GetReturnValue() const</div>
+
+</div><div class="mi pub" id="HasReturnValue">
+<span class="nm">HasReturnValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasReturnValue() const</div>
+
+</div><div class="mi pub" id="InheritIDFromFunc">
+<span class="nm">InheritIDFromFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void InheritIDFromFunc(const Func&amp; func)</div>
+
+</div><div class="mi pub" id="InitBody">
+<span class="nm">InitBody</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void InitBody(BlockGroup&amp; newBody)</div>
+
+</div><div class="mi pub" id="ReplaceBody">
+<span class="nm">ReplaceBody</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ReplaceBody(BlockGroup&amp; newBody)</div>
+
+</div><div class="mi pub" id="ReplaceReturnValue">
+<span class="nm">ReplaceReturnValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Replace the return value of this function and update both the function type and body.  This method performs a complete replacement of the function&#x27;s return value: 1. Updates the function type&#x27;s return type (via base class implementation). 2. Clears the old return value&#x27;s ret flag if it exists. 3. Updates the function body&#x27;s return value: - If `newRet` is nullptr, clears the return value (function returns Void). - Otherwise, sets `newRet` as the new return value.  This is typically used during optimization passes, such as when converting Unit return types to Void (see OptFuncRetType::Unit2Void)</div>
+<div class="sig">void ReplaceReturnValue(LocalVar* newRet, CHIRBuilder&amp; builder) override</div>
+
+</div><div class="mi pub" id="SetPropLocation">
+<span class="nm">SetPropLocation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetPropLocation(const DebugLocation&amp; loc)</div>
+
+</div><div class="mi pub" id="SetReturnValue">
+<span class="nm">SetReturnValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetReturnValue(LocalVar&amp; ret)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string ToString() const override</div>
+
+</div><h2>Private 方法 (7)</h2><div class="mi priv" id="DestroyFuncBody">
+<span class="nm">DestroyFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DestroyFuncBody()</div>
+
+</div><div class="mi priv" id="RemoveBody">
+<span class="nm">RemoveBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveBody()</div>
+
+</div><div class="mi priv" id="RemoveParams">
+<span class="nm">RemoveParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveParams()</div>
+
+</div><div class="mi priv" id="SetBlockGroupId">
+<span class="nm">SetBlockGroupId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetBlockGroupId(uint64_t id)</div>
+
+</div><div class="mi priv" id="SetBlockId">
+<span class="nm">SetBlockId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetBlockId(uint64_t id)</div>
+
+</div><div class="mi priv" id="SetLocalId">
+<span class="nm">SetLocalId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetLocalId(uint64_t id)</div>
+
+</div><div class="mi priv" id="~Func">
+<span class="nm">~Func</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~Func() override = default</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

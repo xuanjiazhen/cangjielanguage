@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalVarChecker - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a> / GlobalVarChecker</div>
+<h1>GlobalVarChecker</h1><p>检查器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div><h2>Public 方法 (2)</h2><div class="mi pub" id="DoCheck">
+<span class="nm">DoCheck</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DoCheck(const Package&amp; package)</div>
+<span class="cr">调用 → <span>CheckCrossFile</span>, <span>CheckInSameFile</span></span>
+</div><div class="mi pub" id="DoCollect">
+<span class="nm">DoCollect</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DoCollect(const Package&amp; package)</div>
+<span class="cr">调用 → <span>CollectForVar</span>, <a href="../../function/sema/IsGlobalOrStaticOrConstVar.html">IsGlobalOrStaticOrConstVar</a></span>
+</div><h2>Private 方法 (15)</h2><div class="mi priv" id="AddInitializationOrderEdge">
+<span class="nm">AddInitializationOrderEdge</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInitializationOrderEdge(const File&amp; file)</div>
+<span class="cr">调用 → <span>AddEdge</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="CheckByToposort">
+<span class="nm">CheckByToposort</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckByToposort()</div>
+<span class="cr">调用 → <span>ToposortDFS</span></span>
+</div><div class="mi priv" id="CheckCrossFile">
+<span class="nm">CheckCrossFile</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Though we can reorder the initialization order of global variables from different files, we must obey that variables in a same file are initialized in their definition order. Thus, we add a fake def-use edge between variables in the same file. ``` let g = bar() let h = baz() let u = baz() ``` We add fake def-use edges: h &lt;- g, u &lt;- g, u &lt;- h; thus, we ensure that `g` will be initialized first; then, `h` and `u` are initialized.</div>
+<div class="sig">void CheckCrossFile(const Package&amp; package)</div>
+<span class="cr">调用 → <span>AddInitializationOrderEdge</span>, <span>CheckByToposort</span></span>
+</div><div class="mi priv" id="CheckInSameFile">
+<span class="nm">CheckInSameFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInSameFile() const</div>
+<span class="cr">调用 → <span>CheckVarUsageForDefNode</span></span>
+</div><div class="mi priv" id="CheckVarUsageForDefNode">
+<span class="nm">CheckVarUsageForDefNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckVarUsageForDefNode(const DefNode&amp; defNode) const</div>
+<span class="cr">调用 → <span>Diagnose</span>, <span>GetTarget</span>, <a href="../../function/sema/IsInSameFile.html">IsInSameFile</a>, <span>Val</span></span>
+</div><div class="mi priv" id="CollectForStaticInit">
+<span class="nm">CollectForStaticInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectForStaticInit(const FuncDecl&amp; staticInit, const std::unordered_set&lt;Ptr&lt;Decl&gt;&gt;&amp; staticVars)</div>
+<span class="cr">调用 → <span>CollectVarUsageBFS</span>, <span>DiagnoseRefactor</span>, <span>EnableAttr</span>, <span>GetOrBuildNode</span>, <span>GetTarget</span>, <span>TestAttr</span>, <span>Val</span>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <a href="../../function/frontend/Walker.html">Walker</a>, <span>count</span>, <span>emplace</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="CollectForStaticVar">
+<span class="nm">CollectForStaticVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Collect all static variables in the class or struct. DeclType will be `ClassDecl` or `StructDecl`.</div>
+<div class="sig">template &lt;typename DeclType&gt; void CollectForStaticVar(const Decl&amp; structDecl)</div>
+<span class="cr">调用 → <span>CollectForStaticInit</span>, <span>CollectForVar</span>, <a href="../../function/sema/IsGlobalOrStaticOrConstVar.html">IsGlobalOrStaticOrConstVar</a>, <a href="../../function/ast/IsStaticInitializer.html">IsStaticInitializer</a>, <span>emplace</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="CollectForVar">
+<span class="nm">CollectForVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>For each global variable, we collect all other global variables it MAY use during the initialization. With a conservative strategy, the collecting phrase analyzes recursively all functions it refers, i.e., it conducts a context-insensitive reachability analysis.  ``` let g1 = foo() // g1 may use { g2 } though it will not use g2 actually. let g2 = 3     // g2 may use { } func foo() { let _ = bar // NO calling } func bar() { g2 = 4 }</div>
+<div class="sig">void CollectForVar(const Decl&amp; decl)</div>
+<span class="cr">调用 → <span>CollectVarUsageBFS</span>, <span>GetOrBuildNode</span>, <span>IsConst</span>, <span>TestAnyAttr</span></span>
+</div><div class="mi priv" id="CollectInMemberAccessExpr">
+<span class="nm">CollectInMemberAccessExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectInMemberAccessExpr(const MemberAccess&amp; ma)</div>
+<span class="cr">调用 → <span>AddEdge</span>, <a href="../../function/sema/IsGlobalOrStaticOrConstVar.html">IsGlobalOrStaticOrConstVar</a></span>
+</div><div class="mi priv" id="CollectInRefExpr">
+<span class="nm">CollectInRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectInRefExpr(const AST::RefExpr&amp; re)</div>
+<span class="cr">调用 → <span>AddEdge</span>, <a href="../../function/sema/IsRefGlobalOrStaticVar.html">IsRefGlobalOrStaticVar</a>, <span>TestAnyAttr</span></span>
+</div><div class="mi priv" id="CollectVarUsageBFS">
+<span class="nm">CollectVarUsageBFS</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectVarUsageBFS(const Node&amp; node)</div>
+<span class="cr">调用 → <span>CollectVarUsageBFSImpl</span>, <span>count</span>, <span>empty</span>, <span>front</span>, <span>insert</span>, <span>pop</span>, <span>push</span></span>
+</div><div class="mi priv" id="CollectVarUsageBFSImpl">
+<span class="nm">CollectVarUsageBFSImpl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectVarUsageBFSImpl(const Node&amp; node, std::queue&lt;Ptr&lt;const Node&gt;&gt;&amp; worklist)</div>
+<span class="cr">调用 → <a href="../../function/sema/CanBeIgnored.html">CanBeIgnored</a>, <span>CollectInMemberAccessExpr</span>, <span>CollectInRefExpr</span>, <span>GetDefaultInitVariables</span>, <a href="../../function/sema/GetTargetIfShouldCollect.html">GetTargetIfShouldCollect</a>, <a href="../../function/ast/IsInstanceConstructor.html">IsInstanceConstructor</a>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <a href="../../function/frontend/Walker.html">Walker</a>, <span>a</span>, <span>constructor</span>, <span>emplace</span>, <span>exprs</span>, <a href="../../function/sema/get.html">get</a>, <a href="../../function/ast/init.html">init</a>, <span>push</span>, <span>walker</span></span>
+</div><div class="mi priv" id="GetDefaultInitVariables">
+<span class="nm">GetDefaultInitVariables</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;VarDecl&gt;&gt; GetDefaultInitVariables(Decl&amp; outerDecl) const</div>
+
+</div><div class="mi priv" id="GetDefaultInitVariablesInStruct">
+<span class="nm">GetDefaultInitVariablesInStruct</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;ASTKind Kind&gt; std::vector&lt;Ptr&lt;VarDecl&gt;&gt; GetDefaultInitVariablesInStruct(Decl&amp; structDecl) const</div>
+<span class="cr">调用 → <span>TestAttr</span>, <a href="../../function/sema/get.html">get</a>, <span>push_back</span></span>
+</div><div class="mi priv" id="ToposortDFS">
+<span class="nm">ToposortDFS</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ToposortDFS(DefNode&amp; node)</div>
+<span class="cr">调用 → <span>Diagnose</span></span>
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "moduleId": "chir",
+  "className": "ValueDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueDomain.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "AbstractDomain<ValueDomain<AbstractValue>>"
+  ],
+  "nestedTypes": [
+    "ValueKind"
+  ],
+  "methods": [
+    {
+      "name": "ValueDomain",
+      "signature": "ValueDomain() = delete",
+      "description": "delete default constructor",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind != ValueKind::VAL)",
+      "description": "",
+      "visibility": "public",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(this->kind != ValueKind::REF)",
+      "description": "",
+      "visibility": "public",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSelfToBound",
+      "signature": "SetSelfToBound(/* isTop = */ true)",
+      "description": "",
+      "visibility": "public",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(this->ref && rhs.ref)",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSelfToTopRef",
+      "signature": "SetSelfToTopRef()",
+      "description": "",
+      "visibility": "public",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSelfToTopRef",
+      "signature": "SetSelfToTopRef()",
+      "description": "",
+      "visibility": "public",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(this->absVal && rhs.absVal)",
+      "description": "",
+      "visibility": "public",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSelfToBound",
+      "signature": "SetSelfToBound(/* isTop = */ true)",
+      "description": "",
+      "visibility": "public",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "public",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind == ValueKind::REF)",
+      "description": "",
+      "visibility": "public",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind != ValueKind::VAL)",
+      "description": "",
+      "visibility": "public",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind == ValueKind::REF)",
+      "description": "",
+      "visibility": "public",
+      "line": 344,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind != ValueKind::REF)",
+      "description": "",
+      "visibility": "public",
+      "line": 351,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 98
+}

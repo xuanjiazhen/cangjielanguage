@@ -1,0 +1,760 @@
+{
+  "moduleId": "ast",
+  "className": "ASTCloner",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/Clone.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CloneWithRearrange",
+      "signature": "OwnedPtr<Node> CloneWithRearrange(Ptr<Node> node, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneNode",
+      "signature": "static OwnedPtr<NodeT> CloneNode(Ptr<NodeT> node, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneType",
+      "signature": "static OwnedPtr<Type> CloneType(Ptr<Type> type, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneExpr",
+      "signature": "static OwnedPtr<ExprT> CloneExpr(Ptr<ExprT> expr, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneDecl",
+      "signature": "static OwnedPtr<Decl> CloneDecl(Ptr<Decl> decl, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClonePattern",
+      "signature": "static OwnedPtr<Pattern> ClonePattern(Ptr<Pattern> pattern, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneQualifiedType",
+      "signature": "static OwnedPtr<QualifiedType> CloneQualifiedType(const QualifiedType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneParenType",
+      "signature": "static OwnedPtr<ParenType> CloneParenType(const ParenType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneOptionType",
+      "signature": "static OwnedPtr<OptionType> CloneOptionType(const OptionType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneFuncType",
+      "signature": "static OwnedPtr<FuncType> CloneFuncType(const FuncType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTupleType",
+      "signature": "static OwnedPtr<TupleType> CloneTupleType(const TupleType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneConstantType",
+      "signature": "static OwnedPtr<ConstantType> CloneConstantType(const ConstantType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneVArrayType",
+      "signature": "static OwnedPtr<VArrayType> CloneVArrayType(const VArrayType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneRefType",
+      "signature": "static OwnedPtr<RefType> CloneRefType(const RefType& type, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneMacroExpandExpr",
+      "signature": "static OwnedPtr<MacroExpandExpr> CloneMacroExpandExpr(const MacroExpandExpr& mee, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTokenPart",
+      "signature": "static OwnedPtr<TokenPart> CloneTokenPart(const TokenPart& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneQuoteExpr",
+      "signature": "static OwnedPtr<QuoteExpr> CloneQuoteExpr(const QuoteExpr& qe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneIfExpr",
+      "signature": "static OwnedPtr<IfExpr> CloneIfExpr(const IfExpr& ie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTryExpr",
+      "signature": "static OwnedPtr<TryExpr> CloneTryExpr(const TryExpr& te, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneThrowExpr",
+      "signature": "static OwnedPtr<ThrowExpr> CloneThrowExpr(const ThrowExpr& te, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClonePerformExpr",
+      "signature": "static OwnedPtr<PerformExpr> ClonePerformExpr(const PerformExpr& pe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneResumeExpr",
+      "signature": "static OwnedPtr<ResumeExpr> CloneResumeExpr(const ResumeExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneReturnExpr",
+      "signature": "static OwnedPtr<ReturnExpr> CloneReturnExpr(const ReturnExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneWhileExpr",
+      "signature": "static OwnedPtr<WhileExpr> CloneWhileExpr(const WhileExpr& we, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneDoWhileExpr",
+      "signature": "static OwnedPtr<DoWhileExpr> CloneDoWhileExpr(const DoWhileExpr& dwe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneAssignExpr",
+      "signature": "static OwnedPtr<AssignExpr> CloneAssignExpr(const AssignExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneIncOrDecExpr",
+      "signature": "static OwnedPtr<IncOrDecExpr> CloneIncOrDecExpr(const IncOrDecExpr& ide, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneUnaryExpr",
+      "signature": "static OwnedPtr<UnaryExpr> CloneUnaryExpr(const UnaryExpr& ue, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneBinaryExpr",
+      "signature": "static OwnedPtr<BinaryExpr> CloneBinaryExpr(const BinaryExpr& be, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneRangeExpr",
+      "signature": "static OwnedPtr<RangeExpr> CloneRangeExpr(const RangeExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneSubscriptExpr",
+      "signature": "static OwnedPtr<SubscriptExpr> CloneSubscriptExpr(const SubscriptExpr& se, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneMemberAccess",
+      "signature": "static OwnedPtr<MemberAccess> CloneMemberAccess(const MemberAccess& ma, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneCallExpr",
+      "signature": "static OwnedPtr<CallExpr> CloneCallExpr(const CallExpr& ce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneParenExpr",
+      "signature": "static OwnedPtr<ParenExpr> CloneParenExpr(const ParenExpr& pe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneLambdaExpr",
+      "signature": "static OwnedPtr<LambdaExpr> CloneLambdaExpr(const LambdaExpr& le, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneLitConstExpr",
+      "signature": "static OwnedPtr<LitConstExpr> CloneLitConstExpr(const LitConstExpr& lce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneArrayLit",
+      "signature": "static OwnedPtr<ArrayLit> CloneArrayLit(const ArrayLit& al, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneArrayExpr",
+      "signature": "static OwnedPtr<ArrayExpr> CloneArrayExpr(const ArrayExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClonePointerExpr",
+      "signature": "static OwnedPtr<PointerExpr> ClonePointerExpr(const PointerExpr& ptre, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTupleLit",
+      "signature": "static OwnedPtr<TupleLit> CloneTupleLit(const TupleLit& tl, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneRefExpr",
+      "signature": "static OwnedPtr<RefExpr> CloneRefExpr(const RefExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneForInExpr",
+      "signature": "static OwnedPtr<ForInExpr> CloneForInExpr(const ForInExpr& fie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneMatchExpr",
+      "signature": "static OwnedPtr<MatchExpr> CloneMatchExpr(const MatchExpr& me, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneJumpExpr",
+      "signature": "static OwnedPtr<JumpExpr> CloneJumpExpr(const JumpExpr& je)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTypeConvExpr",
+      "signature": "static OwnedPtr<TypeConvExpr> CloneTypeConvExpr(const TypeConvExpr& tce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneSpawnExpr",
+      "signature": "static OwnedPtr<SpawnExpr> CloneSpawnExpr(const SpawnExpr& se, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneSynchronizedExpr",
+      "signature": "static OwnedPtr<SynchronizedExpr> CloneSynchronizedExpr(const SynchronizedExpr& se, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneInvalidExpr",
+      "signature": "static OwnedPtr<InvalidExpr> CloneInvalidExpr(const InvalidExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneInterpolationExpr",
+      "signature": "static OwnedPtr<InterpolationExpr> CloneInterpolationExpr(const InterpolationExpr& ie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneIsExpr",
+      "signature": "static OwnedPtr<IsExpr> CloneIsExpr(const IsExpr& ie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneAsExpr",
+      "signature": "static OwnedPtr<AsExpr> CloneAsExpr(const AsExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneOptionalExpr",
+      "signature": "static OwnedPtr<OptionalExpr> CloneOptionalExpr(const OptionalExpr& oe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneOptionalChainExpr",
+      "signature": "static OwnedPtr<OptionalChainExpr> CloneOptionalChainExpr(const OptionalChainExpr& oce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneIfAvailableExpr",
+      "signature": "static OwnedPtr<IfAvailableExpr> CloneIfAvailableExpr(const IfAvailableExpr& e, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneConstPattern",
+      "signature": "static OwnedPtr<ConstPattern> CloneConstPattern(const ConstPattern& cp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneVarPattern",
+      "signature": "static OwnedPtr<VarPattern> CloneVarPattern(const VarPattern& vp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTuplePattern",
+      "signature": "static OwnedPtr<TuplePattern> CloneTuplePattern(const TuplePattern& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTypePattern",
+      "signature": "static OwnedPtr<TypePattern> CloneTypePattern(const TypePattern& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneEnumPattern",
+      "signature": "static OwnedPtr<EnumPattern> CloneEnumPattern(const EnumPattern& ep, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneExceptTypePattern",
+      "signature": "static OwnedPtr<ExceptTypePattern> CloneExceptTypePattern(const ExceptTypePattern& etp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneVarOrEnumPattern",
+      "signature": "static OwnedPtr<VarOrEnumPattern> CloneVarOrEnumPattern(const VarOrEnumPattern& vep, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneBlock",
+      "signature": "static OwnedPtr<Block> CloneBlock(const Block& block, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneClassBody",
+      "signature": "static OwnedPtr<ClassBody> CloneClassBody(const ClassBody& cb, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneStructBody",
+      "signature": "static OwnedPtr<StructBody> CloneStructBody(const StructBody& sb, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneInterfaceBody",
+      "signature": "static OwnedPtr<InterfaceBody> CloneInterfaceBody(const InterfaceBody& ib, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneFuncBody",
+      "signature": "static OwnedPtr<FuncBody> CloneFuncBody(const FuncBody& fb, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneFuncParam",
+      "signature": "static OwnedPtr<VarDecl> CloneFuncParam(const FuncParam& fp, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneFuncArg",
+      "signature": "static OwnedPtr<FuncArg> CloneFuncArg(const FuncArg& fa, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneImportSpec",
+      "signature": "static OwnedPtr<ImportSpec> CloneImportSpec(const ImportSpec& is, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneMatchCase",
+      "signature": "static OwnedPtr<MatchCase> CloneMatchCase(const MatchCase& mc, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneGenericParamDecl",
+      "signature": "static OwnedPtr<Decl> CloneGenericParamDecl(const GenericParamDecl& gpd)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneVarWithPatternDecl",
+      "signature": "static OwnedPtr<Decl> CloneVarWithPatternDecl(const VarWithPatternDecl& vwpd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneVarDecl",
+      "signature": "static OwnedPtr<Decl> CloneVarDecl(const VarDecl& vd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneFuncDecl",
+      "signature": "static OwnedPtr<Decl> CloneFuncDecl(const FuncDecl& fd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClonePrimaryCtorDecl",
+      "signature": "static OwnedPtr<Decl> ClonePrimaryCtorDecl(const PrimaryCtorDecl& pcd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClonePropDecl",
+      "signature": "static OwnedPtr<Decl> ClonePropDecl(const PropDecl& pd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneExtendDecl",
+      "signature": "static OwnedPtr<Decl> CloneExtendDecl(const ExtendDecl& ed, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneMacroExpandDecl",
+      "signature": "static OwnedPtr<Decl> CloneMacroExpandDecl(const MacroExpandDecl& med)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneStructDecl",
+      "signature": "static OwnedPtr<Decl> CloneStructDecl(const StructDecl& sd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneClassDecl",
+      "signature": "static OwnedPtr<Decl> CloneClassDecl(const ClassDecl& cd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneInterfaceDecl",
+      "signature": "static OwnedPtr<Decl> CloneInterfaceDecl(const InterfaceDecl& id, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneEnumDecl",
+      "signature": "static OwnedPtr<Decl> CloneEnumDecl(const EnumDecl& ed, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneTypeAliasDecl",
+      "signature": "static OwnedPtr<Decl> CloneTypeAliasDecl(const TypeAliasDecl& tad, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

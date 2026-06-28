@@ -1,0 +1,90 @@
+{
+  "moduleId": "chir",
+  "className": "MaybeUninitDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h",
+  "implFiles": [],
+  "description": "maybe not init domain, indicate a status which values whether have not been init",
+  "baseClasses": [
+    "GenKillDomain<MaybeUninitDomain>"
+  ],
+  "nestedTypes": [
+    "MaybeUninitAnalysis",
+    "UninitedMemberKind"
+  ],
+  "methods": [
+    {
+      "name": "MaybeUninitDomain",
+      "signature": "MaybeUninitDomain() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "bool Join(const MaybeUninitDomain& rhs) override",
+      "description": "join two domain to one",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMaybeUninitedAllocation",
+      "signature": "std::optional<bool> IsMaybeUninitedAllocation(const Value* location) const",
+      "description": "check whether location is maybe not inited",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMaybeInitedPos",
+      "signature": "const std::set<unsigned>& GetMaybeInitedPos(const Value* location) const",
+      "description": "get position of certain location",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMaybeUninitedMember",
+      "signature": "UninitedMemberKind IsMaybeUninitedMember(size_t memberIndex) const",
+      "description": "check if member var is not init in init function",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMaybeInitedPos",
+      "signature": "const std::set<unsigned>& GetMaybeInitedPos(size_t memberIndex) const",
+      "description": "get position of certain member index.",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMaybeUninitedLocalMembers",
+      "signature": "std::vector<size_t> GetMaybeUninitedLocalMembers() const",
+      "description": "return all uninited local members including super class.",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAllLocalMemberInited",
+      "signature": "void SetAllLocalMemberInited()",
+      "description": "init local member to uninited.",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 33
+}

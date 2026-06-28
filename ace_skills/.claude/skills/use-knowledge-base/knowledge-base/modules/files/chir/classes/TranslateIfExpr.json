@@ -1,0 +1,134 @@
+{
+  "moduleId": "chir",
+  "className": "TranslateIfExpr",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "TranslateCondCtrlExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TranslateIfExpr",
+      "signature": "explicit TranslateIfExpr(Translator& trs) : TranslateCondCtrlExpr",
+      "description": "",
+      "visibility": "public",
+      "line": 425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Builder",
+      "signature": "Builder() .GetType<RefType>(ifType), ifType, tr.GetCurrentBlock())->GetResult()",
+      "description": "",
+      "visibility": "public",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*trueBlock, *topRes.tb)",
+      "description": "",
+      "visibility": "public",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*falseBlock, *topRes.fb)",
+      "description": "",
+      "visibility": "public",
+      "line": 442,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TranslateIfExpr",
+      "signature": "~TranslateIfExpr() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!trueBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 470,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!endBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 471,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*endBlock, *tr.GetCurrentBlock() )->Set<SkipCheck>(SkipKind::SKIP_DCE_WARNING)",
+      "description": "",
+      "visibility": "protected",
+      "line": 484,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!falseBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(endBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*endBlock, *tr.GetCurrentBlock() )->Set<SkipCheck>(SkipKind::SKIP_DCE_WARNING)",
+      "description": "",
+      "visibility": "protected",
+      "line": 503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEmptyBlock",
+      "signature": "return IsEmptyBlock(*block)",
+      "description": "",
+      "visibility": "private",
+      "line": 401,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEmptyIf",
+      "signature": "return IsEmptyIf(*elseIf)",
+      "description": "",
+      "visibility": "private",
+      "line": 404,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 381
+}

@@ -1,0 +1,171 @@
+{
+  "moduleId": "codegen",
+  "className": "CGContext",
+  "type": "class",
+  "headerFile": "src/CodeGen/CGContext.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CGModule",
+    "CGType",
+    "CGFunctionType",
+    "PartialOrderPair"
+  ],
+  "methods": [
+    {
+      "name": "CGContext",
+      "signature": "explicit CGContext(const SubCHIRPackage& subCHIRPackage, CGPkgContext& cgPkgContext)",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CGContext",
+      "signature": "~CGContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCjStringType",
+      "signature": "llvm::StructType* GetCjStringType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushUnwindBlockStack",
+      "signature": "void PushUnwindBlockStack(llvm::BasicBlock* unwindBlock)",
+      "description": "",
+      "visibility": "public",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TopUnwindBlockStack",
+      "signature": "std::optional<llvm::BasicBlock*> TopUnwindBlockStack() const",
+      "description": "",
+      "visibility": "public",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PopUnwindBlockStack",
+      "signature": "void PopUnwindBlockStack()",
+      "description": "",
+      "visibility": "public",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGeneratedStructType",
+      "signature": "void AddGeneratedStructType(const std::string& structTypeName)",
+      "description": "",
+      "visibility": "public",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneratedStructType",
+      "signature": "const std::set<std::string>& GetGeneratedStructType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedStructType",
+      "signature": "bool IsGeneratedStructType(const std::string& structTypeName)",
+      "description": "",
+      "visibility": "public",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGlobalsOfCompileUnit",
+      "signature": "void AddGlobalsOfCompileUnit(const std::string& globalsName)",
+      "description": "",
+      "visibility": "public",
+      "line": 308,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobalsOfCompileUnit",
+      "signature": "bool IsGlobalsOfCompileUnit(const std::string& globalsName)",
+      "description": "",
+      "visibility": "public",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false && \"should not reach here\")",
+      "description": "",
+      "visibility": "public",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNullableReference",
+      "signature": "void AddNullableReference(llvm::Value* value)",
+      "description": "",
+      "visibility": "public",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBasePtr",
+      "signature": "void SetBasePtr(const llvm::Value* val, llvm::Value* basePtr)",
+      "description": "",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBasePtrOf",
+      "signature": "llvm::Value* GetBasePtrOf(llvm::Value* val) const",
+      "description": "",
+      "visibility": "public",
+      "line": 403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Add2CGTypePool",
+      "signature": "void Add2CGTypePool(CGType* cgType)",
+      "description": "",
+      "visibility": "public",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 97
+}

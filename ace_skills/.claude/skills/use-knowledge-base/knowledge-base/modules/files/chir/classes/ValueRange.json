@@ -1,0 +1,69 @@
+{
+  "moduleId": "chir",
+  "className": "ValueRange",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "RangeKind"
+  ],
+  "methods": [
+    {
+      "name": "ValueRange",
+      "signature": "ValueRange() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValueRange",
+      "signature": "explicit ValueRange(RangeKind kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "virtual std::optional<std::unique_ptr<ValueRange>> Join(const ValueRange& rhs) const = 0",
+      "description": "join two range, return nullopt if no change happened.",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Clone",
+      "signature": "virtual std::unique_ptr<ValueRange> Clone() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetRangeKind",
+      "signature": "RangeKind GetRangeKind() const",
+      "description": "get range kind, now suppert BOOL or SINT.",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

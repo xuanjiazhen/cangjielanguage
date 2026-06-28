@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GenerateFwdClass - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_ObjC.html">ObjC</a> / <a href="../../subdir/sema/NativeFFI_ObjC_AfterTypeCheck.html">AfterTypeCheck</a> / <a href="../../subdir/sema/NativeFFI_ObjC_AfterTypeCheck_Interop.html">Interop</a> / GenerateFwdClass</div>
+<h1>GenerateFwdClass</h1><p>Generates forward class for `public open class A` in Cangjie:</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div><h2>继承</h2><p><span>Handler&lt;GenerateFwdClass</span>, <span>InteropContext&gt;</span></p><h2>Public 方法 (1)</h2><div class="mi pub" id="HandleImpl">
+<span class="nm">HandleImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void HandleImpl(InteropContext&amp; ctx)</div>
+
+</div><h2>Private 方法 (25)</h2><div class="mi priv" id="Clear">
+<span class="nm">Clear</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Clear temporary data.</div>
+<div class="sig">void Clear()</div>
+
+</div><div class="mi priv" id="CreateAutoReleaseCall">
+<span class="nm">CreateAutoReleaseCall</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create `withAutoreleasePool({ =&gt; ... })`</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateAutoReleaseCall(AST::FuncDecl&amp; decl, const std::vector&lt;OwnedPtr&lt;AST::FuncParam&gt;&gt;&amp; params)</div>
+
+</div><div class="mi priv" id="CreateMaskCond">
+<span class="nm">CreateMaskCond</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create `this.overrideMask &amp; (1 &lt;&lt; ${mid})) != 0`</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateMaskCond(size_t mid)</div>
+
+</div><div class="mi priv" id="CreateMemberAccessOfFwdClass">
+<span class="nm">CreateMemberAccessOfFwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create `this.${decl}` of forward class.</div>
+<div class="sig">OwnedPtr&lt;AST::MemberAccess&gt; CreateMemberAccessOfFwdClass(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CreateThisOfFwdClass">
+<span class="nm">CreateThisOfFwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create `this` reference of forward class.</div>
+<div class="sig">OwnedPtr&lt;AST::RefExpr&gt; CreateThisOfFwdClass()</div>
+
+</div><div class="mi priv" id="GenerateAutoreleased4FwdClass">
+<span class="nm">GenerateAutoreleased4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class objcObj `func objcObjAutoreleased(): NativeObjCId`</div>
+<div class="sig">void GenerateAutoreleased4FwdClass()</div>
+
+</div><div class="mi priv" id="GenerateCjFinalizableVar">
+<span class="nm">GenerateCjFinalizableVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate member variable for cj finalizable. `let cjFinalizable: Bool = false`</div>
+<div class="sig">void GenerateCjFinalizableVar()</div>
+
+</div><div class="mi priv" id="GenerateConstructor4FwdClass">
+<span class="nm">GenerateConstructor4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class constructor `init(obj: NativeObjCId, overrideMask: UInt64, ...)`</div>
+<div class="sig">void GenerateConstructor4FwdClass(AST::FuncDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateCtors">
+<span class="nm">GenerateCtors</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateCtors(AST::ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateDeleteCJObject">
+<span class="nm">GenerateDeleteCJObject</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate</div>
+<div class="sig">void GenerateDeleteCJObject()</div>
+
+</div><div class="mi priv" id="GenerateFinalizer4FwdClass">
+<span class="nm">GenerateFinalizer4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class finalizer `~init()`</div>
+<div class="sig">void GenerateFinalizer4FwdClass()</div>
+
+</div><div class="mi priv" id="GenerateFwdClassDecl">
+<span class="nm">GenerateFwdClassDecl</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class for open class. includes: // helper fields, objc object handle, mutex etc. // constructors // member override implementations for open methods of A // member implementations directly call open methods in A</div>
+<div class="sig">OwnedPtr&lt;AST::ClassDecl&gt; GenerateFwdClassDecl(AST::ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateFwdMemberFuncWrapper">
+<span class="nm">GenerateFwdMemberFuncWrapper</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate</div>
+<div class="sig">void GenerateFwdMemberFuncWrapper(AST::FuncDecl&amp; decl, AST::FuncDecl&amp; impl)</div>
+
+</div><div class="mi priv" id="GenerateImplMethod4FwdClass">
+<span class="nm">GenerateImplMethod4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class implementation method `func fooImpl()`</div>
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; GenerateImplMethod4FwdClass(AST::FuncDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateInitCJObject">
+<span class="nm">GenerateInitCJObject</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate</div>
+<div class="sig">void GenerateInitCJObject(AST::FuncDecl&amp; ctor, AST::FuncDecl&amp; fwdCtor)</div>
+
+</div><div class="mi priv" id="GenerateLockOrUnlockCJObject">
+<span class="nm">GenerateLockOrUnlockCJObject</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate</div>
+<div class="sig">void GenerateLockOrUnlockCJObject(bool isLock)</div>
+
+</div><div class="mi priv" id="GenerateMemberFuncsAndWrappers">
+<span class="nm">GenerateMemberFuncsAndWrappers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateMemberFuncsAndWrappers(AST::ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateMtxVar">
+<span class="nm">GenerateMtxVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate member variable for mutex (std.sync.Mutex). `let mtx: ForwarderMutex = ForwarderMutex()`</div>
+<div class="sig">void GenerateMtxVar()</div>
+
+</div><div class="mi priv" id="GenerateObjVar">
+<span class="nm">GenerateObjVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate member variable for objc object. `let obj: NativeObjCId`</div>
+<div class="sig">void GenerateObjVar()</div>
+
+</div><div class="mi priv" id="GenerateObjcObj4FwdClass">
+<span class="nm">GenerateObjcObj4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class objcObj `func objcObj(): NativeObjCId`</div>
+<div class="sig">void GenerateObjcObj4FwdClass()</div>
+
+</div><div class="mi priv" id="GenerateObjcObjForPureCJ">
+<span class="nm">GenerateObjcObjForPureCJ</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate global func for pure cangjie object create objective-c object. `static func objcObjForPureCJ(cjA: A): NativeObjCId`</div>
+<div class="sig">void GenerateObjcObjForPureCJ(AST::ClassDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateOverrideMaskVar">
+<span class="nm">GenerateOverrideMaskVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate member variable for objc overrideMask. `let overrideMask: UInt64`</div>
+<div class="sig">void GenerateOverrideMaskVar()</div>
+
+</div><div class="mi priv" id="GenerateOverrideMethod4FwdClass">
+<span class="nm">GenerateOverrideMethod4FwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate forward class override method `public/protected override func foo()`</div>
+<div class="sig">void GenerateOverrideMethod4FwdClass(AST::FuncDecl&amp; decl, Ptr&lt;AST::FuncDecl&gt; impl, size_t mid)</div>
+
+</div><div class="mi priv" id="PutIntoContext">
+<span class="nm">PutIntoContext</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PutIntoContext(OwnedPtr&lt;AST::Decl&gt; decl)</div>
+
+</div><div class="mi priv" id="PutIntoFwdClass">
+<span class="nm">PutIntoFwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Put declaration into forward class</div>
+<div class="sig">void PutIntoFwdClass(OwnedPtr&lt;AST::Decl&gt; decl)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

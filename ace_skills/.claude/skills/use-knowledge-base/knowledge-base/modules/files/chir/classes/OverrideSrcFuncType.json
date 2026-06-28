@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "OverrideSrcFuncType",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/IR/Annotation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Annotation"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "OverrideSrcFuncType",
+      "signature": "explicit OverrideSrcFuncType() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OverrideSrcFuncType",
+      "signature": "explicit OverrideSrcFuncType(FuncType* ty) : type(ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() override",
+      "description": "",
+      "visibility": "public",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 338
+}

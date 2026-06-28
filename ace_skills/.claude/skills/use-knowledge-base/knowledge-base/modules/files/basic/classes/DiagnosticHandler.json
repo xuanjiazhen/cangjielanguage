@@ -1,0 +1,35 @@
+{
+  "moduleId": "basic",
+  "className": "DiagnosticHandler",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "DiagnosticHandler is a abstract base class.It is responsible for handling diagnostic.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "OldHashFunc",
+    "OldEqualFunc",
+    "DiagnosticEngine"
+  ],
+  "methods": [
+    {
+      "name": "SetPrevDiag",
+      "signature": "void SetPrevDiag(Position pos, std::string str)",
+      "description": "",
+      "visibility": "public",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasPrevDiag",
+      "signature": "bool HasPrevDiag(Position pos, std::string str)",
+      "description": "",
+      "visibility": "public",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 423
+}

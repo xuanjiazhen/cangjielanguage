@@ -1,0 +1,67 @@
+{
+  "moduleId": "option",
+  "className": "WarningOptionMgr",
+  "type": "class",
+  "headerFile": "include/cangjie/Option/Option.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetInstance",
+      "signature": "GetInstance() ->suppressedFlags = newFlags",
+      "description": "",
+      "visibility": "public",
+      "line": 1228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index < flags.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 1234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(index < suppressedFlags.size() )",
+      "description": "",
+      "visibility": "public",
+      "line": 1240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WarningOptionMgr",
+      "signature": "WarningOptionMgr() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WarningOptionMgr",
+      "signature": "WarningOptionMgr(const WarningOptionMgr& wom) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 1252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~WarningOptionMgr",
+      "signature": "~WarningOptionMgr() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1254,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1223
+}

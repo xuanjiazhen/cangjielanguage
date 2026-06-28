@@ -1,0 +1,342 @@
+{
+  "moduleId": "basic",
+  "generatedAt": "2026-03-21T12:58:18.454677+00:00",
+  "fileCount": 20,
+  "totalClasses": 39,
+  "totalFreeFunctions": 66,
+  "files": [
+    {
+      "path": "include/cangjie/Basic/Color.h",
+      "description": "",
+      "classes": [
+        "ColorSingleton"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Basic/DiagnosticEmitter.h",
+      "description": "",
+      "classes": [
+        "DiagnosticEmitter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Basic/DiagnosticEngine.h",
+      "description": "",
+      "classes": [
+        "DiagArgument",
+        "ErrorData",
+        "Range",
+        "IntegratedString",
+        "Substitution",
+        "DiagHelp",
+        "SubDiagnostic",
+        "Diagnostic",
+        "DiagnosticInfo",
+        "DiagnosticHandler",
+        "OldHashFunc",
+        "OldEqualFunc",
+        "CompilerDiagnosticHandler",
+        "hashFunc",
+        "equalFunc",
+        "DiagnosticBuilder",
+        "DiagnosticCache",
+        "DiagnosticEngine",
+        "StashDisableDiagnoseStatus"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Basic/DiagnosticsAll.def",
+        "cangjie/Basic/DiagRefactor/DiagnosticAll.def"
+      ]
+    },
+    {
+      "path": "include/cangjie/Basic/DiagnosticJsonFormatter.h",
+      "description": "",
+      "classes": [
+        "DiagnosticJsonFormatter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Basic/Display.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ToBinaryString"
+      ],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Basic/InteropCJPackageConfigReader.h",
+      "description": "",
+      "classes": [
+        "GenericTypeArguments",
+        "ClassMapping",
+        "LambdaPattern",
+        "PackageConfig",
+        "InteropCJPackageConfigReader"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Basic/Position.h",
+      "description": "",
+      "classes": [
+        "Position"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Basic/Print.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Print",
+        "Println",
+        "Println",
+        "PrintNoSplit",
+        "PrintIndentOnly",
+        "PrintCommandDesc",
+        "ErrorWithColor",
+        "WErrorf",
+        "Errorf",
+        "Warningf",
+        "Infof",
+        "Printf",
+        "Debugf"
+      ],
+      "includes": [
+        "cangjie/Basic/Position.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Basic/Color.h",
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Basic/SourceManager.h",
+      "description": "",
+      "classes": [
+        "Source",
+        "SourceManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Position.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Lex/Token.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Basic/StringConvertor.h",
+      "description": "",
+      "classes": [
+        "StringConvertor"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Basic/Utils.h",
+      "description": "",
+      "classes": [
+        "WindowsOsVersion"
+      ],
+      "freeFunctions": [
+        "GetLineTerminator"
+      ],
+      "includes": []
+    },
+    {
+      "path": "src/Basic/DiagnosticEmitter.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetNewLine",
+        "GetLineSymbol",
+        "CharacterOfNum",
+        "GetColoredString",
+        "StoreInfoToMap",
+        "GetMaxLineColumn",
+        "HandleSpecialCharacters",
+        "IsTextOnlyWarning"
+      ],
+      "includes": [
+        "DiagnosticEmitterImpl.h",
+        "cangjie/Basic/Display.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Utils/Unicode.h"
+      ]
+    },
+    {
+      "path": "src/Basic/DiagnosticEmitterImpl.h",
+      "description": "",
+      "classes": [
+        "CombinedLine",
+        "CollectedInfo",
+        "MultiLineHashFunc",
+        "MultiLineEqualFunc",
+        "DiagnosticEmitterImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEmitter.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Basic/DiagnosticEngine.cpp",
+      "description": "",
+      "classes": [
+        "DiagRange"
+      ],
+      "freeFunctions": [
+        "HashForPosition",
+        "MakeRange",
+        "MakeRange",
+        "MakeRange",
+        "ConvertOldDiagToNew"
+      ],
+      "includes": [
+        "DiagnosticEngineImpl.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEmitter.h",
+        "cangjie/Basic/DiagnosticJsonFormatter.h",
+        "cangjie/Basic/Display.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Basic/DiagRefactor/DiagnosticAll.def",
+        "cangjie/Basic/DiagnosticsAll.def",
+        "cangjie/Basic/DiagnosticsAll.def",
+        "cangjie/Basic/DiagnosticsAll.def",
+        "cangjie/Basic/DiagnosticsAll.def",
+        "cangjie/Basic/DiagRefactor/DiagnosticAll.def",
+        "cangjie/Basic/DiagRefactor/DiagnosticAll.def",
+        "cangjie/Basic/DiagRefactor/DiagnosticWarnGroupKind.def",
+        "cangjie/Basic/DiagRefactor/DiagnosticAll.def"
+      ]
+    },
+    {
+      "path": "src/Basic/DiagnosticEngineImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "hasTargetType"
+      ],
+      "includes": [
+        "DiagnosticEngineImpl.h"
+      ]
+    },
+    {
+      "path": "src/Basic/DiagnosticEngineImpl.h",
+      "description": "",
+      "classes": [
+        "DiagnosticEngineImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Basic/Display.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "WideCharWidth",
+        "UTF8ToChar32",
+        "Char32ToUTF8",
+        "Char32ToUTF8",
+        "ConvertUnicode",
+        "ConvertChar",
+        "DisplayWidth",
+        "GetSpaceBeforeTarget"
+      ],
+      "includes": [
+        "cangjie/Basic/Display.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Unicode.h",
+        "cangjie/Basic/DisplayColumn.def"
+      ]
+    },
+    {
+      "path": "src/Basic/InteropCJPackageConfigReader.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "StringToStrategy",
+        "StringToGenericStrategy",
+        "ParseAPIStrategy",
+        "ParseGenericTypeStrategy",
+        "ParseIncludedAPIs",
+        "ParseExcludedAPIs",
+        "ProcessGenericTypeWithSymbols",
+        "ProcessNonGenericTypeWithSymbols",
+        "ParseTupleConfiguration",
+        "Trim",
+        "ParseParameterList",
+        "ParseLambdaSignature",
+        "ParseLmabdaPatternsConfiguration",
+        "ValidateAndProcessTypeString",
+        "CombineTypesToString",
+        "ProcessTypeParameterArray",
+        "CollectTypeArguments",
+        "ProcessSymbolConfigurations",
+        "ParseGenericObjectConfiguration",
+        "ParseDefaultConfig",
+        "ParseSinglePackage",
+        "ParsePackageConfigurations"
+      ],
+      "includes": [
+        "cangjie/Basic/InteropCJPackageConfigReader.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Basic/StringConvertor.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CodePageToUTF16",
+        "UTF16ToCodePage",
+        "PreNum",
+        "IsGBK",
+        "IsUTF8",
+        "EscapeString"
+      ],
+      "includes": [
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Lex/Lexer.h"
+      ]
+    },
+    {
+      "path": "src/Basic/Version.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintVersion"
+      ],
+      "includes": [
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Version.h"
+      ]
+    }
+  ]
+}

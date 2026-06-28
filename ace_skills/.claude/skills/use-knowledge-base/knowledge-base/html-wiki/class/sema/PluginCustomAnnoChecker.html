@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PluginCustomAnnoChecker - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/Plugin.html">Plugin</a> / PluginCustomAnnoChecker</div>
+<h1>PluginCustomAnnoChecker</h1><p>检查器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/Plugin/PluginCustomAnnoChecker.h</div><h2>嵌套类型</h2><p>DiagConfig</p><h2>Public 方法 (3)</h2><div class="mi pub" id="Check">
+<span class="nm">Check</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check custom annotations in the package</div>
+<div class="sig">void Check(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="Parse">
+<span class="nm">Parse</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Parse custom annotations from declaration</div>
+<div class="sig">void Parse(const AST::Decl&amp; decl, PluginCustomAnnoInfo&amp; annoInfo)</div>
+
+</div><div class="mi pub" id="ParseOption">
+<span class="nm">ParseOption</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ParseOption()</div>
+
+</div><h2>Private 方法 (14)</h2><div class="mi priv" id="CheckAnnoBeforeMacro">
+<span class="nm">CheckAnnoBeforeMacro</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAnnoBeforeMacro(AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="CheckCheckingHide">
+<span class="nm">CheckCheckingHide</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCheckingHide(const AST::Decl&amp; target, DiagConfig diagCfg)</div>
+
+</div><div class="mi priv" id="CheckHideOfExtendDecl">
+<span class="nm">CheckHideOfExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckHideOfExtendDecl(const AST::Decl&amp; decl, const PluginCustomAnnoInfo&amp; annoInfo)</div>
+
+</div><div class="mi priv" id="CheckHideOfOverrideFunction">
+<span class="nm">CheckHideOfOverrideFunction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckHideOfOverrideFunction(const AST::Decl&amp; decl, const PluginCustomAnnoInfo&amp; annoInfo)</div>
+
+</div><div class="mi priv" id="CheckIfAvailableExpr">
+<span class="nm">CheckIfAvailableExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIfAvailableExpr(AST::IfAvailableExpr&amp; iae, PluginCustomAnnoInfo&amp; scopeAnnoInfo)</div>
+
+</div><div class="mi priv" id="CheckLevel">
+<span class="nm">CheckLevel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckLevel(const AST::Decl&amp; target, const PluginCustomAnnoInfo&amp; scopeAnnoInfo, DiagConfig diagCfg)</div>
+
+</div><div class="mi priv" id="CheckNode">
+<span class="nm">CheckNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckNode(Ptr&lt;AST::Node&gt; node, PluginCustomAnnoInfo&amp; scopeAnnoInfo, bool reportDiag = true)</div>
+
+</div><div class="mi priv" id="CheckSyscap">
+<span class="nm">CheckSyscap</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckSyscap(const AST::Decl&amp; target, const PluginCustomAnnoInfo&amp; scopeAnnoInfo, DiagConfig diagCfg)</div>
+
+</div><div class="mi priv" id="IsAnnoAPILevel">
+<span class="nm">IsAnnoAPILevel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsAnnoAPILevel(Ptr&lt;AST::Annotation&gt; anno, const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="IsAnnoHide">
+<span class="nm">IsAnnoHide</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsAnnoHide(Ptr&lt;AST::Annotation&gt; anno)</div>
+
+</div><div class="mi priv" id="ParseAPILevelArgs">
+<span class="nm">ParseAPILevelArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseAPILevelArgs(const AST::Decl&amp; decl, const AST::Annotation&amp; anno, PluginCustomAnnoInfo&amp; annoInfo)</div>
+
+</div><div class="mi priv" id="ParseHideArg">
+<span class="nm">ParseHideArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseHideArg(const AST::Annotation&amp; anno, PluginCustomAnnoInfo&amp; annoInfo)</div>
+
+</div><div class="mi priv" id="ParseJsonFile">
+<span class="nm">ParseJsonFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseJsonFile(const std::vector&lt;uint8_t&gt;&amp; in) noexcept</div>
+
+</div><div class="mi priv" id="ParseOption">
+<span class="nm">ParseOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseOption() noexcept</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

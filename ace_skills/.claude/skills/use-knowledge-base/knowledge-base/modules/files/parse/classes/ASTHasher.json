@@ -1,0 +1,103 @@
+{
+  "moduleId": "parse",
+  "className": "ASTHasher",
+  "type": "class",
+  "headerFile": "include/cangjie/Parse/ASTHasher.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Init",
+      "signature": "static void Init(const GlobalOptions& op)",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HashDeclBody",
+      "signature": "static hash_type HashDeclBody(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HashDeclSignature",
+      "signature": "static hash_type HashDeclSignature(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HashSpecs",
+      "signature": "static hash_type HashSpecs(const Package& pk)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SigHash",
+      "signature": "static hash_type SigHash(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcUseHash",
+      "signature": "static hash_type SrcUseHash(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "BodyHash",
+      "signature": "static hash_type BodyHash(const AST::Decl& decl, const std::pair<bool, bool>& srcInfo, bool hashAnnos = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ImportedDeclBodyHash",
+      "signature": "static hash_type ImportedDeclBodyHash(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "VirtualHash",
+      "signature": "static hash_type VirtualHash(const Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HashMemberAPIs",
+      "signature": "static hash_type HashMemberAPIs(std::vector<Ptr<const Decl>>&& memberAPIs)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

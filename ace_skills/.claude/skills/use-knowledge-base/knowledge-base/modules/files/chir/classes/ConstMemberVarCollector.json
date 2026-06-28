@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "ConstMemberVarCollector",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ConstMemberVarCollector.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "MemberInfo"
+  ],
+  "methods": [
+    {
+      "name": "MemberInfo",
+      "signature": "MemberInfo() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectConstMemberVarType",
+      "signature": "void CollectConstMemberVarType()",
+      "description": "collect memher which can be using for devirtualization pass.",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "JudgeIfOnlyDerivedType",
+      "signature": "void JudgeIfOnlyDerivedType(const CustomTypeDef& def, std::unordered_map<size_t, MemberInfo>& index2Type)",
+      "description": "judge if a member is declared as base type, and only init as one devrived type.",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

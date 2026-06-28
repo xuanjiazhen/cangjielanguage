@@ -1,0 +1,166 @@
+{
+  "moduleId": "conditional-compilation",
+  "className": "ConditionalCompilationImpl",
+  "type": "class",
+  "headerFile": "src/ConditionalCompilation/ConditionalCompilationImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ConditionalCompilationImpl",
+      "signature": "explicit ConditionalCompilationImpl(CompilerInstance* c)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleConditionalCompilation",
+      "signature": "void HandleConditionalCompilation(const Package& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleFileConditionalCompilation",
+      "signature": "void HandleFileConditionalCompilation(File& file)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOSType",
+      "signature": "std::string GetOSType() const",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RefreshVersionStr",
+      "signature": "return RefreshVersionStr(version)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUserDefinedInfoByName",
+      "signature": "std::optional<std::string> GetUserDefinedInfoByName(const std::string& name) const",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRelatedInfo",
+      "signature": "std::optional<std::string> GetRelatedInfo(const std::string& target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalConditionExpr",
+      "signature": "bool EvalConditionExpr(const Expr& condition)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConditionCheck",
+      "signature": "bool ConditionCheck(const std::string& conditionStr, const Position& begin, const std::string& right)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Eval",
+      "signature": "bool Eval(const BinaryExpr& expr, const std::string& left, const std::string& right) const",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalBinaryExpr",
+      "signature": "bool EvalBinaryExpr(const BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalParenExpr",
+      "signature": "bool EvalParenExpr(const ParenExpr& pe)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalUnaryExpr",
+      "signature": "bool EvalUnaryExpr(const UnaryExpr& ue) const",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalRefExpr",
+      "signature": "bool EvalRefExpr(const RefExpr& re) const",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalLogicBinaryExpr",
+      "signature": "bool EvalLogicBinaryExpr(const BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalJudgeBinaryExpr",
+      "signature": "bool EvalJudgeBinaryExpr(const BinaryExpr& be)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalNodeCondition",
+      "signature": "template <typename T> bool EvalNodeCondition(Ptr<T> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

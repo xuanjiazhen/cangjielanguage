@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "RawArrayInitByValue",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "In struct Array's member method `public init(size: Int64, repeat!: T)`, we use `RawArray<T>(size, repeat: repeat)` to initialize RawArray.  Cangjie Code: public init(size: Int64, repeat!: T) { // we use `RawArrayInitByValue` to describe this initialization //  `size` stands for element quantity, `repeat` stands for element init value this.rawptr = RawArray<T>(size, repeat: repeat) ... }",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetRawArray",
+      "signature": "Value* GetRawArray() const",
+      "description": "Retrieves address which allocated by `RawArrayAllocate`",
+      "visibility": "public",
+      "line": 1618,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize",
+      "signature": "Value* GetSize() const",
+      "description": "Retrieves element quantity in Array",
+      "visibility": "public",
+      "line": 1623,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInitValue",
+      "signature": "Value* GetInitValue() const",
+      "description": "Retrieves element init value in Array",
+      "visibility": "public",
+      "line": 1628,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RawArrayInitByValue",
+      "signature": "explicit RawArrayInitByValue(Value* raw, Value* size, Value* initVal, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RawArrayInitByValue",
+      "signature": "~RawArrayInitByValue() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1632,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "RawArrayInitByValue* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1634,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1608
+}

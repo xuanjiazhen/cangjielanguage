@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReachingDefinitionAnalysis - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / ReachingDefinitionAnalysis</div>
+<h1>ReachingDefinitionAnalysis</h1><p>reaching definition analysis, analyse allocate is reachable</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h</div><h2>继承</h2><p><span>Analysis&lt;ReachingDefinitionDomain&gt;</span></p><h2>Public 方法 (6)</h2><div class="mi pub" id="Bottom">
+<span class="nm">Bottom</span> <span class="tag tag-pub">public</span>
+<div class='desc'>return Bottom of ReachingDefinitionDomain</div>
+<div class="sig">ReachingDefinitionDomain Bottom() override</div>
+
+</div><div class="mi pub" id="HandleVarStateCapturedByLambda">
+<span class="nm">HandleVarStateCapturedByLambda</span> <span class="tag tag-pub">public</span>
+<div class='desc'>special state work for lambda expression.</div>
+<div class="sig">void HandleVarStateCapturedByLambda(ReachingDefinitionDomain&amp; state, const Lambda* lambda) override</div>
+
+</div><div class="mi pub" id="InitializeFuncEntryState">
+<span class="nm">InitializeFuncEntryState</span> <span class="tag tag-pub">public</span>
+<div class='desc'>use input state to initialize entry state of functions</div>
+<div class="sig">void InitializeFuncEntryState(ReachingDefinitionDomain&amp; state) override</div>
+
+</div><div class="mi pub" id="PropagateExpressionEffect">
+<span class="nm">PropagateExpressionEffect</span> <span class="tag tag-pub">public</span>
+<div class='desc'>propagate state to next expression</div>
+<div class="sig">void PropagateExpressionEffect(ReachingDefinitionDomain&amp; state, const Expression* expression) override</div>
+
+</div><div class="mi pub" id="ReachingDefinitionAnalysis">
+<span class="nm">ReachingDefinitionAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor for reaching definition analysis</div>
+<div class="sig">ReachingDefinitionAnalysis() = delete</div>
+
+</div><div class="mi pub" id="ReachingDefinitionAnalysis">
+<span class="nm">ReachingDefinitionAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor for reaching definition analysis</div>
+<div class="sig">explicit ReachingDefinitionAnalysis(const Func* func)</div>
+
+</div><h2>Private 方法 (5)</h2><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(intrinsic-&gt;GetNumOfOperands() == 1)</div>
+
+</div><div class="mi priv" id="HandleGetElemRefExpr">
+<span class="nm">HandleGetElemRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleGetElemRefExpr(ReachingDefinitionDomain&amp; state, const GetElementRef* getElemRef)</div>
+
+</div><div class="mi priv" id="HandleLoadExpr">
+<span class="nm">HandleLoadExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleLoadExpr(ReachingDefinitionDomain&amp; state, const Load* load)</div>
+
+</div><div class="mi priv" id="HandleStoreExpr">
+<span class="nm">HandleStoreExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleStoreExpr(ReachingDefinitionDomain&amp; state, const Store* store)</div>
+
+</div><div class="mi priv" id="HanldeStoreElemRefExpr">
+<span class="nm">HanldeStoreElemRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HanldeStoreElemRefExpr(ReachingDefinitionDomain&amp; state, const StoreElementRef&amp; storeElemRef)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+{
+  "moduleId": "frontend",
+  "className": "CompileStrategy",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/CompileStrategy.h",
+  "implFiles": [],
+  "description": "Compile Strategy use different compilation unit to compile.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Parse",
+      "signature": "virtual bool Parse() = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ConditionCompile",
+      "signature": "bool ConditionCompile() const",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarAfterSema",
+      "signature": "void DesugarAfterSema() const",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImportPackages",
+      "signature": "bool ImportPackages() const",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MacroExpand",
+      "signature": "bool MacroExpand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sema",
+      "signature": "virtual bool Sema() = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "OverflowStrategy",
+      "signature": "bool OverflowStrategy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugar",
+      "signature": "void PerformDesugar() const",
+      "description": "Desugar Syntactic sugar.",
+      "visibility": "protected",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCheck",
+      "signature": "void TypeCheck() const",
+      "description": "Do TypeCheck and Generic Instantiation.",
+      "visibility": "protected",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InteropConfigTomlCheck",
+      "signature": "void InteropConfigTomlCheck()",
+      "description": "Interop config toml file check format.",
+      "visibility": "protected",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAndMergeCjds",
+      "signature": "void ParseAndMergeCjds() const",
+      "description": "Do merge custom annotations from '.cj.d' file to ast tree. @details If the cjd file is in the same directory as the cjo file and the file name is the same as it, this function will do parse and macroexpand for it. @note This function will modify the ast tree in compiler instance",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 37
+}

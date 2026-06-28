@@ -1,0 +1,258 @@
+{
+  "moduleId": "sema",
+  "className": "MockManager",
+  "type": "class",
+  "headerFile": "src/Sema/Test/MockManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "GeneratedClassResult"
+  ],
+  "methods": [
+    {
+      "name": "MockManager",
+      "signature": "explicit MockManager(ImportManager& importManager, TypeManager& typeManager, const Ptr<MockUtils> mockUtils)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadMockLibDecls",
+      "signature": "void LoadMockLibDecls()",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteGeneratedClasses",
+      "signature": "void WriteGeneratedClasses()",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambdaValue",
+      "signature": "void HandleMockAnnotatedLambdaValue(AST::Expr& expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapWithRequireMockObject",
+      "signature": "void WrapWithRequireMockObject(AST::Expr& receiverExpr)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMockCall",
+      "signature": "static bool IsMockCall(const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMockClass",
+      "signature": "static bool IsMockClass(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMockKind",
+      "signature": "static MockKind GetMockKind(const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FindMockedClassOf",
+      "signature": "static Ptr<AST::ClassDecl> FindMockedClassOf(const AST::ClassLikeDecl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ComputeInstantiationNumberToMangleMockedDecl",
+      "signature": "int ComputeInstantiationNumberToMangleMockedDecl(const AST::ClassLikeDecl& declToMock)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMockedInterface",
+      "signature": "void AddMockedInterface(AST::ClassDecl& mockedDecl, AST::VarDecl& handlerFieldDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindDefaultValueForStubMethod",
+      "signature": "Ptr<AST::FuncDecl> FindDefaultValueForStubMethod(const Ptr<AST::Ty> retTy) const",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAssignmentsForSuperFields",
+      "signature": "void AddAssignmentsForSuperFields(const AST::FuncDecl& constructorOfMockedDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDeclId",
+      "signature": "OwnedPtr<AST::CallExpr> CreateDeclId(const AST::Decl& decl, AST::File& curFile) const",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParamsInfo",
+      "signature": "OwnedPtr<AST::ArrayLit> CreateParamsInfo(const AST::FuncDecl& decl, AST::File& curFile) const",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeParamsInfo",
+      "signature": "OwnedPtr<AST::ArrayLit> CreateTypeParamsInfo(const AST::FuncDecl& decl, AST::File& curFile) const",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFuncInfo",
+      "signature": "OwnedPtr<AST::CallExpr> CreateFuncInfo(AST::FuncDecl& funcDecl, AST::File& curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOuterDeclInfo",
+      "signature": "OwnedPtr<AST::Expr> CreateOuterDeclInfo(AST::FuncDecl& funcDecl, AST::File& curFile) const",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDeclKind",
+      "signature": "OwnedPtr<AST::CallExpr> CreateDeclKind(const AST::FuncDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetHandlerRefFromClass",
+      "signature": "OwnedPtr<AST::RefExpr> GetHandlerRefFromClass(const Ptr<AST::ClassDecl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCallHandlerForMethodWithDefault",
+      "signature": "void GenerateCallHandlerForMethodWithDefault(AST::CallExpr& callExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambdaWithCall",
+      "signature": "void HandleMockAnnotatedLambdaWithCall(AST::CallExpr& callExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambdaWithMemberAccess",
+      "signature": "void HandleMockAnnotatedLambdaWithMemberAccess(AST::MemberAccess& ma, AST::Expr& injectTo)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambdaWithRefExpr",
+      "signature": "void HandleMockAnnotatedLambdaWithRefExpr(const AST::RefExpr& refExpr, AST::Expr& injectTo)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambdaWithAssignExpr",
+      "signature": "void HandleMockAnnotatedLambdaWithAssignExpr(AST::AssignExpr& assignExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentStaticHandler",
+      "signature": "OwnedPtr<AST::Expr> GetCurrentStaticHandler(const Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMockedObjectHandler",
+      "signature": "OwnedPtr<AST::Expr> GetMockedObjectHandler(OwnedPtr<AST::RefExpr> objRef, const Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

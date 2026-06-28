@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "MaybeInitDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h",
+  "implFiles": [],
+  "description": "maybe init domain, indicate a state whether values have been init",
+  "baseClasses": [
+    "GenKillDomain<MaybeInitDomain>"
+  ],
+  "nestedTypes": [
+    "MaybeInitAnalysis",
+    "InitedMemberKind"
+  ],
+  "methods": [
+    {
+      "name": "MaybeInitDomain",
+      "signature": "MaybeInitDomain() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMaybeInitedAllocation",
+      "signature": "std::optional<bool> IsMaybeInitedAllocation(const Value* location) const",
+      "description": "check whether location is maybe inited",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMaybeInitedMember",
+      "signature": "InitedMemberKind IsMaybeInitedMember(size_t memberIndex) const",
+      "description": "check if member var is init in init function",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAllLocalMemberInited",
+      "signature": "void SetAllLocalMemberInited()",
+      "description": "init local member to inited.",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

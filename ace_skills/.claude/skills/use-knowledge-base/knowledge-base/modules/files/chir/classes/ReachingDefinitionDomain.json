@@ -1,0 +1,71 @@
+{
+  "moduleId": "chir",
+  "className": "ReachingDefinitionDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h",
+  "implFiles": [],
+  "description": "reaching definition domain, indicate a state whether values is unreachable",
+  "baseClasses": [
+    "AbstractDomain<ReachingDefinitionDomain>"
+  ],
+  "nestedTypes": [
+    "ReachingDefinitionAnalysis"
+  ],
+  "methods": [
+    {
+      "name": "ReachingDefinitionDomain",
+      "signature": "ReachingDefinitionDomain() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReachingDefinitionDomain",
+      "signature": "ReachingDefinitionDomain(std::unordered_map<const Value*, size_t>* allocateIdxMap)",
+      "description": "constructor of ReachingDefinitionDomain",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "bool Join(const ReachingDefinitionDomain& rhs) override",
+      "description": "join two domain to one",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "return formatted info string.",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReachingDef",
+      "signature": "const Store* CheckReachingDef(const Value* location) const",
+      "description": "check store location is reachable",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReachingLoadDef",
+      "signature": "const Load* CheckReachingLoadDef(const Value* location) const",
+      "description": "check load location is reachable",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

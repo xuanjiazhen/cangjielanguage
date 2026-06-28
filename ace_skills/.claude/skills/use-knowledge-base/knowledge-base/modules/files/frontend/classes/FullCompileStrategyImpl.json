@@ -1,0 +1,114 @@
+{
+  "moduleId": "frontend",
+  "className": "FullCompileStrategyImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Frontend/CompileStrategy.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FullCompileStrategyImpl",
+      "signature": "explicit FullCompileStrategyImpl(FullCompileStrategy& strategy) : s",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializePackageInfoFromFirstFile",
+      "signature": "InitializePackageInfoFromFirstFile(package)",
+      "description": "",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPackageConsistency",
+      "signature": "CheckPackageConsistency(*package)",
+      "description": "",
+      "visibility": "public",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "taskQueue",
+      "signature": "Utils::TaskQueue taskQueue(threadsNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(file->curPackage == &package, \"curPackage should be set to package\")",
+      "description": "",
+      "visibility": "public",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPackageConsistency",
+      "signature": "CheckPackageConsistency(package)",
+      "description": "",
+      "visibility": "public",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteFileInPackage",
+      "signature": "DeleteFileInPackage(package, filePath)",
+      "description": "",
+      "visibility": "public",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteFileInPackage",
+      "signature": "DeleteFileInPackage(package, filePath)",
+      "description": "",
+      "visibility": "public",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(s.ci->loadSrcFilesFromCache, \"loadSrcFilesFromCache must be true for incremental parse\")",
+      "description": "",
+      "visibility": "public",
+      "line": 346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildFileInfoQueueFromCache",
+      "signature": "BuildFileInfoQueueFromCache(package, fileInfoQueue)",
+      "description": "",
+      "visibility": "public",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MultiThreadParseOnePackage",
+      "signature": "MultiThreadParseOnePackage(package, fileInfoQueue)",
+      "description": "",
+      "visibility": "public",
+      "line": 350,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 91
+}

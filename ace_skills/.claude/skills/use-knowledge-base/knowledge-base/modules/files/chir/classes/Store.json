@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "Store",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Store a value to a reference.  Cangjie Code: var x = 1  // store `1` to `x`, `1` is the source value, `x` is the location",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetValue",
+      "signature": "Value* GetValue() const",
+      "description": "Get source value",
+      "visibility": "public",
+      "line": 555,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLocation",
+      "signature": "Value* GetLocation() const",
+      "description": "Get destination value",
+      "visibility": "public",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Store",
+      "signature": "~Store() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 563,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Store* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 571,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 545
+}

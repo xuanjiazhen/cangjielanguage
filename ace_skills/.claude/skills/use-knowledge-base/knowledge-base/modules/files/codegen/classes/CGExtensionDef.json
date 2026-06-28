@@ -1,0 +1,132 @@
+{
+  "moduleId": "codegen",
+  "className": "CGExtensionDef",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CGTypes/CGExtensionDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "InnerTiInfo"
+  ],
+  "methods": [
+    {
+      "name": "CGExtensionDef",
+      "signature": "explicit CGExtensionDef(CGModule& cgMod, const CHIR::CustomTypeDef& chirDef)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Emit",
+      "signature": "std::pair<uint32_t, std::vector<std::pair<const CHIR::Type*, const CHIR::Type*>>> Emit()",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEmptyExtensionDefContent",
+      "signature": "static std::vector<llvm::Constant*> GetEmptyExtensionDefContent(CGModule& cgMod, const CHIR::Type& targetType)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateExtensionDefForType",
+      "signature": "bool CreateExtensionDefForType(const CHIR::ClassType& inheritedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInterfaceFn",
+      "signature": "std::pair<llvm::Constant*, bool> GenerateInterfaceFn(const CHIR::ClassType& inheritedType)",
+      "description": "Returns a pair: The first element is FuncPtr if the second is `false` or TypeInfo if the second is `true`.",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateOuterTi",
+      "signature": "llvm::Constant* GenerateOuterTi(const CHIR::VirtualMethodInfo& funcInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateOuterTiFn",
+      "signature": "llvm::Constant* GenerateOuterTiFn(const CHIR::VirtualMethodInfo& funcInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFuncTableForType",
+      "signature": "llvm::Constant* GenerateFuncTableForType(const CHIR::ClassType& inheritedType, const CHIR::VTableInType& vtableInType)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateWhereConditionFn",
+      "signature": "llvm::Constant* GenerateWhereConditionFn()",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeInfoOfGeneric",
+      "signature": "llvm::Value* GetTypeInfoOfGeneric(IRBuilder2& irBuilder, CHIR::GenericType& gt)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectGenericParamIndicesMap",
+      "signature": "void CollectGenericParamIndicesMap()",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericParams",
+      "signature": "llvm::Value* CheckGenericParams(IRBuilder2& irBuilder, llvm::Value* retVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetType",
+      "signature": "static llvm::Constant* GetTargetType(CGModule& cgModule, const CHIR::Type& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 28
+}

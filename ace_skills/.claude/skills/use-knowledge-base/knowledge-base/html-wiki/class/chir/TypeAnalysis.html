@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TypeAnalysis - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / TypeAnalysis</div>
+<h1>TypeAnalysis</h1><p>constant type analysis for CHIR IR to devirt invoke call</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/TypeAnalysis.h</div><h2>继承</h2><p><span>ValueAnalysis&lt;TypeValueDomain&gt;</span></p><h2>Public 方法 (5)</h2><div class="mi pub" id="CheckFuncHasInvoke">
+<span class="nm">CheckFuncHasInvoke</span> <span class="tag tag-pub">public</span>
+<div class='desc'>check CHIR function whether has invoke expression</div>
+<div class="sig">static bool CheckFuncHasInvoke(const BlockGroup&amp; body)</div>
+
+</div><div class="mi pub" id="Filter">
+<span class="nm">Filter</span> <span class="tag tag-pub">public</span>
+<div class='desc'>call CheckFuncHasInvoke to detect CHIR function whether has invoke expression</div>
+<div class="sig">static bool Filter(const Func&amp; method)</div>
+
+</div><div class="mi pub" id="PrintDebugMessage">
+<span class="nm">PrintDebugMessage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>print type value with its expression.</div>
+<div class="sig">void PrintDebugMessage(const Expression* expr, const TypeValue* absVal) const</div>
+
+</div><div class="mi pub" id="TypeAnalysis">
+<span class="nm">TypeAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor for type analysis</div>
+<div class="sig">TypeAnalysis() = delete</div>
+
+</div><div class="mi pub" id="TypeAnalysis">
+<span class="nm">TypeAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor for type analysis</div>
+<div class="sig">TypeAnalysis(const Func* func, CHIRBuilder&amp; builder, bool isDebug, const DevirtualizationInfo&amp; devirtInfo)</div>
+
+</div><h2>Private 方法 (14)</h2><div class="mi priv" id="HandleAllocateExpr">
+<span class="nm">HandleAllocateExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleAllocateExpr(TypeDomain&amp; state, const Allocate* expression, Value* newObj) override</div>
+
+</div><div class="mi priv" id="HandleApplyExpr">
+<span class="nm">HandleApplyExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleApplyExpr(TypeDomain&amp; state, const Apply* apply, Value* refObj) override</div>
+
+</div><div class="mi priv" id="HandleBoxExpr">
+<span class="nm">HandleBoxExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleBoxExpr(TypeDomain&amp; state, const Box* boxExpr) const</div>
+
+</div><div class="mi priv" id="HandleDefaultExpr">
+<span class="nm">HandleDefaultExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleDefaultExpr(TypeDomain&amp; state, const Expression* expr) const</div>
+
+</div><div class="mi priv" id="HandleFuncParam">
+<span class="nm">HandleFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleFuncParam(TypeDomain&amp; state, Parameter* param, Value* refObj) override</div>
+
+</div><div class="mi priv" id="HandleInvokeExpr">
+<span class="nm">HandleInvokeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleInvokeExpr(TypeDomain&amp; state, const Invoke* invoke, Value* refObj) override</div>
+
+</div><div class="mi priv" id="HandleMemberAccess">
+<span class="nm">HandleMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMemberAccess(TypeDomain&amp; state, const TMemberAccess* memberAccess) const</div>
+
+</div><div class="mi priv" id="HandleNormalExpressionEffect">
+<span class="nm">HandleNormalExpressionEffect</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleNormalExpressionEffect(TypeDomain&amp; state, const Expression* expression) override</div>
+
+</div><div class="mi priv" id="HandleTerminatorEffect">
+<span class="nm">HandleTerminatorEffect</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::optional&lt;Block*&gt; HandleTerminatorEffect(TypeDomain&amp; state, const Terminator* terminator) override</div>
+
+</div><div class="mi priv" id="HandleTypeCastExpr">
+<span class="nm">HandleTypeCastExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename TTypeCast&gt; void HandleTypeCastExpr(TypeDomain&amp; state, const TTypeCast* typecast) const</div>
+
+</div><div class="mi priv" id="PreHandleDefaultExpr">
+<span class="nm">PreHandleDefaultExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Value* PreHandleDefaultExpr(TypeDomain&amp; state, const Expression* expr) const</div>
+
+</div><div class="mi priv" id="PreHandleFieldExpr">
+<span class="nm">PreHandleFieldExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PreHandleFieldExpr(TypeDomain&amp; state, const Field* field) override</div>
+
+</div><div class="mi priv" id="PreHandleGetElementRefExpr">
+<span class="nm">PreHandleGetElementRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PreHandleGetElementRefExpr(TypeDomain&amp; state, const GetElementRef* getElemRef) override</div>
+
+</div><div class="mi priv" id="UpdateDefaultValue">
+<span class="nm">UpdateDefaultValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateDefaultValue(TypeDomain&amp; state, Value* value, Value* refObj, Type* relType = nullptr) const</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

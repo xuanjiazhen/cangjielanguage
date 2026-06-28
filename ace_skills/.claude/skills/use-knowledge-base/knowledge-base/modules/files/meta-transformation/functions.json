@@ -1,0 +1,20 @@
+{
+  "moduleId": "meta-transformation",
+  "functionCount": 2,
+  "functions": [
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<DeclT, CHIR::Func>)",
+      "description": "",
+      "file": "include/cangjie/MetaTransformation/MetaTransform.h",
+      "line": 66
+    },
+    {
+      "name": "AddMetaTransform",
+      "signature": "template <typename MT> void AddMetaTransform(std::unique_ptr<MT> mt)",
+      "description": "",
+      "file": "include/cangjie/MetaTransformation/MetaTransform.h",
+      "line": 99
+    }
+  ]
+}

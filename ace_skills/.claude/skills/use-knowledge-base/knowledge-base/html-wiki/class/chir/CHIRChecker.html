@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIRChecker - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Checker.html">Checker</a> / CHIRChecker</div>
+<h1>CHIRChecker</h1><p>检查器</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Checker/CHIRChecker.h</div><h2>嵌套类型</h2><p>Rule, VirMethodFullContext</p><h2>Public 方法 (2)</h2><div class="mi pub" id="CHIRChecker">
+<span class="nm">CHIRChecker</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CHIRChecker(const Package&amp; package, const Cangjie::GlobalOptions&amp; opts, CHIRBuilder&amp; builder)</div>
+
+</div><div class="mi pub" id="CheckPackage">
+<span class="nm">CheckPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool CheckPackage(const std::unordered_set&lt;Rule&gt;&amp; r)</div>
+
+</div><h2>Private 方法 (132)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CheckAbstractMethod">
+<span class="nm">CheckAbstractMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAbstractMethod(const ClassDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckAllocate">
+<span class="nm">CheckAllocate</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAllocate(const Allocate&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckAllocateBase">
+<span class="nm">CheckAllocateBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAllocateBase(const AllocateBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckAllocateWithException">
+<span class="nm">CheckAllocateWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAllocateWithException(const AllocateWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckApply">
+<span class="nm">CheckApply</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckApply(const Apply&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckApplyBase">
+<span class="nm">CheckApplyBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckApplyBase(const ApplyBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckApplyFuncRetValue">
+<span class="nm">CheckApplyFuncRetValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckApplyFuncRetValue(const Type&amp; instRetType, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckApplyWithException">
+<span class="nm">CheckApplyWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckApplyWithException(const ApplyWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBinaryExprBase">
+<span class="nm">CheckBinaryExprBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBinaryExprBase(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBinaryExpression">
+<span class="nm">CheckBinaryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBinaryExpression(const BinaryExpression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBitExpression">
+<span class="nm">CheckBitExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBitExpression(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBlock">
+<span class="nm">CheckBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBlock(const Block&amp; block, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBlockGroup">
+<span class="nm">CheckBlockGroup</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBlockGroup(const BlockGroup&amp; blockGroup, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBox">
+<span class="nm">CheckBox</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBox(const Box&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckBranch">
+<span class="nm">CheckBranch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckBranch(const Branch&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckCFuncType">
+<span class="nm">CheckCFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCFuncType(const FuncType&amp; funcType, const Lambda* lambda, const FuncBase&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckCStruct">
+<span class="nm">CheckCStruct</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCStruct(const StructDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckCalculExpression">
+<span class="nm">CheckCalculExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCalculExpression(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckCallee">
+<span class="nm">CheckCallee</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCallee(const Value&amp; callee, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckClassDef">
+<span class="nm">CheckClassDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckClassDef(const ClassDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckCompareExpression">
+<span class="nm">CheckCompareExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCompareExpression(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckConstant">
+<span class="nm">CheckConstant</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckConstant(const Constant&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckControlFlowExpression">
+<span class="nm">CheckControlFlowExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckControlFlowExpression(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckCustomType">
+<span class="nm">CheckCustomType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCustomType(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckCustomTypeDef">
+<span class="nm">CheckCustomTypeDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCustomTypeDef(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckCustomTypeDefIdentifier">
+<span class="nm">CheckCustomTypeDefIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCustomTypeDefIdentifier(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckDebug">
+<span class="nm">CheckDebug</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckDebug(const Debug&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckEnumDef">
+<span class="nm">CheckEnumDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckEnumDef(const EnumDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckEnumTuple">
+<span class="nm">CheckEnumTuple</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckEnumTuple(const Tuple&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckExit">
+<span class="nm">CheckExit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckExit(const Exit&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckExponentiationExpression">
+<span class="nm">CheckExponentiationExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckExponentiationExpression(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckExpression">
+<span class="nm">CheckExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckExpression(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckExtendDef">
+<span class="nm">CheckExtendDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckExtendDef(const ExtendDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckField">
+<span class="nm">CheckField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckField(const Field&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckFieldByName">
+<span class="nm">CheckFieldByName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckFieldByName(const FieldByName&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckFunc">
+<span class="nm">CheckFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckFunc(const Func&amp; func)</div>
+
+</div><div class="mi priv" id="CheckFuncBase">
+<span class="nm">CheckFuncBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckFuncBase(const FuncBase&amp; func)</div>
+
+</div><div class="mi priv" id="CheckFuncType">
+<span class="nm">CheckFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckFuncType(const Type* type, const Lambda* lambda, const FuncBase&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetElementByName">
+<span class="nm">CheckGetElementByName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetElementByName(const GetElementByName&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetElementRef">
+<span class="nm">CheckGetElementRef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetElementRef(const GetElementRef&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetException">
+<span class="nm">CheckGetException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetException(const GetException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetInstantiateValue">
+<span class="nm">CheckGetInstantiateValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetInstantiateValue(const GetInstantiateValue&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetRTTI">
+<span class="nm">CheckGetRTTI</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetRTTI(const GetRTTI&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGetRTTIStatic">
+<span class="nm">CheckGetRTTIStatic</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetRTTIStatic(const GetRTTIStatic&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckGlobalValueIdentifier">
+<span class="nm">CheckGlobalValueIdentifier</span> <span class="tag tag-priv">private</span>
+<div class='desc'>global identifier must be unique</div>
+<div class="sig">bool CheckGlobalValueIdentifier(const Value&amp; value)</div>
+
+</div><div class="mi priv" id="CheckGlobalVar">
+<span class="nm">CheckGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGlobalVar(const GlobalVarBase&amp; var)</div>
+
+</div><div class="mi priv" id="CheckGlobalVarType">
+<span class="nm">CheckGlobalVarType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGlobalVarType(const GlobalVarBase&amp; var)</div>
+
+</div><div class="mi priv" id="CheckGoTo">
+<span class="nm">CheckGoTo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGoTo(const GoTo&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckHaveResult">
+<span class="nm">CheckHaveResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckHaveResult(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckImportedVarAndFuncs">
+<span class="nm">CheckImportedVarAndFuncs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckImportedVarAndFuncs(const ImportedValue&amp; value)</div>
+
+</div><div class="mi priv" id="CheckInout">
+<span class="nm">CheckInout</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInout(const IntrinsicBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInoutOpSrc">
+<span class="nm">CheckInoutOpSrc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInoutOpSrc(const Value&amp; op, const IntrinsicBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInstanceMemberVar">
+<span class="nm">CheckInstanceMemberVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInstanceMemberVar(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckInstanceOf">
+<span class="nm">CheckInstanceOf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInstanceOf(const InstanceOf&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckIntOpWithException">
+<span class="nm">CheckIntOpWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIntOpWithException(const IntOpWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckIntrinsic">
+<span class="nm">CheckIntrinsic</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIntrinsic(const Intrinsic&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckIntrinsicBase">
+<span class="nm">CheckIntrinsicBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIntrinsicBase(const IntrinsicBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckIntrinsicWithException">
+<span class="nm">CheckIntrinsicWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIntrinsicWithException(const IntrinsicWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvoke">
+<span class="nm">CheckInvoke</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvoke(const Invoke&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvokeBase">
+<span class="nm">CheckInvokeBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvokeBase(const InvokeBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvokeStatic">
+<span class="nm">CheckInvokeStatic</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvokeStatic(const InvokeStatic&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvokeStaticBase">
+<span class="nm">CheckInvokeStaticBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvokeStaticBase(const InvokeStaticBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvokeStaticWithException">
+<span class="nm">CheckInvokeStaticWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvokeStaticWithException(const InvokeStaticWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckInvokeWithException">
+<span class="nm">CheckInvokeWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInvokeWithException(const InvokeWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckLambda">
+<span class="nm">CheckLambda</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckLambda(const Lambda&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckLiftedLambdaType">
+<span class="nm">CheckLiftedLambdaType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckLiftedLambdaType(const FuncBase&amp; func)</div>
+
+</div><div class="mi priv" id="CheckLoad">
+<span class="nm">CheckLoad</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckLoad(const Load&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckLocalId">
+<span class="nm">CheckLocalId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckLocalId(BlockGroup&amp; blockGroup, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckLogicExpression">
+<span class="nm">CheckLogicExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckLogicExpression(const BinaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckMemoryExpression">
+<span class="nm">CheckMemoryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckMemoryExpression(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckMultiBranch">
+<span class="nm">CheckMultiBranch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckMultiBranch(const MultiBranch&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckNormalTuple">
+<span class="nm">CheckNormalTuple</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckNormalTuple(const Tuple&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckOriginalLambdaInfo">
+<span class="nm">CheckOriginalLambdaInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckOriginalLambdaInfo(const FuncBase&amp; func)</div>
+
+</div><div class="mi priv" id="CheckOtherExpression">
+<span class="nm">CheckOtherExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckOtherExpression(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckParamTypes">
+<span class="nm">CheckParamTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckParamTypes(const std::vector&lt;Type*&gt;&amp; paramTypes, const Lambda* lambda, const FuncBase&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckParentCustomTypeDef">
+<span class="nm">CheckParentCustomTypeDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckParentCustomTypeDef(const FuncBase&amp; func, const CustomTypeDef&amp; def, bool isInDef)</div>
+
+</div><div class="mi priv" id="CheckPredecessors">
+<span class="nm">CheckPredecessors</span> <span class="tag tag-priv">private</span>
+<div class='desc'>the successor of current block&#x27;s predecessor must be current block</div>
+<div class="sig">void CheckPredecessors(const Block&amp; block, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRaiseException">
+<span class="nm">CheckRaiseException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRaiseException(const RaiseException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRawArrayAllocate">
+<span class="nm">CheckRawArrayAllocate</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRawArrayAllocate(const RawArrayAllocate&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRawArrayAllocateBase">
+<span class="nm">CheckRawArrayAllocateBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRawArrayAllocateBase(const RawArrayAllocateBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRawArrayAllocateWithException">
+<span class="nm">CheckRawArrayAllocateWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRawArrayAllocateWithException(const RawArrayAllocateWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRawArrayInitByValue">
+<span class="nm">CheckRawArrayInitByValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRawArrayInitByValue(const RawArrayInitByValue&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRawArrayLiteralInit">
+<span class="nm">CheckRawArrayLiteralInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRawArrayLiteralInit(const RawArrayLiteralInit&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckRetureTypeIfIsVoid">
+<span class="nm">CheckRetureTypeIfIsVoid</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckRetureTypeIfIsVoid(const FuncBase&amp; topLevelFunc, const FuncType&amp; funcType, bool needBeVoid)</div>
+
+</div><div class="mi priv" id="CheckSpawn">
+<span class="nm">CheckSpawn</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckSpawn(const Spawn&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckSpawnBase">
+<span class="nm">CheckSpawnBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckSpawnBase(const SpawnBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckSpawnWithException">
+<span class="nm">CheckSpawnWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckSpawnWithException(const SpawnWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckStaticMemberVar">
+<span class="nm">CheckStaticMemberVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStaticMemberVar(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckStore">
+<span class="nm">CheckStore</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStore(const Store&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckStoreElementByName">
+<span class="nm">CheckStoreElementByName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStoreElementByName(const StoreElementByName&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckStoreElementRef">
+<span class="nm">CheckStoreElementRef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStoreElementRef(const StoreElementRef&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckStructDef">
+<span class="nm">CheckStructDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStructDef(const StructDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckStructTuple">
+<span class="nm">CheckStructTuple</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStructTuple(const Tuple&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTerminator">
+<span class="nm">CheckTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTerminator(const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTerminatorJump">
+<span class="nm">CheckTerminatorJump</span> <span class="tag tag-priv">private</span>
+<div class='desc'>terminator can&#x27;t jump to another block group</div>
+<div class="sig">void CheckTerminatorJump(const Terminator&amp; terminator, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTransformToConcrete">
+<span class="nm">CheckTransformToConcrete</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTransformToConcrete(const TransformToConcrete&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTransformToGeneric">
+<span class="nm">CheckTransformToGeneric</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTransformToGeneric(const TransformToGeneric&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTuple">
+<span class="nm">CheckTuple</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTuple(const Tuple&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTypeCast">
+<span class="nm">CheckTypeCast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTypeCast(const TypeCast&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckTypeCastWithException">
+<span class="nm">CheckTypeCastWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckTypeCastWithException(const TypeCastWithException&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckUnBox">
+<span class="nm">CheckUnBox</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnBox(const UnBox&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckUnBoxToRef">
+<span class="nm">CheckUnBoxToRef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnBoxToRef(const UnBoxToRef&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckUnaryExprBase">
+<span class="nm">CheckUnaryExprBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnaryExprBase(const UnaryExprBase&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckUnaryExpression">
+<span class="nm">CheckUnaryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnaryExpression(const UnaryExpression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckUnreachableGenericTypeInExpr">
+<span class="nm">CheckUnreachableGenericTypeInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnreachableGenericTypeInExpr(const Expression&amp; expr, std::vector&lt;GenericType*&gt;&amp; reachableGenericTypes)</div>
+
+</div><div class="mi priv" id="CheckUnreachableOpAndGenericTyInFuncBody">
+<span class="nm">CheckUnreachableOpAndGenericTyInFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnreachableOpAndGenericTyInFuncBody(const BlockGroup&amp; blockGroup)</div>
+
+</div><div class="mi priv" id="CheckUnreachableOperandInExpr">
+<span class="nm">CheckUnreachableOperandInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnreachableOperandInExpr(const Expression&amp; expr, std::vector&lt;Value*&gt;&amp; reachableValues)</div>
+
+</div><div class="mi priv" id="CheckVArray">
+<span class="nm">CheckVArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckVArray(const VArray&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckVArrayBuilder">
+<span class="nm">CheckVArrayBuilder</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckVArrayBuilder(const VArrayBuilder&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckVTable">
+<span class="nm">CheckVTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckVTable(const CustomTypeDef&amp; def)</div>
+
+</div><div class="mi priv" id="CheckVTableExist">
+<span class="nm">CheckVTableExist</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::vector&lt;VirtualMethodInfo&gt;* CheckVTableExist(const BuiltinType&amp; thisType, const ClassType&amp; srcParentType)</div>
+
+</div><div class="mi priv" id="CheckVTableExist">
+<span class="nm">CheckVTableExist</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::vector&lt;VirtualMethodInfo&gt;* CheckVTableExist(const CustomType&amp; thisType, const ClassType&amp; srcParentType)</div>
+
+</div><div class="mi priv" id="CheckVTableExist">
+<span class="nm">CheckVTableExist</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::vector&lt;VirtualMethodInfo&gt;* CheckVTableExist(const ClassType&amp; srcParentType, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="CheckVTableExist">
+<span class="nm">CheckVTableExist</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::vector&lt;VirtualMethodInfo&gt;* CheckVTableExist(const GenericType&amp; thisType, const ClassType&amp; srcParentType)</div>
+
+</div><div class="mi priv" id="CheckVirtualMethod">
+<span class="nm">CheckVirtualMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckVirtualMethod(const VirMethodFullContext&amp; methodCtx, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="ErrorInExpr">
+<span class="nm">ErrorInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ErrorInExpr(const Value&amp; func, const Expression&amp; expr, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="ErrorInFunc">
+<span class="nm">ErrorInFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ErrorInFunc(const Value&amp; func, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="ErrorInGlobalVar">
+<span class="nm">ErrorInGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ErrorInGlobalVar(const GlobalVarBase&amp; var, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="ErrorInLambdaOrFunc">
+<span class="nm">ErrorInLambdaOrFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ErrorInLambdaOrFunc(const FuncBase&amp; func, const Lambda* lambda, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="Errorln">
+<span class="nm">Errorln</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Errorln(const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="InstTypeCanSetToGenericRelatedType">
+<span class="nm">InstTypeCanSetToGenericRelatedType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool InstTypeCanSetToGenericRelatedType(Type&amp; instType, const Type&amp; genericRelatedType)</div>
+
+</div><div class="mi priv" id="OperandNumAtLeast">
+<span class="nm">OperandNumAtLeast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool OperandNumAtLeast(size_t expectedNum, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="OperandNumIsEqual">
+<span class="nm">OperandNumIsEqual</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool OperandNumIsEqual(size_t expectedNum, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="OperandNumIsEqual">
+<span class="nm">OperandNumIsEqual</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool OperandNumIsEqual(const std::vector&lt;size_t&gt;&amp; expectedNum, const Expression&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="ShouldNotHaveResult">
+<span class="nm">ShouldNotHaveResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ShouldNotHaveResult(const Terminator&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="SuccessorNumAtLeast">
+<span class="nm">SuccessorNumAtLeast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SuccessorNumAtLeast(size_t expectedNum, const Terminator&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="SuccessorNumIsEqual">
+<span class="nm">SuccessorNumIsEqual</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SuccessorNumIsEqual(size_t expectedNum, const Terminator&amp; expr, const Func&amp; topLevelFunc)</div>
+
+</div><div class="mi priv" id="TypeIsExpected">
+<span class="nm">TypeIsExpected</span> <span class="tag tag-priv">private</span>
+<div class='desc'>`srcType` can be set to `dstType` 1. store `srcType` to `dstType` 2. func call from arg type(`srcType`) to param type(`dstType`) 3. get element ref from declared type(`srcType`) to user point type(`dstType`) 4. store element ref from user point type(`srcType`) to declared type(`dstType`)</div>
+<div class="sig">bool TypeIsExpected(const Type&amp; srcType, const Type&amp; dstType)</div>
+
+</div><div class="mi priv" id="WarningInExpr">
+<span class="nm">WarningInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WarningInExpr(const Value&amp; func, const Expression&amp; expr, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="WarningInFunc">
+<span class="nm">WarningInFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WarningInFunc(const Value&amp; func, const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="Warningln">
+<span class="nm">Warningln</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Warningln(const std::string&amp; info)</div>
+
+</div><div class="mi priv" id="taskQueue">
+<span class="nm">taskQueue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Cangjie::Utils::TaskQueue taskQueue(threadNum)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

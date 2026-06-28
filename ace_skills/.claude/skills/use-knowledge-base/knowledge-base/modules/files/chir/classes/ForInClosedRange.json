@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "ForInClosedRange",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression to describe `for-in`.  Cangjie Code: for (x in 0..=10) {}  // this pattern is translated to `ForInClosedRange`",
+  "baseClasses": [
+    "ForIn"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetExecutionOrder",
+      "signature": "BGExecutionOrder GetExecutionOrder() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1955,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ForInClosedRange",
+      "signature": "explicit ForInClosedRange(Value* inductionVar, Value* loopCondVar, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1958,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ForInClosedRange",
+      "signature": "~ForInClosedRange() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1959,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "ForInClosedRange* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1961,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1948
+}

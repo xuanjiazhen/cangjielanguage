@@ -1,0 +1,105 @@
+{
+  "moduleId": "sema",
+  "className": "TyInstantiator",
+  "type": "class",
+  "headerFile": "include/cangjie/Sema/TypeManager.h",
+  "implFiles": [],
+  "description": "The class is used to store typeMapping and ctxVars as context condition of the recursive instantiation.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TypeManager"
+  ],
+  "methods": [
+    {
+      "name": "~TyInstantiator",
+      "signature": "~TyInstantiator() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Instantiate",
+      "signature": "Ptr<AST::Ty> Instantiate(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 583,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedStructTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedStructTy(AST::StructTy& structTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedClassTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedClassTy(AST::ClassTy& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 585,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedInterfaceTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedInterfaceTy(AST::InterfaceTy& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 586,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedEnumTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedEnumTy(AST::EnumTy& enumTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 587,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedArrayTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedArrayTy(AST::ArrayTy& arrayTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedPointerTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedPointerTy(AST::PointerTy& cptrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedSetTy",
+      "signature": "template <typename SetTy> Ptr<AST::Ty> GetInstantiatedSetTy(SetTy& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedGenericTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedGenericTy(AST::GenericsTy& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 592,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 571
+}

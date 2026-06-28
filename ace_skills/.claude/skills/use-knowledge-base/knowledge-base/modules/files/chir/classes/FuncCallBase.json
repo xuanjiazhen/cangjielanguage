@@ -1,0 +1,69 @@
+{
+  "moduleId": "chir",
+  "className": "FuncCallBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FuncCallBase",
+      "signature": "explicit FuncCallBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FuncCallBase",
+      "signature": "explicit FuncCallBase(const FuncCall* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FuncCallBase",
+      "signature": "explicit FuncCallBase(const FuncCallWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetThisType",
+      "signature": "Type* GetThisType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "std::vector<Type*> GetInstantiatedTypeArgs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 33
+}

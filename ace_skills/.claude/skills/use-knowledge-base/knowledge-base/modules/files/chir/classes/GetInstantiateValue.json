@@ -1,0 +1,73 @@
+{
+  "moduleId": "chir",
+  "className": "GetInstantiateValue",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Store instantiated types.  Cangjie Code: func foo<T>() {} let x = foo<Bool>  // we need to store `Bool` for `x`, otherwise, // we won't know which instantiated type args are used in next line x()",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetInstantiateTypes",
+      "signature": "std::vector<Type*> GetInstantiateTypes() const",
+      "description": "",
+      "visibility": "public",
+      "line": 2293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericResult",
+      "signature": "Value* GetGenericResult() const",
+      "description": "",
+      "visibility": "public",
+      "line": 2295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 2300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiateValue",
+      "signature": "explicit GetInstantiateValue(Value* val, std::vector<Type*> insTypes, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 2303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GetInstantiateValue",
+      "signature": "~GetInstantiateValue() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 2304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "GetInstantiateValue* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2306,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2285
+}

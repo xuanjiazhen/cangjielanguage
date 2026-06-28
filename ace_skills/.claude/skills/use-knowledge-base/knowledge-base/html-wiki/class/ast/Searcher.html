@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Searcher - AST (抽象语法树) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html" class="active">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/ast.html">AST (抽象语法树)</a> / Searcher</div>
+<h1>Searcher</h1><p>AST Searcher will find the AST node by Query.</p><div class="meta">模块: <a href="../../module/ast.html">AST (抽象语法树)</a> · 文件: include/cangjie/AST/Searcher.h</div><h2>嵌套类型</h2><p>PosSearchApi</p><h2>Public 方法 (3)</h2><div class="mi pub" id="GetScopeNamesByPrefix">
+<span class="nm">GetScopeNamesByPrefix</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;std::string&gt; GetScopeNamesByPrefix(const ASTContext&amp; ctx, const std::string&amp; prefix) const</div>
+
+</div><div class="mi pub" id="InvalidateCacheBut">
+<span class="nm">InvalidateCacheBut</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Clear all caches except</div>
+<div class="sig">void InvalidateCacheBut(const std::string&amp; query)</div>
+
+</div><div class="mi pub" id="Search">
+<span class="nm">Search</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;AST::Symbol*&gt; Search(const ASTContext&amp; ctx, const Query* query, const Order&amp; order = Sort::posDesc)</div>
+
+</div><h2>Private 方法 (21)</h2><div class="mi priv" id="Difference">
+<span class="nm">Difference</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; Difference(const std::set&lt;AST::Symbol*&gt;&amp; set1, const std::set&lt;AST::Symbol*&gt;&amp; set2) const</div>
+
+</div><div class="mi priv" id="GetAstKindsBySuffix">
+<span class="nm">GetAstKindsBySuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;std::string&gt; GetAstKindsBySuffix(const ASTContext&amp; ctx, const std::string&amp; suffix) const</div>
+
+</div><div class="mi priv" id="GetIDs">
+<span class="nm">GetIDs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDs(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="GetIDsByASTKind">
+<span class="nm">GetIDsByASTKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByASTKind(const ASTContext&amp; ctx, const std::string&amp; astKind) const</div>
+
+</div><div class="mi priv" id="GetIDsByASTKind">
+<span class="nm">GetIDsByASTKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByASTKind(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="GetIDsByName">
+<span class="nm">GetIDsByName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByName(const ASTContext&amp; ctx, const std::string&amp; name) const</div>
+
+</div><div class="mi priv" id="GetIDsByName">
+<span class="nm">GetIDsByName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByName(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="GetIDsByNamePrefix">
+<span class="nm">GetIDsByNamePrefix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByNamePrefix(const ASTContext&amp; ctx, const std::string&amp; prefix) const</div>
+
+</div><div class="mi priv" id="GetIDsByNameSuffix">
+<span class="nm">GetIDsByNameSuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByNameSuffix(const ASTContext&amp; ctx, const std::string&amp; suffix) const</div>
+
+</div><div class="mi priv" id="GetIDsByPos">
+<span class="nm">GetIDsByPos</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByPos(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="GetIDsByPosGT">
+<span class="nm">GetIDsByPosGT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByPosGT(const ASTContext&amp; ctx, const Position&amp; pos, bool contain = false) const</div>
+
+</div><div class="mi priv" id="GetIDsByPosLT">
+<span class="nm">GetIDsByPosLT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByPosLT(const ASTContext&amp; ctx, const Position&amp; pos, bool contain = false) const</div>
+
+</div><div class="mi priv" id="GetIDsByScopeLevel">
+<span class="nm">GetIDsByScopeLevel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByScopeLevel(const ASTContext&amp; ctx, uint32_t scopeLevel) const</div>
+
+</div><div class="mi priv" id="GetIDsByScopeLevel">
+<span class="nm">GetIDsByScopeLevel</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByScopeLevel(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="GetIDsByScopeName">
+<span class="nm">GetIDsByScopeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByScopeName(const ASTContext&amp; ctx, const std::string&amp; scopeName) const</div>
+
+</div><div class="mi priv" id="GetIDsByScopeName">
+<span class="nm">GetIDsByScopeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; GetIDsByScopeName(const ASTContext&amp; ctx, const Query&amp; query) const</div>
+
+</div><div class="mi priv" id="InFiles">
+<span class="nm">InFiles</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool InFiles(const std::unordered_set&lt;uint64_t&gt;&amp; files, const AST::Symbol&amp; id) const</div>
+
+</div><div class="mi priv" id="Intersection">
+<span class="nm">Intersection</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::set&lt;AST::Symbol*&gt; Intersection(const std::set&lt;AST::Symbol*&gt;&amp; set1, const std::set&lt;AST::Symbol*&gt;&amp; set2)</div>
+
+</div><div class="mi priv" id="PerformSearch">
+<span class="nm">PerformSearch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::set&lt;AST::Symbol*&gt; PerformSearch(const ASTContext&amp; ctx, const Query&amp; query)</div>
+
+</div><div class="mi priv" id="StrToUint">
+<span class="nm">StrToUint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">unsigned long StrToUint(const ASTContext&amp; ctx, const std::string&amp; queryVal) const</div>
+
+</div><div class="mi priv" id="Union">
+<span class="nm">Union</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::set&lt;AST::Symbol*&gt; Union(const std::set&lt;AST::Symbol*&gt;&amp; set1, const std::set&lt;AST::Symbol*&gt;&amp; set2)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

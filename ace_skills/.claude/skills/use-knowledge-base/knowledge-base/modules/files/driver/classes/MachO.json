@@ -1,0 +1,168 @@
+{
+  "moduleId": "driver",
+  "className": "MachO",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/MachO.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ToolChain"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToolChain",
+      "signature": ": ToolChain(driver, driverOptions, backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~MachO",
+      "signature": "~MachO() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessGeneration",
+      "signature": "bool ProcessGeneration(std::vector<TempFileInfo>& objFiles) override",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "bool PrepareDependencyPath() override",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeLibraryPaths",
+      "signature": "void InitializeLibraryPaths() override",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetArchString",
+      "signature": "virtual std::string GetTargetArchString() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateArchiveTool",
+      "signature": "virtual void GenerateArchiveTool(const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "HandleLLVMLinkOptions",
+      "signature": "void HandleLLVMLinkOptions(const std::vector<TempFileInfo>& objFiles, Tool& tool)",
+      "description": "",
+      "visibility": "protected",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleLibrarySearchPaths",
+      "signature": "virtual void HandleLibrarySearchPaths(Tool& tool, const std::string& cangjieLibPath)",
+      "description": "",
+      "visibility": "protected",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AddCRuntimeLibraryPaths",
+      "signature": "virtual void AddCRuntimeLibraryPaths()",
+      "description": "",
+      "visibility": "protected",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AddSystemLibraryPaths",
+      "signature": "virtual void AddSystemLibraryPaths()",
+      "description": "",
+      "visibility": "protected",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateLinkOptions",
+      "signature": "virtual void GenerateLinkOptions([[maybe_unused]] Tool& tool)",
+      "description": "",
+      "visibility": "protected",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateLinking",
+      "signature": "virtual TempFileInfo GenerateLinking(const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateDebugSymbolFile",
+      "signature": "virtual void GenerateDebugSymbolFile(const TempFileInfo& binaryFile)",
+      "description": "",
+      "visibility": "protected",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateStripSymbolFile",
+      "signature": "void GenerateStripSymbolFile(const TempFileInfo& binaryFile)",
+      "description": "",
+      "visibility": "protected",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptionsOfBuiltinLibsForStaticLink",
+      "signature": "void GenerateLinkOptionsOfBuiltinLibsForStaticLink(Tool& tool) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptionsOfBuiltinLibsForDyLink",
+      "signature": "void GenerateLinkOptionsOfBuiltinLibsForDyLink(Tool& tool) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

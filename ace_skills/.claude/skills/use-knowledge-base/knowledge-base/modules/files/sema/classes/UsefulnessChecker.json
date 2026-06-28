@@ -1,0 +1,159 @@
+{
+  "moduleId": "sema",
+  "className": "UsefulnessChecker",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/PatternUsefulness.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FindWitnessesForWildcard",
+      "signature": "return FindWitnessesForWildcard(vec)",
+      "description": "",
+      "visibility": "public",
+      "line": 856,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindWitnessesForExpandedOr",
+      "signature": "return FindWitnessesForExpandedOr(vec.ExpandOr() )",
+      "description": "",
+      "visibility": "public",
+      "line": 859,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PatternStack",
+      "signature": "PatternStack(DestructedPattern(Constructor::Wildcard() ,",
+      "description": "",
+      "visibility": "public",
+      "line": 863,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindWitnessesBySpecialization",
+      "signature": "return FindWitnessesBySpecialization(vec, head.Ctor() )",
+      "description": "",
+      "visibility": "public",
+      "line": 868,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitWildcardForSealed",
+      "signature": "SplitWildcardForSealed(ctors, *sealedTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 892,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "directSubtypes",
+      "signature": "std::set<Ptr<Ty>, CmpTyByName> directSubtypes(sealedTy.directSubtypes.cbegin() , sealedTy.directSubtypes.cend())",
+      "description": "",
+      "visibility": "private",
+      "line": 930,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(Ty::IsTyCorrect(subTy) )",
+      "description": "",
+      "visibility": "private",
+      "line": 932,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitWildcardForSealed",
+      "signature": "SplitWildcardForSealed(ctors, *subSealed)",
+      "description": "",
+      "visibility": "private",
+      "line": 934,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ct.declPtr)",
+      "description": "",
+      "visibility": "private",
+      "line": 941,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(head.Ctor() .Kind() == ConstructorKind::WILDCARD)",
+      "description": "",
+      "visibility": "private",
+      "line": 951,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindWitnessesBySpecialization",
+      "signature": "return FindWitnessesBySpecialization(vec, head.Ctor() )",
+      "description": "",
+      "visibility": "private",
+      "line": 954,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindWitnesses",
+      "signature": "return FindWitnesses(stack)",
+      "description": "",
+      "visibility": "private",
+      "line": 962,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!vec.IsEmpty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 978,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "newChecker",
+      "signature": "UsefulnessChecker newChecker(diag, typeManager_, matrix_.Specialize(typeManager_, ctor) )",
+      "description": "",
+      "visibility": "private",
+      "line": 980,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "newChecker",
+      "signature": "UsefulnessChecker newChecker(diag, typeManager_, Matrix(matrix_) )",
+      "description": "",
+      "visibility": "private",
+      "line": 990,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(unreachable)",
+      "description": "",
+      "visibility": "private",
+      "line": 1007,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 821
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>State - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / State</div>
+<h1>State</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/ValueAnalysis.h</div><h2>继承</h2><p><span>AbstractDomain&lt;State&lt;ValueDomain</span>, <span>ValueStatePool&gt;&gt;</span></p><h2>Public 方法 (17)</h2><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(srcChildren.size() &gt;= destChildren.size())</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(it-&gt;second.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(oRefIt-&gt;second) )</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(refIt-&gt;second) )</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(!dest-&gt;GetType() || dest-&gt;GetType()-&gt;IsRef() || dest-&gt;GetType()-&gt;IsGeneric())</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(!dest-&gt;GetType() || dest-&gt;GetType()-&gt;IsRef())</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(firstRef-&gt;IsRef() )</div>
+
+</div><div class="mi pub" id="CheckAbstractValueWithTopBottom">
+<span class="nm">CheckAbstractValueWithTopBottom</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return CheckAbstractValueWithTopBottom(absObj)</div>
+
+</div><div class="mi pub" id="GetChildren">
+<span class="nm">GetChildren</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetChildren(std::get&lt;AbstractObject*&gt;(refIt-&gt;second) )</div>
+
+</div><div class="mi pub" id="InitToTopOrTopRef">
+<span class="nm">InitToTopOrTopRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">InitToTopOrTopRef(dest, isRef)</div>
+
+</div><div class="mi pub" id="InitToTopOrTopRef">
+<span class="nm">InitToTopOrTopRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">InitToTopOrTopRef(dest, isRef)</div>
+
+</div><div class="mi pub" id="PropagateWithoutChildren">
+<span class="nm">PropagateWithoutChildren</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">PropagateWithoutChildren(src, dest, targetProgramState)</div>
+
+</div><div class="mi pub" id="PropagateWithoutChildren">
+<span class="nm">PropagateWithoutChildren</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">PropagateWithoutChildren(srcChildren[i], destChildren[i], targetProgramState)</div>
+
+</div><div class="mi pub" id="SetToBound">
+<span class="nm">SetToBound</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SetToBound(obj, /* isTop = */ true)</div>
+
+</div><div class="mi pub" id="SetToBound">
+<span class="nm">SetToBound</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SetToBound(obj, true)</div>
+
+</div><div class="mi pub" id="Update">
+<span class="nm">Update</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Update(dest, ref)</div>
+
+</div><div class="mi pub" id="Update">
+<span class="nm">Update</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Update(dest, refOuter)</div>
+
+</div><h2>Private 方法 (18)</h2><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(programState.Find(dest) == programState.End())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(src-&gt;IsFunc() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(childIt != programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(srcChildren.size() == destChildren.size())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(srcStateIt != programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(obj) )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(objChildren.size() == destChildren.size())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;Ref*&gt;(v2) )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(v1) )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(v2) )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::get&lt;AbstractObject*&gt;(v1) == std::get&lt;AbstractObject*&gt;(v2))</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(lhsObj &amp;&amp; rhsObj)</div>
+
+</div><div class="mi priv" id="CreateChildren">
+<span class="nm">CreateChildren</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CreateChildren(dest, objChildren.size() , setChildState)</div>
+
+</div><div class="mi priv" id="PropagateWithoutChildren">
+<span class="nm">PropagateWithoutChildren</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PropagateWithoutChildren(srcObj, targetObj, &amp;gs.programState)</div>
+
+</div><div class="mi priv" id="SetNonTopChildrenStateToTop">
+<span class="nm">SetNonTopChildrenStateToTop</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetNonTopChildrenStateToTop(GetChildren(obj) )</div>
+
+</div><div class="mi priv" id="SetToBound">
+<span class="nm">SetToBound</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetToBound(obj, /* isTop = */ true)</div>
+
+</div><div class="mi priv" id="setChildState">
+<span class="nm">setChildState</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">setChildState(child, i)</div>
+
+</div><div class="mi priv" id="setChildState">
+<span class="nm">setChildState</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">setChildState(destChildren[i], i)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

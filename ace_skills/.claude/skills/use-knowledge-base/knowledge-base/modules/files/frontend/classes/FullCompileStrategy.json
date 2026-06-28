@@ -1,0 +1,53 @@
+{
+  "moduleId": "frontend",
+  "className": "FullCompileStrategy",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/CompileStrategy.h",
+  "implFiles": [],
+  "description": "Full Compile Strategy will compile the whole module.",
+  "baseClasses": [
+    "CompileStrategy"
+  ],
+  "nestedTypes": [
+    "FullCompileStrategyImpl"
+  ],
+  "methods": [
+    {
+      "name": "FullCompileStrategy",
+      "signature": "explicit FullCompileStrategy(CompilerInstance* ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~FullCompileStrategy",
+      "signature": "~FullCompileStrategy()",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Parse",
+      "signature": "bool Parse() override",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sema",
+      "signature": "bool Sema() override",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 84
+}

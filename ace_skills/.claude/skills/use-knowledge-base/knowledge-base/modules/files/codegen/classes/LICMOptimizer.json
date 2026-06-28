@@ -1,0 +1,51 @@
+{
+  "moduleId": "codegen",
+  "className": "LICMOptimizer",
+  "type": "class",
+  "headerFile": "src/CodeGen/LICMOptimizer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DTAndLoopInfo"
+  ],
+  "methods": [
+    {
+      "name": "Run",
+      "signature": "void Run()",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DTAndLoopInfo",
+      "signature": "DTAndLoopInfo() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MoveLoopInvariant4GetMethodOuterTI",
+      "signature": "void MoveLoopInvariant4GetMethodOuterTI()",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMostOuterLoopFor",
+      "signature": "llvm::Loop* GetMostOuterLoopFor(const llvm::Instruction& inst)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

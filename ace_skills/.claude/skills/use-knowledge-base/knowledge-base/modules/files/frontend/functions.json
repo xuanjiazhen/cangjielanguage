@@ -1,0 +1,202 @@
+{
+  "moduleId": "frontend",
+  "functionCount": 28,
+  "functions": [
+    {
+      "name": "ParseAndMergeCjd",
+      "signature": "void ParseAndMergeCjd(Ptr<CompilerInstance> ci, std::pair<const std::string, std::string> cjdInfo)",
+      "description": "",
+      "file": "src/Frontend/CompileStrategy.cpp",
+      "line": 459
+    },
+    {
+      "name": "DumpASTToScreen",
+      "signature": "void DumpASTToScreen(const std::vector<Ptr<Package>>& srcPkgs)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 128
+    },
+    {
+      "name": "DumpAST",
+      "signature": "void DumpAST(const std::vector<Ptr<Package>>& srcPkgs, const std::string& outputOfProduct = \"\",\n    const std::string& prefix = \"\", bool dumpToScreen = false)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 137
+    },
+    {
+      "name": "IsNeedSaveIncrCompilationLogFile",
+      "signature": "static bool IsNeedSaveIncrCompilationLogFile(const GlobalOptions& globalOpts, const FrontendOptions& frontOpts)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 207
+    },
+    {
+      "name": "UpdateMemberDeclMangleNameForCachedInfo",
+      "signature": "void UpdateMemberDeclMangleNameForCachedInfo(const RawMangled2DeclMap& rawMangleName2DeclMap, MemberDeclCache& memCache)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 432
+    },
+    {
+      "name": "UpdateTopLevelDeclMangleNameForCachedInfo",
+      "signature": "void UpdateTopLevelDeclMangleNameForCachedInfo(const RawMangled2DeclMap& rawMangleName2DeclMap, const std::string& rawMangle, TopLevelDeclCache& topCache)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 443
+    },
+    {
+      "name": "DoNewMangling",
+      "signature": "void DoNewMangling(const BaseMangler& baseMangler, const std::vector<DeclAndPackageName>& decls, size_t start, size_t end)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 639
+    },
+    {
+      "name": "DoMangling",
+      "signature": "void DoMangling(const BaseMangler& baseMangler, size_t parallelNum, const std::vector<DeclAndPackageName>& topDecls)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 708
+    },
+    {
+      "name": "Walker",
+      "signature": " Walker(package, [&fullPackageName](Ptr<Node> node)",
+      "description": "",
+      "file": "src/Frontend/CompilerInstance.cpp",
+      "line": 749
+    },
+    {
+      "name": "ExpandToAPILevel",
+      "signature": "void ExpandToAPILevel(MacroInvocation& invocation)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 27
+    },
+    {
+      "name": "IsSameType",
+      "signature": "bool IsSameType(Ptr<Type> lt, Ptr<Type> rt)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 65
+    },
+    {
+      "name": "IsSameGeneric",
+      "signature": "bool IsSameGeneric(Ptr<Generic> lg, Ptr<Generic> rg)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 235
+    },
+    {
+      "name": "IsSameFuncByIdentifier",
+      "signature": "bool IsSameFuncByIdentifier(Ptr<FuncBody> lb, Ptr<FuncBody> rb)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 270
+    },
+    {
+      "name": "ColllectPattern",
+      "signature": "void ColllectPattern(Ptr<Pattern> pattern, std::unordered_map<Ptr<Decl>, Ptr<Decl>>& topDeclMapping,\n    std::vector<OwnedPtr<Annotation>>& annos)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 306
+    },
+    {
+      "name": "IsSameDeclByIdentifier",
+      "signature": "bool IsSameDeclByIdentifier(Ptr<Decl> l, Ptr<Decl> r)",
+      "description": "",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 346
+    },
+    {
+      "name": "MergeTopLevelDecl",
+      "signature": "void MergeTopLevelDecl(Ptr<Package> target, Ptr<Package> source, std::unordered_map<Ptr<Decl>, Ptr<Decl>>& topDeclMapping)",
+      "description": "1) Type declarations (class, struct, enum, interface) 2) Extension declarations 3) Top-level function declarations 4) Top-level variable declarations",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 421
+    },
+    {
+      "name": "MergeMemberDecl",
+      "signature": "void MergeMemberDecl(std::pair<const Ptr<Decl>, Ptr<Decl>>& declPair)",
+      "description": "1) Constructor declarations 2) Member function declarations 3) Member variable declarations 4) Member property declarations 5) Enum constructor declarations",
+      "file": "src/Frontend/MergeAnnoFromCjd.cpp",
+      "line": 475
+    },
+    {
+      "name": "PrintPackage",
+      "signature": "void PrintPackage(const Symbol& symbol)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 40
+    },
+    {
+      "name": "PrintPackages",
+      "signature": "void PrintPackages(const std::vector<std::reference_wrapper<const Symbol>>& packages)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 61
+    },
+    {
+      "name": "PrintPosition",
+      "signature": "void PrintPosition(unsigned int indent, const Position& pos, const std::string& name, bool hasComma)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 80
+    },
+    {
+      "name": "PrintPackageSpecPart",
+      "signature": "void PrintPackageSpecPart(const PackageSpec& packageSpec)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 88
+    },
+    {
+      "name": "PrintImportSpecPart",
+      "signature": "void PrintImportSpecPart(const ImportSpec& importSpec)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 96
+    },
+    {
+      "name": "PrintDeclPart",
+      "signature": "void PrintDeclPart(const Decl& decl)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 108
+    },
+    {
+      "name": "PrintNode",
+      "signature": "void PrintNode(const Node& node)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 114
+    },
+    {
+      "name": "PrintFile",
+      "signature": "void PrintFile(const File& file, const std::vector<std::reference_wrapper<const Node>>& nodes)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 134
+    },
+    {
+      "name": "PrintFiles",
+      "signature": "void PrintFiles(const std::unordered_map<Ptr<const File>, std::vector<std::reference_wrapper<const Node>>>& file2nodesMap)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 153
+    },
+    {
+      "name": "HandleFileNode",
+      "signature": "void HandleFileNode(std::unordered_map<Ptr<const File>, std::vector<std::reference_wrapper<const Node>>>& file2nodesMap,\n    const Symbol& symbol, const Node& node)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 170
+    },
+    {
+      "name": "AddSymbolToInfo",
+      "signature": "void AddSymbolToInfo(std::vector<std::reference_wrapper<const Symbol>>& packages,\n    std::unordered_map<Ptr<const File>, std::vector<std::reference_wrapper<const Node>>>& file2nodesMap,\n    std::optional<std::reference_wrapper<File>>& fileOpt, const Symbol& symbol)",
+      "description": "",
+      "file": "src/Frontend/PrintSymbolTable.cpp",
+      "line": 192
+    }
+  ]
+}

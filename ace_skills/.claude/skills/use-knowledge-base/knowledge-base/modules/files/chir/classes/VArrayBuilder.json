@@ -1,0 +1,73 @@
+{
+  "moduleId": "chir",
+  "className": "VArrayBuilder",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Generate a VArray object by item or lambda.  Cangjie Code: // size is 2, item is 3, initFunc is null var x = VArray<Int64,$2>(repeat: 3)  // size is 2, item is null, initFunc is {i => i} var y = VArray<Int64,$2>({i => i})",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "ElementIdx"
+  ],
+  "methods": [
+    {
+      "name": "GetSize",
+      "signature": "Value* GetSize() const",
+      "description": "Retrieves element quantity in VArray",
+      "visibility": "public",
+      "line": 1682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetItem",
+      "signature": "Value* GetItem() const",
+      "description": "Retrieves element init value in VArray",
+      "visibility": "public",
+      "line": 1687,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInitFunc",
+      "signature": "Value* GetInitFunc() const",
+      "description": "Retrieves element init function in VArray",
+      "visibility": "public",
+      "line": 1692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VArrayBuilder",
+      "signature": "explicit VArrayBuilder(Value* size, Value* item, Value* initFunc, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1695,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~VArrayBuilder",
+      "signature": "~VArrayBuilder() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1697,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "VArrayBuilder* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1699,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1672
+}

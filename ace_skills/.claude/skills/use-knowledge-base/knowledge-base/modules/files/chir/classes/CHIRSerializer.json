@@ -1,0 +1,100 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRSerializer",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Serializer/CHIRSerializer.h",
+  "implFiles": [
+    "src/CHIR/Serializer/CHIRSerializerImpl.h"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":CHIRSerializerImpl"
+  ],
+  "nestedTypes": [
+    "CHIRSerializerImpl"
+  ],
+  "methods": [
+    {
+      "name": "Serialize",
+      "signature": "static void Serialize(const Package& package, const std::string filename, ToCHIR::Phase phase)",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CHIRSerializerImpl",
+      "signature": "explicit CHIRSerializerImpl(const Package& package) : package(package)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Save",
+      "signature": "void Save(const std::string& filename, ToCHIR::Phase phase)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Initialize",
+      "signature": "void Initialize()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Dispatch",
+      "signature": "void Dispatch()",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVec",
+      "signature": "template <typename FBT, typename T> std::vector<flatbuffers::Offset<FBT>> SerializeVec(const std::vector<T>& vec)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeSetToVec",
+      "signature": "std::vector<flatbuffers::Offset<FBT>> SerializeSetToVec(const std::unordered_set<T>& set) const",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeVTable",
+      "signature": "std::vector<flatbuffers::Offset<PackageFormat::VTableInType>> SerializeVTable(const VTableInDef& obj)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetId",
+      "signature": "template <typename T> uint32_t GetId(const T* obj)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

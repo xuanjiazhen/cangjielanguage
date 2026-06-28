@@ -1,0 +1,80 @@
+{
+  "moduleId": "chir",
+  "className": "BuiltinType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Type"
+  ],
+  "nestedTypes": [
+    "CHIRSerializer"
+  ],
+  "methods": [
+    {
+      "name": "BuiltinType",
+      "signature": "explicit BuiltinType(TypeKind kind) : Type",
+      "description": "",
+      "visibility": "public",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~BuiltinType",
+      "signature": "~BuiltinType() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 432,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperTypes",
+      "signature": "std::vector<ClassType*> GetSuperTypes(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtends",
+      "signature": "const std::vector<ExtendDef*>& GetExtends(CHIRBuilder* builder = nullptr) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 458,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddExtend",
+      "signature": "void AddExtend(ExtendDef& extend)",
+      "description": "",
+      "visibility": "public",
+      "line": 459,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendMethods",
+      "signature": "std::vector<FuncBase*> GetExtendMethods() const",
+      "description": "",
+      "visibility": "public",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclareAndExtendMethods",
+      "signature": "std::vector<FuncBase*> GetDeclareAndExtendMethods(CHIRBuilder& builder) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 427
+}

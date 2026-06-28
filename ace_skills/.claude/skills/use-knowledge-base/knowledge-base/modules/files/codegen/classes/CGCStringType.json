@@ -1,0 +1,53 @@
+{
+  "moduleId": "codegen",
+  "className": "CGCStringType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGCStringType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGCStringType",
+      "signature": "CGCStringType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(chirType.GetTypeKind() == CHIR::Type::TYPE_CSTRING)",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

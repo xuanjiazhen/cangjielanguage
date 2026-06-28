@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "MacroExpandExpr",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "A MacroExpandExpr node represents where Macro need to be expanded. When and only when representing a @IfAvailable(namedParam: arg, lambda1, lambda2), methods GetNamedArg and GetLambda are available to get the sub-exprs. They are put into invocation.nodes just for backward compatibility of ast nodes.",
+  "baseClasses": [
+    "Expr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetNamedArg",
+      "signature": "Ptr<FuncArg> GetNamedArg() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLambda",
+      "signature": "Ptr<struct LambdaExpr> GetLambda(size_t i) const",
+      "description": "",
+      "visibility": "private",
+      "line": 2380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Decompose",
+      "signature": "std::tuple<OwnedPtr<FuncArg>, OwnedPtr<struct LambdaExpr>, OwnedPtr<struct LambdaExpr>> Decompose()",
+      "description": "Get the inner exprs. Used in desugar.",
+      "visibility": "private",
+      "line": 2382,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2370
+}

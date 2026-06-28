@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DIBuilder - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / DIBuilder</div>
+<h1>DIBuilder</h1><p>构建器</p><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a> · 文件: src/CodeGen/DIBuilder.h</div><h2>继承</h2><p><span>LLVMDIBuilder</span></p><h2>Public 方法 (11)</h2><div class="mi pub" id="CreateAnonymousTypeForGenericType">
+<span class="nm">CreateAnonymousTypeForGenericType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateAnonymousTypeForGenericType(llvm::GlobalVariable* typeTemplate, const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi pub" id="CreateCompileUnit">
+<span class="nm">CreateCompileUnit</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateCompileUnit(const std::string&amp; pkgName)</div>
+
+</div><div class="mi pub" id="CreateDILoc">
+<span class="nm">CreateDILoc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::DILocation* CreateDILoc(const CHIRExprWrapper&amp; chirNode, const bool removable = false)</div>
+
+</div><div class="mi pub" id="CreateDILoc">
+<span class="nm">CreateDILoc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::DILocation* CreateDILoc(llvm::DIScope* currentScope, const CHIR::Position&amp; position)</div>
+
+</div><div class="mi pub" id="CreateGlobalVar">
+<span class="nm">CreateGlobalVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateGlobalVar(const CHIR::GlobalVar&amp; variable)</div>
+
+</div><div class="mi pub" id="CreateNameSpace">
+<span class="nm">CreateNameSpace</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateNameSpace(const std::string&amp; pkgName)</div>
+
+</div><div class="mi pub" id="DIBuilder">
+<span class="nm">DIBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit DIBuilder(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="EmitDeclare">
+<span class="nm">EmitDeclare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EmitDeclare(const CHIR::Debug&amp; debugNode, llvm::BasicBlock&amp; curBB, bool pointerWrapper = false)</div>
+
+</div><div class="mi pub" id="Finalize">
+<span class="nm">Finalize</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Finalize()</div>
+
+</div><div class="mi pub" id="FinalizeSubProgram">
+<span class="nm">FinalizeSubProgram</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void FinalizeSubProgram(llvm::Function&amp; function)</div>
+
+</div><div class="mi pub" id="SetSubprogram">
+<span class="nm">SetSubprogram</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetSubprogram(const CHIR::Func* func, llvm::Function* function)</div>
+
+</div><h2>Private 方法 (49)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CJC_ABORT">
+<span class="nm">CJC_ABORT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ABORT()</div>
+
+</div><div class="mi priv" id="CreateArrayType">
+<span class="nm">CreateArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateArrayType(const CHIR::RawArrayType&amp; arrTy)</div>
+
+</div><div class="mi priv" id="CreateBoxSelfOptionType">
+<span class="nm">CreateBoxSelfOptionType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DICompositeType* CreateBoxSelfOptionType(const CHIR::EnumType&amp; enumTy, CodeGenDIVector16&amp; enumMembers)</div>
+
+</div><div class="mi priv" id="CreateCPointerType">
+<span class="nm">CreateCPointerType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateCPointerType(const CHIR::CPointerType&amp; ptrTy)</div>
+
+</div><div class="mi priv" id="CreateCStringType">
+<span class="nm">CreateCStringType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateCStringType(const CHIR::CStringType&amp; cStringType)</div>
+
+</div><div class="mi priv" id="CreateCapturedVars">
+<span class="nm">CreateCapturedVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateCapturedVars(const CHIR::ClassType&amp; classTy)</div>
+
+</div><div class="mi priv" id="CreateClassType">
+<span class="nm">CreateClassType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateClassType(const CHIR::ClassType&amp; classTy)</div>
+
+</div><div class="mi priv" id="CreateClosureType">
+<span class="nm">CreateClosureType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateClosureType(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi priv" id="CreateDIType">
+<span class="nm">CreateDIType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateDIType(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi priv" id="CreateDefaultFunctionType">
+<span class="nm">CreateDefaultFunctionType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DISubroutineType* CreateDefaultFunctionType()</div>
+
+</div><div class="mi priv" id="CreateEnumType">
+<span class="nm">CreateEnumType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateEnumType(const CHIR::EnumType&amp; enumTy, const CHIR::Type* boxTy)</div>
+
+</div><div class="mi priv" id="CreateEnumWithNonRefArgsType">
+<span class="nm">CreateEnumWithNonRefArgsType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DICompositeType* CreateEnumWithNonRefArgsType(const CHIR::EnumType&amp; enumTy, CodeGenDIVector16&amp; enumMembers)</div>
+
+</div><div class="mi priv" id="CreateFuncType">
+<span class="nm">CreateFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DISubroutineType* CreateFuncType(const CHIR::FuncType* func, bool isImported = false, bool hasThis = false)</div>
+
+</div><div class="mi priv" id="CreateGenericClassType">
+<span class="nm">CreateGenericClassType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateGenericClassType(const CHIR::ClassType&amp; classTy)</div>
+
+</div><div class="mi priv" id="CreateGenericType">
+<span class="nm">CreateGenericType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateGenericType(const CHIR::GenericType&amp; genericTy)</div>
+
+</div><div class="mi priv" id="CreateInterfaceType">
+<span class="nm">CreateInterfaceType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateInterfaceType(const CHIR::ClassType&amp; interfaceTy)</div>
+
+</div><div class="mi priv" id="CreateParameter">
+<span class="nm">CreateParameter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateParameter(const CHIR::Debug&amp; debugNode, llvm::BasicBlock&amp; curBB, bool pointerWrapper)</div>
+
+</div><div class="mi priv" id="CreatePointerType">
+<span class="nm">CreatePointerType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreatePointerType(llvm::DIType* diType, uint64_t sizeInBits = 64uL)</div>
+
+</div><div class="mi priv" id="CreateRefType">
+<span class="nm">CreateRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateRefType()</div>
+
+</div><div class="mi priv" id="CreateStructType">
+<span class="nm">CreateStructType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateStructType(const CHIR::StructType&amp; structTy, const CHIR::Type* boxTy)</div>
+
+</div><div class="mi priv" id="CreateTrivial">
+<span class="nm">CreateTrivial</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DICompositeType* CreateTrivial(const CHIR::EnumType&amp; enumTy, CodeGenDIVector16&amp; enumMembers)</div>
+
+</div><div class="mi priv" id="CreateTupleType">
+<span class="nm">CreateTupleType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateTupleType(const CHIR::TupleType&amp; tupleTy, const CHIR::Type* boxTy)</div>
+
+</div><div class="mi priv" id="CreateTypeInfoMember">
+<span class="nm">CreateTypeInfoMember</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateTypeInfoMember(llvm::DICompositeType* fwdDecl, llvm::DIFile* diFile)</div>
+
+</div><div class="mi priv" id="CreateUnitType">
+<span class="nm">CreateUnitType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateUnitType()</div>
+
+</div><div class="mi priv" id="CreateVArrayType">
+<span class="nm">CreateVArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateVArrayType(const CHIR::VArrayType&amp; vArrTy)</div>
+
+</div><div class="mi priv" id="CreateVarFuncType">
+<span class="nm">CreateVarFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* CreateVarFuncType(const CHIR::FuncType&amp; funcTy)</div>
+
+</div><div class="mi priv" id="GenerateCPointerName">
+<span class="nm">GenerateCPointerName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateCPointerName(StaticCast&lt;const CHIR::CPointerType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateClosureTypeName">
+<span class="nm">GenerateClosureTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateClosureTypeName(StaticCast&lt;const CHIR::ClassType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateCustomTypeName">
+<span class="nm">GenerateCustomTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateCustomTypeName(StaticCast&lt;const CHIR::CustomType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateFuncName">
+<span class="nm">GenerateFuncName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateFuncName(StaticCast&lt;const CHIR::FuncType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateGenericTypeName">
+<span class="nm">GenerateGenericTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateGenericTypeName(StaticCast&lt;const CHIR::GenericType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateRawArrayName">
+<span class="nm">GenerateRawArrayName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateRawArrayName(StaticCast&lt;const CHIR::RawArrayType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateTupleName">
+<span class="nm">GenerateTupleName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateTupleName(StaticCast&lt;const CHIR::TupleType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GenerateTypeName">
+<span class="nm">GenerateTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateTypeName(*StaticCast&lt;const CHIR::RefType&amp;&gt;(type) .GetBaseType())</div>
+
+</div><div class="mi priv" id="GenerateTypeName">
+<span class="nm">GenerateTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">typeName &lt;&lt; GenerateTypeName(*type.GetElementType() )</div>
+
+</div><div class="mi priv" id="GenerateTypeName">
+<span class="nm">GenerateTypeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">typeName &lt;&lt; GenerateTypeName(*StaticCast&lt;const CHIR::VArrayType&amp;&gt;(type) .GetElementType())</div>
+
+</div><div class="mi priv" id="GenerateVArrayName">
+<span class="nm">GenerateVArrayName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return GenerateVArrayName(StaticCast&lt;const CHIR::VArrayType&amp;&gt;(type) )</div>
+
+</div><div class="mi priv" id="GetBasicTypeSize">
+<span class="nm">GetBasicTypeSize</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint64_t GetBasicTypeSize(const CHIR::Type&amp; ty) const</div>
+
+</div><div class="mi priv" id="GetClassSize">
+<span class="nm">GetClassSize</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint64_t GetClassSize(llvm::Type* classLayout) const</div>
+
+</div><div class="mi priv" id="GetOrCreateEnumCtorType">
+<span class="nm">GetOrCreateEnumCtorType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DICompositeType* GetOrCreateEnumCtorType(const CHIR::EnumType&amp; enumTy)</div>
+
+</div><div class="mi priv" id="GetOrCreateFile">
+<span class="nm">GetOrCreateFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIFile* GetOrCreateFile(const CHIR::DebugLocation&amp; position)</div>
+
+</div><div class="mi priv" id="GetOrCreateObjectClassType">
+<span class="nm">GetOrCreateObjectClassType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* GetOrCreateObjectClassType()</div>
+
+</div><div class="mi priv" id="GetOrCreateScope">
+<span class="nm">GetOrCreateScope</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIScope* GetOrCreateScope(const CHIR::DebugLocation&amp; position, llvm::BasicBlock&amp; currentBB)</div>
+
+</div><div class="mi priv" id="GetOrCreateType">
+<span class="nm">GetOrCreateType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DIType* GetOrCreateType(const CHIR::Type&amp; ty, bool isReadOnly = false)</div>
+
+</div><div class="mi priv" id="GetSizeInBits">
+<span class="nm">GetSizeInBits</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint64_t GetSizeInBits(llvm::DIType* type) const</div>
+
+</div><div class="mi priv" id="GetTypeSize">
+<span class="nm">GetTypeSize</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint64_t GetTypeSize(llvm::Type* llvmType) const</div>
+
+</div><div class="mi priv" id="HandleDefaultParamLocation">
+<span class="nm">HandleDefaultParamLocation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::DILocation* HandleDefaultParamLocation(const CHIRExprWrapper&amp; chirNode, llvm::DIScope* scope)</div>
+
+</div><div class="mi priv" id="suffix">
+<span class="nm">suffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string suffix(type.GetDims() , &#x27;&gt;&#x27;)</div>
+
+</div><div class="mi priv" id="typeName">
+<span class="nm">typeName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string typeName(funcName)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

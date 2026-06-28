@@ -1,0 +1,62 @@
+{
+  "moduleId": "frontend",
+  "className": "MetaTransformPlugin",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Frontend/CompilerInstance.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Get",
+      "signature": "static MetaTransformPlugin Get(const std::string& path)",
+      "description": "",
+      "visibility": "public",
+      "line": 229,
+      "isStatic": true,
+      "isVirtual": false,
+      "calls": [
+        "GetMethod",
+        "MetaTransformPlugin",
+        "MetaTransformPluginInfo",
+        "NullPointerException",
+        "OpenSymbolTable",
+        "defined"
+      ]
+    },
+    {
+      "name": "RegisterCallbackTo",
+      "signature": "void RegisterCallbackTo(MetaTransformPluginBuilder& mtm) const",
+      "description": "",
+      "visibility": "public",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "registerTo"
+      ]
+    },
+    {
+      "name": "MetaTransformPlugin",
+      "signature": "MetaTransformPlugin() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MetaTransformPlugin",
+      "signature": "MetaTransformPlugin(const std::string& pluginPath, const MetaTransformPluginInfo& info, HANDLE handle)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 227
+}

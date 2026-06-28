@@ -1,0 +1,150 @@
+{
+  "moduleId": "sema",
+  "className": "ExtendBoxMarker",
+  "type": "class",
+  "headerFile": "src/Sema/ExtendBoxMarker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "A"
+  ],
+  "methods": [
+    {
+      "name": "MarkBoxPointHandleVarDecl",
+      "signature": "static AST::VisitAction MarkBoxPointHandleVarDecl(AST::VarDecl& vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleAssignExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleAssignExpr(AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleCallExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleCallExpr(AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleIfExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleIfExpr(AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleWhileExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleWhileExpr(const AST::WhileExpr& we)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleCondition",
+      "signature": "static void MarkBoxPointHandleCondition(AST::Expr& e)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleReturnExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleReturnExpr(AST::ReturnExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleArrayLit",
+      "signature": "static AST::VisitAction MarkBoxPointHandleArrayLit(AST::ArrayLit& lit)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleTryExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleTryExpr(AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleMatchExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleMatchExpr(AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleArrayExpr",
+      "signature": "static AST::VisitAction MarkBoxPointHandleArrayExpr(AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkBoxPointHandleTupleLit",
+      "signature": "static AST::VisitAction MarkBoxPointHandleTupleLit(AST::TupleLit& tl)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTypePatternNeedBox",
+      "signature": "static bool IsTypePatternNeedBox(Ptr<AST::Pattern> pattern, AST::Ty& selectorTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedAutoBox",
+      "signature": "static bool NeedAutoBox(Ptr<AST::Ty> child, Ptr<AST::Ty> interface, bool isUpcast = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBlockNeedBox",
+      "signature": "static void CheckBlockNeedBox(const AST::Block& block, AST::Ty& ty, AST::Node& nodeToCheck)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

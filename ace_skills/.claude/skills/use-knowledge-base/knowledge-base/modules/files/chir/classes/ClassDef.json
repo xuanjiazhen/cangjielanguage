@@ -1,0 +1,219 @@
+{
+  "moduleId": "chir",
+  "className": "ClassDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/ClassDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomTypeDef"
+  ],
+  "nestedTypes": [
+    "CustomDefTypeConverter",
+    "CHIRDeserializer",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "ClassType* GetType() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetType",
+      "signature": "void SetType(CustomType& ty) override",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAbstract",
+      "signature": "bool IsAbstract() const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClass",
+      "signature": "bool IsClass() const",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInterface",
+      "signature": "bool IsInterface() const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAnnotation",
+      "signature": "bool IsAnnotation() const",
+      "description": "Whether this class is user defined annotation",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAnnotation",
+      "signature": "void SetAnnotation(bool value)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperClassTy",
+      "signature": "ClassType* GetSuperClassTy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperClassDef",
+      "signature": "ClassDef* GetSuperClassDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasSuperClass",
+      "signature": "bool HasSuperClass() const",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSuperClassTy",
+      "signature": "void SetSuperClassTy(ClassType& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMethod",
+      "signature": "void AddMethod(class FuncBase* method, bool recordOrder = true) override",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAbstractMethod",
+      "signature": "void AddAbstractMethod(AbstractMethodInfo methodInfo, bool recordOrder = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAbstractMethods",
+      "signature": "std::vector<AbstractMethodInfo> GetAbstractMethods() const",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAbstractMethods",
+      "signature": "void SetAbstractMethods(const std::vector<AbstractMethodInfo>& methods)",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllMethodMangledNames",
+      "signature": "const std::vector<std::string>& GetAllMethodMangledNames() const",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAllMethodMangledNames",
+      "signature": "void SetAllMethodMangledNames(const std::vector<std::string>& names)",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFinalizer",
+      "signature": "FuncBase* GetFinalizer() const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintComment",
+      "signature": "void PrintComment(std::stringstream& ss) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ClassDef",
+      "signature": "~ClassDef() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintAbstractMethod",
+      "signature": "void PrintAbstractMethod(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

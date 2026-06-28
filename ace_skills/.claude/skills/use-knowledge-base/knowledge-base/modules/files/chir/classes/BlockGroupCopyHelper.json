@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "BlockGroupCopyHelper",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/BlockGroupCopyHelper.h",
+  "implFiles": [],
+  "description": "helper class for copying blockgroup, do instantiation if instMap is set from apply using in two pass now: 1. devirtalizaion 2. function inline",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CloneBlockGroup",
+      "signature": "std::pair<std::vector<Block*>, LocalVar*> CloneBlockGroup(const BlockGroup& oldBG, BlockGroup& newBG)",
+      "description": "main entry for copying block group, return result block group and its return value",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMapFromApply",
+      "signature": "void GetInstMapFromApply(const Apply& apply, const FuncBase* newBodyOuterFunction = nullptr)",
+      "description": "get instantiation map from apply call, using for function instantiation",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceExprOperands",
+      "signature": "static void ReplaceExprOperands(std::vector<Block*>& blocks, const std::unordered_map<Value*, Value*>& valueMap)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstBlockGroup",
+      "signature": "void InstBlockGroup(std::vector<Block*>& blocks)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 27
+}

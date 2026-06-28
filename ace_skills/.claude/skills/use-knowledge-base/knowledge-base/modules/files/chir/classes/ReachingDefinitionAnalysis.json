@@ -1,0 +1,114 @@
+{
+  "moduleId": "chir",
+  "className": "ReachingDefinitionAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h",
+  "implFiles": [],
+  "description": "reaching definition analysis, analyse allocate is reachable",
+  "baseClasses": [
+    "Analysis<ReachingDefinitionDomain>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ReachingDefinitionAnalysis",
+      "signature": "ReachingDefinitionAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReachingDefinitionAnalysis",
+      "signature": "explicit ReachingDefinitionAnalysis(const Func* func)",
+      "description": "constructor for reaching definition analysis",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Bottom",
+      "signature": "ReachingDefinitionDomain Bottom() override",
+      "description": "return Bottom of ReachingDefinitionDomain",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeFuncEntryState",
+      "signature": "void InitializeFuncEntryState(ReachingDefinitionDomain& state) override",
+      "description": "use input state to initialize entry state of functions",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleVarStateCapturedByLambda",
+      "signature": "void HandleVarStateCapturedByLambda(ReachingDefinitionDomain& state, const Lambda* lambda) override",
+      "description": "special state work for lambda expression.",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateExpressionEffect",
+      "signature": "void PropagateExpressionEffect(ReachingDefinitionDomain& state, const Expression* expression) override",
+      "description": "propagate state to next expression",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleStoreExpr",
+      "signature": "void HandleStoreExpr(ReachingDefinitionDomain& state, const Store* store)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HanldeStoreElemRefExpr",
+      "signature": "void HanldeStoreElemRefExpr(ReachingDefinitionDomain& state, const StoreElementRef& storeElemRef)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleGetElemRefExpr",
+      "signature": "void HandleGetElemRefExpr(ReachingDefinitionDomain& state, const GetElementRef* getElemRef)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleLoadExpr",
+      "signature": "void HandleLoadExpr(ReachingDefinitionDomain& state, const Load* load)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(intrinsic->GetNumOfOperands() == 1)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 79
+}

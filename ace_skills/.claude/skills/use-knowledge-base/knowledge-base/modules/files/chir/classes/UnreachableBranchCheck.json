@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "UnreachableBranchCheck",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Checker/UnreachableBranchCheck.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Package& package, size_t threadNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<Func> func)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintWarning",
+      "signature": "void PrintWarning(const Terminator& node, Block& block, std::set<Block*>& hasProcessed, bool isRecursive = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitFunc",
+      "signature": "void VisitFunc(Results<TConstDomain>& result)",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "NameReferenceExpr",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "NameReferenceExpr is used as an attribute holder abstraction for RefExpr and MemberAccess.",
+  "baseClasses": [
+    "Expr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "NameReferenceExpr",
+      "signature": "NameReferenceExpr(const NameReferenceExpr&) = delete",
+      "description": "",
+      "visibility": "protected",
+      "line": 2503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConverVector",
+      "signature": "return ConverVector(typeArguments)",
+      "description": "",
+      "visibility": "private",
+      "line": 2494,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OuterArgSize",
+      "signature": "size_t OuterArgSize() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2497,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2476
+}

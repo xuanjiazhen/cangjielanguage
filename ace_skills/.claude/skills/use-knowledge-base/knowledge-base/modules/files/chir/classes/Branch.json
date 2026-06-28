@@ -1,0 +1,99 @@
+{
+  "moduleId": "chir",
+  "className": "Branch",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`if`, `for-in`, `while`, `do-while` and `match` can be translated to `Branch`",
+  "baseClasses": [
+    "Terminator"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetCondition",
+      "signature": "Value* GetCondition() const",
+      "description": "Get the condition of this Branch Expression",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTrueBlock",
+      "signature": "Block* GetTrueBlock() const",
+      "description": "Get the true block of this Branch Expression",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFalseBlock",
+      "signature": "Block* GetFalseBlock() const",
+      "description": "Get the false block of this Branch Expression",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSourceExpr",
+      "signature": "void SetSourceExpr(SourceExpr srcExpr)",
+      "description": "Set the source expr, mark where this branch is from",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceExpr",
+      "signature": "SourceExpr GetSourceExpr() const",
+      "description": "Get the source expr",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Branch",
+      "signature": "explicit Branch(Value* cond, Block* trueBlock, Block* falseBlock, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Branch",
+      "signature": "~Branch() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Branch* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 131
+}

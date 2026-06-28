@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexer - Lex (词法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html" class="active">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/lex.html">Lex (词法分析)</a> / Lexer</div>
+<h1>Lexer</h1><p>词法分析器，将源代码字符流转换为 Token 序列</p><div class="meta">模块: <a href="../../module/lex.html">Lex (词法分析)</a> · 文件: include/cangjie/Lex/Lexer.h</div><h2>Public 方法 (27)</h2><div class="mi pub" id="ClearStringParts">
+<span class="nm">ClearStringParts</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearStringParts(const Token&amp; t)</div>
+
+</div><div class="mi pub" id="EnterNormalMod">
+<span class="nm">EnterNormalMod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Enter normal context. This is usually called upon init.</div>
+<div class="sig">void EnterNormalMod()</div>
+
+</div><div class="mi pub" id="EnterQuoteMod">
+<span class="nm">EnterQuoteMod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>interface between Lexer and Parser Enter quote context. That is, # ` \\ can be parsed as tokens.</div>
+<div class="sig">void EnterQuoteMod()</div>
+
+</div><div class="mi pub" id="ExitNormalMod">
+<span class="nm">ExitNormalMod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Exit normal context</div>
+<div class="sig">void ExitNormalMod()</div>
+
+</div><div class="mi pub" id="ExitQuoteMod">
+<span class="nm">ExitQuoteMod</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Exit quote context</div>
+<div class="sig">void ExitQuoteMod()</div>
+
+</div><div class="mi pub" id="GetCollectTokens">
+<span class="nm">GetCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Token&gt; GetCollectTokens() const</div>
+
+</div><div class="mi pub" id="GetComments">
+<span class="nm">GetComments</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Return all comments collected, and clear the comment cache</div>
+<div class="sig">std::vector&lt;Token&gt; GetComments()</div>
+
+</div><div class="mi pub" id="GetCurrentToken">
+<span class="nm">GetCurrentToken</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::size_t GetCurrentToken() const</div>
+
+</div><div class="mi pub" id="GetFileID">
+<span class="nm">GetFileID</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">unsigned GetFileID() const</div>
+
+</div><div class="mi pub" id="GetPosBase">
+<span class="nm">GetPosBase</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get the first position of all the tokens of this Lexer.</div>
+<div class="sig">const Position&amp; GetPosBase() const</div>
+
+</div><div class="mi pub" id="GetStrParts">
+<span class="nm">GetStrParts</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;StringPart&gt;&amp; GetStrParts(const Token&amp; t)</div>
+
+</div><div class="mi pub" id="GetTokenStream">
+<span class="nm">GetTokenStream</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::set&lt;Token&gt;&amp; GetTokenStream() const</div>
+
+</div><div class="mi pub" id="GetTokens">
+<span class="nm">GetTokens</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Read all tokens until the END token, excluded. After this, the Lexer cannot yield any more token.</div>
+<div class="sig">std::vector&lt;Token&gt; GetTokens()</div>
+
+</div><div class="mi pub" id="Lexer">
+<span class="nm">Lexer</span> <span class="tag tag-pub">public</span>
+<div class='desc'>\param splitAmbi This is called by libast</div>
+<div class="sig">Lexer(const std::string&amp; input, DiagnosticEngine&amp; diag, SourceManager&amp; sm, bool cts = false, bool splitAmbi = true)</div>
+
+</div><div class="mi pub" id="Lexer">
+<span class="nm">Lexer</span> <span class="tag tag-pub">public</span>
+<div class='desc'>\param splitAmbi This is called by libast</div>
+<div class="sig">Lexer(const std::string&amp; input, DiagnosticEngine&amp; diag, SourceManager&amp; sm, const Position&amp; pos, bool cts = false)</div>
+
+</div><div class="mi pub" id="Lexer">
+<span class="nm">Lexer</span> <span class="tag tag-pub">public</span>
+<div class='desc'>\param splitAmbi This is called by libast</div>
+<div class="sig">Lexer(const std::string&amp; input, DiagnosticEngine&amp; diag, Source&amp; s, const Position&amp; pos, bool cts = false)</div>
+
+</div><div class="mi pub" id="Lexer">
+<span class="nm">Lexer</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Create Lexer with \ref inputTokens from successful macro func call.</div>
+<div class="sig">Lexer(const std::vector&lt;Token&gt;&amp; inputTokens, DiagnosticEngine&amp; diag, SourceManager&amp; sm, bool cts = false)</div>
+
+</div><div class="mi pub" id="LookAhead">
+<span class="nm">LookAhead</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Read and return the next \ref num tokens. If there are less than \ref num tokens left, all are returned. otherwise, comments are omitted.</div>
+<div class="sig">const std::list&lt;Token&gt;&amp; LookAhead(size_t num)</div>
+
+</div><div class="mi pub" id="LookAheadSkipNL">
+<span class="nm">LookAheadSkipNL</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Read and return the next \ref num tokens. If there are less than \ref num tokens left, all are returned. otherwise, comments and NL&#x27;s are omitted.</div>
+<div class="sig">std::list&lt;Token&gt; LookAheadSkipNL(size_t num)</div>
+
+</div><div class="mi pub" id="Next">
+<span class="nm">Next</span> <span class="tag tag-pub">public</span>
+<div class='desc'>read and return next token</div>
+<div class="sig">Token Next()</div>
+
+</div><div class="mi pub" id="Reset">
+<span class="nm">Reset</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Restore to the previous state when \ref SetResetPoint is called.</div>
+<div class="sig">void Reset()</div>
+
+</div><div class="mi pub" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns true if the next token is any of \ref kinds. \param skipNewline whether to ignore NL</div>
+<div class="sig">bool Seeing(const std::vector&lt;TokenKind&gt;&amp; kinds, bool skipNewline = false, bool skipComments = true)</div>
+
+</div><div class="mi pub" id="SetEHEnabled">
+<span class="nm">SetEHEnabled</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Enable lexing of EH keywords</div>
+<div class="sig">void SetEHEnabled(bool enabled) const</div>
+
+</div><div class="mi pub" id="SetResetPoint">
+<span class="nm">SetResetPoint</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Cache the current lookahead and read pointer.</div>
+<div class="sig">void SetResetPoint()</div>
+
+</div><div class="mi pub" id="StartCollectTokens">
+<span class="nm">StartCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool StartCollectTokens()</div>
+
+</div><div class="mi pub" id="StopCollectTokens">
+<span class="nm">StopCollectTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void StopCollectTokens(bool bStart)</div>
+
+</div><div class="mi pub" id="~Lexer">
+<span class="nm">~Lexer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~Lexer()</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

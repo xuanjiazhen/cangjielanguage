@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desugar - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / Desugar</div>
+<h1>Desugar</h1><div class="desc-badge">语法糖解糖，将高级语法结构转换为更基础的 AST 表示</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">7</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">3</div><div class="l">类</div></div>
+<div class="stat"><div class="n">79</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="Desugar_AfterTypeCheck.html">AfterTypeCheck</a></h3>
+<div class="desc">类型检查后的解糖，处理需要类型信息的语法糖转换</div>
+<div class="meta"><span>16 文件</span><span>1 类</span></div></div></div><h2>类 (3)</h2><div class="card">
+<h3><a href="../../class/sema/AutoBoxing.html">AutoBoxing</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 · src/Sema/Desugar/AutoBoxing.h</div></div><div class="card">
+<h3><a href="../../class/sema/DiscardedHelper.html">DiscardedHelper</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 · src/Sema/Desugar/DesugarBeforeTypeCheck.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/VisitContext.html">VisitContext</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/Sema/Desugar/DesugarBeforeTypeCheck.cpp</div></div><h2>函数 (79)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/AddMacroFuncDecl.html">AddMacroFuncDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddMacroFuncDecl(File&amp; curFile, const Position&amp; pos, const std::string&amp; ident, bool isAttr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ClearLineInfoAfterSema.html">ClearLineInfoAfterSema</a></span>
+<div class="desc">For compiled with the `--coverage` option, Clear line info for: - Compiler add by generic instantiation.</div>
+<div class="sig">void ClearLineInfoAfterSema(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateArgumentForCompoundAssignOverload.html">CreateArgumentForCompoundAssignOverload</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateArgumentForCompoundAssignOverload(AssignExpr&amp; ae, CallExpr&amp; createdCall, Ptr&lt;Expr&gt; basePtr, const s</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateAttrCall.html">CreateAttrCall</a></span>
+<div class="desc">Create attribute macro call, like : ident(attr, params)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateAttrCall(const std::string&amp; ident, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCatchBlock.html">CreateCatchBlock</a></span>
+<div class="desc">Create catch block, like { var tok = Tokens() tok = tok + Token(TokenKind::ILLEGAL) return unsafePointerCastFromUint8Array(@{}) }.</div>
+<div class="sig">void CreateCatchBlock(TryExpr&amp; tryExpr, const Position&amp; pos, bool printStack = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCatchPattern.html">CreateCatchPattern</a></span>
+<div class="desc">Create ExceptTypePattern, like : &#x27;catch : (e: Exception)&#x27; or &#x27;catch : (e: MacroWithContextException)&#x27;</div>
+<div class="sig">void CreateCatchPattern(TryExpr&amp; tryExpr, const std::string&amp; exceptionTypeStr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCatchReturnExpr.html">CreateCatchReturnExpr</a></span>
+<div class="desc">Create return expression, like : return unsafePointerCastFromUint8Array(@{}).</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCatchReturnExpr(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCommonCall.html">CreateCommonCall</a></span>
+<div class="desc">Create common macro call, like : ident(params)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCommonCall(const std::string&amp; ident, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCompoundAssignExpr.html">CreateCompoundAssignExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateCompoundAssignExpr(OwnedPtr&lt;Expr&gt; left, OwnedPtr&lt;Expr&gt; right, TokenKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateConvInt64.html">CreateConvInt64</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TypeConvExpr&gt; CreateConvInt64(VarDecl&amp; vd, Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateFinallyBlock.html">CreateFinallyBlock</a></span>
+<div class="desc">创建</div>
+<div class="sig">static void CreateFinallyBlock(TryExpr&amp; tryExpr, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateIllegalTokensDecl.html">CreateIllegalTokensDecl</a></span>
+<div class="desc">Create var decl, like : var tok : Tokens = Tokens() + Token(TokenKind.ILLEGAL)</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateIllegalTokensDecl(const std::string argName, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateMainInvokeDecl.html">CreateMainInvokeDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncDecl&gt; CreateMainInvokeDecl(OwnedPtr&lt;FuncBody&gt;&amp;&amp; funcBody, const FuncDecl&amp; mainFunc, Ty&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateOptionalChainCallSome.html">CreateOptionalChainCallSome</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateOptionalChainCallSome(OwnedPtr&lt;Expr&gt;&amp;&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateQuoteDesugarExpr.html">CreateQuoteDesugarExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateQuoteDesugarExpr(const QuoteExpr&amp; qexpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateReadingForInExpr.html">CreateReadingForInExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ForInExpr&gt; CreateReadingForInExpr(const std::tuple&lt;std::string, std::string, std::string&gt;&amp; declArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateReadingVarDecl.html">CreateReadingVarDecl</a></span>
+<div class="desc">Create var decl, like : let bufParam: RefArray&lt;UInt8&gt; = Array&lt;UInt8&gt;(paramSize, repeat: 0).</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateReadingVarDecl(const Position&amp; newPos, const std::pair&lt;std::string, std::string&gt;&amp; declArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateReturnExpr.html">CreateReturnExpr</a></span>
+<div class="desc">Create return expression, like : return unsafePointerCastFromUint8Array(tBuffer).</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateReturnExpr(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateSelector.html">CreateSelector</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateSelector(OwnedPtr&lt;Expr&gt;&amp;&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateTLAssignExpr.html">CreateTLAssignExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">static OwnedPtr&lt;Expr&gt; CreateTLAssignExpr(const std::string&amp; refName, const Position&amp; newPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateToBytesVar.html">CreateToBytesVar</a></span>
+<div class="desc">Create var decl, like : let tBuffer = ret.toBytes()</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateToBytesVar(const std::string&amp; refName, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateToTokensMethod.html">CreateToTokensMethod</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateToTokensMethod(const OwnedPtr&lt;Expr&gt;&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateTokensParamDecl.html">CreateTokensParamDecl</a></span>
+<div class="desc">Create var decl, like : let attr: Tokens = Tokens().</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateTokensParamDecl(const std::string argName, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateWrapperFuncDecl.html">CreateWrapperFuncDecl</a></span>
+<div class="desc">Create the wrapper function: external func macroCall_a_ident(attrPtr: CPointer&lt;UInt8&gt;, attrSize: Int64, paramPtr: CPointer&lt;UInt8&gt;, paramSize: Int64, callMacroCallPtr: CPointer&lt;Unit&gt;): CPointer&lt;UInt8&gt;.</div>
+<div class="sig">OwnedPtr&lt;FuncDecl&gt; CreateWrapperFuncDecl(const std::string&amp; funcName, const Position&amp; pos,
+    OwnedPtr&lt;Block&gt; body, std</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateWrapperIfExpr.html">CreateWrapperIfExpr</a></span>
+<div class="desc">Create if expression, like if (paramSize &gt; 0) { params = Tokens(bufParam) }</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateWrapperIfExpr(const std::tuple&lt;std::string, std::string, std::string&gt;&amp; declArgs, const Position&amp; </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateWrapperTryBlock.html">CreateWrapperTryBlock</a></span>
+<div class="desc">Create block expression, like { MACRO_OBJECT.set(callMacroCallPtr)      // CJNATIVE let bufParam: Array&lt;UInt8&gt; = Array&lt;UInt8&gt;(paramSize, repeat: 0) for (i in 0..paramSize) { bufParam[i] = unsafe{ paramPtr.read(i) } } var params: Tokens = Tokens() if (paramSize &gt; 0) { params = Tokens(bufParam) } let ret: Tokens = ident(params)                    // CJNATIVE let tBuffer = ret.toBytes() return unsafePointerCastFromUint8Array(tBuffer) }</div>
+<div class="sig">OwnedPtr&lt;Block&gt; CreateWrapperTryBlock(const Position&amp; pos, const std::string&amp; ident, bool isAttr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateWrapperTryExpr.html">CreateWrapperTryExpr</a></span>
+<div class="desc">Create try expression, like try { MACRO_OBJECT.set(callMacroCallPtr)      // CJNATIVE let bufParam: Array&lt;UInt8&gt; = Array&lt;UInt8&gt;(paramSize, repeat: 0) for (i in 0..paramSize) { bufParam[i] = unsafe{ paramPtr.read(i) } } let params: Tokens = Tokens(bufParam) let ret: Tokens = ident(params)                    // CJNATIVE let tBuffer = ret.toBytes() return unsafePointerCastFromUint8Array(tBuffer) } catch (e: MacroWithContextException) { var tok = Tokens() tok = tok + Token(TokenKind::ILLEGAL) return unsafePointerCastFromUint8Array(tok) } catch (e: Exception) { var tok = Tokens() tok = tok + Token(TokenKind::ILLEGAL) return unsafePointerCastFromUint8Array(tok) } catch (e: Error) { var tok = Tokens() tok = tok + Token(TokenKind::ILLEGAL) return unsafePointerCastFromUint8Array(tok) } finally { MACRO_OBJECT.set(None)          // CJNATIVE only }</div>
+<div class="sig">OwnedPtr&lt;TryExpr&gt; CreateWrapperTryExpr(OwnedPtr&lt;Block&gt; tryBlock)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarAssignExpr.html">DesugarAssignExpr</a></span>
+<div class="desc">Desugar multiple assignment expression to a series of single assignment expressions.                before desugar                 var (a, b, c, d) = (0, 0, 0, 0) var f = { =&gt; ((1, 2), (3, 4))} ((a, b), (c, d)) = f()                after desugar                 { var $tmp1 = f() var $tmp2 = $tmp1[0] a = $tmp2[0] b = $tmp2[1] var $tmp3 = $tmp0[1] c = $tmp3[0] d = $tmp3[1] } //  wrap with a block.</div>
+<div class="sig">void DesugarAssignExpr(AssignExpr&amp; ae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarAssignExprRecursively.html">DesugarAssignExprRecursively</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarAssignExprRecursively(const TupleLit&amp; leftValues, Expr&amp; rightExprs, std::vector&lt;OwnedPtr&lt;Node&gt;&gt;&amp; nodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarCallExpr.html">DesugarCallExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarCallExpr(ASTContext&amp; ctx, CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarCompositionExpr.html">DesugarCompositionExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarCompositionExpr(ASTContext&amp; ctx, BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarFlowExpr.html">DesugarFlowExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarFlowExpr(ASTContext&amp; ctx, BinaryExpr&amp; fe)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarGetForPropDecl.html">DesugarGetForPropDecl</a></span>
+<div class="desc">Desugar of propDecl get is happened after sema well-typed.</div>
+<div class="sig">void DesugarGetForPropDecl(TypeManager&amp; tyMgr, Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIfAvailableCondition.html">DesugarIfAvailableCondition</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; DesugarIfAvailableCondition(IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIfAvailableExpr.html">DesugarIfAvailableExpr</a></span>
+<div class="desc">@IfAvailable(namedArg, lambda1, lambda2) is parsed as a MacroExpandExpr and desguared into an IfAvailableExpr here</div>
+<div class="sig">void DesugarIfAvailableExpr(IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIfAvailableLevelCondition.html">DesugarIfAvailableLevelCondition</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; DesugarIfAvailableLevelCondition(IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIfAvailableSyscapCondition.html">DesugarIfAvailableSyscapCondition</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; DesugarIfAvailableSyscapCondition(IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarIncOrDecExpr.html">DesugarIncOrDecExpr</a></span>
+<div class="desc">before desugar                 a++                after desugar                 a += 1</div>
+<div class="sig">void DesugarIncOrDecExpr(IncOrDecExpr&amp; ide)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarMacroDecl.html">DesugarMacroDecl</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarMacroDecl(File&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarMainDecl.html">DesugarMainDecl</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarMainDecl(MainDecl&amp; mainDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOperatorOverloadExpr.html">DesugarOperatorOverloadExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarOperatorOverloadExpr(ASTContext&amp; ctx, BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOperatorOverloadExpr.html">DesugarOperatorOverloadExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarOperatorOverloadExpr(ASTContext&amp; ctx, UnaryExpr&amp; ue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOperatorOverloadExpr.html">DesugarOperatorOverloadExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarOperatorOverloadExpr(ASTContext&amp; ctx, SubscriptExpr&amp; se)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOperatorOverloadExpr.html">DesugarOperatorOverloadExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarOperatorOverloadExpr(ASTContext&amp; ctx, AssignExpr&amp; ae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOptionType.html">DesugarOptionType</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarOptionType(OptionType&amp; optionType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOptionalChainExpr.html">DesugarOptionalChainExpr</a></span>
+<div class="desc">Desugar OptionalChainExpr to MatchExpr                before desugar                 a?.b.c?.d                after desugar                 match (a) { case Some(v) =&gt; match (v.b.c) { case Some(v) =&gt; Some(v.d) case None =&gt; None } case None =&gt; None }                before desugar                 a?.b.c?.d = x                after desugar                 match (a) { case Some(v) =&gt; match (v.b.c) { case Some(v) =&gt; v.d = x case None =&gt; () } case None =&gt; () }</div>
+<div class="sig">void DesugarOptionalChainExpr(OptionalChainExpr&amp; oce)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarOptionalChainWithMatchCase.html">DesugarOptionalChainWithMatchCase</a></span>
+<div class="desc">Create a MatchExpr and desugar recursively.</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; DesugarOptionalChainWithMatchCase(Expr&amp; expr, OwnedPtr&lt;Expr&gt;&amp;&amp; caseExpr, bool isAssign)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPipelineExpr.html">DesugarPipelineExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPipelineExpr(ASTContext&amp; ctx, BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPrimaryCtor.html">DesugarPrimaryCtor</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPrimaryCtor(Decl&amp; decl, PrimaryCtorDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPrimaryCtorHandleParam.html">DesugarPrimaryCtorHandleParam</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPrimaryCtorHandleParam(Decl&amp; decl, const PrimaryCtorDecl&amp; fd, const OwnedPtr&lt;FuncBody&gt;&amp; funcBody,
+    const </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPrimaryCtorHandleParamSetEachParam.html">DesugarPrimaryCtorHandleParamSetEachParam</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPrimaryCtorHandleParamSetEachParam(Decl&amp; decl, const PrimaryCtorDecl&amp; fd, const OwnedPtr&lt;FuncBody&gt;&amp; funcBody</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPrimaryCtorHandleSuper.html">DesugarPrimaryCtorHandleSuper</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPrimaryCtorHandleSuper(const Decl&amp; decl, const PrimaryCtorDecl&amp; fd,
+    const OwnedPtr&lt;FuncBody&gt;&amp; funcBody, </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarPrimaryCtorSetPrimaryFunc.html">DesugarPrimaryCtorSetPrimaryFunc</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarPrimaryCtorSetPrimaryFunc(Decl&amp; decl, PrimaryCtorDecl&amp; fd, OwnedPtr&lt;FuncBody&gt;&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarQuoteExpr.html">DesugarQuoteExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarQuoteExpr(QuoteExpr&amp; qe)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarSetForPropDecl.html">DesugarSetForPropDecl</a></span>
+<div class="desc">Desugar of propDecl set is happened after sema well-typed.</div>
+<div class="sig">void DesugarSetForPropDecl(TypeManager&amp; tyMgr, Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarSubscriptOverloadExpr.html">DesugarSubscriptOverloadExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarSubscriptOverloadExpr(ASTContext&amp; ctx, AssignExpr&amp; ae)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarSynchronizedExpr.html">DesugarSynchronizedExpr</a></span>
+<div class="desc">Desugar the SynchronizedExpr as a tryExpr. Add `lock()` call to the beginning of try expression. Add `unlock()` call to the finally block.</div>
+<div class="sig">void DesugarSynchronizedExpr(SynchronizedExpr&amp; se)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarTokensNormalizeString.html">DesugarTokensNormalizeString</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarTokensNormalizeString(std::vector&lt;Token&gt;&amp; tokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarTokensToArrayLiteral.html">DesugarTokensToArrayLiteral</a></span>
+<div class="desc">Encode the token into bytes and then bytes will be stored in ArrayLit&#x27;s children For example, quote(0) will be desugared to: Tokens([1,0,0,0,134,0,1,0,0,0,48,1,0,0,0,3,0,0,0,24,0,0,0])</div>
+<div class="sig">OwnedPtr&lt;ArrayLit&gt; DesugarTokensToArrayLiteral(std::vector&lt;Token&gt;&amp; tokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarTrailClosureAsCall.html">DesugarTrailClosureAsCall</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; DesugarTrailClosureAsCall(TrailingClosureExpr&amp; trailingClosure)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarTrailingClosureExpr.html">DesugarTrailingClosureExpr</a></span>
+<div class="desc">Desugar TrailingClosureExpr to CallExpr. For example:                before desugar                 func f(a : Int64, b : Int64, g : (Int64, Int64) -&gt; Int64){ return g(a, b) } var t = f(1,2){x, y =&gt; x + 2 y}                after desugar                 var t = f(1,2,{x, y =&gt; x + 2 y}) or var t = f(1,2)({x, y =&gt; x + 2 y})</div>
+<div class="sig">void DesugarTrailingClosureExpr(TrailingClosureExpr&amp; trailingClosure)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarVariadicCallExpr.html">DesugarVariadicCallExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarVariadicCallExpr(ASTContext&amp; ctx, CallExpr&amp; ce, size_t fixedPositionalArity)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetFuncArgsForDesugaredPropDecl.html">GetFuncArgsForDesugaredPropDecl</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt; GetFuncArgsForDesugaredPropDecl(TypeManager&amp; tyMgr, Expr&amp; expr, Ty&amp; propTy, Ptr&lt;Expr&gt; map</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetOptionalChainExprForLeftVale.html">GetOptionalChainExprForLeftVale</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;OptionalChainExpr&gt; GetOptionalChainExprForLeftVale(Expr&amp; leftValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetOptionalExpr.html">GetOptionalExpr</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">Ptr&lt;OptionalExpr&gt; GetOptionalExpr(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IgnoreEmptyIntersection.html">IgnoreEmptyIntersection</a></span>
+<div class="desc"></div>
+<div class="sig">void IgnoreEmptyIntersection(std::vector&lt;Ptr&lt;Type&gt;&gt;&amp; baseArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PerformDesugarBeforeTypeCheck.html">PerformDesugarBeforeTypeCheck</a></span>
+<div class="desc">类型检查</div>
+<div class="sig">void PerformDesugarBeforeTypeCheck(Node&amp; root, bool desugarMacrocall)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/TryDesugarFunctionCallExpr.html">TryDesugarFunctionCallExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; TryDesugarFunctionCallExpr(OwnedPtr&lt;AST::Expr&gt; base)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/TrySetMappedExprForProp.html">TrySetMappedExprForProp</a></span>
+<div class="desc">Non-primitive type property compound assignment will be desugared for operator overloading first. eg: a.b += c where b is Non-primitive type is desugared to a.b = a.b.+(c) And the &#x27;a.b&#x27; part of &#x27;a.b.+&#x27; should already have &#x27;mapExpr&#x27;. Above action is done before desugar of property accessing. So we add &#x27;mapExpr&#x27; to the base of property accessing for compound assignment of property in this function.</div>
+<div class="sig">void TrySetMappedExprForProp(Expr&amp; expr, Ptr&lt;Expr&gt; mapExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateDeclAttributes.html">UpdateDeclAttributes</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateDeclAttributes(Package&amp; pkg, bool exportForTest)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdatePosForMacroExpandedNodes.html">UpdatePosForMacroExpandedNodes</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdatePosForMacroExpandedNodes(const std::vector&lt;Ptr&lt;AST::Package&gt;&gt;&amp; pkgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [&amp;exportForTest](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/catch.html">catch</a></span>
+<div class="desc"></div>
+<div class="sig">* catch(e: MacroWithContextException)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/catch.html">catch</a></span>
+<div class="desc"></div>
+<div class="sig">* catch(e: Exception)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/catch.html">catch</a></span>
+<div class="desc"></div>
+<div class="sig">* catch(e: Error)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/catch.html">catch</a></span>
+<div class="desc"></div>
+<div class="sig">* catch(e: Exception)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/catch.html">catch</a></span>
+<div class="desc"></div>
+<div class="sig">* catch(e: Exception)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* *************** after desugar ****************
+ * match(a)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* *************** after desugar ****************
+ * match(a)</div></div><h2>源文件 (7)</h2><div class="fl"><div class="fi">src/Sema/Desugar/AfterTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/AutoBoxing.h</div><div class="fi">src/Sema/Desugar/DesugarAfterInstantiation.cpp</div><div class="fi">src/Sema/Desugar/DesugarBeforeTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/DesugarInTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/DesugarMacro.cpp</div><div class="fi">src/Sema/Desugar/DesugarMacro.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

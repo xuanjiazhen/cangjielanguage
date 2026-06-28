@@ -1,0 +1,94 @@
+{
+  "moduleId": "utils",
+  "className": "UserBase",
+  "type": "class",
+  "headerFile": "src/Utils/UserBase.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetResult",
+      "signature": "virtual std::string GetResult() const",
+      "description": "",
+      "visibility": "public",
+      "line": 15,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "OutputResult",
+      "signature": "void OutputResult() const noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 16,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteJson",
+      "signature": "void WriteJson(const std::string& context, const std::string& suffix) const",
+      "description": "",
+      "visibility": "public",
+      "line": 18,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Enable",
+      "signature": "void Enable(bool en)",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnable",
+      "signature": "bool IsEnable() const",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageName",
+      "signature": "void SetPackageName(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOutputDir",
+      "signature": "void SetOutputDir(const std::string& path)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuffix",
+      "signature": "virtual std::string GetSuffix() const = 0",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetJson",
+      "signature": "virtual std::string GetJson() const = 0",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 13
+}

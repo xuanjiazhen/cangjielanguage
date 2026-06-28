@@ -1,0 +1,97 @@
+{
+  "moduleId": "chir",
+  "className": "UpdateOperatorVTable",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.h",
+  "implFiles": [],
+  "description": "Integer operators that can be affected by overflow strategy, given a specific set of argument types, are called overflow operator. After collecting extend and vtable info, split overflow operator in vtable into three versions if that operator func (of an interface) can be extended by integer types.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "RewriteVtableInfo",
+    "RewriteInfoOrdering"
+  ],
+  "methods": [
+    {
+      "name": "UpdateOperatorVTable",
+      "signature": "UpdateOperatorVTable(const Package& package, CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Update",
+      "signature": "void Update()",
+      "description": "update vtable",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectOverflowOperators",
+      "signature": "void CollectOverflowOperators()",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectOverflowOperatorsOnInterface",
+      "signature": "void CollectOverflowOperatorsOnInterface(ClassDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddRewriteInfo",
+      "signature": "void AddRewriteInfo(ClassDef& def, size_t index)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteVtable",
+      "signature": "void RewriteVtable()",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteVtableEntryRec",
+      "signature": "void RewriteVtableEntryRec(const ClassDef& inf, CustomTypeDef& user, const RewriteVtableInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectVTableUsers",
+      "signature": "void CollectVTableUsers()",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "operator",
+      "signature": "bool operator() (ClassDef* one, ClassDef* another) const",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

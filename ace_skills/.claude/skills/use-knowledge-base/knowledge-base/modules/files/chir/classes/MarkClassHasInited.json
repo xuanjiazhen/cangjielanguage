@@ -1,0 +1,67 @@
+{
+  "moduleId": "chir",
+  "className": "MarkClassHasInited",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/MarkClassHasInited.h",
+  "implFiles": [],
+  "description": "CHIR normal Pass: add has invited flag to class which has finalizer, in case of finalize before init.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MarkClassHasInited",
+      "signature": "explicit MarkClassHasInited(CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Package& package)",
+      "description": "Process the given package to add hasInited flag to classes with finalizers. For each class that has a finalizer, this method: 1. Adds a `hasInited` boolean field to the class 2. Sets `hasInited = false` at the beginning of each constructor 3. Sets `hasInited = true` at all exit points of each constructor 4. Adds a guard in the finalizer to prevent execution if `hasInited` is false  This prevents use-before-initialization issues by ensuring finalizers only execute for properly initialized objects.",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHasInitedFlagToClassDef",
+      "signature": "void AddHasInitedFlagToClassDef(ClassDef& classDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGuardToFinalizer",
+      "signature": "void AddGuardToFinalizer(ClassDef& classDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AssignHasInitedFlagToFalseInConstructorHead",
+      "signature": "void AssignHasInitedFlagToFalseInConstructorHead(Func& constructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AssignHasInitedFlagToTrueInConstructorExit",
+      "signature": "void AssignHasInitedFlagToTrueInConstructorExit(Func& constructor)",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

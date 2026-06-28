@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Value.html">Value</a> / Block</div>
+<h1>Block</h1><p>A Block Node represents block.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Value/Value.h</div><h2>继承</h2><p><a href="../../class/chir/Value.html">Value</a></p><h2>嵌套类型</h2><p>CHIRContext, CHIRBuilder, Expression, Terminator, BlockGroup, CHIRDeserializer</p><h2>Public 方法 (22)</h2><div class="mi pub" id="AppendExpression">
+<span class="nm">AppendExpression</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AppendExpression(Expression* expression)</div>
+
+</div><div class="mi pub" id="AppendExpressions">
+<span class="nm">AppendExpressions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AppendExpressions(const std::vector&lt;Expression*&gt;&amp; expressions)</div>
+
+</div><div class="mi pub" id="Clone">
+<span class="nm">Clone</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Block* Clone(CHIRBuilder&amp; builder, BlockGroup&amp; newGroup) const</div>
+
+</div><div class="mi pub" id="GetExceptions">
+<span class="nm">GetExceptions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;ClassType*&gt; GetExceptions() const</div>
+
+</div><div class="mi pub" id="GetExpressionByIdx">
+<span class="nm">GetExpressionByIdx</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Expression* GetExpressionByIdx(size_t idx) const</div>
+
+</div><div class="mi pub" id="GetExpressions">
+<span class="nm">GetExpressions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GetExpressions() const</div>
+
+</div><div class="mi pub" id="GetExpressionsNum">
+<span class="nm">GetExpressionsNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetExpressionsNum() const</div>
+
+</div><div class="mi pub" id="GetFuncOrLambdaBody">
+<span class="nm">GetFuncOrLambdaBody</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Retrieves the function or lambda body which this block belongs to</div>
+<div class="sig">BlockGroup* GetFuncOrLambdaBody() const</div>
+
+</div><div class="mi pub" id="GetNonTerminatorExpressions">
+<span class="nm">GetNonTerminatorExpressions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GetNonTerminatorExpressions() const</div>
+
+</div><div class="mi pub" id="GetParentBlockGroup">
+<span class="nm">GetParentBlockGroup</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">BlockGroup* GetParentBlockGroup() const</div>
+
+</div><div class="mi pub" id="GetPredecessors">
+<span class="nm">GetPredecessors</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Block*&gt; GetPredecessors() const</div>
+
+</div><div class="mi pub" id="GetSuccessors">
+<span class="nm">GetSuccessors</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Block*&gt; GetSuccessors() const</div>
+
+</div><div class="mi pub" id="GetTerminator">
+<span class="nm">GetTerminator</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Terminator* GetTerminator() const</div>
+
+</div><div class="mi pub" id="GetTopLevelFunc">
+<span class="nm">GetTopLevelFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Func* GetTopLevelFunc() const</div>
+
+</div><div class="mi pub" id="InsertExprIntoHead">
+<span class="nm">InsertExprIntoHead</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void InsertExprIntoHead(Expression&amp; expr)</div>
+
+</div><div class="mi pub" id="IsEntry">
+<span class="nm">IsEntry</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsEntry() const</div>
+
+</div><div class="mi pub" id="IsLandingPadBlock">
+<span class="nm">IsLandingPadBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsLandingPadBlock() const</div>
+
+</div><div class="mi pub" id="MoveTo">
+<span class="nm">MoveTo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MoveTo(BlockGroup&amp; newBlockGroup)</div>
+
+</div><div class="mi pub" id="RemoveSelfFromBlockGroup">
+<span class="nm">RemoveSelfFromBlockGroup</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemoveSelfFromBlockGroup()</div>
+
+</div><div class="mi pub" id="SetExceptions">
+<span class="nm">SetExceptions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetExceptions(const std::vector&lt;ClassType*&gt;&amp; ep)</div>
+
+</div><div class="mi pub" id="SetParentBlockGroup">
+<span class="nm">SetParentBlockGroup</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetParentBlockGroup(BlockGroup* parent)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string ToString() const override</div>
+
+</div><h2>Private 方法 (13)</h2><div class="mi priv" id="AddPredecessor">
+<span class="nm">AddPredecessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddPredecessor(Block* block)</div>
+
+</div><div class="mi priv" id="AppendExprOnly">
+<span class="nm">AppendExprOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AppendExprOnly(Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="AppendNonTerminatorExpression">
+<span class="nm">AppendNonTerminatorExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AppendNonTerminatorExpression(Expression* expression)</div>
+
+</div><div class="mi priv" id="AppendPredecessorOnly">
+<span class="nm">AppendPredecessorOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AppendPredecessorOnly(Block&amp; block)</div>
+
+</div><div class="mi priv" id="AppendTerminator">
+<span class="nm">AppendTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AppendTerminator(Terminator* term)</div>
+
+</div><div class="mi priv" id="Block">
+<span class="nm">Block</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">explicit Block(std::string identifier, BlockGroup* parentGroup)</div>
+
+</div><div class="mi priv" id="Block">
+<span class="nm">Block</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Block(const Block&amp;) = delete</div>
+
+</div><div class="mi priv" id="ClearExprsOnly">
+<span class="nm">ClearExprsOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ClearExprsOnly()</div>
+
+</div><div class="mi priv" id="ClearPredecessorsOnly">
+<span class="nm">ClearPredecessorsOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ClearPredecessorsOnly()</div>
+
+</div><div class="mi priv" id="RemoveExprOnly">
+<span class="nm">RemoveExprOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveExprOnly(Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="RemovePredecessor">
+<span class="nm">RemovePredecessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemovePredecessor(Block&amp; block)</div>
+
+</div><div class="mi priv" id="RemovePredecessorOnly">
+<span class="nm">RemovePredecessorOnly</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemovePredecessorOnly(Block&amp; block)</div>
+
+</div><div class="mi priv" id="~Block">
+<span class="nm">~Block</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~Block() override = default</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

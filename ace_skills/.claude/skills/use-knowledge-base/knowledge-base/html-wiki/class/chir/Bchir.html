@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bchir - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Interpreter.html">Interpreter</a> / Bchir</div>
+<h1>Bchir</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Interpreter/BCHIR.h</div><h2>嵌套类型</h2><p>BCHIRLinker, CodePosition, Definition, DefaultFunctionKind, SClassInfo, ClassInfo</p><h2>Public 方法 (21)</h2><div class="mi pub" id="AddCodePositionAnnotation">
+<span class="nm">AddCodePositionAnnotation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>associate `pos` to `idx` in codePositions</div>
+<div class="sig">void AddCodePositionAnnotation(ByteCodeIndex idx, const CodePosition&amp; pos)</div>
+
+</div><div class="mi pub" id="AddMangledNameAnnotation">
+<span class="nm">AddMangledNameAnnotation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>associate `nameIdx` mangled name to `idx` in mangledNames</div>
+<div class="sig">void AddMangledNameAnnotation(ByteCodeIndex idx, const std::string&amp; mangledName)</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(index &lt; bytecode.size() )</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(index + 1 &lt; bytecode.size() )</div>
+
+</div><div class="mi pub" id="Clone">
+<span class="nm">Clone</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Bchir Clone() const</div>
+
+</div><div class="mi pub" id="GetByteCode">
+<span class="nm">GetByteCode</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get a reference to the bytecode array</div>
+<div class="sig">const std::vector&lt;ByteCodeContent&gt;&amp; GetByteCode() const</div>
+
+</div><div class="mi pub" id="GetCodePositionAnnotation">
+<span class="nm">GetCodePositionAnnotation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get code position of `idx`</div>
+<div class="sig">const CodePosition&amp; GetCodePositionAnnotation(ByteCodeIndex idx) const</div>
+
+</div><div class="mi pub" id="GetCodePositionsAnnotations">
+<span class="nm">GetCodePositionsAnnotations</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get all the code positions</div>
+<div class="sig">const std::unordered_map&lt;ByteCodeIndex, CodePosition&gt;&amp; GetCodePositionsAnnotations() const</div>
+
+</div><div class="mi pub" id="GetMangledNameAnnotation">
+<span class="nm">GetMangledNameAnnotation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get mangled name of `idx`</div>
+<div class="sig">const std::string&amp; GetMangledNameAnnotation(ByteCodeIndex idx) const</div>
+
+</div><div class="mi pub" id="GetMangledNamesAnnotations">
+<span class="nm">GetMangledNamesAnnotations</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get all the mangled names</div>
+<div class="sig">const std::unordered_map&lt;ByteCodeIndex, std::string&gt;&amp; GetMangledNamesAnnotations() const</div>
+
+</div><div class="mi pub" id="GetNumLVars">
+<span class="nm">GetNumLVars</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get total number of local vars</div>
+<div class="sig">ByteCodeContent GetNumLVars() const</div>
+
+</div><div class="mi pub" id="NextIndex">
+<span class="nm">NextIndex</span> <span class="tag tag-pub">public</span>
+<div class='desc'>next available index (same as Size, but returns ByteCodeIndex)</div>
+<div class="sig">ByteCodeIndex NextIndex() const</div>
+
+</div><div class="mi pub" id="Push">
+<span class="nm">Push</span> <span class="tag tag-pub">public</span>
+<div class='desc'>pushes opcode into the bytecode</div>
+<div class="sig">void Push(OpCode opcode)</div>
+
+</div><div class="mi pub" id="Push">
+<span class="nm">Push</span> <span class="tag tag-pub">public</span>
+<div class='desc'>pushes value into the bytecode</div>
+<div class="sig">void Push(Bchir::ByteCodeContent value)</div>
+
+</div><div class="mi pub" id="Push8bytes">
+<span class="nm">Push8bytes</span> <span class="tag tag-pub">public</span>
+<div class='desc'>push a 8 bytes value</div>
+<div class="sig">void Push8bytes(uint64_t value)</div>
+
+</div><div class="mi pub" id="Resize">
+<span class="nm">Resize</span> <span class="tag tag-pub">public</span>
+<div class='desc'>resizes the bytecode array</div>
+<div class="sig">void Resize(size_t newSize)</div>
+
+</div><div class="mi pub" id="Set">
+<span class="nm">Set</span> <span class="tag tag-pub">public</span>
+<div class='desc'>sets value at index in the bytecode</div>
+<div class="sig">void Set(ByteCodeIndex index, Bchir::ByteCodeContent value)</div>
+
+</div><div class="mi pub" id="SetNumArgs">
+<span class="nm">SetNumArgs</span> <span class="tag tag-pub">public</span>
+<div class='desc'>set number of arguments</div>
+<div class="sig">void SetNumArgs(ByteCodeContent num)</div>
+
+</div><div class="mi pub" id="SetNumLVars">
+<span class="nm">SetNumLVars</span> <span class="tag tag-pub">public</span>
+<div class='desc'>set total number of local vars (including arguments)</div>
+<div class="sig">void SetNumLVars(ByteCodeContent num)</div>
+
+</div><div class="mi pub" id="SetOp">
+<span class="nm">SetOp</span> <span class="tag tag-pub">public</span>
+<div class='desc'>sets opcode at index in the bytecode</div>
+<div class="sig">void SetOp(ByteCodeIndex index, OpCode opcode)</div>
+
+</div><div class="mi pub" id="Size">
+<span class="nm">Size</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get size of bytecode</div>
+<div class="sig">size_t Size() const</div>
+
+</div><h2>Private 方法 (50)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AddClass">
+<span class="nm">AddClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddClass(ByteCodeContent id, ClassInfo&amp;&amp; classInfo)</div>
+
+</div><div class="mi priv" id="AddFileName">
+<span class="nm">AddFileName</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Add a new file name to the file names section</div>
+<div class="sig">size_t AddFileName(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="AddFunction">
+<span class="nm">AddFunction</span> <span class="tag tag-priv">private</span>
+<div class='desc'>add a function definition</div>
+<div class="sig">void AddFunction(std::string mangledName, Definition&amp;&amp; def)</div>
+
+</div><div class="mi priv" id="AddGlobalVar">
+<span class="nm">AddGlobalVar</span> <span class="tag tag-priv">private</span>
+<div class='desc'>add global variable</div>
+<div class="sig">void AddGlobalVar(std::string mangledName, Definition&amp;&amp; def)</div>
+
+</div><div class="mi priv" id="AddSClass">
+<span class="nm">AddSClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddSClass(const std::string&amp; mangledName, SClassInfo&amp;&amp; classInfo)</div>
+
+</div><div class="mi priv" id="AddString">
+<span class="nm">AddString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>add a string to the string section</div>
+<div class="sig">size_t AddString(std::string str)</div>
+
+</div><div class="mi priv" id="AddType">
+<span class="nm">AddType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Adds a new type to the types section and returns its index</div>
+<div class="sig">size_t AddType(Cangjie::CHIR::Type&amp; ty)</div>
+
+</div><div class="mi priv" id="ClassExists">
+<span class="nm">ClassExists</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ClassExists(ByteCodeContent id) const</div>
+
+</div><div class="mi priv" id="GetClass">
+<span class="nm">GetClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const ClassInfo&amp; GetClass(ByteCodeContent id) const</div>
+
+</div><div class="mi priv" id="GetClassFinalizer">
+<span class="nm">GetClassFinalizer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ByteCodeIndex GetClassFinalizer(ByteCodeContent classId)</div>
+
+</div><div class="mi priv" id="GetClassTable">
+<span class="nm">GetClassTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const ClassTable&amp; GetClassTable() const</div>
+
+</div><div class="mi priv" id="GetDefaultFuncPtrs">
+<span class="nm">GetDefaultFuncPtrs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return the vector of pointers to the default functions</div>
+<div class="sig">const std::vector&lt;ByteCodeIndex&gt;&amp; GetDefaultFuncPtrs() const</div>
+
+</div><div class="mi priv" id="GetDefaultFunctionPointer">
+<span class="nm">GetDefaultFunctionPointer</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get function pointer</div>
+<div class="sig">ByteCodeIndex GetDefaultFunctionPointer(DefaultFunctionKind f) const</div>
+
+</div><div class="mi priv" id="GetFileName">
+<span class="nm">GetFileName</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get the file name at index `idx` from the file names section</div>
+<div class="sig">const std::string&amp; GetFileName(size_t idx) const</div>
+
+</div><div class="mi priv" id="GetFileNames">
+<span class="nm">GetFileNames</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get the file names section</div>
+<div class="sig">const std::vector&lt;std::string&gt;&amp; GetFileNames() const</div>
+
+</div><div class="mi priv" id="GetFunctions">
+<span class="nm">GetFunctions</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get all functions</div>
+<div class="sig">const std::map&lt;std::string, Definition&gt;&amp; GetFunctions() const</div>
+
+</div><div class="mi priv" id="GetGlobalInitFunc">
+<span class="nm">GetGlobalInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::string&amp; GetGlobalInitFunc() const</div>
+
+</div><div class="mi priv" id="GetGlobalInitLiteralFunc">
+<span class="nm">GetGlobalInitLiteralFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::string&amp; GetGlobalInitLiteralFunc() const</div>
+
+</div><div class="mi priv" id="GetGlobalVars">
+<span class="nm">GetGlobalVars</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get all global variables</div>
+<div class="sig">const std::map&lt;std::string, Definition&gt;&amp; GetGlobalVars() const</div>
+
+</div><div class="mi priv" id="GetLinkedByteCode">
+<span class="nm">GetLinkedByteCode</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get linkedByteCode</div>
+<div class="sig">const Definition&amp; GetLinkedByteCode() const</div>
+
+</div><div class="mi priv" id="GetMainExpectedArgs">
+<span class="nm">GetMainExpectedArgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>returns the number of arguments the main function expects, or 0 if package does not contain a main function</div>
+<div class="sig">size_t GetMainExpectedArgs() const</div>
+
+</div><div class="mi priv" id="GetMainMangledName">
+<span class="nm">GetMainMangledName</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get main function mangled name</div>
+<div class="sig">const std::string&amp; GetMainMangledName() const</div>
+
+</div><div class="mi priv" id="GetNumGlobalVars">
+<span class="nm">GetNumGlobalVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">size_t GetNumGlobalVars() const</div>
+
+</div><div class="mi priv" id="GetSClass">
+<span class="nm">GetSClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const SClassInfo* GetSClass(const std::string&amp; mangledName) const</div>
+
+</div><div class="mi priv" id="GetSClass">
+<span class="nm">GetSClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SClassInfo* GetSClass(const std::string&amp; mangledName)</div>
+
+</div><div class="mi priv" id="GetSClassTable">
+<span class="nm">GetSClassTable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const SClassTable&amp; GetSClassTable() const</div>
+
+</div><div class="mi priv" id="GetString">
+<span class="nm">GetString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get string at index from the string section</div>
+<div class="sig">const std::string&amp; GetString(size_t index) const</div>
+
+</div><div class="mi priv" id="GetStrings">
+<span class="nm">GetStrings</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get all strings</div>
+<div class="sig">const std::vector&lt;std::string&gt;&amp; GetStrings() const</div>
+
+</div><div class="mi priv" id="GetTypeAt">
+<span class="nm">GetTypeAt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Retrieves a type from the types section Index must be smaller than type vector</div>
+<div class="sig">const Cangjie::CHIR::Type* GetTypeAt(size_t idx) const</div>
+
+</div><div class="mi priv" id="GetTypes">
+<span class="nm">GetTypes</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get types section</div>
+<div class="sig">const std::vector&lt;Cangjie::CHIR::Type*&gt;&amp; GetTypes() const</div>
+
+</div><div class="mi priv" id="InstantiateDefaultCoreClassesAndFunctions">
+<span class="nm">InstantiateDefaultCoreClassesAndFunctions</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Instantiate important types and functions from core. To be used only when we don&#x27;t want to link core</div>
+<div class="sig">void InstantiateDefaultCoreClassesAndFunctions()</div>
+
+</div><div class="mi priv" id="IsCore">
+<span class="nm">IsCore</span> <span class="tag tag-priv">private</span>
+<div class='desc'>true if this bchir for core package</div>
+<div class="sig">bool IsCore() const</div>
+
+</div><div class="mi priv" id="LinkDefaultFunctions">
+<span class="nm">LinkDefaultFunctions</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generate `defaultFuncPtrs` from `defaultFuncMangledNames` and `mangle2ptr`</div>
+<div class="sig">void LinkDefaultFunctions(const std::unordered_map&lt;std::string, Bchir::ByteCodeIndex&gt;&amp; mangle2ptr)</div>
+
+</div><div class="mi priv" id="RemoveClass">
+<span class="nm">RemoveClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveClass(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="RemoveDefinition">
+<span class="nm">RemoveDefinition</span> <span class="tag tag-priv">private</span>
+<div class='desc'>remove the function/variable/class with the provided mangled name</div>
+<div class="sig">void RemoveDefinition(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="RemoveFunction">
+<span class="nm">RemoveFunction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveFunction(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="RemoveGlobalVar">
+<span class="nm">RemoveGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveGlobalVar(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="Resize">
+<span class="nm">Resize</span> <span class="tag tag-priv">private</span>
+<div class='desc'>resize linked bytecode array</div>
+<div class="sig">void Resize(size_t newSize)</div>
+
+</div><div class="mi priv" id="Set">
+<span class="nm">Set</span> <span class="tag tag-priv">private</span>
+<div class='desc'>sets value at index in the linkedByteCode</div>
+<div class="sig">void Set(ByteCodeIndex index, Bchir::ByteCodeContent value)</div>
+
+</div><div class="mi priv" id="SetAsCore">
+<span class="nm">SetAsCore</span> <span class="tag tag-priv">private</span>
+<div class='desc'>sets this package as bchir for core package</div>
+<div class="sig">void SetAsCore()</div>
+
+</div><div class="mi priv" id="SetClassFinalizer">
+<span class="nm">SetClassFinalizer</span> <span class="tag tag-priv">private</span>
+<div class='desc'>set the class finalizer</div>
+<div class="sig">void SetClassFinalizer(ByteCodeContent classId, ByteCodeIndex idx)</div>
+
+</div><div class="mi priv" id="SetFileNames">
+<span class="nm">SetFileNames</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set the file names section</div>
+<div class="sig">void SetFileNames(std::vector&lt;std::string&gt;&amp;&amp; names)</div>
+
+</div><div class="mi priv" id="SetGlobalInitFunc">
+<span class="nm">SetGlobalInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetGlobalInitFunc(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="SetGlobalInitLiteralFunc">
+<span class="nm">SetGlobalInitLiteralFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetGlobalInitLiteralFunc(const std::string&amp; name)</div>
+
+</div><div class="mi priv" id="SetMainExpectedArgs">
+<span class="nm">SetMainExpectedArgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>sets the number of arguments the main function expects</div>
+<div class="sig">void SetMainExpectedArgs(size_t v)</div>
+
+</div><div class="mi priv" id="SetMainMangledName">
+<span class="nm">SetMainMangledName</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Set main function mangled name</div>
+<div class="sig">void SetMainMangledName(const std::string&amp; mangledName)</div>
+
+</div><div class="mi priv" id="SetNumGlobalVars">
+<span class="nm">SetNumGlobalVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetNumGlobalVars(size_t num)</div>
+
+</div><div class="mi priv" id="SetOp">
+<span class="nm">SetOp</span> <span class="tag tag-priv">private</span>
+<div class='desc'>sets opcode at index in the linkedByteCode</div>
+<div class="sig">void SetOp(ByteCodeIndex index, OpCode opcode)</div>
+
+</div><div class="mi priv" id="SetVtableEntry">
+<span class="nm">SetVtableEntry</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetVtableEntry(ByteCodeContent classId, ByteCodeContent mId, ByteCodeIndex idx)</div>
+
+</div><div class="mi priv" id="StoreStringArray">
+<span class="nm">StoreStringArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">IVal* StoreStringArray(IArray&amp;&amp; array)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

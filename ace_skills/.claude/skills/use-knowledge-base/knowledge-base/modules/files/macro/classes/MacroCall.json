@@ -1,0 +1,139 @@
+{
+  "moduleId": "macro",
+  "className": "MacroCall",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/MacroCall.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MacroCall",
+      "signature": "explicit MacroCall(Ptr<AST::Node> node)",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~MacroCall",
+      "signature": "~MacroCall()",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAnnotations",
+      "signature": "std::vector<OwnedPtr<AST::Annotation>> GetAnnotations() const",
+      "description": "",
+      "visibility": "public",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveMacroCall",
+      "signature": "bool ResolveMacroCall(CompilerInstance* instance)",
+      "description": "Find valid macro function",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindMacroDefMethod",
+      "signature": "bool FindMacroDefMethod(CompilerInstance* instance)",
+      "description": "Find macro defined method from dynamic library",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckParentContext",
+      "signature": "bool CheckParentContext(const char* parentStr, bool report)",
+      "description": "An inner macro call finds itself nested inside a particular outer macro call",
+      "visibility": "public",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagReport",
+      "signature": "void DiagReport(const int level, const Range range, const char *message, const char* hint) const",
+      "description": "Report diagnostic",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetItemMacroContext",
+      "signature": "void SetItemMacroContext(char* key, void* value, uint8_t type)",
+      "description": "An inner macro can also communicate with an outer macro. When the inner macro executes, it calls the library function `setItem`",
+      "visibility": "public",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetChildMessagesFromMacroContext",
+      "signature": "void*** GetChildMessagesFromMacroContext(const char* childrenStr)",
+      "description": "When the outer macro executes, it calls `getChildMessages`, getting messages",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllDeclsForMacroName",
+      "signature": "bool GetAllDeclsForMacroName(const std::string &macroName, std::vector<Ptr<AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValidFuncDecl",
+      "signature": "bool GetValidFuncDecl(std::vector<Ptr<AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BindDefinition",
+      "signature": "bool BindDefinition(const std::string &macroName)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BindInvokeFunc",
+      "signature": "bool BindInvokeFunc()",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TraverseParentMacroNode",
+      "signature": "bool TraverseParentMacroNode(MacroCall* mcNode, const std::string& parentName)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 95
+}

@@ -1,0 +1,54 @@
+{
+  "moduleId": "chir",
+  "className": "ForInIter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression to describe `for-in`.  Cangjie Code: let arr = [1, 2, 3] for (x in arr) {}  // this pattern is translated to `ForInIter`, // `arr`'s `next()` will be called for visiting its element",
+  "baseClasses": [
+    "ForIn"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetExecutionOrder",
+      "signature": "BGExecutionOrder GetExecutionOrder() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1933,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ForInIter",
+      "signature": "explicit ForInIter(Value* inductionVar, Value* loopCondVar, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1936,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ForInIter",
+      "signature": "~ForInIter() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1937,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "ForInIter* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1939,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1926
+}

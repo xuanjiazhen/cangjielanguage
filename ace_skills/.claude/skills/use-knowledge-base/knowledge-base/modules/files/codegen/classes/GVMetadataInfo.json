@@ -1,0 +1,42 @@
+{
+  "moduleId": "codegen",
+  "className": "GVMetadataInfo",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeMetadata.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "MetadataInfo"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GenerateGlobalVariablesMetadata",
+      "signature": "return GenerateGlobalVariablesMetadata()",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGlobalVariablesMetadata",
+      "signature": "void GenerateGlobalVariablesMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateVariableMetadata",
+      "signature": "llvm::MDNode* GenerateVariableMetadata(const CHIR::GlobalVar& variable)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 234
+}

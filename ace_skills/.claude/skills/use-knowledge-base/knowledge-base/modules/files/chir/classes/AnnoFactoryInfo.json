@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "AnnoFactoryInfo",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/IR/Annotation.h",
+  "implFiles": [],
+  "description": "Each annotation object is translated to a global var for consteval requirements. This records all the translated global variables.",
+  "baseClasses": [
+    "Annotation"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "AnnoFactoryInfo",
+      "signature": "AnnoFactoryInfo() : value",
+      "description": "",
+      "visibility": "private",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnnoFactoryInfo",
+      "signature": "explicit AnnoFactoryInfo(std::vector<class GlobalVar*> values) : value",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() override",
+      "description": "",
+      "visibility": "private",
+      "line": 469,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 461
+}

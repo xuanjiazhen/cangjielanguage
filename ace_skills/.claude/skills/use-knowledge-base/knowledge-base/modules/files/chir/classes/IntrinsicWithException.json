@@ -1,0 +1,74 @@
+{
+  "moduleId": "chir",
+  "className": "IntrinsicWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Intrinsic` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetIntrinsicKind",
+      "signature": "CHIR::IntrinsicKind GetIntrinsicKind() const",
+      "description": "Retrieves the intrinsic kind",
+      "visibility": "public",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "const std::vector<Type*>& GetInstantiatedTypeArgs() const",
+      "description": "Retrieves the generic type information",
+      "visibility": "public",
+      "line": 675,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "const std::vector<Value*> GetArgs() const",
+      "description": "Retrieves the arguments of the intrinsic operation",
+      "visibility": "public",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 687,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~IntrinsicWithException",
+      "signature": "~IntrinsicWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "IntrinsicWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 694,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 654
+}

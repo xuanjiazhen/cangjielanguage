@@ -1,0 +1,96 @@
+{
+  "moduleId": "chir",
+  "className": "DevirtualizationInfo",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+  "implFiles": [],
+  "description": "collect info for devirtualization pass, such as return map, subtype map",
+  "baseClasses": [],
+  "nestedTypes": [
+    "InheritanceInfo"
+  ],
+  "methods": [
+    {
+      "name": "DevirtualizationInfo",
+      "signature": "DevirtualizationInfo() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInfo",
+      "signature": "void CollectInfo()",
+      "description": "main method to collect devirtualization info",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreshRetMap",
+      "signature": "void FreshRetMap()",
+      "description": "re-collect ret map after other optimization pass",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCustomTypeInternal",
+      "signature": "bool CheckCustomTypeInternal(const CustomTypeDef& def) const",
+      "description": "check custom type is internal",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectConstMemberVarType",
+      "signature": "void CollectConstMemberVarType()",
+      "description": "collect const members to devirt",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSubtypeMap",
+      "signature": "const SubTypeMap& GetSubtypeMap() const",
+      "description": "return subtype map.",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstMemberMap",
+      "signature": "const ConstMemberVarCollector::ConstMemberMapType& GetConstMemberMap() const",
+      "description": "return const member type map.",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnTypeMap",
+      "signature": "const std::unordered_map<Func*, Type*>& GetReturnTypeMap() const",
+      "description": "return real runtime return type map.",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectReturnTypeMap",
+      "signature": "void CollectReturnTypeMap(Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 38
+}

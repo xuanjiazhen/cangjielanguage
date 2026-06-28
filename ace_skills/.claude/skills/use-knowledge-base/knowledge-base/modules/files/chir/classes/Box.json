@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "Box",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Cast a value type to reference type. value type includes: 1. Int, UInt, Float, Rune, Bool, Unit, Nothing 2. Enum, Struct 3. Tuple, VArray, Func, CPointer, CString reference type includes: 1. Class&, Array& 2. BoxType& 3. This&",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Get the source value of this operation",
+      "visibility": "public",
+      "line": 1269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Get the source type of this operation",
+      "visibility": "public",
+      "line": 1272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Get the target type of this operation",
+      "visibility": "public",
+      "line": 1275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Box",
+      "signature": "explicit Box(Value* operand, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Box",
+      "signature": "~Box() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Box* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1281,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1261
+}

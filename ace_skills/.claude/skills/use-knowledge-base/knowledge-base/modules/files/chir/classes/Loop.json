@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "Loop",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "A high-level description for `while` and `do-while` in Cangjie. `Loop` expression will be desugared to `Branch` + `GoTo` in the end",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetLoopBody",
+      "signature": "BlockGroup* GetLoopBody() const",
+      "description": "Get the loop body of this Loop Expression",
+      "visibility": "public",
+      "line": 1817,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1822,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Loop",
+      "signature": "explicit Loop(BlockGroup* loopBody, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1825,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Loop",
+      "signature": "~Loop() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1826,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Loop* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1828,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1809
+}

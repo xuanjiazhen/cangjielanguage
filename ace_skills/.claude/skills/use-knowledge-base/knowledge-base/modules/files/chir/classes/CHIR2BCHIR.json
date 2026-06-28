@@ -1,0 +1,456 @@
+{
+  "moduleId": "chir",
+  "className": "CHIR2BCHIR",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Context"
+  ],
+  "methods": [
+    {
+      "name": "chir2bchir",
+      "signature": "CHIR2BCHIR chir2bchir(destBchir, sm, incremental)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateClassesLike",
+      "signature": "template <bool ForConstEval> void TranslateClassesLike(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateClasses",
+      "signature": "template <bool ForConstEval> void TranslateClasses(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateStucts",
+      "signature": "template <bool ForConstEval> void TranslateStucts(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateEnums",
+      "signature": "template <bool ForConstEval> void TranslateEnums(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateExtends",
+      "signature": "template <bool ForConstEval> void TranslateExtends(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateGlobalVars",
+      "signature": "template <bool ForConstEval> void TranslateGlobalVars(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFunctions",
+      "signature": "template <bool ForConstEval> void TranslateFunctions(const Package& chirPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeIdx",
+      "signature": "Bchir::ByteCodeContent GetTypeIdx(CHIR::Type& chirType)",
+      "description": "Adds a new type to the types section of bchir and returns its index. Uses typesMemoization",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDefaultFunction",
+      "signature": "void SetDefaultFunction(const Package& chirPkg, const Func& f)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStringIdx",
+      "signature": "Bchir::ByteCodeContent GetStringIdx(std::string str)",
+      "description": "Add a new string to the string section of bchir using stringsMem for memoization",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CHIRPos2BCHIRPos",
+      "signature": "Bchir::CodePosition CHIRPos2BCHIRPos(const DebugLocation& loc)",
+      "description": "Translate a CHIR location into a BCHIR location",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateGlobalVar",
+      "signature": "template <bool ForConstEval> Context TranslateGlobalVar(const GlobalVar& gv)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFuncDef",
+      "signature": "void TranslateFuncDef(Context& ctx, const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateValue",
+      "signature": "void TranslateValue(Context& ctx, const Value& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLiteralValue",
+      "signature": "void TranslateLiteralValue(Context& ctx, const LiteralValue& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateBlock",
+      "signature": "void TranslateBlock(Context& ctx, const Block& bb)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateExpression",
+      "signature": "void TranslateExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateIntValue",
+      "signature": "void TranslateIntValue(Context& ctx, const IntLiteral& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFloatValue",
+      "signature": "void TranslateFloatValue(Context& ctx, const FloatLiteral& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTerminatorExpression",
+      "signature": "void TranslateTerminatorExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateUnaryExpression",
+      "signature": "void TranslateUnaryExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateBinaryExpression",
+      "signature": "void TranslateBinaryExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateMemoryExpression",
+      "signature": "void TranslateMemoryExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateOthersExpression",
+      "signature": "void TranslateOthersExpression(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateField",
+      "signature": "void TranslateField(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInvoke",
+      "signature": "void TranslateInvoke(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTypecast",
+      "signature": "void TranslateTypecast(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateIntrinsicExpression",
+      "signature": "template <typename T> void TranslateIntrinsicExpression(Context& ctx, const T& intrinsic)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateCApplyExpression",
+      "signature": "void TranslateCApplyExpression(Context& ctx, const Apply& apply, const Cangjie::CHIR::FuncType& funcTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateApplyExpression",
+      "signature": "void TranslateApplyExpression(Context& ctx, const Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateApplyWithExceptionExpression",
+      "signature": "void TranslateApplyWithExceptionExpression(Context& ctx, const ApplyWithException& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateMultiBranch",
+      "signature": "void TranslateMultiBranch(Context& ctx, const MultiBranch& branch)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAllocate",
+      "signature": "void TranslateAllocate(Context& ctx, const Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateIntOpWithException",
+      "signature": "void TranslateIntOpWithException(Context& ctx, const IntOpWithException& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateBox",
+      "signature": "void TranslateBox(Context& ctx, const Box& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInstanceOf",
+      "signature": "void TranslateInstanceOf(Context& ctx, const InstanceOf& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BlockIndex",
+      "signature": "Bchir::ByteCodeContent BlockIndex(Context& ctx, const Block& bb, Bchir::ByteCodeIndex indexPlaceHolder)",
+      "description": "Returns the index for block `bb`. If the block hasn't been encoded yet it returns a dummy index and adds `indexPlaceHolder` to `bb2IndexPlaceHolder`",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResolveBB2IndexPlaceHolder",
+      "signature": "void ResolveBB2IndexPlaceHolder(Context& ctx, const Block& bb, Bchir::ByteCodeIndex idx)",
+      "description": "Resolves all the placeholders for block `bb` with `idx`",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LVarId",
+      "signature": "Bchir::ByteCodeContent LVarId(Context& ctx, const Value& value)",
+      "description": "Returns the id of a local variable",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTryTerminatorJumps",
+      "signature": "void TranslateTryTerminatorJumps(Context& ctx, const Terminator& expr)",
+      "description": "generate bytecode for setting the result variable and jump indexes for x_WITH_EXCEPTION operations",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushArgs",
+      "signature": "PushArgs(ctx, args...)",
+      "description": "",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAnnotations",
+      "signature": "void AddAnnotations(Context& ctx, const Expression& expr, Bchir::ByteCodeIndex opCodeIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAnnotations",
+      "signature": "void AddAnnotations(Context& ctx, const Value& value, Bchir::ByteCodeContent opCodeIndex)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(StoreMangledName || StoreCodePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushArgs",
+      "signature": "PushArgs(ctx, args...)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(StoreMangledName || StoreCodePos)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushArgs",
+      "signature": "PushArgs(ctx, args...)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstClass",
+      "signature": "bool IsConstClass(const CustomTypeDef& def) const",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

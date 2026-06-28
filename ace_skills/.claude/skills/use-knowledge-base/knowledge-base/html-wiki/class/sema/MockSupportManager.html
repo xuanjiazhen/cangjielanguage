@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MockSupportManager - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/Test.html">Test</a> / MockSupportManager</div>
+<h1>MockSupportManager</h1><p>管理器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/Test/MockSupportManager.h</div><h2>嵌套类型</h2><p>DeclsToPrepare</p><h2>Public 方法 (14)</h2><div class="mi pub" id="CollectDeclsToPrepare">
+<span class="nm">CollectDeclsToPrepare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CollectDeclsToPrepare(AST::Decl&amp; decl, DeclsToPrepare&amp; decls)</div>
+
+</div><div class="mi pub" id="DoesClassLikeSupportMocking">
+<span class="nm">DoesClassLikeSupportMocking</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool DoesClassLikeSupportMocking(AST::ClassLikeDecl&amp; classLikeToCheck)</div>
+
+</div><div class="mi pub" id="GenerateAccessors">
+<span class="nm">GenerateAccessors</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateAccessors(AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="GenerateSpyCallMarker">
+<span class="nm">GenerateSpyCallMarker</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenerateSpyCallMarker(AST::Package&amp; package)</div>
+
+</div><div class="mi pub" id="IsDeclOpenToMock">
+<span class="nm">IsDeclOpenToMock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsDeclOpenToMock(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="MarkNodeMockSupportedIfNeeded">
+<span class="nm">MarkNodeMockSupportedIfNeeded</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static void MarkNodeMockSupportedIfNeeded(AST::Node&amp; node)</div>
+
+</div><div class="mi pub" id="MockSupportManager">
+<span class="nm">MockSupportManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit MockSupportManager(TypeManager&amp; typeManager, const Ptr&lt;MockUtils&gt; mockUtils)</div>
+
+</div><div class="mi pub" id="NeedToSearchCallsToReplaceWithAccessors">
+<span class="nm">NeedToSearchCallsToReplaceWithAccessors</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool NeedToSearchCallsToReplaceWithAccessors(AST::Node&amp; node)</div>
+
+</div><div class="mi pub" id="PrepareDecls">
+<span class="nm">PrepareDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PrepareDecls(DeclsToPrepare&amp;&amp; decls)</div>
+
+</div><div class="mi pub" id="PrepareToSpy">
+<span class="nm">PrepareToSpy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PrepareToSpy(AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="ReplaceInterfaceDefaultFunc">
+<span class="nm">ReplaceInterfaceDefaultFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ReplaceInterfaceDefaultFunc(AST::Expr&amp; originalExpr, Ptr&lt;AST::Ty&gt; outerTy, bool isInMockAnnotatedLambda)</div>
+
+</div><div class="mi pub" id="ReplaceInterfaceDefaultFuncInCall">
+<span class="nm">ReplaceInterfaceDefaultFuncInCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ReplaceInterfaceDefaultFuncInCall(AST::Node&amp; node, Ptr&lt;AST::Ty&gt; outerty, bool isInMockAnnotatedLambda)</div>
+
+</div><div class="mi pub" id="WriteGeneratedMockDecls">
+<span class="nm">WriteGeneratedMockDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void WriteGeneratedMockDecls()</div>
+
+</div><div class="mi pub" id="WriteUsedInternalDecl">
+<span class="nm">WriteUsedInternalDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void WriteUsedInternalDecl(AST::Decl&amp; decl)</div>
+
+</div><h2>Private 方法 (30)</h2><div class="mi priv" id="CreateForeignFunctionAccessorDecl">
+<span class="nm">CreateForeignFunctionAccessorDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateForeignFunctionAccessorDecl(AST::FuncDecl&amp; funcDecl) const</div>
+
+</div><div class="mi priv" id="FindDefaultAccessorImplementation">
+<span class="nm">FindDefaultAccessorImplementation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; FindDefaultAccessorImplementation(Ptr&lt;AST::Ty&gt; baseTy, Ptr&lt;AST::FuncDecl&gt; accessorDecl)</div>
+
+</div><div class="mi priv" id="FindGeneratedGlobalDecl">
+<span class="nm">FindGeneratedGlobalDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename T&gt; Ptr&lt;T&gt; FindGeneratedGlobalDecl(Ptr&lt;AST::File&gt; file, const std::string&amp; identifier)</div>
+
+</div><div class="mi priv" id="GenerateAccessorCallForField">
+<span class="nm">GenerateAccessorCallForField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; GenerateAccessorCallForField(const AST::MemberAccess&amp; memberAccess, AccessorKind kind)</div>
+
+</div><div class="mi priv" id="GenerateAccessorCallForTopLevelVariable">
+<span class="nm">GenerateAccessorCallForTopLevelVariable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; GenerateAccessorCallForTopLevelVariable(const AST::RefExpr&amp; refExpr, AccessorKind kind)</div>
+
+</div><div class="mi priv" id="GenerateDesugarFuncArg">
+<span class="nm">GenerateDesugarFuncArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::FuncArg&gt; GenerateDesugarFuncArg(Ptr&lt;AST::FuncArg&gt; funcArg, Ptr&lt;AST::VarDecl&gt; varDecl)</div>
+
+</div><div class="mi priv" id="GenerateErasedFuncAccessor">
+<span class="nm">GenerateErasedFuncAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; GenerateErasedFuncAccessor(AST::FuncDecl&amp; methodDecl) const</div>
+
+</div><div class="mi priv" id="GenerateFuncAccessor">
+<span class="nm">GenerateFuncAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; GenerateFuncAccessor(AST::FuncDecl&amp; methodDecl)</div>
+
+</div><div class="mi priv" id="GeneratePropAccessor">
+<span class="nm">GeneratePropAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::PropDecl&gt; GeneratePropAccessor(AST::PropDecl&amp; propDecl)</div>
+
+</div><div class="mi priv" id="GenerateSpiedObjectVar">
+<span class="nm">GenerateSpiedObjectVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GenerateSpiedObjectVar(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="GenerateSpyCallHandler">
+<span class="nm">GenerateSpyCallHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateSpyCallHandler(AST::FuncDecl&amp; funcDecl, AST::Decl&amp; spiedObjectDecl)</div>
+
+</div><div class="mi priv" id="GenerateVarDeclAccessor">
+<span class="nm">GenerateVarDeclAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; GenerateVarDeclAccessor(AST::VarDecl&amp; fieldDecl, AccessorKind kind)</div>
+
+</div><div class="mi priv" id="GenerateVarDeclAccessors">
+<span class="nm">GenerateVarDeclAccessors</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateVarDeclAccessors(AST::VarDecl&amp; fieldDecl, AccessorKind getterKind, AccessorKind setterKind)</div>
+
+</div><div class="mi priv" id="HasDefaultInterfaceAccessor">
+<span class="nm">HasDefaultInterfaceAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HasDefaultInterfaceAccessor(Ptr&lt;AST::Ty&gt; declTy, Ptr&lt;AST::Ty&gt; accessorInterfaceDeclTy)</div>
+
+</div><div class="mi priv" id="IsMemberAccessOnThis">
+<span class="nm">IsMemberAccessOnThis</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsMemberAccessOnThis(const AST::MemberAccess&amp; memberAccess) const</div>
+
+</div><div class="mi priv" id="MakeOpenToMockIfNeeded">
+<span class="nm">MakeOpenToMockIfNeeded</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static void MakeOpenToMockIfNeeded(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="MarkMockAccessorWithAttributes">
+<span class="nm">MarkMockAccessorWithAttributes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static void MarkMockAccessorWithAttributes(AST::Decl&amp; decl, AST::AccessLevel accessLevel)</div>
+
+</div><div class="mi priv" id="NeedEraseAccessorTypes">
+<span class="nm">NeedEraseAccessorTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool NeedEraseAccessorTypes(AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="PrepareInterfaceDecl">
+<span class="nm">PrepareInterfaceDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PrepareInterfaceDecl(AST::InterfaceDecl&amp; interfaceDecl)</div>
+
+</div><div class="mi priv" id="PrepareStaticDecl">
+<span class="nm">PrepareStaticDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PrepareStaticDecl(AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="ReplaceAssignment">
+<span class="nm">ReplaceAssignment</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceAssignment(AST::AssignExpr&amp; assignment, bool isInConstructor)</div>
+
+</div><div class="mi priv" id="ReplaceCallExpr">
+<span class="nm">ReplaceCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceCallExpr(AST::CallExpr&amp; callExpr)</div>
+
+</div><div class="mi priv" id="ReplaceFieldGetWithAccessor">
+<span class="nm">ReplaceFieldGetWithAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceFieldGetWithAccessor(AST::MemberAccess&amp; memberAccess, bool isInConstructor)</div>
+
+</div><div class="mi priv" id="ReplaceFieldSetWithAccessor">
+<span class="nm">ReplaceFieldSetWithAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceFieldSetWithAccessor(AST::AssignExpr&amp; assignExpr, bool isInConstructor)</div>
+
+</div><div class="mi priv" id="ReplaceInoutFuncArgWithAccessor">
+<span class="nm">ReplaceInoutFuncArgWithAccessor</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Example of desugaring: foreign func times2(x: CPointer&lt;Int64&gt;): Unit  public var x: Int64 = 10 unsafe { times2(inout x) } |-&gt;  var $tmp1: Int64 = x$get() times2(inout tmp1) x = x$set($tmp1)</div>
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceInoutFuncArgWithAccessor(AST::CallExpr&amp; callExpr)</div>
+
+</div><div class="mi priv" id="ReplaceMemberAccess">
+<span class="nm">ReplaceMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceMemberAccess(AST::MemberAccess&amp; member, bool isInConstructor, bool isSubMemberAccess)</div>
+
+</div><div class="mi priv" id="ReplaceMemberAccessWithAccessor">
+<span class="nm">ReplaceMemberAccessWithAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceMemberAccessWithAccessor(AST::MemberAccess&amp; memberAccess, bool isInConstructor)</div>
+
+</div><div class="mi priv" id="ReplaceRefExpr">
+<span class="nm">ReplaceRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceRefExpr(AST::RefExpr&amp; refExpr)</div>
+
+</div><div class="mi priv" id="ReplaceStaticRefExprWithGetAccessor">
+<span class="nm">ReplaceStaticRefExprWithGetAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceStaticRefExprWithGetAccessor(AST::RefExpr&amp; refExpr)</div>
+
+</div><div class="mi priv" id="ReplaceTopLevelVariableGetWithAccessor">
+<span class="nm">ReplaceTopLevelVariableGetWithAccessor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::Expr&gt; ReplaceTopLevelVariableGetWithAccessor(AST::RefExpr&amp; refExpr)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

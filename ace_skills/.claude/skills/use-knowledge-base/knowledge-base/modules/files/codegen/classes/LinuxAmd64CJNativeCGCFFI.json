@@ -1,0 +1,168 @@
+{
+  "moduleId": "codegen",
+  "className": "LinuxAmd64CJNativeCGCFFI",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeCGCFFI.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "LinuxCJNativeCGCFFI"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetCFuncType",
+      "signature": "llvm::FunctionType* GetCFuncType(const CHIR::FuncType& chirFuncTy) override",
+      "description": "",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFunctionAttr",
+      "signature": "void AddFunctionAttr(const CHIR::FuncType& chirFuncTy, llvm::Function& llvmFunc) override",
+      "description": "",
+      "visibility": "public",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessRetValue",
+      "signature": "llvm::Value* ProcessRetValue(const llvm::Type& retType, llvm::Value& val, IRBuilder2& builder) override",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessParam",
+      "signature": "void ProcessParam(CHIR::Type& chirParamTy, LLVMFuncArgIt& arg, llvm::Value* place, IRBuilder2& builder) override",
+      "description": "",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructReturnType",
+      "signature": "llvm::Type* GetStructReturnType(CHIR::StructType& chirTy, std::vector<llvm::Type*>& params) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamType",
+      "signature": "ProcessKind GetParamType(CHIR::Type& chirTy, int8_t& intNum, int8_t& sseNum, std::vector<llvm::Type*>& params)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamType",
+      "signature": "llvm::Type* GetParamType(llvm::Type* ty, const ABIArgInfo& info, int8_t& intNum, int8_t& sseNum) const",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMappingArgInfo",
+      "signature": "ABIArgInfo GetMappingArgInfo(CHIR::StructType& chirTy, bool isArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLowPartType",
+      "signature": "llvm::Type* GetLowPartType(llvm::Type* type, std::vector<WordClass>& classes, bool isArg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClassifyType",
+      "signature": "std::vector<WordClass> ClassifyType(llvm::Type& type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClassifyType",
+      "signature": "void ClassifyType(llvm::Type& type, const std::vector<WordClass>::iterator begin, size_t offset) const",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FixupClassification",
+      "signature": "void FixupClassification(const llvm::Type& type, std::vector<WordClass>& wordClasses) const",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSseTypeWithOffset",
+      "signature": "llvm::Type* GetSseTypeWithOffset(llvm::Type& curType, size_t offset, llvm::Type& srcType, size_t srcOffset) const",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ContainsUselessBits",
+      "signature": "bool ContainsUselessBits(llvm::Type& type, size_t start, size_t end) const",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcFieldOffsets",
+      "signature": "FieldOffsets CalcFieldOffsets(const llvm::StructType& type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFieldContainsOffset",
+      "signature": "unsigned GetFieldContainsOffset(FieldOffsets fieldOffsets, size_t offset) const",
+      "description": "",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ContainsFloatAtOffset",
+      "signature": "bool ContainsFloatAtOffset(llvm::Type& type, size_t offset) const",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 160
+}

@@ -1,0 +1,350 @@
+{
+  "moduleId": "chir",
+  "className": "Value",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Base"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "Expression",
+    "Terminator",
+    "ValueTypeConverter",
+    "ValueTypeFunctor",
+    "TypeConverterForCC",
+    "CustomDefTypeConverter",
+    "CHIRDeserializer",
+    "CHIRSerializer"
+  ],
+  "methods": [
+    {
+      "name": "IsBlock",
+      "signature": "bool IsBlock() const",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBlockGroup",
+      "signature": "bool IsBlockGroup() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFunc",
+      "signature": "bool IsFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncWithBody",
+      "signature": "bool IsFuncWithBody() const",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobal",
+      "signature": "bool IsGlobal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobalVar",
+      "signature": "bool IsGlobalVar() const",
+      "description": "",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobalVarInCurPackage",
+      "signature": "bool IsGlobalVarInCurPackage() const",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImportedFunc",
+      "signature": "bool IsImportedFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImportedSymbol",
+      "signature": "bool IsImportedSymbol() const",
+      "description": "",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsImportedVar",
+      "signature": "bool IsImportedVar() const",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLiteral",
+      "signature": "bool IsLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLocalVar",
+      "signature": "bool IsLocalVar() const",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsParameter",
+      "signature": "bool IsParameter() const",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetType",
+      "signature": "void SetType(Type& newType)",
+      "description": "",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "virtual std::string GetSrcCodeIdentifier() const",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetIdentifier",
+      "signature": "const std::string& GetIdentifier() const",
+      "description": "",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifierWithoutPrefix",
+      "signature": "std::string GetIdentifierWithoutPrefix() const",
+      "description": "",
+      "visibility": "public",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetUsers",
+      "signature": "std::vector<Expression*> GetUsers() const",
+      "description": "",
+      "visibility": "public",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceWith",
+      "signature": "void ReplaceWith(Value& newValue, const BlockGroup* scope = nullptr)",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCompileTimeValue",
+      "signature": "bool IsCompileTimeValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAttributeInfo",
+      "signature": "AttributeInfo GetAttributeInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendAttributeInfo",
+      "signature": "void AppendAttributeInfo(const AttributeInfo& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableAttr",
+      "signature": "void DisableAttr(Attribute attr)",
+      "description": "",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableAttr",
+      "signature": "void EnableAttr(Attribute attr)",
+      "description": "",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TestAttr",
+      "signature": "bool TestAttr(Attribute attr) const",
+      "description": "",
+      "visibility": "public",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAnnoInfo",
+      "signature": "const AnnoInfo& GetAnnoInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAnnoInfo",
+      "signature": "void SetAnnoInfo(AnnoInfo&& info)",
+      "description": "",
+      "visibility": "public",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Value",
+      "signature": "explicit Value(Type* ty, std::string identifier, ValueKind kind)",
+      "description": "",
+      "visibility": "protected",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Value",
+      "signature": "Value(const Value&) = delete",
+      "description": "",
+      "visibility": "protected",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddUserOnly",
+      "signature": "void AddUserOnly(Expression* expr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearUsersOnly",
+      "signature": "void ClearUsersOnly()",
+      "description": "",
+      "visibility": "protected",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveUserOnly",
+      "signature": "void RemoveUserOnly(Expression* expr)",
+      "description": "",
+      "visibility": "protected",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValueKind",
+      "signature": "ValueKind GetValueKind() const",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 44
+}

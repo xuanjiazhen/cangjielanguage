@@ -1,0 +1,60 @@
+{
+  "moduleId": "ast",
+  "className": "StructTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Struct type.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "StructTy",
+      "signature": "StructTy(const std::string& name, StructDecl& sd, const std::vector<Ptr<Ty>>& typeArgs)",
+      "description": "Constructor. U: Sema.",
+      "visibility": "private",
+      "line": 1115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 1119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperInterfaceTys",
+      "signature": "std::set<Ptr<InterfaceTy>> GetSuperInterfaceTys() const",
+      "description": "Return all the super interface types. U: Sema, GenericInstantiator.",
+      "visibility": "private",
+      "line": 1123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTy",
+      "signature": "Ptr<StructTy> GetGenericTy() const",
+      "description": "Generic struct type pointer. W: ImportManager, Sema. R: Sema.",
+      "visibility": "private",
+      "line": 1129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1130,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1098
+}

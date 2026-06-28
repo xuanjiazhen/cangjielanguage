@@ -1,0 +1,175 @@
+{
+  "moduleId": "basic",
+  "className": "DiagnosticBuilder",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "DiagnosticBuilder is a helper class which can add extra information (like highlight or fix) after Diagnose() and invoke DiagnosticEngine to notify diagnostic when it deconstructs.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "DiagnosticBuilder(DiagnosticEngine& diag, Diagnostic diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 585,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "DiagnosticBuilder(const DiagnosticBuilder& p) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "myDiag",
+      "signature": "Diagnostic myDiag(pos, end, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "myDiag",
+      "signature": "Diagnostic myDiag(begin, end, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "AddNote(node.GetBegin() , kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 607,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 619,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(MakeRange(node.GetBegin() , node.GetEnd()), arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "void AddHint(const Range& range, std::vector<std::string>& arguments)",
+      "description": "AddHint will insert the mark and hint message both into error. Like: ''' ... `source code` ~~~~ `hint message` ... '''",
+      "visibility": "public",
+      "line": 658,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const SubDiagnostic& sub)",
+      "description": "",
+      "visibility": "public",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const Range& range, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const AST::Node& node, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const AST::Node& node, const Range& range, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const Position& pos, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 678,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHelp",
+      "signature": "void AddHelp(const DiagHelp& help)",
+      "description": "",
+      "visibility": "public",
+      "line": 680,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DiagnosticBuilder",
+      "signature": "~DiagnosticBuilder()",
+      "description": "",
+      "visibility": "public",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 583
+}

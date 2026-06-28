@@ -1,0 +1,143 @@
+{
+  "moduleId": "codegen",
+  "className": "CGArrayType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGArrayType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(tmp.size() == 1)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateArrayLayoutType",
+      "signature": "static llvm::Type* GenerateArrayLayoutType(CGModule& cgMod, const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRefArray",
+      "signature": "static bool IsRefArray(const CGType& elemType)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateRefArrayLayoutType",
+      "signature": "static llvm::StructType* GenerateRefArrayLayoutType(CGContext& cgCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeNameByArrayType",
+      "signature": "static std::string GetTypeNameByArrayType(CGModule& cgMod, const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeNameByArrayElementType",
+      "signature": "static std::string GetTypeNameByArrayElementType(CGModule& cgMod, CHIR::Type& elemType)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGArrayType",
+      "signature": "CGArrayType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "llvm::Constant* GenSourceGenericOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSuperOfTypeInfo",
+      "signature": "llvm::Constant* GenSuperOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

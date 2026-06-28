@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toolchains - Driver (编译驱动) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html" class="active">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/driver.html">Driver (编译驱动)</a> / Toolchains</div>
+<h1>Toolchains</h1><div class="desc-badge">工具链抽象，封装不同平台的编译工具链配置</div><div class="meta">模块: <a href="../../module/driver.html">Driver (编译驱动)</a></div><div class="stats">
+<div class="stat"><div class="n">5</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">6</div><div class="l">类</div></div>
+<div class="stat"><div class="n">3</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="Toolchains_CJNATIVE.html">CJNATIVE</a></h3>
+<div class="desc">CJNative 工具链，配置仓颉原生编译的工具链参数</div>
+<div class="meta"><span>6 文件</span><span>6 类</span></div></div></div><h2>类 (6)</h2><div class="card">
+<h3><a href="../../class/driver/GCCPath.html">GCCPath</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/Driver/Toolchains/GCCPathScanner.h</div></div><div class="card">
+<h3><a href="../../class/driver/GCCPathScanner.html">GCCPathScanner</a></h3>
+<div class="desc">GCCPathScanner searches some default paths in system for an available gcc installation.</div>
+<div class="meta">6 方法 · include/cangjie/Driver/Toolchains/GCCPathScanner.h</div></div><div class="card">
+<h3><a href="../../class/driver/GCCVersion.html">GCCVersion</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/Driver/Toolchains/GCCPathScanner.h</div></div><div class="card">
+<h3><a href="../../class/driver/Gnu.html">Gnu</a></h3>
+<div class="desc"></div>
+<div class="meta">20 方法 · src/Driver/Toolchains/Gnu.h</div></div><div class="card">
+<h3><a href="../../class/driver/MachO.html">MachO</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 · src/Driver/Toolchains/MachO.h</div></div><div class="card">
+<h3><a href="../../class/driver/ToolChain.html">ToolChain</a></h3>
+<div class="desc"></div>
+<div class="meta">23 方法 · include/cangjie/Driver/Toolchains/ToolChain.h</div></div><h2>函数 (3)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/driver/GenericHandleSanitizerRuntime.html">GenericHandleSanitizerRuntime</a></span>
+<div class="desc"></div>
+<div class="sig"> GenericHandleSanitizerRuntime(tool, &quot;asan&quot;, cangjieLibPath, [&amp;]()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/driver/GenericHandleSanitizerRuntime.html">GenericHandleSanitizerRuntime</a></span>
+<div class="desc"></div>
+<div class="sig"> GenericHandleSanitizerRuntime(tool, &quot;hwasan&quot;, cangjieLibPath, [&amp;]()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/driver/LinkStaticLibrary.html">LinkStaticLibrary</a></span>
+<div class="desc"></div>
+<div class="sig">inline void LinkStaticLibrary(Tool&amp; tool, const std::string&amp; lib)</div></div><h2>源文件 (5)</h2><div class="fl"><div class="fi">include/cangjie/Driver/Toolchains/GCCPathScanner.h</div><div class="fi">include/cangjie/Driver/Toolchains/ToolChain.h</div><div class="fi">src/Driver/Toolchains/Gnu.cpp</div><div class="fi">src/Driver/Toolchains/Gnu.h</div><div class="fi">src/Driver/Toolchains/MachO.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

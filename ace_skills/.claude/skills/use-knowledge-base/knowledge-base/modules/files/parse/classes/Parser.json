@@ -1,0 +1,373 @@
+{
+  "moduleId": "parse",
+  "className": "Parser",
+  "type": "class",
+  "headerFile": "include/cangjie/Parse/Parser.h",
+  "implFiles": [],
+  "description": "The main class used for parsing.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~Parser",
+      "signature": "~Parser()",
+      "description": "",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLineNum",
+      "signature": "size_t GetLineNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTopLevel",
+      "signature": "OwnedPtr<AST::File> ParseTopLevel()",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseDecl",
+      "signature": "OwnedPtr<AST::Decl> ParseDecl(ScopeKind scopeKind)",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseExpr()",
+      "description": "Parse expression entrance. No context info provided. This function is public only for testing.",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExprLibast",
+      "signature": "OwnedPtr<AST::Expr> ParseExprLibast()",
+      "description": "ParseExpr entrance from libast. The scope of this expr is unknown as it lacks a parsing context.",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseType",
+      "signature": "OwnedPtr<AST::Type> ParseType()",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePattern",
+      "signature": "OwnedPtr<AST::Pattern> ParsePattern()",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAnnotationArguments",
+      "signature": "void ParseAnnotationArguments(AST::Annotation& anno) const",
+      "description": "Parse annotation arguments from unprocessed tokens, and put them into \\ref anno Used by fmt.",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseCustomAnnotation",
+      "signature": "OwnedPtr<AST::Annotation> ParseCustomAnnotation() const",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableCustomAnno",
+      "signature": "Parser& EnableCustomAnno()",
+      "description": "",
+      "visibility": "public",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetProcessedTokens",
+      "signature": "std::size_t GetProcessedTokens() const",
+      "description": "",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimaryDeclIdentRawValue",
+      "signature": "std::string GetPrimaryDeclIdentRawValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEHEnabled",
+      "signature": "Parser& SetEHEnabled(bool enabled)",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEHEnabled",
+      "signature": "bool IsEHEnabled() const",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetModuleName",
+      "signature": "Parser& SetModuleName(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPrimaryDecl",
+      "signature": "Parser& SetPrimaryDecl(const std::string& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetForImport",
+      "signature": "Parser& SetForImport(bool isForImport)",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCurFile",
+      "signature": "Parser& SetCurFile(Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompileOptions",
+      "signature": "void SetCompileOptions(const GlobalOptions& opts)",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "DiagnosticEngine& GetDiagnosticEngine() const",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCommentsMap",
+      "signature": "TokenVecMap GetCommentsMap() const",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, pos, std::forward<Args>(args)...)",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, range, std::forward<Args>(args)...)",
+      "description": "",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, token, std::forward<Args>(args)...)",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "return GetDiagnosticEngine() .DiagnoseRefactor(kind, *n, std::forward<Args>(args)...)",
+      "description": "",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Skip",
+      "signature": "bool Skip(TokenKind kind)",
+      "description": "Skip next token if token kind satisfied",
+      "visibility": "public",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AttachCommentToNodes",
+      "signature": "void AttachCommentToNodes(std::vector<OwnedPtr<AST::Node>>& nodes)",
+      "description": "Attach comment to node (typically by macro expansion)",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Peek",
+      "signature": "const Token& Peek()",
+      "description": "used by QueryParser Peek next token, save it to lookAhead",
+      "visibility": "protected",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Next",
+      "signature": "void Next()",
+      "description": "Consume next token, put a sentinel symbol on it",
+      "visibility": "protected",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(TokenKind kind)",
+      "description": "Whether the next token is the given token kind.",
+      "visibility": "protected",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(TokenKind rangeLeft, TokenKind rangeRight)",
+      "description": "",
+      "visibility": "protected",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingAny",
+      "signature": "bool SeeingAny(const std::vector<TokenKind>& kinds)",
+      "description": "",
+      "visibility": "protected",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(const std::vector<TokenKind>& kinds, bool skipNewline = true)",
+      "description": "Whether the following tokens are the given token vector. 'skipNL=true' means NL token should be skipped when scan following tokens.",
+      "visibility": "protected",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingCombinator",
+      "signature": "bool SeeingCombinator(const std::vector<TokenKind>& kinds)",
+      "description": "See several tokens without space between them, skip all the tokens except the last token.",
+      "visibility": "protected",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingTokenAndCombinator",
+      "signature": "bool SeeingTokenAndCombinator(TokenKind kind, const std::vector<TokenKind>& cmb)",
+      "description": "Whether the next token is of the given token type and follows the given combined token",
+      "visibility": "protected",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipCombinator",
+      "signature": "void SkipCombinator(const std::vector<TokenKind>& kinds)",
+      "description": "Skip tokens described by \\ref kinds if possible.",
+      "visibility": "protected",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookAhead",
+      "signature": "const Token& LookAhead() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LastToken",
+      "signature": "const Token& LastToken() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CurMacroCall",
+      "signature": "Ptr<AST::Node> CurMacroCall() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 81
+}

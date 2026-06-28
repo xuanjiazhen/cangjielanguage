@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StructInheritanceChecker - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a> / StructInheritanceChecker</div>
+<h1>StructInheritanceChecker</h1><p>检查器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/InheritanceChecker/StructInheritanceChecker.h</div><h2>嵌套类型</h2><p>InstantiatedContext</p><h2>Public 方法 (4)</h2><div class="mi pub" id="Check">
+<span class="nm">Check</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Collect and check decls declared inside given pkg node tree when node is not imported.</div>
+<div class="sig">void Check()</div>
+
+</div><div class="mi pub" id="MoveStructInheritedMembers">
+<span class="nm">MoveStructInheritedMembers</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_map&lt;Ptr&lt;const InheritableDecl&gt;, MemberMap&gt; MoveStructInheritedMembers()</div>
+
+</div><div class="mi pub" id="diag">
+<span class="nm">diag</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">: diag(diag) , typeManager(manger), pkg(pkg), importManager(importManager), opts</div>
+
+</div><div class="mi pub" id="~StructInheritanceChecker">
+<span class="nm">~StructInheritanceChecker</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~StructInheritanceChecker() = default</div>
+
+</div><h2>Private 方法 (40)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CheckAccessVisibility">
+<span class="nm">CheckAccessVisibility</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAccessVisibility(const Decl&amp; parent, const Decl&amp; child, const Decl&amp; diagNode) const</div>
+
+</div><div class="mi priv" id="CheckAllUpperBoundsConfliction">
+<span class="nm">CheckAllUpperBoundsConfliction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAllUpperBoundsConfliction()</div>
+
+</div><div class="mi priv" id="CheckCStruct">
+<span class="nm">CheckCStruct</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCStruct(const Ty&amp; ty, const Type&amp; typeArg)</div>
+
+</div><div class="mi priv" id="CheckCStructArgument">
+<span class="nm">CheckCStructArgument</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCStructArgument(const Ty&amp; ty, const Type&amp; typeArg)</div>
+
+</div><div class="mi priv" id="CheckExtendMemberValid">
+<span class="nm">CheckExtendMemberValid</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckExtendMemberValid(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckGenericTypeArgInfo">
+<span class="nm">CheckGenericTypeArgInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGenericTypeArgInfo(const Decl&amp; parent, const Decl&amp; child)</div>
+
+</div><div class="mi priv" id="CheckGenericTypeArgInfo">
+<span class="nm">CheckGenericTypeArgInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGenericTypeArgInfo(const MemberSignature&amp; parent, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckImplementationRelation">
+<span class="nm">CheckImplementationRelation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckImplementationRelation(const MemberSignature&amp; parent, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckIncompleteOverrideOrImplOfExtend">
+<span class="nm">CheckIncompleteOverrideOrImplOfExtend</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckIncompleteOverrideOrImplOfExtend(const MemberSignature&amp; interface, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckInheritanceAttributes">
+<span class="nm">CheckInheritanceAttributes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInheritanceAttributes(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckInheritanceForInterface">
+<span class="nm">CheckInheritanceForInterface</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInheritanceForInterface(const MemberSignature&amp; interface, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckInstDupFuncsInNominalDecls">
+<span class="nm">CheckInstDupFuncsInNominalDecls</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Walk source package and checking inside instantiated decls to find whether there conflict members existing in instantiated nominal decls.</div>
+<div class="sig">void CheckInstDupFuncsInNominalDecls()</div>
+
+</div><div class="mi priv" id="CheckInstDupFuncsRecursively">
+<span class="nm">CheckInstDupFuncsRecursively</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">VisitAction CheckInstDupFuncsRecursively(Node&amp; node)</div>
+
+</div><div class="mi priv" id="CheckInstMemberSignatures">
+<span class="nm">CheckInstMemberSignatures</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInstMemberSignatures(const InheritableDecl&amp; decl, const std::vector&lt;Ptr&lt;Ty&gt;&gt;&amp; instTys)</div>
+
+</div><div class="mi priv" id="CheckInstWithCStructTypeArg">
+<span class="nm">CheckInstWithCStructTypeArg</span> <span class="tag tag-priv">private</span>
+<div class='desc'>CStruct checking methods.</div>
+<div class="sig">void CheckInstWithCStructTypeArg(const Node&amp; node)</div>
+
+</div><div class="mi priv" id="CheckInstantiatedDecl">
+<span class="nm">CheckInstantiatedDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInstantiatedDecl(Decl&amp; decl, const std::vector&lt;Ptr&lt;Ty&gt;&gt;&amp; instTys)</div>
+
+</div><div class="mi priv" id="CheckMembersWithInheritedDecls">
+<span class="nm">CheckMembersWithInheritedDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckMembersWithInheritedDecls(const InheritableDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="CheckMutModifierCompatible">
+<span class="nm">CheckMutModifierCompatible</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckMutModifierCompatible(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckNativeFFI">
+<span class="nm">CheckNativeFFI</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Checks related to NativeFFI</div>
+<div class="sig">void CheckNativeFFI(const MemberSignature&amp; parent, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckPropertyInheritance">
+<span class="nm">CheckPropertyInheritance</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckPropertyInheritance(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckReturnOverrideByGeneric">
+<span class="nm">CheckReturnOverrideByGeneric</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckReturnOverrideByGeneric(const FuncTy&amp; parentTy, const FuncTy&amp; childTy) const</div>
+
+</div><div class="mi priv" id="CheckSameNameInheritanceInfo">
+<span class="nm">CheckSameNameInheritanceInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckSameNameInheritanceInfo(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="CheckUpperBoundsConfliction">
+<span class="nm">CheckUpperBoundsConfliction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUpperBoundsConfliction(const Generic&amp; generic)</div>
+
+</div><div class="mi priv" id="CreateBuiltInBinaryOperatorFunc">
+<span class="nm">CreateBuiltInBinaryOperatorFunc</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generates the built-in operator function and adds to ed.members. e.g. operator func +(right: Int64): Int64 { return this + right }</div>
+<div class="sig">void CreateBuiltInBinaryOperatorFunc(TokenKind op, Ptr&lt;Ty&gt; rightTy, ExtendDecl&amp; ed, TypeKind returnTyKind) const</div>
+
+</div><div class="mi priv" id="CreateBuiltInUnaryOperatorFunc">
+<span class="nm">CreateBuiltInUnaryOperatorFunc</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Generates the built-in operator function and adds to ed.members. e.g. operator func -(): Int64 { return -this }</div>
+<div class="sig">void CreateBuiltInUnaryOperatorFunc(TokenKind op, ExtendDecl&amp; ed) const</div>
+
+</div><div class="mi priv" id="DiagnoseForConflictInheritance">
+<span class="nm">DiagnoseForConflictInheritance</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForConflictInheritance(const InheritableDecl&amp; decl, const MemberMap&amp; members) const</div>
+
+</div><div class="mi priv" id="DiagnoseForInheritedInterfaces">
+<span class="nm">DiagnoseForInheritedInterfaces</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForInheritedInterfaces(const MemberSignature&amp; interface, const MemberMap&amp; implDecls) const</div>
+
+</div><div class="mi priv" id="DiagnoseForInheritedMember">
+<span class="nm">DiagnoseForInheritedMember</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForInheritedMember(const MemberSignature&amp; parent, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="DiagnoseForInstantiatedMember">
+<span class="nm">DiagnoseForInstantiatedMember</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForInstantiatedMember(const MemberSignature&amp; parent, const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="DiagnoseForOverriddenMember">
+<span class="nm">DiagnoseForOverriddenMember</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForOverriddenMember(const MemberSignature&amp; child) const</div>
+
+</div><div class="mi priv" id="DiagnoseForUnimplementedInterfaces">
+<span class="nm">DiagnoseForUnimplementedInterfaces</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseForUnimplementedInterfaces(const MemberMap&amp; members, const Decl&amp; structDecl)</div>
+
+</div><div class="mi priv" id="DiagnoseInheritedInsconsistType">
+<span class="nm">DiagnoseInheritedInsconsistType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagnoseInheritedInsconsistType(const MemberSignature&amp; member, const Node&amp; node) const</div>
+
+</div><div class="mi priv" id="GetAllNeedCheckExtended">
+<span class="nm">GetAllNeedCheckExtended</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;const ExtendDecl&gt;&gt; GetAllNeedCheckExtended()</div>
+
+</div><div class="mi priv" id="GetAndCheckInheritedInterfaces">
+<span class="nm">GetAndCheckInheritedInterfaces</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">MemberMap GetAndCheckInheritedInterfaces(const InheritableDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GetAndCheckInheritedMembers">
+<span class="nm">GetAndCheckInheritedMembers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">MemberMap GetAndCheckInheritedMembers(const InheritableDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GetVisibleExtendMembersForExtend">
+<span class="nm">GetVisibleExtendMembersForExtend</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;MemberMap, MemberMap&gt; GetVisibleExtendMembersForExtend(const InheritableDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="IsBuiltInOperatorFuncInExtend">
+<span class="nm">IsBuiltInOperatorFuncInExtend</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsBuiltInOperatorFuncInExtend(const MemberSignature&amp; member, const Decl&amp; structDecl) const</div>
+
+</div><div class="mi priv" id="IsExtendedDefaultImpl">
+<span class="nm">IsExtendedDefaultImpl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsExtendedDefaultImpl(const MemberSignature&amp; parent, const Decl&amp; child) const</div>
+
+</div><div class="mi priv" id="UpdateOverriddenFuncDeclCache">
+<span class="nm">UpdateOverriddenFuncDeclCache</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateOverriddenFuncDeclCache(Ptr&lt;Decl&gt; child, Ptr&lt;Decl&gt; parent)</div>
+
+</div><div class="mi priv" id="WillCauseInfiniteInstantiation">
+<span class="nm">WillCauseInfiniteInstantiation</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check whether the given decl instantiation info may cause infinite instantiation.</div>
+<div class="sig">bool WillCauseInfiniteInstantiation(const Node&amp; triggerNode, const Decl&amp; decl, const std::vector&lt;Ptr&lt;Ty&gt;&gt;&amp; instTys)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

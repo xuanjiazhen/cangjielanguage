@@ -1,0 +1,69 @@
+{
+  "moduleId": "ast",
+  "className": "ClassTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Class type.",
+  "baseClasses": [
+    "ClassLikeTy"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetSuperClassTy",
+      "signature": "Ptr<ClassTy> GetSuperClassTy() const",
+      "description": "Return super class type. U: Sema, GenericInstantiator, AST2CHIR, CHIR, HLIRCodeGen.",
+      "visibility": "private",
+      "line": 899,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClassTy",
+      "signature": "ClassTy(const std::string& name, ClassDecl& cd, const std::vector<Ptr<Ty>>& typeArgs)",
+      "description": "Constructor. U: Sema.",
+      "visibility": "private",
+      "line": 903,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperInterfaceTys",
+      "signature": "std::set<Ptr<InterfaceTy>> GetSuperInterfaceTys() const override",
+      "description": "Return all the super interface types. U: Sema, GenericInstantiator, CHIR.",
+      "visibility": "private",
+      "line": 907,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 911,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTy",
+      "signature": "Ptr<ClassTy> GetGenericTy() const",
+      "description": "Generic class type pointer. W: ImportManager, Sema. R: Sema.",
+      "visibility": "private",
+      "line": 917,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "virtual size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 918,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 882
+}

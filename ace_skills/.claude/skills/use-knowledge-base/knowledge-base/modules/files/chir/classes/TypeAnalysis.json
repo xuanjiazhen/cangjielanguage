@@ -1,0 +1,186 @@
+{
+  "moduleId": "chir",
+  "className": "TypeAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/TypeAnalysis.h",
+  "implFiles": [],
+  "description": "constant type analysis for CHIR IR to devirt invoke call",
+  "baseClasses": [
+    "ValueAnalysis<TypeValueDomain>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TypeAnalysis",
+      "signature": "TypeAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeAnalysis",
+      "signature": "TypeAnalysis(const Func* func, CHIRBuilder& builder, bool isDebug, const DevirtualizationInfo& devirtInfo)",
+      "description": "constructor for type analysis",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncHasInvoke",
+      "signature": "static bool CheckFuncHasInvoke(const BlockGroup& body)",
+      "description": "check CHIR function whether has invoke expression",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Filter",
+      "signature": "static bool Filter(const Func& method)",
+      "description": "call CheckFuncHasInvoke to detect CHIR function whether has invoke expression",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintDebugMessage",
+      "signature": "void PrintDebugMessage(const Expression* expr, const TypeValue* absVal) const",
+      "description": "print type value with its expression.",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleFuncParam",
+      "signature": "void HandleFuncParam(TypeDomain& state, Parameter* param, Value* refObj) override",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAllocateExpr",
+      "signature": "void HandleAllocateExpr(TypeDomain& state, const Allocate* expression, Value* newObj) override",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleNormalExpressionEffect",
+      "signature": "void HandleNormalExpressionEffect(TypeDomain& state, const Expression* expression) override",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleApplyExpr",
+      "signature": "void HandleApplyExpr(TypeDomain& state, const Apply* apply, Value* refObj) override",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleInvokeExpr",
+      "signature": "void HandleInvokeExpr(TypeDomain& state, const Invoke* invoke, Value* refObj) override",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypeCastExpr",
+      "signature": "template <typename TTypeCast> void HandleTypeCastExpr(TypeDomain& state, const TTypeCast* typecast) const",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMemberAccess",
+      "signature": "void HandleMemberAccess(TypeDomain& state, const TMemberAccess* memberAccess) const",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBoxExpr",
+      "signature": "void HandleBoxExpr(TypeDomain& state, const Box* boxExpr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDefaultExpr",
+      "signature": "void HandleDefaultExpr(TypeDomain& state, const Expression* expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleDefaultExpr",
+      "signature": "Value* PreHandleDefaultExpr(TypeDomain& state, const Expression* expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateDefaultValue",
+      "signature": "void UpdateDefaultValue(TypeDomain& state, Value* value, Value* refObj, Type* relType = nullptr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleGetElementRefExpr",
+      "signature": "void PreHandleGetElementRefExpr(TypeDomain& state, const GetElementRef* getElemRef) override",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleFieldExpr",
+      "signature": "void PreHandleFieldExpr(TypeDomain& state, const Field* field) override",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTerminatorEffect",
+      "signature": "std::optional<Block*> HandleTerminatorEffect(TypeDomain& state, const Terminator* terminator) override",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 93
+}

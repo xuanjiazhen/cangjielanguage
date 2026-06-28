@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "VarCirDepsChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "TarjanSort<Ptr<const AST::Decl>>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VarCirDepsChecker",
+      "signature": "explicit VarCirDepsChecker(DiagAdapter& ciDiag)",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DetectCircularDep",
+      "signature": "void DetectCircularDep() override",
+      "description": "",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsVar",
+      "signature": "bool IsVar(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 169
+}

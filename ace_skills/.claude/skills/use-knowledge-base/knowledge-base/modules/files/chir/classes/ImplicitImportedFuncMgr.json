@@ -1,0 +1,78 @@
+{
+  "moduleId": "chir",
+  "className": "ImplicitImportedFuncMgr",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "FuncKind"
+  ],
+  "methods": [
+    {
+      "name": "Instance",
+      "signature": "static ImplicitImportedFuncMgr& Instance() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RegImplicitImportedFunc",
+      "signature": "void RegImplicitImportedFunc(const ImplicitImportedFunc& func, FuncKind funcKind) noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplicitImportedFuncs",
+      "signature": "std::vector<ImplicitImportedFunc> GetImplicitImportedFuncs(FuncKind funcKind)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImplicitImportedFuncMgr",
+      "signature": "ImplicitImportedFuncMgr(ImplicitImportedFuncMgr&&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImplicitImportedFuncMgr",
+      "signature": "ImplicitImportedFuncMgr(const ImplicitImportedFuncMgr&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImplicitImportedFuncMgr",
+      "signature": "ImplicitImportedFuncMgr() noexcept = default",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ImplicitImportedFuncMgr",
+      "signature": "~ImplicitImportedFuncMgr() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

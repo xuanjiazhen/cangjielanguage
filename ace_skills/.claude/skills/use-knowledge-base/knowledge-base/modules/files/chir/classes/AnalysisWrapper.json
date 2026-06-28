@@ -1,0 +1,85 @@
+{
+  "moduleId": "chir",
+  "className": "AnalysisWrapper",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/AnalysisWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RunOnPackageInSerial",
+      "signature": "RunOnPackageInSerial(package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackageInParallel",
+      "signature": "RunOnPackageInParallel(package, isDebug, threadNum, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(IsValueAnalysis<TAnalysis>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetUpGlobalVarState",
+      "signature": "SetUpGlobalVarState(*package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(IsValueAnalysis<TAnalysis>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetUpGlobalVarState",
+      "signature": "SetUpGlobalVarState(*package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "taskQueue",
+      "signature": "Utils::TaskQueue taskQueue(threadNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(IsValueAnalysis<TAnalysis>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

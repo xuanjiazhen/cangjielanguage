@@ -1,0 +1,114 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "ASTDiffImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/IncrementalCompilation/ASTDiff.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ASTDiffImpl",
+      "signature": "explicit ASTDiffImpl(const std::pair<bool, bool>& srcInfo) : srcInfo",
+      "description": "",
+      "visibility": "public",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareCommonDecls",
+      "signature": "CompareCommonDecls(cached, cur)",
+      "description": "",
+      "visibility": "public",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareCommonDecls",
+      "signature": "CompareCommonDecls(cached, cur)",
+      "description": "",
+      "visibility": "public",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectDeletedTopLevelDecl",
+      "signature": "CollectDeletedTopLevelDecl(mangled, topDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareTopLevelDecl",
+      "signature": "CompareTopLevelDecl(topDecl, curDecl, mangled)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(mangled2Decl.count(mangled) == 1)",
+      "description": "",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mangled2Decl.at(mangled) )",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAddedTopLevelDecl",
+      "signature": "CollectAddedTopLevelDecl(*mangled2Decl.at(mangled) )",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareMembers",
+      "signature": "CompareMembers(typeChange, cached.members, cur.members)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareMemberDecl",
+      "signature": "CompareMemberDecl(typeChange, **cachedIt++, **curIt++)",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompareMembers",
+      "signature": "CompareMembers(typeChange, cached.members, cur.members)",
+      "description": "",
+      "visibility": "private",
+      "line": 339,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 211
+}

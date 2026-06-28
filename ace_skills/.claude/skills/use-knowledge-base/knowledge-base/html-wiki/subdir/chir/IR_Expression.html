@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IR/Expression - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="IR.html">IR</a> / Expression</div>
+<h1>IR/Expression</h1><div class="desc-badge">CHIR 表达式节点定义</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">5</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">81</div><div class="l">类</div></div>
+<div class="stat"><div class="n">48</div><div class="l">函数</div></div>
+</div><h2>类 (81)</h2><div class="card">
+<h3><a href="../../class/chir/Allocate.html">Allocate</a></h3>
+<div class="desc">Allocate memory whit specific type  Cangjie Code: var x = 1 // allocate 8 Bytes memory</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/AllocateBase.html">AllocateBase</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/AllocateWithException.html">AllocateWithException</a></h3>
+<div class="desc">`Allocate` expression wroten in `try` block</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Apply.html">Apply</a></h3>
+<div class="desc">A non-virtual function call  Cangjie Code: func foo() {} foo()  // `foo` is global function, not virtual function</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ApplyBase.html">ApplyBase</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/ApplyWithException.html">ApplyWithException</a></h3>
+<div class="desc">`Apply` expression wroten in `try` block</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/BGExecutionOrder.html">BGExecutionOrder</a></h3>
+<div class="desc">Describes the execution order of sub block groups in a forin expression</div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/BinaryExprBase.html">BinaryExprBase</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/BinaryExpression.html">BinaryExpression</a></h3>
+<div class="desc">Binary expression, including: 1. mathematical operator, such as `add`, `sub`, `mul`, `div`, `mod` and `exp` 2. bit operator, such as `&lt;&lt;`, `&gt;&gt;`, `&amp;`, `|` and `^` 3. comparison operator, such as `&lt;`, `&gt;`, `&lt;=`, `&gt;=`, `==` and `!=` 4. logical operator, such as `&amp;&amp;` and `||`  Cangjie Code: var x = 1 + 2 // kind is Add, `1` is left-hand side op, `2` is right-hand side op</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Box.html">Box</a></h3>
+<div class="desc">Cast a value type to reference type. value type includes: 1. Int, UInt, Float, Rune, Bool, Unit, Nothing 2. Enum, Struct 3. Tuple, VArray, Func, CPointer, CString reference type includes: 1. Class&amp;, Array&amp; 2. BoxType&amp; 3. This&amp;</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Branch.html">Branch</a></h3>
+<div class="desc">`if`, `for-in`, `while`, `do-while` and `match` can be translated to `Branch`</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Constant.html">Constant</a></h3>
+<div class="desc">Constant expression in CHIR. There are Bool, Rune, String, Int, Float, Unit literal in Cangjie  Cangjie Code: var x = 1 // `x` is Int literal</div>
+<div class="meta">21 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Debug.html">Debug</a></h3>
+<div class="desc">Generate debug information for cjdb</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/DynamicDispatch.html">DynamicDispatch</a></h3>
+<div class="desc">An expression for virtual function call, including Invoke and InvokeStatic</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/DynamicDispatchBase.html">DynamicDispatchBase</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/DynamicDispatchWithException.html">DynamicDispatchWithException</a></h3>
+<div class="desc">An expression for virtual function call, including Invoke and InvokeStatic</div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Exit.html">Exit</a></h3>
+<div class="desc">Exit current function</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/ExprKindMgr.html">ExprKindMgr</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Expression.html">Expression</a></h3>
+<div class="desc">class `Expression` is a base class for all expression in CHIR</div>
+<div class="meta">49 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ExpressionBase.html">ExpressionBase</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/ExpressionWithException.html">ExpressionWithException</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Field.html">Field</a></h3>
+<div class="desc">Compute child element value from specific `Base` and `Indices`. `Field` is different from `GetElementRef`, `Base` in `Field` is value type, but `Location` in `GetElementRef` is reference type  Cangjie Code: var x = (1, 2, 3) println(x[0])  // use `Field` to get first element value, `Base` is `x`, `Indices` is {0}</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/FieldByName.html">FieldByName</a></h3>
+<div class="desc">Compute child element value from specific `Base` and `Name`. `FieldByName` is different from `GetElementByName`, `Base` in `FieldByName` is value type, but `Location` in `GetElementRef` is reference type  Cangjie Code: struct S { let a = 1 } let x = S() println(x.a)  // use `FieldByName` to get first element value, `Base` is `x`, `Name` is {&quot;a&quot;}</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ForIn.html">ForIn</a></h3>
+<div class="desc">A high-level description for `for-in` in Cangjie. `ForIn` expression will be desugared to `Branch` + `GoTo` in the end</div>
+<div class="meta">12 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ForInClosedRange.html">ForInClosedRange</a></h3>
+<div class="desc">An expression to describe `for-in`.  Cangjie Code: for (x in 0..=10) {}  // this pattern is translated to `ForInClosedRange`</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ForInIter.html">ForInIter</a></h3>
+<div class="desc">An expression to describe `for-in`.  Cangjie Code: let arr = [1, 2, 3] for (x in arr) {}  // this pattern is translated to `ForInIter`, // `arr`&#x27;s `next()` will be called for visiting its element</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/ForInRange.html">ForInRange</a></h3>
+<div class="desc">An expression to describe `for-in`.  Cangjie Code: for (x in 0..10) {}  // this pattern is translated to `ForInRange`</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncCall.html">FuncCall</a></h3>
+<div class="desc">An expression for function call, including Apply, Invoke and InvokeStatic</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncCallBase.html">FuncCallBase</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncCallContext.html">FuncCallContext</a></h3>
+<div class="desc">Context for a function calling</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncCallWithException.html">FuncCallWithException</a></h3>
+<div class="desc">An expression for function call, including ApplyWithException, InvokeWithException and InvokeStaticWithException</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetElementByName.html">GetElementByName</a></h3>
+<div class="desc">Compute the reference to the corresponding child element data from the data specified by `Location` base on `Name`.  Cangjie Code: struct S { var a = 1 } var x = S().a  // `S()` is the location, the Name is { &quot;a&quot; }  we only get the reference, not take up the memory, unless this reference is loaded</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetElementRef.html">GetElementRef</a></h3>
+<div class="desc">Compute the reference to the corresponding child element data from the data specified by `Location` base on `Path`.  Cangjie Code: struct S { var a = 1 } var x = S().a  // `S()` is the location, the path is { 0 }  we only get the reference, not take up the memory, unless this reference is loaded</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetException.html">GetException</a></h3>
+<div class="desc">Get exception object in runtime, this object is passed to intrinsic `beginCatch`.  Cangjie Code: try { throw Exception() } catch(_) {}  // we will capture exception in catch condition</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetInstantiateValue.html">GetInstantiateValue</a></h3>
+<div class="desc">Store instantiated types.  Cangjie Code: func foo&lt;T&gt;() {} let x = foo&lt;Bool&gt;  // we need to store `Bool` for `x`, otherwise, // we won&#x27;t know which instantiated type args are used in next line x()</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetRTTI.html">GetRTTI</a></h3>
+<div class="desc">Get a value&#x27;s runtime type info, operand&#x27;s type is class&amp; or This&amp;  Cangjie Code: interface I { func foo() { goo()  // `goo` may be overrided by sub class, we need to know `this`&#x27;s runtime type info // so operand is `this`, added in func foo&#x27;s param list by CHIR } static func goo() {} }</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetRTTIStatic.html">GetRTTIStatic</a></h3>
+<div class="desc">Get a type&#x27;s runtime type info  Cangjie Code: interface I { static func goo() {} } class A &lt;: I { static func goo() {} } func foo&lt;T&gt;() where T &lt;: I { T.goo()  // Get `T`&#x27;s runtime type info }</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/GoTo.html">GoTo</a></h3>
+<div class="desc">Jump from current block to another one</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/If.html">If</a></h3>
+<div class="desc">A high-level description for `if` in Cangjie. `If` expression will be desugared to `Branch` in the end</div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/InstanceOf.html">InstanceOf</a></h3>
+<div class="desc">Judge whether an object is specific type, we will get a result in runtime.  Cangjie Code: interface I {} class A &lt;: I {} var x: I = A() println(x is A)  // judge whether `x`&#x27;s type is class `A` in runtime</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/IntOpWithException.html">IntOpWithException</a></h3>
+<div class="desc">`Unary` or `Binary` expression wroten in `try` block</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Intrinsic.html">Intrinsic</a></h3>
+<div class="desc">Generate intrinsic function calling. All intrinsic kinds are listd in cangjie/CHIR/IR/IntrinsicKind.h</div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/IntrinsicBase.html">IntrinsicBase</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/IntrinsicWithException.html">IntrinsicWithException</a></h3>
+<div class="desc">`Intrinsic` expression wroten in `try` block</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/IntrisicCallContext.html">IntrisicCallContext</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Invoke.html">Invoke</a></h3>
+<div class="desc">An expression for virtual instance member method call  Cangjie Code: interface I { func foo() {} } class A &lt;: I { public func foo() {} } var x: I = A() x.foo() // `foo` is a virtual instance member method, which means `foo` can be overrided by class A</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeBase.html">InvokeBase</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeCallContext.html">InvokeCallContext</a></h3>
+<div class="desc">Context for a virtual function calling</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeStatic.html">InvokeStatic</a></h3>
+<div class="desc">If a static member method calling can trigger dynamic dispatch, we will use `InvokeStatic` to describe  Cangjie Code: interface I { static func goo() {} } class A &lt;: I { static func goo() {} } func foo&lt;T&gt;() where T &lt;: I { T.goo()  // we don&#x27;t know which `goo` is called in runtime, I.goo or A.goo }</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeStaticBase.html">InvokeStaticBase</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeStaticWithException.html">InvokeStaticWithException</a></h3>
+<div class="desc">`InvokeStatic` expression wroten in `try` block</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/InvokeWithException.html">InvokeWithException</a></h3>
+<div class="desc">`Invoke` expression wroten in `try` block</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Lambda.html">Lambda</a></h3>
+<div class="desc">An expression to describe lambda and local function in Cangjie.  Cangjie Code: func foo() { var x = { i =&gt; 1 }  // this lambda is translated to `Lambda` func goo() {}       // this local function is translated to `Lambda` }</div>
+<div class="meta">25 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Load.html">Load</a></h3>
+<div class="desc">Load a value from reference  Cangjie Code: var x = 1 println(x)  // Load `x` first</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Loop.html">Loop</a></h3>
+<div class="desc">A high-level description for `while` and `do-while` in Cangjie. `Loop` expression will be desugared to `Branch` + `GoTo` in the end</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/MultiBranch.html">MultiBranch</a></h3>
+<div class="desc">`match` can be translated to `MultiBranch` in O2</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/RaiseException.html">RaiseException</a></h3>
+<div class="desc">Throw an exception</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayAllocate.html">RawArrayAllocate</a></h3>
+<div class="desc">Allocate a memory to store array element value, this expression is an internal implementation to generate Array  Cangjie Code: var x: Array&lt;Int32&gt; = [1, 2, 3]  // use `RawArrayAllocate` to get a memory to store `1, 2, 3` CHIR: %0: Int64 = Constant(3) %1: RawArray&lt;Int32&gt;&amp; = RawArrayAllocate(Int32, %0) %2: Int32 = Constant(1) %3: Int32 = Constant(2) %4: Int32 = Constant(3) %5: Unit = RawArrayLiteralInit(%1, %2, %3, %4)</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayAllocateBase.html">RawArrayAllocateBase</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayAllocateWithException.html">RawArrayAllocateWithException</a></h3>
+<div class="desc">`RawArrayAllocate` expression wroten in `try` block</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayInitByValue.html">RawArrayInitByValue</a></h3>
+<div class="desc">In struct Array&#x27;s member method `public init(size: Int64, repeat!: T)`, we use `RawArray&lt;T&gt;(size, repeat: repeat)` to initialize RawArray.  Cangjie Code: public init(size: Int64, repeat!: T) { // we use `RawArrayInitByValue` to describe this initialization //  `size` stands for element quantity, `repeat` stands for element init value this.rawptr = RawArray&lt;T&gt;(size, repeat: repeat) ... }</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/RawArrayLiteralInit.html">RawArrayLiteralInit</a></h3>
+<div class="desc">When Array is generated by `[]`, we will use `RawArrayLiteralInit` to initialize Array.  Cangjie Code: var x: Array&lt;Int32&gt; = [1, 2, 3]  // use `RawArrayLiteralInit` to initialize `[1, 2, 3]` CHIR: %0: Int64 = Constant(3) %1: RawArray&lt;Int32&gt;&amp; = RawArrayAllocate(Int32, %0) %2: Int32 = Constant(1) %3: Int32 = Constant(2) %4: Int32 = Constant(3) %5: Unit = RawArrayLiteralInit(%1, %2, %3, %4)</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Spawn.html">Spawn</a></h3>
+<div class="desc">An expression to describe `spawn` in Cangjie.  Cangjie Code: let x = spawn(arg) { return 1 }  Will be desugared by CHIR: %0: Class-Future&lt;Int64&gt;&amp; = Allocate(Class-Future&lt;Int64&gt;) %1: ()-&gt;Int64 = Lambda[mangled name]()=&gt; { return 1 } %2: Void = Apply(Future.init, %0, %1) %3: ArgType = xxx %4: Class-Future&lt;Int64&gt;&amp; = Spawn(%0, %3) Then, %0 is Future object, %3 is spawn argument, spawn only has one argument or not  After redundant Future removing optimization, operands in `Spawn` will be changed: %1: ()-&gt;Int64 = Lambda[mangled name]()=&gt; { return 1 } %3: ArgType = xxx %4: Class-Future&lt;Int64&gt;&amp; = Spawn(%1, %3) Then, %1 is closure</div>
+<div class="meta">11 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/SpawnBase.html">SpawnBase</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/SpawnWithException.html">SpawnWithException</a></h3>
+<div class="desc">`Spawn` expression wroten in `try` block</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/Store.html">Store</a></h3>
+<div class="desc">Store a value to a reference.  Cangjie Code: var x = 1  // store `1` to `x`, `1` is the source value, `x` is the location</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/StoreElementByName.html">StoreElementByName</a></h3>
+<div class="desc">Store a value to the corresponding child element  Cangjie Code: struct S { var a = 1 } var x = S() x.a = 2  // `2` is the source value, `x` is the location, the name is { &quot;a&quot; }</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/StoreElementRef.html">StoreElementRef</a></h3>
+<div class="desc">Store a value to the corresponding child element  Cangjie Code: struct S { var a = 1 } var x = S() x.a = 2  // `2` is the source value, `x` is the location, the path is { 0 }</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Terminator.html">Terminator</a></h3>
+<div class="desc">Terminator class in CHIR. Terminator is also an expression, but it can only be at the end of one block</div>
+<div class="meta">14 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/TransformToConcrete.html">TransformToConcrete</a></h3>
+<div class="desc">Cast a generic related type to a concrete type. 1. T -&gt; Bool 2. Class A&lt;T&gt;&amp; -&gt; Class A&lt;Bool&gt;&amp;</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/TransformToGeneric.html">TransformToGeneric</a></h3>
+<div class="desc">Cast a concrete type to a generic related type. 1. Bool -&gt; T 2. Class A&lt;Bool&gt;&amp; -&gt; Class A&lt;T&gt;&amp;</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/Tuple.html">Tuple</a></h3>
+<div class="desc">Build up some values to a tuple.  Cangjie Code: var x = (1, 2, 3)  // generate a tuple to describe</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeCast.html">TypeCast</a></h3>
+<div class="desc">Cast a src type to target type.  Cangjie Code: var x: Int32 = 1 var y: Int64 = Int64(x)  // x is Int32, cast to Int64</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypeCastWithException.html">TypeCastWithException</a></h3>
+<div class="desc">`TypeCast` expression wroten in `try` block</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/IR/Expression/Terminator.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnBox.html">UnBox</a></h3>
+<div class="desc">Cast a reference type to value type. value type includes: 1. Int, UInt, Float, Rune, Bool, Unit, Nothing 2. Enum, Struct 3. Tuple, VArray, Func, CPointer, CString reference type includes: 1. Class&amp;, Array&amp; 2. BoxType&amp; 3. This&amp;</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnBoxToRef.html">UnBoxToRef</a></h3>
+<div class="desc">Cast a reference type to a value ref type. 1. Class I&amp; -&gt; Struct S&amp;</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnaryExprBase.html">UnaryExprBase</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnaryExpression.html">UnaryExpression</a></h3>
+<div class="desc">Unary expression, including Neg, Not and BitNot.  Cangjie Code: var x = 1 var y = -x // kind is Neg</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/VArray.html">VArray</a></h3>
+<div class="desc">Generate a VArray object by `[]`.  Cangjie Code: var x: VArray&lt;Int64 ,$2&gt; = [0, 1]</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/VArrayBuilder.html">VArrayBuilder</a></h3>
+<div class="desc">Generate a VArray object by item or lambda.  Cangjie Code: // size is 2, item is 3, initFunc is null var x = VArray&lt;Int64,$2&gt;(repeat: 3)  // size is 2, item is null, initFunc is {i =&gt; i} var y = VArray&lt;Int64,$2&gt;({i =&gt; i})</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><div class="card">
+<h3><a href="../../class/chir/VirMethodContext.html">VirMethodContext</a></h3>
+<div class="desc">Context for a virtual function</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/Expression/Expression.h</div></div><h2>函数 (48)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckVirFuncInvokeInfo.html">CheckVirFuncInvokeInfo</a></span>
+<div class="desc"></div>
+<div class="sig">inline static void CheckVirFuncInvokeInfo(const InvokeCallContext&amp; callContext)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DynamicDispatch.html">DynamicDispatch</a></span>
+<div class="desc"></div>
+<div class="sig">: DynamicDispatch(ExprKind::INVOKE, callContext, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DynamicDispatch.html">DynamicDispatch</a></span>
+<div class="desc"></div>
+<div class="sig">: DynamicDispatch(ExprKind::INVOKESTATIC, callContext, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DynamicDispatchWithException.html">DynamicDispatchWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: DynamicDispatchWithException(ExprKind::INVOKE_WITH_EXCEPTION, callContext, sucBlock, errBlock, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DynamicDispatchWithException.html">DynamicDispatchWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: DynamicDispatchWithException(ExprKind::INVOKESTATIC_WITH_EXCEPTION, callContext, sucBlock, errBlock, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(kind, {lhs, rhs}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::BOX, {operand}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::UNBOX, {operand}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::TRANSFORM_TO_GENERIC, {operand}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::TRANSFORM_TO_CONCRETE, {operand}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::UNBOX_TO_REF, {operand}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::TUPLE, values, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::RAW_ARRAY_LITERAL_INIT, {}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::IF, {cond}, {thenBody, elseBody}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(kind, {inductionVar, loopCondVar}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::SPAWN, {val}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::SPAWN, {val, arg}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::RAW_ARRAY_INIT_BY_VALUE, {raw, size, initVal}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::VARRAY, elements, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(ExprKind::VARRAY_BUILDER, {size, item, initFunc}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Expression.html">Expression</a></span>
+<div class="desc"></div>
+<div class="sig">: Expression(kind, operands, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ExpressionWithException.html">ExpressionWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: ExpressionWithException(ExprKind::TYPECAST_WITH_EXCEPTION, {operand}, {normal, exception}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ExpressionWithException.html">ExpressionWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: ExpressionWithException(ExprKind::SPAWN_WITH_EXCEPTION, {val, arg}, {normal, exception}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ExpressionWithException.html">ExpressionWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: ExpressionWithException(ExprKind::SPAWN_WITH_EXCEPTION, {val}, {normal, exception}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ForIn.html">ForIn</a></span>
+<div class="desc"></div>
+<div class="sig">: ForIn(ExprKind::FORIN_ITER, inductionVar, loopCondVar, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ForIn.html">ForIn</a></span>
+<div class="desc"></div>
+<div class="sig">: ForIn(ExprKind::FORIN_CLOSED_RANGE, inductionVar, loopCondVar, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncCall.html">FuncCall</a></span>
+<div class="desc"></div>
+<div class="sig">: FuncCall(ExprKind::APPLY, callContext, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncCallWithException.html">FuncCallWithException</a></span>
+<div class="desc"></div>
+<div class="sig">: FuncCallWithException(ExprKind::APPLY_WITH_EXCEPTION, callContext, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAllSuperClassDefs.html">GetAllSuperClassDefs</a></span>
+<div class="desc"></div>
+<div class="sig">void GetAllSuperClassDefs(const ClassDef&amp; def, std::unordered_set&lt;ClassDef*&gt;&amp; allSuperDefs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Terminator.html">Terminator</a></span>
+<div class="desc"></div>
+<div class="sig">: Terminator(kind, {}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Terminator.html">Terminator</a></span>
+<div class="desc"></div>
+<div class="sig">: Terminator(kind, operands, successors, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Terminator.html">Terminator</a></span>
+<div class="desc"></div>
+<div class="sig">: Terminator(ExprKind::BRANCH, {cond}, {trueBlock, falseBlock}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Terminator.html">Terminator</a></span>
+<div class="desc"></div>
+<div class="sig">: Terminator(ExprKind::RAISE_EXCEPTION, {value}, {}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Terminator.html">Terminator</a></span>
+<div class="desc"></div>
+<div class="sig">: Terminator(ExprKind::RAISE_EXCEPTION, {value}, {successor}, parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/elementType.html">elementType</a></span>
+<div class="desc"></div>
+<div class="sig"> elementType(eleTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*
+ * Cangjie Code:
+ *      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*          func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*
+ * Cangjie Code:
+ *      func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/genericTypeParams.html">genericTypeParams</a></span>
+<div class="desc"></div>
+<div class="sig"> genericTypeParams(genericTypeParams)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*          static func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*          func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*
+ * Cangjie Code:
+ *      public init(size: Int64, repeat!: T)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/instantiatedTypeArgs.html">instantiatedTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig"> instantiatedTypeArgs(callContext.instTypeArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/instantiatedTypeArgs.html">instantiatedTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig"> instantiatedTypeArgs(callContext.instTypeArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/thisType.html">thisType</a></span>
+<div class="desc"></div>
+<div class="sig"> thisType(funcCallCtx.thisType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/thisType.html">thisType</a></span>
+<div class="desc"></div>
+<div class="sig"> thisType(funcCallCtx.thisType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/virMethodCtx.html">virMethodCtx</a></span>
+<div class="desc"></div>
+<div class="sig"> virMethodCtx(callContext.virMethodCtx)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/virMethodCtx.html">virMethodCtx</a></span>
+<div class="desc"></div>
+<div class="sig"> virMethodCtx(callContext.virMethodCtx)</div></div><h2>源文件 (5)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/IR/Expression/Expression.h</div><div class="fi">include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h</div><div class="fi">include/cangjie/CHIR/IR/Expression/Terminator.h</div><div class="fi">src/CHIR/IR/Expression/Expression.cpp</div><div class="fi">src/CHIR/IR/Expression/Terminator.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRPrinter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/CHIRPrinter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PrintCFG",
+      "signature": "static void PrintCFG(const Func& func, const std::string& path)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintPackage",
+      "signature": "static void PrintPackage(const Package& package, std::ostream& os = std::cout)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintPackage",
+      "signature": "static void PrintPackage(const Package& package, const std::string& fullPath)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintCHIRSerializeInfo",
+      "signature": "static void PrintCHIRSerializeInfo(ToCHIR::Phase phase, const std::string& path)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "~CHIRPrinter",
+      "signature": "~CHIRPrinter() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 31
+}

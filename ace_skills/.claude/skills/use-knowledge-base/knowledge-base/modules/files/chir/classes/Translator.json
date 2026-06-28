@@ -1,0 +1,333 @@
+{
+  "moduleId": "chir",
+  "className": "Translator",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "InstCalleeInfo",
+    "GlobalVarInitializer",
+    "ControlType",
+    "FinallyControlVal"
+  ],
+  "methods": [
+    {
+      "name": "GetEnumCtorId",
+      "signature": "static uint64_t GetEnumCtorId(const AST::Decl& target)",
+      "description": "Retrieves the constructor ID of an enum",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumPatternID",
+      "signature": "static uint64_t GetEnumPatternID(const AST::EnumPattern& enumPattern)",
+      "description": "Retrieves the pattern ID of an enum pattern",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateType",
+      "signature": "Ptr<Type> TranslateType(AST::Ty& ty)",
+      "description": "Translates a type from AST to CHIR",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValueDebugLocationInfo",
+      "signature": "DebugLocation GetValueDebugLocationInfo(const Value& value) const",
+      "description": "Retrieves the debug location information of a value",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLocation",
+      "signature": "DebugLocation TranslateLocation(const Cangjie::Position& begin, const Cangjie::Position& end) const",
+      "description": "Translates a code location from Cangjie positions to a debug location",
+      "visibility": "public",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFileLocation",
+      "signature": "DebugLocation TranslateFileLocation(unsigned fileID) const",
+      "description": "Translates a file location to a debug location",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLocation",
+      "signature": "DebugLocation TranslateLocation(const AST::Node& node) const",
+      "description": "Translates a node location to a debug location",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<T, AST::AssignExpr>)",
+      "description": "",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLocation",
+      "signature": "return TranslateLocation(begin, end)",
+      "description": "",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentBlock",
+      "signature": "Ptr<Block> GetCurrentBlock() const",
+      "description": "Retrieves the current block",
+      "visibility": "public",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCurrentBlock",
+      "signature": "void SetCurrentBlock(Block& block)",
+      "description": "Sets the current block",
+      "visibility": "public",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDerefedValue",
+      "signature": "Ptr<Value> GetDerefedValue(Ptr<Value> val, const DebugLocation& loc = INVALID_LOCATION)",
+      "description": "Returns a dereferenced value if necessary",
+      "visibility": "public",
+      "line": 356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlattenVarWithPatternDecl",
+      "signature": "void FlattenVarWithPatternDecl(const AST::Pattern& pattern, const Ptr<Value>& target, bool isLocalPattern)",
+      "description": "Flattens a variable declaration with a pattern",
+      "visibility": "public",
+      "line": 365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLitConstant",
+      "signature": "Ptr<Constant> TranslateLitConstant(const AST::LitConstExpr& expr, AST::Ty& realTy, Ptr<Block> block)",
+      "description": "Translates a literal constant expression to a CHIR constant",
+      "visibility": "public",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateLitConstant",
+      "signature": "Ptr<LiteralValue> TranslateLitConstant(const AST::LitConstExpr& expr, AST::Ty& realTy)",
+      "description": "Translates a literal constant expression to a CHIR literal value",
+      "visibility": "public",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAnnoFactoryFuncSig",
+      "signature": "AnnoInfo CreateAnnoFactoryFuncSig(const AST::Decl& decl, CustomTypeDef* parent)",
+      "description": "Creates annotation factory functions for a declaration",
+      "visibility": "public",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAnnoFactoryFuncBody",
+      "signature": "void TranslateAnnoFactoryFuncBody(const AST::Decl& decl, Func& func)",
+      "description": "Translates the body of an annotation factory function",
+      "visibility": "public",
+      "line": 401,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAnnotationsArrayBody",
+      "signature": "void TranslateAnnotationsArrayBody(const AST::Decl& decl, Func& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateAnnotationsArraySig",
+      "signature": "std::vector<GlobalVar*> TranslateAnnotationsArraySig(const AST::ArrayLit& annos, const Func& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateCustomAnnoInstanceSig",
+      "signature": "GlobalVar* TranslateCustomAnnoInstanceSig(const AST::Expr& expr, const Func& func, size_t i)",
+      "description": "",
+      "visibility": "public",
+      "line": 404,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParamAnnotationInfo",
+      "signature": "void CreateParamAnnotationInfo(const AST::FuncParam& astParam, Parameter& chirParam, CustomTypeDef& parent)",
+      "description": "Creates annotation information for a function parameter",
+      "visibility": "public",
+      "line": 413,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAnnoFactoryFuncsForFuncDecl",
+      "signature": "void CreateAnnoFactoryFuncsForFuncDecl(const AST::FuncDecl& funcDecl, CustomTypeDef* parent)",
+      "description": "Creates annotation factory functions for a function declaration",
+      "visibility": "public",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Copy",
+      "signature": "Translator Copy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetTopLevel",
+      "signature": "void SetTopLevel(const AST::Decl& decl)",
+      "description": "Set the top level decl this Translator object is visiting. These apis are used to make sure local const funcs are translated iff they are being visited as top level decls.",
+      "visibility": "public",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTopLevel",
+      "signature": "bool IsTopLevel(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 476,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateExprArg",
+      "signature": "Value* TranslateExprArg(const AST::Node& node)",
+      "description": "common translation functions Translate AST expression \\p node as the argument of another CHIR expression",
+      "visibility": "public",
+      "line": 480,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateExprArg",
+      "signature": "Value* TranslateExprArg(const AST::Node& node, T*) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 483,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateExprArg",
+      "signature": "Value* TranslateExprArg(const AST::Node& node, Type& targetTy, bool deref = true)",
+      "description": "Translate AST expression \\p node as the argument of another CHIR expression, and convert it to target CHIR type \\p targetTy.",
+      "visibility": "public",
+      "line": 486,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateSubExprToLoc",
+      "signature": "void TranslateSubExprToLoc(const AST::Node& node, Value* location)",
+      "description": "Translate AST expression \\p node as the return value of another CHIR expression, and store it to the target location \\p debugLoc if \\ref loc is not null and the result value is not of Unit or Nothing type. \\param debugLoc If present, use it as the debug location of the generated typecast/store, if any. If absent, use the location of \\param location as the debug location. This function is typically used in translate a subblock of another expression as the return value if (cond) { bl1 } else { bl2 } auto condValue = TranslateExprArg(cond, *GetBoolTy()); auto tb = CreateBlock(), fb = CreateBlock(); auto loc = ifExpr->GetType()->IsUnitOrNothing() ? null : Allocate(RefType{ifExpr->GetType()}); (switch to tb) TranslateSubExprAsValue(bl1, loc); (switch to fb) TranslateSubExprAsValue(bl2, loc);",
+      "visibility": "public",
+      "line": 499,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateSubExprToLoc",
+      "signature": "void TranslateSubExprToLoc(const AST::Node& node, Value* location, const DebugLocation& debugLoc)",
+      "description": "",
+      "visibility": "public",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateSubExprAsValue",
+      "signature": "Ptr<Value> TranslateSubExprAsValue(const AST::Node& node)",
+      "description": "Translate a node and leave the value of it as the return value of another expression. This is typically used in translation of the last expression of an AST block.",
+      "visibility": "public",
+      "line": 503,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateSubExprToDiscarded",
+      "signature": "void TranslateSubExprToDiscarded(const AST::Node& node)",
+      "description": "Translate AST expression \\p node here (in \\ref currentBlock), and discard the return value if any. This function is typically used when 1. translating the sub expressions excluding the last (because the last is used as the return value of the block) of a AST block. 2. translating the initialiser of a discarded pattern",
+      "visibility": "public",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectValueAnnotation",
+      "signature": "void CollectValueAnnotation(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 511,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectTypeAnnotation",
+      "signature": "void CollectTypeAnnotation(const AST::InheritableDecl& decl, const CustomTypeDef& cl)",
+      "description": "",
+      "visibility": "public",
+      "line": 512,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(def)",
+      "description": "",
+      "visibility": "public",
+      "line": 524,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 31
+}

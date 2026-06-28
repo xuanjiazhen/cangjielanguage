@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PartialInstantiation - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a> / PartialInstantiation</div>
+<h1>PartialInstantiation</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/GenericInstantiation/PartialInstantiation.h</div><h2>Private 方法 (71)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="InstantiateAnnotation">
+<span class="nm">InstantiateAnnotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Annotation&gt; InstantiateAnnotation(const AST::Annotation&amp; annotation, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateArrayExpr">
+<span class="nm">InstantiateArrayExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ArrayExpr&gt; InstantiateArrayExpr(const AST::ArrayExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateArrayLit">
+<span class="nm">InstantiateArrayLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ArrayLit&gt; InstantiateArrayLit(const AST::ArrayLit&amp; al, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateAsExpr">
+<span class="nm">InstantiateAsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::AsExpr&gt; InstantiateAsExpr(const AST::AsExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateAssignExpr">
+<span class="nm">InstantiateAssignExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::AssignExpr&gt; InstantiateAssignExpr(const AST::AssignExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateBinaryExpr">
+<span class="nm">InstantiateBinaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::BinaryExpr&gt; InstantiateBinaryExpr(const AST::BinaryExpr&amp; be, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateBlock">
+<span class="nm">InstantiateBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Block&gt; InstantiateBlock(const AST::Block&amp; block, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateCallExpr">
+<span class="nm">InstantiateCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::CallExpr&gt; InstantiateCallExpr(const AST::CallExpr&amp; ce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateClassBody">
+<span class="nm">InstantiateClassBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ClassBody&gt; InstantiateClassBody(const AST::ClassBody&amp; cb, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateClassDecl">
+<span class="nm">InstantiateClassDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateClassDecl(const AST::ClassDecl&amp; cd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateConstPattern">
+<span class="nm">InstantiateConstPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ConstPattern&gt; InstantiateConstPattern(const AST::ConstPattern&amp; cp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateConstantType">
+<span class="nm">InstantiateConstantType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ConstantType&gt; InstantiateConstantType(const AST::ConstantType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateDecl">
+<span class="nm">InstantiateDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateDecl(Ptr&lt;AST::Decl&gt; decl, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateDoWhileExpr">
+<span class="nm">InstantiateDoWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::DoWhileExpr&gt; InstantiateDoWhileExpr(const AST::DoWhileExpr&amp; dwe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateEnumDecl">
+<span class="nm">InstantiateEnumDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateEnumDecl(const AST::EnumDecl&amp; ed, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateEnumPattern">
+<span class="nm">InstantiateEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::EnumPattern&gt; InstantiateEnumPattern(const AST::EnumPattern&amp; ep, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateExpr">
+<span class="nm">InstantiateExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ExprT&gt; InstantiateExpr(Ptr&lt;ExprT&gt; expr, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="InstantiateExtendDecl">
+<span class="nm">InstantiateExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateExtendDecl(const AST::ExtendDecl&amp; ed, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateForInExpr">
+<span class="nm">InstantiateForInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ForInExpr&gt; InstantiateForInExpr(const AST::ForInExpr&amp; fie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateFuncArg">
+<span class="nm">InstantiateFuncArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::FuncArg&gt; InstantiateFuncArg(const AST::FuncArg&amp; fa, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateFuncBody">
+<span class="nm">InstantiateFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::FuncBody&gt; InstantiateFuncBody(const AST::FuncBody&amp; fb, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateFuncDecl">
+<span class="nm">InstantiateFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateFuncDecl(const AST::FuncDecl&amp; fd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateFuncParam">
+<span class="nm">InstantiateFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::VarDecl&gt; InstantiateFuncParam(const AST::FuncParam&amp; fp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateFuncType">
+<span class="nm">InstantiateFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::FuncType&gt; InstantiateFuncType(const AST::FuncType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateGenericParamDecl">
+<span class="nm">InstantiateGenericParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateGenericParamDecl(const AST::GenericParamDecl&amp; gpd)</div>
+
+</div><div class="mi priv" id="InstantiateIfExpr">
+<span class="nm">InstantiateIfExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::IfExpr&gt; InstantiateIfExpr(const AST::IfExpr&amp; ie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateImportSpec">
+<span class="nm">InstantiateImportSpec</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ImportSpec&gt; InstantiateImportSpec(const AST::ImportSpec&amp; is, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateIncOrDecExpr">
+<span class="nm">InstantiateIncOrDecExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::IncOrDecExpr&gt; InstantiateIncOrDecExpr(const AST::IncOrDecExpr&amp; ide, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateInterfaceDecl">
+<span class="nm">InstantiateInterfaceDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateInterfaceDecl(const AST::InterfaceDecl&amp; id, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateInvalidExpr">
+<span class="nm">InstantiateInvalidExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::InvalidExpr&gt; InstantiateInvalidExpr(const AST::InvalidExpr&amp; ie)</div>
+
+</div><div class="mi priv" id="InstantiateIsExpr">
+<span class="nm">InstantiateIsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::IsExpr&gt; InstantiateIsExpr(const AST::IsExpr&amp; ie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateJumpExpr">
+<span class="nm">InstantiateJumpExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::JumpExpr&gt; InstantiateJumpExpr(const AST::JumpExpr&amp; je)</div>
+
+</div><div class="mi priv" id="InstantiateLambdaExpr">
+<span class="nm">InstantiateLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::LambdaExpr&gt; InstantiateLambdaExpr(const AST::LambdaExpr&amp; le, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateLitConstExpr">
+<span class="nm">InstantiateLitConstExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::LitConstExpr&gt; InstantiateLitConstExpr(const AST::LitConstExpr&amp; lce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateMacroExpandDecl">
+<span class="nm">InstantiateMacroExpandDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateMacroExpandDecl(const AST::MacroExpandDecl&amp; med)</div>
+
+</div><div class="mi priv" id="InstantiateMatchCase">
+<span class="nm">InstantiateMatchCase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::MatchCase&gt; InstantiateMatchCase(const AST::MatchCase&amp; mc, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateMatchExpr">
+<span class="nm">InstantiateMatchExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::MatchExpr&gt; InstantiateMatchExpr(const AST::MatchExpr&amp; me, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateMemberAccess">
+<span class="nm">InstantiateMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::MemberAccess&gt; InstantiateMemberAccess(const AST::MemberAccess&amp; ma, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateNode">
+<span class="nm">InstantiateNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename NodeT&gt; static OwnedPtr&lt;NodeT&gt; InstantiateNode(Ptr&lt;NodeT&gt; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateOptionType">
+<span class="nm">InstantiateOptionType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::OptionType&gt; InstantiateOptionType(const AST::OptionType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateOptionalExpr">
+<span class="nm">InstantiateOptionalExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::OptionalExpr&gt; InstantiateOptionalExpr(const AST::OptionalExpr&amp; oe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateParenExpr">
+<span class="nm">InstantiateParenExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ParenExpr&gt; InstantiateParenExpr(const AST::ParenExpr&amp; pe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateParenType">
+<span class="nm">InstantiateParenType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ParenType&gt; InstantiateParenType(const AST::ParenType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiatePattern">
+<span class="nm">InstantiatePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Pattern&gt; InstantiatePattern(Ptr&lt;AST::Pattern&gt; pattern, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiatePointerExpr">
+<span class="nm">InstantiatePointerExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::PointerExpr&gt; InstantiatePointerExpr(const AST::PointerExpr&amp; ptre, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiatePrimaryCtorDecl">
+<span class="nm">InstantiatePrimaryCtorDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiatePrimaryCtorDecl(const AST::PrimaryCtorDecl&amp; pcd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiatePropDecl">
+<span class="nm">InstantiatePropDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiatePropDecl(const AST::PropDecl&amp; pd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateQuoteExpr">
+<span class="nm">InstantiateQuoteExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::QuoteExpr&gt; InstantiateQuoteExpr(const AST::QuoteExpr&amp; qe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateRangeExpr">
+<span class="nm">InstantiateRangeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::RangeExpr&gt; InstantiateRangeExpr(const AST::RangeExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateRefExpr">
+<span class="nm">InstantiateRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::RefExpr&gt; InstantiateRefExpr(const AST::RefExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateRefType">
+<span class="nm">InstantiateRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::RefType&gt; InstantiateRefType(const AST::RefType&amp; type, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateReturnExpr">
+<span class="nm">InstantiateReturnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ReturnExpr&gt; InstantiateReturnExpr(const AST::ReturnExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateSpawnExpr">
+<span class="nm">InstantiateSpawnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::SpawnExpr&gt; InstantiateSpawnExpr(const AST::SpawnExpr&amp; se, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateStructBody">
+<span class="nm">InstantiateStructBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::StructBody&gt; InstantiateStructBody(const AST::StructBody&amp; sb, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateStructDecl">
+<span class="nm">InstantiateStructDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateStructDecl(const AST::StructDecl&amp; sd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateThrowExpr">
+<span class="nm">InstantiateThrowExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ThrowExpr&gt; InstantiateThrowExpr(const AST::ThrowExpr&amp; te, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTokenPart">
+<span class="nm">InstantiateTokenPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TokenPart&gt; InstantiateTokenPart(const AST::TokenPart&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTryExpr">
+<span class="nm">InstantiateTryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TryExpr&gt; InstantiateTryExpr(const AST::TryExpr&amp; te, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTupleLit">
+<span class="nm">InstantiateTupleLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TupleLit&gt; InstantiateTupleLit(const AST::TupleLit&amp; tl, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTuplePattern">
+<span class="nm">InstantiateTuplePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TuplePattern&gt; InstantiateTuplePattern(const AST::TuplePattern&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTupleType">
+<span class="nm">InstantiateTupleType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TupleType&gt; InstantiateTupleType(const AST::TupleType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateType">
+<span class="nm">InstantiateType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Type&gt; InstantiateType(Ptr&lt;AST::Type&gt; type, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTypeAliasDecl">
+<span class="nm">InstantiateTypeAliasDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateTypeAliasDecl(const AST::TypeAliasDecl&amp; tad, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTypeConvExpr">
+<span class="nm">InstantiateTypeConvExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TypeConvExpr&gt; InstantiateTypeConvExpr(const AST::TypeConvExpr&amp; tce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateTypePattern">
+<span class="nm">InstantiateTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::TypePattern&gt; InstantiateTypePattern(const AST::TypePattern&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateUnaryExpr">
+<span class="nm">InstantiateUnaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::UnaryExpr&gt; InstantiateUnaryExpr(const AST::UnaryExpr&amp; ue, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateVArrayType">
+<span class="nm">InstantiateVArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::VArrayType&gt; InstantiateVArrayType(const AST::VArrayType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateVarDecl">
+<span class="nm">InstantiateVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::Decl&gt; InstantiateVarDecl(const AST::VarDecl&amp; vd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateVarPattern">
+<span class="nm">InstantiateVarPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::VarPattern&gt; InstantiateVarPattern(const AST::VarPattern&amp; vp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateWhileExpr">
+<span class="nm">InstantiateWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AST::WhileExpr&gt; InstantiateWhileExpr(const AST::WhileExpr&amp; we, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="InstantiateWithRearrange">
+<span class="nm">InstantiateWithRearrange</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Node&gt; InstantiateWithRearrange(Ptr&lt;AST::Node&gt; node, const VisitFunc&amp; visitor)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

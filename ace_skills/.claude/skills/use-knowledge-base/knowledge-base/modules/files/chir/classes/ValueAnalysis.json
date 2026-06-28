@@ -1,0 +1,600 @@
+{
+  "moduleId": "chir",
+  "className": "ValueAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Analysis<State<ValueDomain",
+    "ValueStatePool>>"
+  ],
+  "nestedTypes": [
+    "CA",
+    "CA",
+    "CA",
+    "SA",
+    "CA",
+    "SA",
+    "SA"
+  ],
+  "methods": [
+    {
+      "name": "ValueAnalysis",
+      "signature": "ValueAnalysis() = delete",
+      "description": "delete default construtor.",
+      "visibility": "public",
+      "line": 726,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetObjChildrenStateToTop",
+      "signature": "SetObjChildrenStateToTop(globalState, obj, realTy, builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 766,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleFuncParam",
+      "signature": "HandleFuncParam(state, param, refObj)",
+      "description": "",
+      "visibility": "public",
+      "line": 791,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(this->currentLambda.has_value() )",
+      "description": "",
+      "visibility": "public",
+      "line": 804,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleFuncParam",
+      "signature": "HandleFuncParam(state, param, refObj)",
+      "description": "",
+      "visibility": "public",
+      "line": 808,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleMemoryExpr",
+      "signature": "PreHandleMemoryExpr(state, expression)",
+      "description": "",
+      "visibility": "public",
+      "line": 846,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleOthersExpr",
+      "signature": "PreHandleOthersExpr(state, expression)",
+      "description": "",
+      "visibility": "public",
+      "line": 853,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InternalError",
+      "signature": "InternalError(\"Unsupported major expr kind\")",
+      "description": "",
+      "visibility": "public",
+      "line": 858,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleNormalExpressionEffect",
+      "signature": "HandleNormalExpressionEffect(state, expression)",
+      "description": "",
+      "visibility": "public",
+      "line": 862,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleApplyExpr",
+      "signature": "return PreHandleApplyExpr(state, StaticCast<const ApplyWithException*>(terminator) )",
+      "description": "",
+      "visibility": "public",
+      "line": 876,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleInvokeExpr",
+      "signature": "return PreHandleInvokeExpr(state, StaticCast<const InvokeWithException*>(terminator) )",
+      "description": "",
+      "visibility": "public",
+      "line": 879,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAllocateWithExceptionTerminator",
+      "signature": "return HandleAllocateWithExceptionTerminator(state, allocate, refObj)",
+      "description": "",
+      "visibility": "public",
+      "line": 884,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleRawArrayAllocate",
+      "signature": "return PreHandleRawArrayAllocate(state, StaticCast<const RawArrayAllocateWithException*>(terminator) )",
+      "description": "",
+      "visibility": "public",
+      "line": 887,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleInoutIntrinsic",
+      "signature": "return PreHandleInoutIntrinsic(state, intrinsic)",
+      "description": "",
+      "visibility": "public",
+      "line": 892,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTerminatorEffect",
+      "signature": "return HandleTerminatorEffect(state, terminator)",
+      "description": "",
+      "visibility": "public",
+      "line": 901,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(destIt->second.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "protected",
+      "line": 927,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(destRefIt != state.refMap.end() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 930,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAllocateExpr",
+      "signature": "HandleAllocateExpr(state, allocate, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 961,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleLoadExpr",
+      "signature": "PreHandleLoadExpr(state, StaticCast<const Load*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 965,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleStoreExpr",
+      "signature": "PreHandleStoreExpr(state, StaticCast<const Store*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 969,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleGetElementRefExpr",
+      "signature": "PreHandleGetElementRefExpr(state, StaticCast<const GetElementRef*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 973,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleStoreElementRefExpr",
+      "signature": "PreHandleStoreElementRefExpr(state, StaticCast<const StoreElementRef*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 977,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InternalError",
+      "signature": "InternalError(\"Unexpected memory expr\")",
+      "description": "",
+      "visibility": "private",
+      "line": 981,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleConstantExpr",
+      "signature": "PreHandleConstantExpr(state, StaticCast<const Constant*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 991,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleTupleExpr",
+      "signature": "PreHandleTupleExpr(state, StaticCast<const Tuple*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 998,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleFieldExpr",
+      "signature": "PreHandleFieldExpr(state, StaticCast<const Field*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1002,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleApplyExpr",
+      "signature": "PreHandleApplyExpr(state, StaticCast<const Apply*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1006,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleInvokeExpr",
+      "signature": "PreHandleInvokeExpr(state, StaticCast<const Invoke*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1010,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleNonCheckedTypeCast",
+      "signature": "return PreHandleNonCheckedTypeCast(state, cast)",
+      "description": "",
+      "visibility": "private",
+      "line": 1016,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleRawArrayAllocate",
+      "signature": "PreHandleRawArrayAllocate(state, StaticCast<const RawArrayAllocate*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1021,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreHandleInoutIntrinsic",
+      "signature": "PreHandleInoutIntrinsic(state, intrinsic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1027,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "private",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(refIt != state.refMap.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1083,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(refIt->second) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1084,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleStoreToGlobal",
+      "signature": "return HandleStoreToGlobal(state, location, value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(valIt != state.programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(locIt != state.programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "private",
+      "line": 1158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(location->IsLocalVar() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(toBeStored.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "private",
+      "line": 1178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(toBeStored.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "private",
+      "line": 1184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(targetObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(globalState.GetChildren(targetObj) .empty())",
+      "description": "",
+      "visibility": "private",
+      "line": 1205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleLoadFromGlobal",
+      "signature": "return HandleLoadFromGlobal(state, load)",
+      "description": "",
+      "visibility": "private",
+      "line": 1245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(locIt != state.programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "private",
+      "line": 1258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(dest->GetType() ->IsRef())",
+      "description": "",
+      "visibility": "private",
+      "line": 1272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!initializer->IsNullLiteral() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(gRefIt != globalState.refMap.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(oRefIt != globalState.refMap.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(objIt != globalState.programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetObjChildrenStateToTop",
+      "signature": "SetObjChildrenStateToTop(state, obj, allocatedTy, builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 1379,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetObjChildrenStateToTop",
+      "signature": "SetObjChildrenStateToTop(state, obj, structTy, builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 1394,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(structTy->IsClass() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1398,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<Apply, TApply>)",
+      "description": "",
+      "visibility": "private",
+      "line": 1403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleApplyExpr",
+      "signature": "HandleApplyExpr(state, apply, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1404,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleApplyWithExceptionTerminator",
+      "signature": "return HandleApplyWithExceptionTerminator(state, apply, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1407,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<Invoke, TInvoke>)",
+      "description": "",
+      "visibility": "private",
+      "line": 1416,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleInvokeExpr",
+      "signature": "HandleInvokeExpr(state, invoke, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1417,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleInvokeWithExceptionTerminator",
+      "signature": "return HandleInvokeWithExceptionTerminator(state, invoke, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetObjChildrenStateToTop",
+      "signature": "SetObjChildrenStateToTop(state, dest, ty, builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 1433,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(children.size() == childrenTypes.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 1470,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(children.size() == operandNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 1490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetObjChildrenStateToTop",
+      "signature": "SetObjChildrenStateToTop(state, dest, ty, builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 1537,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 721
+}

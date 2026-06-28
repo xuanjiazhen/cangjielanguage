@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BoolDomain - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / BoolDomain</div>
+<h1>BoolDomain</h1><p>Represents all possible values of a CHIRNode that has Ty bool.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/BoolDomain.h</div><h2>Public 方法 (18)</h2><div class="mi pub" id="BoolDomain">
+<span class="nm">BoolDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>deleted constructor, use BoolDomain::FromBool instead.</div>
+<div class="sig">BoolDomain(bool) = delete</div>
+
+</div><div class="mi pub" id="BoolDomain">
+<span class="nm">BoolDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>deleted constructor, use BoolDomain::FromBool instead.</div>
+<div class="sig">BoolDomain(const BoolDomain&amp; other)</div>
+
+</div><div class="mi pub" id="BoolDomain">
+<span class="nm">BoolDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>deleted constructor, use BoolDomain::FromBool instead.</div>
+<div class="sig">BoolDomain(BoolDomain&amp;&amp; other)</div>
+
+</div><div class="mi pub" id="Bottom">
+<span class="nm">Bottom</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static BoolDomain Bottom()</div>
+
+</div><div class="mi pub" id="False">
+<span class="nm">False</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static BoolDomain False()</div>
+
+</div><div class="mi pub" id="FromBool">
+<span class="nm">FromBool</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Construct from bool value</div>
+<div class="sig">static BoolDomain FromBool(bool v)</div>
+
+</div><div class="mi pub" id="GetSingleValue">
+<span class="nm">GetSingleValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get determined state.</div>
+<div class="sig">bool GetSingleValue() const</div>
+
+</div><div class="mi pub" id="IsBottom">
+<span class="nm">IsBottom</span> <span class="tag tag-pub">public</span>
+<div class='desc'>every bool is not possible or init state.</div>
+<div class="sig">bool IsBottom() const</div>
+
+</div><div class="mi pub" id="IsFalse">
+<span class="nm">IsFalse</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsFalse() const</div>
+
+</div><div class="mi pub" id="IsNonTrivial">
+<span class="nm">IsNonTrivial</span> <span class="tag tag-pub">public</span>
+<div class='desc'>non top</div>
+<div class="sig">bool IsNonTrivial() const</div>
+
+</div><div class="mi pub" id="IsSame">
+<span class="nm">IsSame</span> <span class="tag tag-pub">public</span>
+<div class='desc'>whether two states are same</div>
+<div class="sig">bool IsSame(const BoolDomain&amp; domain) const</div>
+
+</div><div class="mi pub" id="IsSingleValue">
+<span class="nm">IsSingleValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>whether state is determined.</div>
+<div class="sig">bool IsSingleValue() const</div>
+
+</div><div class="mi pub" id="IsTop">
+<span class="nm">IsTop</span> <span class="tag tag-pub">public</span>
+<div class='desc'>every bool is possible.</div>
+<div class="sig">bool IsTop() const</div>
+
+</div><div class="mi pub" id="IsTrue">
+<span class="nm">IsTrue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsTrue() const</div>
+
+</div><div class="mi pub" id="Top">
+<span class="nm">Top</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static BoolDomain Top()</div>
+
+</div><div class="mi pub" id="True">
+<span class="nm">True</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Shared instances that represents all the possible values of BoolDomain.</div>
+<div class="sig">static BoolDomain True()</div>
+
+</div><div class="mi pub" id="Union">
+<span class="nm">Union</span> <span class="tag tag-pub">public</span>
+<div class='desc'>union of two states</div>
+<div class="sig">static BoolDomain Union(const BoolDomain&amp; a, const BoolDomain&amp; b)</div>
+
+</div><div class="mi pub" id="~BoolDomain">
+<span class="nm">~BoolDomain</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~BoolDomain()</div>
+
+</div><h2>Private 方法 (1)</h2><div class="mi priv" id="BoolDomain">
+<span class="nm">BoolDomain</span> <span class="tag tag-priv">private</span>
+<div class='desc'>deleted constructor, use BoolDomain::FromBool instead.</div>
+<div class="sig">explicit BoolDomain(unsigned v)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

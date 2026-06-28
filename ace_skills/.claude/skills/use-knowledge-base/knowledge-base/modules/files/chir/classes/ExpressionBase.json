@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "ExpressionBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetRawExpr",
+      "signature": "const Expression* GetRawExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetResult",
+      "signature": "LocalVar* GetResult() const",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOperands",
+      "signature": "std::vector<Value*> GetOperands() const",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExpressionBase",
+      "signature": "explicit ExpressionBase(const Expression* e)",
+      "description": "",
+      "visibility": "protected",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

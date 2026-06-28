@@ -1,0 +1,22 @@
+{
+  "moduleId": "basic",
+  "className": "hashFunc",
+  "type": "struct",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "return",
+      "signature": "return(diag.mainHint.range.Hash() >> 1) ^ (diag.diagSeverity == DiagSeverity::DS_ERROR)",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 497
+}

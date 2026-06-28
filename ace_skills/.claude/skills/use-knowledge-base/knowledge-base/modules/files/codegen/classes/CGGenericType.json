@@ -1,0 +1,80 @@
+{
+  "moduleId": "codegen",
+  "className": "CGGenericType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGGenericType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GetOrCreateTypeInfo",
+      "signature": "llvm::GlobalVariable* GetOrCreateTypeInfo() override",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGGenericType",
+      "signature": "CGGenericType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(chirType.GetTypeKind() == CHIR::Type::TYPE_GENERIC)",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenUpperBoundsOfGenericType",
+      "signature": "llvm::Constant* GenUpperBoundsOfGenericType(std::string& uniqueName)",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

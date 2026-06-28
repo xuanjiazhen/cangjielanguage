@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Sema (语义分析)</div>
+
+<h1>Sema (语义分析)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">175</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">161</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">2304</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">1029</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="option.html">Option (编译选项)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="chir.html">CHIR (高级IR)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="modules.html">Modules (模块系统)</a></p><h2>子目录 (10)</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="../subdir/sema/CJMP.html">CJMP</a></h3>
+<div class="desc">仓颉宏处理器 (Cangjie Macro Processor)，处理编译期宏展开</div>
+<div class="meta"><span>3 文件</span><span>1 类</span><span>35 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/Desugar.html">Desugar</a></h3>
+<div class="desc">语法糖解糖，将高级语法结构转换为更基础的 AST 表示</div>
+<div class="meta"><span>23 文件</span><span>4 类</span><span>148 函数</span></div>
+<div style="font-size:11px;margin-top:4px">子目录: <a href="../subdir/sema/Desugar_AfterTypeCheck.html">AfterTypeCheck</a></div></div><div class="subdir-card">
+<h3><a href="../subdir/sema/FFI.html">FFI</a></h3>
+<div class="desc">外部函数接口通用处理</div>
+<div class="meta"><span>1 文件</span><span>0 类</span><span>8 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a></h3>
+<div class="desc">泛型实例化，将泛型类型和函数特化为具体类型版本</div>
+<div class="meta"><span>7 文件</span><span>7 类</span><span>36 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a></h3>
+<div class="desc">继承检查，验证类继承关系、接口实现的正确性</div>
+<div class="meta"><span>6 文件</span><span>3 类</span><span>24 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a></h3>
+<div class="desc">使用合法性检查，验证符号的可见性、可访问性等约束</div>
+<div class="meta"><span>5 文件</span><span>7 类</span><span>43 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/NativeFFI.html">NativeFFI</a></h3>
+<div class="desc">原生外部函数接口，处理与 C/Java/ObjC 的互操作</div>
+<div class="meta"><span>48 文件</span><span>59 类</span><span>258 函数</span></div>
+<div style="font-size:11px;margin-top:4px">子目录: <a href="../subdir/sema/NativeFFI_Java_AfterTypeCheck.html">AfterTypeCheck</a>, <a href="../subdir/sema/NativeFFI_Java_BeforeTypeCheck.html">BeforeTypeCheck</a>, <a href="../subdir/sema/NativeFFI_Java_JavaCodeGenerator.html">JavaCodeGenerator</a>, <a href="../subdir/sema/NativeFFI_Java_TypeCheck.html">TypeCheck</a>, <a href="../subdir/sema/NativeFFI_ObjC_AfterTypeCheck_Interop.html">Interop</a> 等 9 个</div></div><div class="subdir-card">
+<h3><a href="../subdir/sema/Plugin.html">Plugin</a></h3>
+<div class="desc">编译器插件系统，支持用户自定义的语义分析扩展</div>
+<div class="meta"><span>4 文件</span><span>5 类</span><span>16 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/Test.html">Test</a></h3>
+<div class="desc">语义分析测试辅助，包括测试框架相关的语义处理</div>
+<div class="meta"><span>8 文件</span><span>7 类</span><span>23 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/sema/TypeCheckExpr.html">TypeCheckExpr</a></h3>
+<div class="desc">表达式类型检查，对各类表达式进行类型推断和验证</div>
+<div class="meta"><span>12 文件</span><span>0 类</span><span>48 函数</span></div>
+</div></div><h2>类 (126)</h2><div class="card">
+<h3><a href="../class/sema/TypeChecker.html">TypeChecker</a></h3>
+<div class="desc">类型检查器，负责声明/表达式/模式等的类型检查与推断</div>
+<div class="meta">578 方法 (9 public) · src/Sema/TypeCheckerImpl.h</div></div><div class="card">
+<h3><a href="../class/sema/TypeManager.html">TypeManager</a></h3>
+<div class="desc">类型管理器，管理类型系统中的类型实例和类型关系</div>
+<div class="meta">127 方法 (98 public) · include/cangjie/Sema/TypeManager.h</div></div><div class="card">
+<h3><a href="../class/sema/InteropLibBridge.html">InteropLibBridge</a></h3>
+<div class="desc"></div>
+<div class="meta">111 方法 (104 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div></div><div class="card">
+<h3><a href="../class/sema/ConstEvaluationChecker.html">ConstEvaluationChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">83 方法 (1 public) · src/Sema/ConstEvaluationChecker.cpp</div></div><div class="card">
+<h3><a href="../class/sema/ASTFactory.html">ASTFactory</a></h3>
+<div class="desc"></div>
+<div class="meta">76 方法 (71 public) · src/Sema/NativeFFI/ObjC/Utils/ASTFactory.h</div></div><div class="card">
+<h3><a href="../class/sema/PartialInstantiation.html">PartialInstantiation</a></h3>
+<div class="desc"></div>
+<div class="meta">71 方法 (0 public) · src/Sema/GenericInstantiation/PartialInstantiation.h</div></div><div class="card">
+<h3><a href="../class/sema/InteropLibBridge.html">InteropLibBridge</a></h3>
+<div class="desc"></div>
+<div class="meta">65 方法 (59 public) · src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.h</div></div><div class="card">
+<h3><a href="../class/sema/SemanticUsageCollector.html">SemanticUsageCollector</a></h3>
+<div class="desc">收集器</div>
+<div class="meta">57 方法 (1 public) · src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp</div></div><div class="card">
+<h3><a href="../class/sema/GenericInstantiationManager.html">GenericInstantiationManager</a></h3>
+<div class="desc">The class of generic instantiation manager is a global manager that maintains cache of generic and instantiated decls&#x27; information.</div>
+<div class="meta">56 方法 (8 public) · src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.h</div></div><div class="card">
+<h3><a href="../class/sema/JavaDesugarManager.html">JavaDesugarManager</a></h3>
+<div class="desc">解糖处理</div>
+<div class="meta">55 方法 (16 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h</div></div><div class="card">
+<h3><a href="../class/sema/ObjCGenerator.html">ObjCGenerator</a></h3>
+<div class="desc"></div>
+<div class="meta">51 方法 (1 public) · src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.h</div></div><div class="card">
+<h3><a href="../class/sema/JavaSourceCodeGenerator.html">JavaSourceCodeGenerator</a></h3>
+<div class="desc">代码生成</div>
+<div class="meta">45 方法 (1 public) · src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h</div></div><div class="card">
+<h3><a href="../class/sema/MockSupportManager.html">MockSupportManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">44 方法 (14 public) · src/Sema/Test/MockSupportManager.h</div></div><div class="card">
+<h3><a href="../class/sema/StructInheritanceChecker.html">StructInheritanceChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">44 方法 (4 public) · src/Sema/InheritanceChecker/StructInheritanceChecker.h</div></div><div class="card">
+<h3><a href="../class/sema/LocalTypeArgumentSynthesis.html">LocalTypeArgumentSynthesis</a></h3>
+<div class="desc"></div>
+<div class="meta">40 方法 (7 public) · src/Sema/LocalTypeArgumentSynthesis.h</div></div><div class="card">
+<h3><a href="../class/sema/TypeMapper.html">TypeMapper</a></h3>
+<div class="desc"></div>
+<div class="meta">37 方法 (37 public) · src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h</div></div><div class="card">
+<h3><a href="../class/sema/TypeChecker.html">TypeChecker</a></h3>
+<div class="desc">类型检查器，负责声明/表达式/模式等的类型检查与推断</div>
+<div class="meta">36 方法 (1 public) · src/Sema/TypeCheckForLSP.cpp</div></div><div class="card">
+<h3><a href="../class/sema/Collector.html">Collector</a></h3>
+<div class="desc">语义信息收集器，收集类型、符号等语义信息</div>
+<div class="meta">34 方法 (3 public) · src/Sema/Collector.h</div></div><div class="card">
+<h3><a href="../class/sema/MockUtils.html">MockUtils</a></h3>
+<div class="desc"></div>
+<div class="meta">33 方法 (10 public) · src/Sema/Test/MockUtils.h</div></div><div class="card">
+<h3><a href="../class/sema/InitializationChecker.html">InitializationChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">31 方法 (1 public) · src/Sema/LegalityOfUsage/InitializationChecker.h</div></div><div class="card">
+<h3><a href="../class/sema/TestManager.html">TestManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">31 方法 (8 public) · include/cangjie/Sema/TestManager.h</div></div><div class="card">
+<h3><a href="../class/sema/MPTypeCheckerImpl.html">MPTypeCheckerImpl</a></h3>
+<div class="desc">类型检查</div>
+<div class="meta">30 方法 (13 public) · src/Sema/CJMP/MPTypeCheckerImpl.h</div></div><div class="card">
+<h3><a href="../class/sema/DestructedPattern.html">DestructedPattern</a></h3>
+<div class="desc"></div>
+<div class="meta">29 方法 (13 public) · src/Sema/PatternUsefulness.cpp</div></div><div class="card">
+<h3><a href="../class/sema/Graph.html">Graph</a></h3>
+<div class="desc"></div>
+<div class="meta">27 方法 (4 public) · src/Sema/EliminateRecursiveTypes.cpp</div></div><div class="card">
+<h3><a href="../class/sema/MockManager.html">MockManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">27 方法 (9 public) · src/Sema/Test/MockManager.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateFwdClass.html">GenerateFwdClass</a></h3>
+<div class="desc">Generates forward class for `public open class A` in Cangjie:</div>
+<div class="meta">26 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/NameGenerator.html">NameGenerator</a></h3>
+<div class="desc"></div>
+<div class="meta">19 方法 (19 public) · src/Sema/NativeFFI/ObjC/Utils/NameGenerator.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckUnusedImportImpl.html">CheckUnusedImportImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 (2 public) · src/Sema/CheckUnusedImportImpl.cpp</div></div><div class="card">
+<h3><a href="../class/sema/ExternalLinkageAnalyzer.html">ExternalLinkageAnalyzer</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 (4 public) · src/Sema/CheckFunctionLinkage.cpp</div></div><div class="card">
+<h3><a href="../class/sema/GlobalVarChecker.html">GlobalVarChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">17 方法 (2 public) · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../class/sema/PluginCustomAnnoChecker.html">PluginCustomAnnoChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">17 方法 (3 public) · src/Sema/Plugin/PluginCustomAnnoChecker.h</div></div><div class="card">
+<h3><a href="../class/sema/Utils.html">Utils</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 (14 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h</div></div><div class="card">
+<h3><a href="../class/sema/UsefulnessChecker.html">UsefulnessChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">16 方法 (4 public) · src/Sema/PatternUsefulness.cpp</div></div><div class="card">
+<h3><a href="../class/sema/AutoBoxing.html">AutoBoxing</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 (2 public) · src/Sema/Desugar/AutoBoxing.h</div></div><div class="card">
+<h3><a href="../class/sema/ExtendBoxMarker.html">ExtendBoxMarker</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 (0 public) · src/Sema/ExtendBoxMarker.h</div></div><div class="card">
+<h3><a href="../class/sema/LookUpImpl.html">LookUpImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 (2 public) · src/Sema/LookUpImpl.cpp</div></div><div class="card">
+<h3><a href="../class/sema/Constructor.html">Constructor</a></h3>
+<div class="desc"></div>
+<div class="meta">14 方法 (14 public) · src/Sema/PatternUsefulness.cpp</div></div><div class="card">
+<h3><a href="../class/sema/JavaInteropManager.html">JavaInteropManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">14 方法 (9 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h</div></div><div class="card">
+<h3><a href="../class/sema/BaseNameFinder.html">BaseNameFinder</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (1 public) · src/Sema/TypeCheckForLSP.cpp</div></div><div class="card">
+<h3><a href="../class/sema/DiscardedHelper.html">DiscardedHelper</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (0 public) · src/Sema/Desugar/DesugarBeforeTypeCheck.cpp</div></div><div class="card">
+<h3><a href="../class/sema/GetPatternVarsImpl.html">GetPatternVarsImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (1 public) · src/Sema/LegalityOfUsage/InitializationChecker.cpp</div></div><div class="card">
+<h3><a href="../class/sema/ScopeNameSetter.html">ScopeNameSetter</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (1 public) · src/Sema/TypeCheckForLSP.cpp</div></div><div class="card">
+<h3><a href="../class/sema/DeclAttributeChecker.html">DeclAttributeChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">12 方法 (2 public) · src/Sema/DeclAttributeChecker.cpp</div></div><div class="card">
+<h3><a href="../class/sema/JoinAndMeet.html">JoinAndMeet</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 (6 public) · src/Sema/JoinAndMeet.h</div></div><div class="card">
+<h3><a href="../class/sema/TyInstantiator.html">TyInstantiator</a></h3>
+<div class="desc">The class is used to store typeMapping and ctxVars as context condition of the recursive instantiation.</div>
+<div class="meta">10 方法 (0 public) · include/cangjie/Sema/TypeManager.h</div></div><div class="card">
+<h3><a href="../class/sema/JavaInteropTypeChecker.html">JavaInteropTypeChecker</a></h3>
+<div class="desc">类型检查</div>
+<div class="meta">9 方法 (0 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp</div></div><div class="card">
+<h3><a href="../class/sema/Promotion.html">Promotion</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 (4 public) · src/Sema/Promotion.h</div></div><div class="card">
+<h3><a href="../class/sema/ScopeManager.html">ScopeManager</a></h3>
+<div class="desc">Manage</div>
+<div class="meta">9 方法 (7 public) · src/Sema/ScopeManager.h</div></div><div class="card">
+<h3><a href="../class/sema/TyGeneralizer.html">TyGeneralizer</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 (1 public) · src/Sema/GenericInstantiation/PartialInstantiation.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckMemberTypes.html">CheckMemberTypes</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/DesugarMirrors.html">DesugarMirrors</a></h3>
+<div class="desc">Desugars all members of every @ObjCMirror/@ObjCMirror/</div>
+<div class="meta">7 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/GenericInstantiationManager.html">GenericInstantiationManager</a></h3>
+<div class="desc">The class of generic instantiation manager is a global manager that maintains cache of generic and instantiated decls&#x27; information.</div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Sema/GenericInstantiationManager.h</div></div><div class="card">
+<h3><a href="../class/sema/GenericInstantiationManager.html">GenericInstantiationManager</a></h3>
+<div class="desc">The class of generic instantiation manager is a global manager that maintains cache of generic and instantiated decls&#x27; information.</div>
+<div class="meta">7 方法 (3 public) · src/Sema/GenericInstantiation/InstantiatedExtendRecorder.h</div></div><div class="card">
+<h3><a href="../class/sema/TypeChecker.html">TypeChecker</a></h3>
+<div class="desc">类型检查器，负责声明/表达式/模式等的类型检查与推断</div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Sema/TypeChecker.h</div></div><div class="card">
+<h3><a href="../class/sema/AbstractSourceCodeGenerator.html">AbstractSourceCodeGenerator</a></h3>
+<div class="desc">代码生成</div>
+<div class="meta">6 方法 (3 public) · src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.h</div></div><div class="card">
+<h3><a href="../class/sema/InstCtxScope.html">InstCtxScope</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 (6 public) · src/Sema/ExtraScopes.h</div></div><div class="card">
+<h3><a href="../class/sema/MemberJNISignature.html">MemberJNISignature</a></h3>
+<div class="desc">method or field jni signature</div>
+<div class="meta">6 方法 (0 public) · src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div></div><div class="card">
+<h3><a href="../class/sema/PatternStack.html">PatternStack</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 (6 public) · src/Sema/PatternUsefulness.cpp</div></div><div class="card">
+<h3><a href="../class/sema/DesugarImpls.html">DesugarImpls</a></h3>
+<div class="desc">Desugars all members of every</div>
+<div class="meta">5 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/TyVarConstraintGraph.html">TyVarConstraintGraph</a></h3>
+<div class="desc">A graph built from constraints (type variables and their lower and upper bounds). The graph records and analyses the dependency of type variables by a topological sorting.</div>
+<div class="meta">5 方法 (3 public) · src/Sema/TyVarConstraintGraph.h</div></div><div class="card">
+<h3><a href="../class/sema/TypeChecker.html">TypeChecker</a></h3>
+<div class="desc">类型检查器，负责声明/表达式/模式等的类型检查与推断</div>
+<div class="meta">5 方法 (1 public) · src/Sema/EnumSugarChecker.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateWrappers.html">GenerateWrappers</a></h3>
+<div class="desc">Generates top-level function wrappers for: 1. Methods (static included) 2. Props (getter and setter static included) 3. Fields (getter and setter static included)  for each</div>
+<div class="meta">4 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/TyVarScope.html">TyVarScope</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 (3 public) · src/Sema/ExtraScopes.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckerContext.html">CheckerContext</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">3 方法 (0 public) · src/Sema/TypeCheckerImpl.h</div></div><div class="card">
+<h3><a href="../class/sema/DiagSuppressor.html">DiagSuppressor</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (3 public) · src/Sema/DiagSuppressor.h</div></div><div class="card">
+<h3><a href="../class/sema/MappedCType.html">MappedCType</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (3 public) · src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h</div></div><div class="card">
+<h3><a href="../class/sema/MockContext.html">MockContext</a></h3>
+<div class="desc">Class to store dependencies needed for mocking transformations</div>
+<div class="meta">3 方法 (3 public) · src/Sema/Test/MockContext.h</div></div><div class="card">
+<h3><a href="../class/sema/EnumSugarTargetsFinder.html">EnumSugarTargetsFinder</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (1 public) · src/Sema/EnumSugarTargetsFinder.h</div></div><div class="card">
+<h3><a href="../class/sema/FunctionMatchingUnit.html">FunctionMatchingUnit</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (2 public) · src/Sema/TypeCheckerImpl.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateObjCImplMembers.html">GenerateObjCImplMembers</a></h3>
+<div class="desc">Does generation inside impl body. Inserts: - A constructor (with extra handle parameter) for each user-defined constructor. It is callable from Objective-C</div>
+<div class="meta">2 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/InsertFwdClasses.html">InsertFwdClasses</a></h3>
+<div class="desc">Generate and insert a forward class for each CJ-Mapping interface</div>
+<div class="meta">2 方法 (2 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckAbstractClass.html">CheckAbstractClass</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckCJMappingTypes.html">CheckCJMappingTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on CJMapping declarations.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckForeignName.html">CheckForeignName</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckGeneric.html">CheckGeneric</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckImplInheritMirror.html">CheckImplInheritMirror</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckImplTypes.html">CheckImplTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckInheritanceInterface.html">CheckInheritanceInterface</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckInitMethod.html">CheckInitMethod</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckMirrorInheritMirror.html">CheckMirrorInheritMirror</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckMirrorSubtypeAttr.html">CheckMirrorSubtypeAttr</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckMirrorTypes.html">CheckMirrorTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckObjCFuncTypeArguments.html">CheckObjCFuncTypeArguments</a></h3>
+<div class="desc">Report errors on usage of ObjCFunc with ObjC-incompatible types</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckObjCPointerTypeArguments.html">CheckObjCPointerTypeArguments</a></h3>
+<div class="desc">Report errors on usage of ObjCPointer with ObjC-incompatible types</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CheckTopLevelFuncTypes.html">CheckTopLevelFuncTypes</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/CmpNodeByPackagePos.html">CmpNodeByPackagePos</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · src/Sema/EliminateRecursiveTypes.cpp</div></div><div class="card">
+<h3><a href="../class/sema/DefUseGraph.html">DefUseGraph</a></h3>
+<div class="desc">The def-use graph</div>
+<div class="meta">1 方法 (0 public) · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../class/sema/DesugarSyntheticWrappers.html">DesugarSyntheticWrappers</a></h3>
+<div class="desc">解糖处理</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/DrainGeneratedDecls.html">DrainGeneratedDecls</a></h3>
+<div class="desc">Drains all declarations generated on the previous step to their corresponding files which finishes the desugaring.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/FindCJMapping.html">FindCJMapping</a></h3>
+<div class="desc">Finds all Cangjie declarations which are mapped to Objective-C side.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/FindCJMappingInterface.html">FindCJMappingInterface</a></h3>
+<div class="desc">Finds all Cangjie interface declarations which are mapped to Objective-C side.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/FindFwdClass.html">FindFwdClass</a></h3>
+<div class="desc">Finds all forward classes previously generated.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/FindMirrors.html">FindMirrors</a></h3>
+<div class="desc">Finds all</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateDeleteCJObjectMethod.html">GenerateDeleteCJObjectMethod</a></h3>
+<div class="desc">Generates top-level `CJImpl_ObjC_{ForeignName}_deleteCJObject($registryId: RegistryId): Unit` method for each</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateGlueCode.html">GenerateGlueCode</a></h3>
+<div class="desc">Generates Objective-C glue code for all</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateInSyntheticWrappers.html">GenerateInSyntheticWrappers</a></h3>
+<div class="desc">Inserts stubs for members of synthetic wrapper classes.</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/GenerateInitCJObjectMethods.html">GenerateInitCJObjectMethods</a></h3>
+<div class="desc">Generates top-level `CJImpl_ObjC_{ForeignName}($obj: NativeObjCId, ...): RegistryId` methods for each</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/InsertBaseCtorBody.html">InsertBaseCtorBody</a></h3>
+<div class="desc">Creates and inserts constructors bodies for each</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/InsertBaseCtorDecl.html">InsertBaseCtorDecl</a></h3>
+<div class="desc">Creates and inserts constructors skeletons for each</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../class/sema/InsertFinalizer.html">InsertFinalizer</a></h3>
+<div class="desc">Creates and inserts finalizers (with special private field $hasInited) for each</div>
+<div class="meta">1 方法 (1 public) · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><h2>自由函数 (1029)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/sema/AcceptPlaceholderTarget.html">AcceptPlaceholderTarget</a></span>
+<div class="desc"></div>
+<div class="sig">bool AcceptPlaceholderTarget(const AST::Node&amp; n)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddArrayLitConstructor.html">AddArrayLitConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">void AddArrayLitConstructor(ArrayLit&amp; al)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddAttrForDefaultFuncParam.html">AddAttrForDefaultFuncParam</a></span>
+<div class="desc"></div>
+<div class="sig">void AddAttrForDefaultFuncParam(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddBuiltInArrayDecl.html">AddBuiltInArrayDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddBuiltInArrayDecl(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddBuiltInCStringDecl.html">AddBuiltInCStringDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddBuiltInCStringDecl(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddBuiltInPointerDecl.html">AddBuiltInPointerDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddBuiltInPointerDecl(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddBuiltInVArrayDecl.html">AddBuiltInVArrayDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddBuiltInVArrayDecl(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddBuiltinCFuncDecl.html">AddBuiltinCFuncDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddBuiltinCFuncDecl(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddConstraint.html">AddConstraint</a></span>
+<div class="desc">Add the subtype relation subTy &lt;: upperBoundTy to the type constraint collection</div>
+<div class="sig">void AddConstraint(TyVarEnv&amp; typeConstraintCollection, Ty&amp; subTy, Ty&amp; upperBoundTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddDiagNotesForImportedDecls.html">AddDiagNotesForImportedDecls</a></span>
+<div class="desc"></div>
+<div class="sig">void AddDiagNotesForImportedDecls(DiagnosticBuilder&amp; builder, const ImportManager::DeclImportsMap&amp; declToImports,
+    co</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddFuncTargetsForMemberAccess.html">AddFuncTargetsForMemberAccess</a></span>
+<div class="desc"></div>
+<div class="sig">void AddFuncTargetsForMemberAccess(MemberAccess&amp; ma, const std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; targets)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddMacroFuncDecl.html">AddMacroFuncDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AddMacroFuncDecl(File&amp; curFile, const Position&amp; pos, const std::string&amp; ident, bool isAttr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddReturnExprForFuncBody.html">AddReturnExprForFuncBody</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddReturnExprForFuncBody(FuncBody&amp; fb, bool enableCoverage)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddReturnTypeForPropMemDecl.html">AddReturnTypeForPropMemDecl</a></span>
+<div class="desc">Add return type for property member decl</div>
+<div class="sig">void AddReturnTypeForPropMemDecl(PropDecl&amp; pd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddSetterGetterInProp.html">AddSetterGetterInProp</a></span>
+<div class="desc">Add Getter/Setter in the abstract property(no body) of Interface/Class.</div>
+<div class="sig">void AddSetterGetterInProp(const InheritableDecl&amp; cld)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddStaticInitForTypeDecl.html">AddStaticInitForTypeDecl</a></span>
+<div class="desc">Adding calling point of user defined static init as static member, eg: &quot;private static let $init = static_init()&quot; eg: class A&lt;T&gt; { static var a : String static init() {  a = &quot;str&quot; } } to class A&lt;T&gt; { static var a : String static init() { a = &quot;str&quot; } private static let $init = static_init() }</div>
+<div class="sig">void AddStaticInitForTypeDecl(InheritableDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddUnitType.html">AddUnitType</a></span>
+<div class="desc">Add return type(Unit) for function</div>
+<div class="sig">void AddUnitType(const AST::FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB2, &quot;if (lambda instanceof &quot; + lambdaJavaClassName + &quot;.Box)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB3, &quot;if( this.javaLambda != null)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB3, &quot;if (cjLambdaId != 0)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, getPublicHead + type + &quot; &quot; + getSignature + &quot;()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, setPublicHead + setSignature + &quot;(&quot; + type + &quot; &quot; + varDecl + &quot;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, modifier + &quot;static &quot; + retType + &quot; &quot; + funcIdentifier + &quot;(&quot; + argsWithTypes + &quot;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;public boolean equals(Object obj)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;public int hashCode()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;public String toString()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;public void finalize()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB2, &quot;public void finalize()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;private void attachCJObject(long self)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB, &quot;private void detachCJObject()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AddWithIndent.html">AddWithIndent</a></span>
+<div class="desc"></div>
+<div class="sig"> AddWithIndent(TAB2, &quot;synchronized (cjLock)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AnalyzeFunctionAsInternalLinkageInExtend.html">AnalyzeFunctionAsInternalLinkageInExtend</a></span>
+<div class="desc"></div>
+<div class="sig">void AnalyzeFunctionAsInternalLinkageInExtend(ExtendDecl&amp; ed, bool exportForTest)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AnalyzeLinkageBasedOnModifier.html">AnalyzeLinkageBasedOnModifier</a></span>
+<div class="desc">Iterate all functions, for each internal function, set it with the internal linkage.</div>
+<div class="sig">void AnalyzeLinkageBasedOnModifier(Package&amp; pkg, const GlobalOptions&amp; opt)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AnalyzeMemberDeclAsInternalLinkageInStruct.html">AnalyzeMemberDeclAsInternalLinkageInStruct</a></span>
+<div class="desc"></div>
+<div class="sig">void AnalyzeMemberDeclAsInternalLinkageInStruct(InheritableDecl&amp; id)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AnnotationEquals.html">AnnotationEquals</a></span>
+<div class="desc"></div>
+<div class="sig">bool AnnotationEquals(const AST::Annotation&amp; a, const AST::Annotation&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AppendGenericFuncMap.html">AppendGenericFuncMap</a></span>
+<div class="desc"></div>
+<div class="sig">static void AppendGenericFuncMap(const AST::FuncDecl&amp; genericDecl, const std::unordered_set&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; insFuncDecl</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AppendGenericPropMap.html">AppendGenericPropMap</a></span>
+<div class="desc"></div>
+<div class="sig">static void AppendGenericPropMap(const AST::PropDecl&amp; propDecl, std::unordered_set&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; insPropDecls, Generi</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AreFuncDeclAndCallExprFullfillVariadicInequality.html">AreFuncDeclAndCallExprFullfillVariadicInequality</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">bool AreFuncDeclAndCallExprFullfillVariadicInequality(const FuncDecl&amp; fd, const CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AreFuncParameterNameIdentical.html">AreFuncParameterNameIdentical</a></span>
+<div class="desc"></div>
+<div class="sig">bool AreFuncParameterNameIdentical(const FuncDecl&amp; parent, const FuncDecl&amp; child)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AreUpperBoundsDirectlyRecursive.html">AreUpperBoundsDirectlyRecursive</a></span>
+<div class="desc"></div>
+<div class="sig">bool AreUpperBoundsDirectlyRecursive(std::set&lt;Ptr&lt;GenericsTy&gt;&gt; visitedGenerics, Ty&amp; upperBound)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/AsSealedLikeClassLikeTy.html">AsSealedLikeClassLikeTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;ClassLikeTy&gt; AsSealedLikeClassLikeTy(Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/BackupTypes.html">BackupTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void BackupTypes(std::vector&lt;OwnedPtr&lt;Type&gt;&gt;&amp; src, std::vector&lt;OwnedPtr&lt;Type&gt;&gt;&amp; backup)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/BlockifyFlowExpr.html">BlockifyFlowExpr</a></span>
+<div class="desc">before desugar                 e1 |&gt; e2                after desugar                 e2(e1)                after blockify                 { let v = e1 e2(v) }</div>
+<div class="sig">void BlockifyFlowExpr(BinaryExpr&amp; be)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/BuildGenericsTyMap.html">BuildGenericsTyMap</a></span>
+<div class="desc"></div>
+<div class="sig">void BuildGenericsTyMap(const FuncDecl&amp; fd, TypeSubst&amp; g2gMap)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CJImpl_ObjC_glue_AFwd_deleteCJObject.html">CJImpl_ObjC_glue_AFwd_deleteCJObject</a></span>
+<div class="desc"></div>
+<div class="sig">* func CJImpl_ObjC_glue_AFwd_deleteCJObject(registryId: RegistryId)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CJImpl_ObjC_glue_A_Fwd_foo.html">CJImpl_ObjC_glue_A_Fwd_foo</a></span>
+<div class="desc"></div>
+<div class="sig">* func CJImpl_ObjC_glue_A_Fwd_foo(registryId: RegistryId, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CJImpl_ObjC_glue_A_Fwd_initCJObject.html">CJImpl_ObjC_glue_A_Fwd_initCJObject</a></span>
+<div class="desc"></div>
+<div class="sig">*
+ * func CJImpl_ObjC_glue_A_Fwd_initCJObject(obj: NativeObjCId, overrideMask: UInt64)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CalculateEnumCtorScopeLevel.html">CalculateEnumCtorScopeLevel</a></span>
+<div class="desc">Calculate enum target&#x27;s scope level when using.</div>
+<div class="sig">int64_t CalculateEnumCtorScopeLevel(const ASTContext&amp; ctx, const CallExpr&amp; ce, const FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CalculatedGenericConstraintsStr.html">CalculatedGenericConstraintsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CalculatedGenericConstraintsStr(const std::vector&lt;OwnedPtr&lt;GenericConstraint&gt;&gt;&amp; genericConstraints,
+    cons</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanBeIgnored.html">CanBeIgnored</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanBeIgnored(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanCountedRefExprOrMemberExpr.html">CanCountedRefExprOrMemberExpr</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanCountedRefExprOrMemberExpr(const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanExportForInline.html">CanExportForInline</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">bool CanExportForInline(const FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanReachFuncCallByQuestable.html">CanReachFuncCallByQuestable</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanReachFuncCallByQuestable(Node&amp; root)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanSkipDiag.html">CanSkipDiag</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanSkipDiag(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CanSkipInitCheck.html">CanSkipInitCheck</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanSkipInitCheck(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/Check4CommonInstanceVar.html">Check4CommonInstanceVar</a></span>
+<div class="desc"></div>
+<div class="sig">void Check4CommonInstanceVar(DiagnosticEngine&amp; diag, const Decl&amp; specificDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAndUpdateDeclTyWithNewTy.html">CheckAndUpdateDeclTyWithNewTy</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAndUpdateDeclTyWithNewTy(Decl&amp; decl, const EnumTy&amp; specifiedTy, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnoC.html">CheckAnnoC</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnoC(const Decl&amp; decl, const Annotation&amp; anno, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnoCallingConv.html">CheckAnnoCallingConv</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnoCallingConv(Decl&amp; decl, const Annotation&amp; anno, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnoFastNative.html">CheckAnnoFastNative</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnoFastNative(const Decl&amp; decl, const Annotation&amp; anno, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnoFrozen.html">CheckAnnoFrozen</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnoFrozen(const Decl&amp; decl, const Annotation&amp; anno, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnotation.html">CheckAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnotation(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, AnnotationKind annotationKind,
+    const MemberSi</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckAnnotationHasConstInit.html">CheckAnnotationHasConstInit</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckAnnotationHasConstInit(DiagnosticEngine&amp; diag, const ClassDecl&amp; cd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckCallArgs.html">CheckCallArgs</a></span>
+<div class="desc"></div>
+<div class="sig">static std::optional&lt;std::vector&lt;Ptr&lt;Ty&gt;&gt;&gt; CheckCallArgs(DiagnosticEngine&amp; diag, TypeManager&amp; tyMgr, CallExpr&amp; ce, FuncT</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckCustomAnnotationPlace.html">CheckCustomAnnotationPlace</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCustomAnnotationPlace(DiagnosticEngine&amp; diag, const Decl&amp; decl, const Annotation&amp; ann)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckDefaultParameterFunctionIsInline.html">CheckDefaultParameterFunctionIsInline</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">void CheckDefaultParameterFunctionIsInline(const FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckEmptyMatchResult.html">CheckEmptyMatchResult</a></span>
+<div class="desc">Choose the reasonable set of diagnoses to report again when their is not matching function.</div>
+<div class="sig">void CheckEmptyMatchResult(DiagnosticEngine&amp; diag, CallExpr&amp; ce,
+    std::vector&lt;FunctionMatchingUnit&gt;&amp; illegals)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckEnumConstructorsUseJavaTypes.html">CheckEnumConstructorsUseJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckEnumConstructorsUseJavaTypes(DiagnosticEngine&amp; diag, EnumDecl&amp; enumDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckForQuestFuncRetType.html">CheckForQuestFuncRetType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CheckForQuestFuncRetType(DiagnosticEngine&amp; diag, Decl&amp; target, const Expr&amp; expr, bool hasTargetTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckForeignAnnotations.html">CheckForeignAnnotations</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckForeignAnnotations(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, const MemberSignature&amp; parent,
+    const </div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckForeignName.html">CheckForeignName</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckForeignName(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, const MemberSignature&amp; parent,
+    const MemberS</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckForeignSetterNameAnnotation.html">CheckForeignSetterNameAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckForeignSetterNameAnnotation(DiagnosticEngine&amp; diag, const Annotation&amp; ann, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckFuncDeclIsInline.html">CheckFuncDeclIsInline</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">void CheckFuncDeclIsInline(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckFuncReturnType.html">CheckFuncReturnType</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;Ty&gt; CheckFuncReturnType(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckFuncUniformity.html">CheckFuncUniformity</a></span>
+<div class="desc"></div>
+<div class="sig">Uniformity CheckFuncUniformity(const std::set&lt;Ptr&lt;Ty&gt;&gt;&amp; tys)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckGenericTypeBoundsMapped.html">CheckGenericTypeBoundsMapped</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckGenericTypeBoundsMapped(const Decl&amp; parent, const Decl&amp; child,
+    std::vector&lt;std::unordered_set&lt;Ptr&lt;Ty&gt;&gt;&gt; pa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckInferrableEnumReference.html">CheckInferrableEnumReference</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckInferrableEnumReference(DiagnosticEngine&amp; diag, TypeManager&amp; tyMgr, Expr&amp; expr, Ty&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckJavaHasDefaultAnnotation.html">CheckJavaHasDefaultAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckJavaHasDefaultAnnotation(DiagnosticEngine&amp; diag, const Annotation&amp; ann, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMatchExprHasSelectorExhaustivenessAndReachability.html">CheckMatchExprHasSelectorExhaustivenessAndReachability</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckMatchExprHasSelectorExhaustivenessAndReachability(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, const Matc</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMatchExprSetTy.html">CheckMatchExprSetTy</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMatchExprSetTy(MatchExpr&amp; me, Ptr&lt;Ty&gt; target, TypeManager&amp; typeManager, ImportManager&amp; impMgr,
+    const std::</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMatchOfDimensionAndTypes.html">CheckMatchOfDimensionAndTypes</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckMatchOfDimensionAndTypes(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager,
+    std::pair&lt;const std::vector&lt;Ptr</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMemberDeclsUseJavaTypes.html">CheckMemberDeclsUseJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMemberDeclsUseJavaTypes(DiagnosticEngine&amp; diag, Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMultipleAssignExpr.html">CheckMultipleAssignExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMultipleAssignExpr(DiagnosticEngine&amp; diag, TypeManager&amp; typeManager, AssignExpr&amp; assignExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckMutationInStructNonMut.html">CheckMutationInStructNonMut</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMutationInStructNonMut(DiagnosticEngine&amp; diag, const StructDecl&amp; sd, const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckNameArgInParams.html">CheckNameArgInParams</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;size_t&gt; CheckNameArgInParams(DiagnosticEngine&amp; diag, const FuncArg&amp; arg, const std::string&amp; argName,
+    c</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckNonFunctionReference.html">CheckNonFunctionReference</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckNonFunctionReference(DiagnosticEngine&amp; diag, TypeManager&amp; tyMgr, Ty&amp; target, Expr&amp; refNode)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckRecursiveCtorFoundCycle.html">CheckRecursiveCtorFoundCycle</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckRecursiveCtorFoundCycle(RecursiveCtorCtx&amp; ctx, Node&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckTargetTypeArgs.html">CheckTargetTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CheckTargetTypeArgs(Ptr&lt;const Decl&gt; const decl, size_t numTypeArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckThisTypeCompatibility.html">CheckThisTypeCompatibility</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckThisTypeCompatibility(const FuncDecl&amp; parentFunc, const FuncDecl&amp; childFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckTupleUniformity.html">CheckTupleUniformity</a></span>
+<div class="desc"></div>
+<div class="sig">Uniformity CheckTupleUniformity(const std::set&lt;Ptr&lt;Ty&gt;&gt;&amp; tys)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CheckUseTrailingClosureWithFunctionType.html">CheckUseTrailingClosureWithFunctionType</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckUseTrailingClosureWithFunctionType(DiagnosticEngine&amp; diag, FuncArg&amp; arg, const Ty&amp; originalTy, const FuncDecl&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ChkArgsOrder.html">ChkArgsOrder</a></span>
+<div class="desc"></div>
+<div class="sig">bool ChkArgsOrder(DiagnosticEngine&amp; diag, const CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ChkIfImportBase.html">ChkIfImportBase</a></span>
+<div class="desc"></div>
+<div class="sig">bool ChkIfImportBase(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ChkIfImportDeviceInfo.html">ChkIfImportDeviceInfo</a></span>
+<div class="desc"></div>
+<div class="sig">bool ChkIfImportDeviceInfo(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const IfAvailableExpr&amp; iae)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ChkIfImportLibAST.html">ChkIfImportLibAST</a></span>
+<div class="desc"></div>
+<div class="sig">void ChkIfImportLibAST(DiagnosticEngine&amp; diag, const ImportManager&amp; im, const QuoteExpr&amp; qe)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CleanCallExprLineInfo.html">CleanCallExprLineInfo</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">void CleanCallExprLineInfo(CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CleanExprLineInfo.html">CleanExprLineInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void CleanExprLineInfo(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearAnnoInfoOfDepPkg.html">ClearAnnoInfoOfDepPkg</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearAnnoInfoOfDepPkg(ImportManager&amp; importManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearCacheForNames.html">ClearCacheForNames</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearCacheForNames(ASTContext&amp; ctx, const LambdaExpr&amp; le, const std::vector&lt;std::string&gt;&amp; paramNames)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearInstTysIsNeeded.html">ClearInstTysIsNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearInstTysIsNeeded(Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearInvalidTypeCheckCache.html">ClearInvalidTypeCheckCache</a></span>
+<div class="desc">类型检查</div>
+<div class="sig">void ClearInvalidTypeCheckCache(ASTContext&amp; ctx, const LambdaExpr&amp; le, const Ty&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearLambdaBodyForReCheck.html">ClearLambdaBodyForReCheck</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearLambdaBodyForReCheck(const LambdaExpr&amp; le)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearLineInfoAfterSema.html">ClearLineInfoAfterSema</a></span>
+<div class="desc">For compiled with the `--coverage` option, Clear line info for: - Compiler add by generic instantiation.</div>
+<div class="sig">void ClearLineInfoAfterSema(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ClearUnusedSrcImportedDecls.html">ClearUnusedSrcImportedDecls</a></span>
+<div class="desc"></div>
+<div class="sig"> ClearUnusedSrcImportedDecls(*curPkg, [this](const Ptr&lt;Decl&gt;&amp; it)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectAllNoninstantiatedDeclsOfTypeArgs.html">CollectAllNoninstantiatedDeclsOfTypeArgs</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectAllNoninstantiatedDeclsOfTypeArgs(const Cangjie::AST::Decl&amp; genericDecl, std::set&lt;Ptr&lt;const Decl&gt;&gt;&amp; nonInsTy</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectAllRelatedExtends.html">CollectAllRelatedExtends</a></span>
+<div class="desc"></div>
+<div class="sig">std::set&lt;Ptr&lt;ExtendDecl&gt;&gt; CollectAllRelatedExtends(TypeManager&amp; tyMgr, InheritableDecl&amp; boxedDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectCJMPDecls.html">CollectCJMPDecls</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectCJMPDecls(Package&amp; pkg, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; commonDecls, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; specificDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectChangedStructTypes.html">CollectChangedStructTypes</a></span>
+<div class="desc">Collect changed struct types which need to be regenerated in CodeGen.</div>
+<div class="sig">std::unordered_set&lt;Ptr&lt;const StructTy&gt;&gt; CollectChangedStructTypes(const Package&amp; pkg, const std::unordered_set&lt;Ptr&lt;Decl&gt;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectCompilerAddedDeclUsage.html">CollectCompilerAddedDeclUsage</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectCompilerAddedDeclUsage(const AST::Package&amp; pkg, SemanticInfo&amp; usageCache)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectDecl.html">CollectDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectDecl(Ptr&lt;Decl&gt; decl, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; commonDecls, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; specificDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectDeclsFromPropDecl.html">CollectDeclsFromPropDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectDeclsFromPropDecl(const OwnedPtr&lt;Decl&gt;&amp; decl, const PropDecl&amp; pd, std::vector&lt;Ptr&lt;FuncDecl&gt;&gt;&amp; funcDecls,
+   </div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectDefaultCtorIfNeeded.html">CollectDefaultCtorIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">static std::optional&lt;std::string&gt; CollectDefaultCtorIfNeeded(const std::string&amp; typeMangle, SemanticInfo&amp; semaInfo,
+    </div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectGenericParam.html">CollectGenericParam</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectGenericParam(const FuncDecl&amp; funcDecl, Ptr&lt;FuncDecl&gt; desugared)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectGenericTyAccessibility.html">CollectGenericTyAccessibility</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectGenericTyAccessibility(const AST::Decl&amp; decl, std::vector&lt;std::pair&lt;AST::Node&amp;, AST::Decl&amp;&gt;&gt;&amp; limitedDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectImplicitAddedMembers.html">CollectImplicitAddedMembers</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectImplicitAddedMembers(const AST::InheritableDecl&amp; id, SemanticInfo&amp; usageCache)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectInitRefsInVar.html">CollectInitRefsInVar</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Node&gt;&gt; CollectInitRefsInVar(const std::vector&lt;OwnedPtr&lt;Decl&gt;&gt;&amp; decls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectInitRefsInVar.html">CollectInitRefsInVar</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Node&gt;&gt; CollectInitRefsInVar(const Decl&amp; typeDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectJavaTypes.html">CollectJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypes(Ptr&lt;Ty&gt; ty, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; javaDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const Decl&amp; decl, Ptr&lt;Decl&gt; nonJavaOuterDecl = nullptr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const NameReferenceExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const RefType&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectMembers.html">CollectMembers</a></span>
+<div class="desc"></div>
+<div class="sig">std::unordered_set&lt;Ptr&lt;const Decl&gt;&gt; CollectMembers(const std::vector&lt;OwnedPtr&lt;Decl&gt;&gt;&amp; decls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectOpenMemberFuncs.html">CollectOpenMemberFuncs</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectOpenMemberFuncs(ClassDecl&amp; decl, std::vector&lt;Ptr&lt;FuncDecl&gt;&gt;&amp; openMemberFuncs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectRemovedMangles.html">CollectRemovedMangles</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void CollectRemovedMangles(const std::string&amp; removed, SemanticInfo&amp; semaInfo, std::unordered_set&lt;std::string&gt;&amp; removedM</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectRemovedManglesForReCompile.html">CollectRemovedManglesForReCompile</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void CollectRemovedManglesForReCompile(const Decl&amp; changed, SemanticInfo&amp; semaInfo, std::unordered_set&lt;std::string&gt;&amp; rem</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectStaticMember.html">CollectStaticMember</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectStaticMember(const InheritableDecl&amp; id, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; ret)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectStaticRefs.html">CollectStaticRefs</a></span>
+<div class="desc">Collecting using static refs including fields and funcs and check whether using private static members.</div>
+<div class="sig">bool CollectStaticRefs(Ptr&lt;Expr&gt; expr, std::vector&lt;Ptr&lt;RefExpr&gt;&gt;&amp; staticRefs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectTypePatternsWithJavaClass.html">CollectTypePatternsWithJavaClass</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;TypePattern&gt;&gt; CollectTypePatternsWithJavaClass(Ptr&lt;Pattern&gt; pat)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectTypePatternsWithJavaClass.html">CollectTypePatternsWithJavaClass</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;TypePattern&gt;&gt; CollectTypePatternsWithJavaClass(const std::vector&lt;OwnedPtr&lt;Pattern&gt;&gt;&amp; patterns)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectTys.html">CollectTys</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::vector&lt;Ptr&lt;Ty&gt;&gt; CollectTys(const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CollectVariables.html">CollectVariables</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Ptr&lt;Node&gt;&gt; CollectVariables(const ASTContext&amp; ctx, Node&amp; n)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CompMemberSignatureByPosAndTy.html">CompMemberSignatureByPosAndTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool CompMemberSignatureByPosAndTy(Ptr&lt;const MemberSignature&gt; m1, Ptr&lt;const MemberSignature&gt; m2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CompareIntAndFloat.html">CompareIntAndFloat</a></span>
+<div class="desc"></div>
+<div class="sig">ComparisonRes CompareIntAndFloat(const Ty&amp; left, const Ty&amp; right)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CompareParamTys.html">CompareParamTys</a></span>
+<div class="desc"></div>
+<div class="sig">bool CompareParamTys(TypeManager&amp; tyMgr, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; iTys, const std::vector&lt;Ptr&lt;AST::Ty&gt;&gt;&amp; jTys)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ConstWalker.html">ConstWalker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> ConstWalker(&amp;b, [&amp;decls](auto n)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ConstrainByUpperbound.html">ConstrainByUpperbound</a></span>
+<div class="desc"></div>
+<div class="sig">void ConstrainByUpperbound(TypeManager&amp; tyMgr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ConstructDiagInfoForCycle.html">ConstructDiagInfoForCycle</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConstructDiagInfoForCycle(const Decl&amp; root, const std::deque&lt;Ptr&lt;Decl&gt;&gt;&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/ContainsInternalType.html">ContainsInternalType</a></span>
+<div class="desc"></div>
+<div class="sig">bool ContainsInternalType(const Ptr&lt;Ty&gt;&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CopyNecessaryAnnoForPropDecl.html">CopyNecessaryAnnoForPropDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline void CopyNecessaryAnnoForPropDecl(PropDecl&amp; pd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CopyNodeField.html">CopyNodeField</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyNodeField(Ptr&lt;Node&gt; ret, const Node&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CountNodeNumber.html">CountNodeNumber</a></span>
+<div class="desc"></div>
+<div class="sig">VisitAction CountNodeNumber(const Expr&amp; expr, bool&amp; result, size_t&amp; nodeNum)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CountOptionNestedLevel.html">CountOptionNestedLevel</a></span>
+<div class="desc"></div>
+<div class="sig">size_t CountOptionNestedLevel(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CountSkippedMembersBefore.html">CountSkippedMembersBefore</a></span>
+<div class="desc"></div>
+<div class="sig">size_t CountSkippedMembersBefore(const Decl&amp; decl, size_t offset)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateArgumentForCompoundAssignOverload.html">CreateArgumentForCompoundAssignOverload</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateArgumentForCompoundAssignOverload(AssignExpr&amp; ae, CallExpr&amp; createdCall, Ptr&lt;Expr&gt; basePtr, const s</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateAsExprSomeCall.html">CreateAsExprSomeCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateAsExprSomeCall(FuncDecl&amp; someDecl, Type&amp; theAsType, VarDecl&amp; varDecl, FuncTy&amp; someCtorTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateAttrCall.html">CreateAttrCall</a></span>
+<div class="desc">Create attribute macro call, like : ident(attr, params)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateAttrCall(const std::string&amp; ident, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateBoolMatch.html">CreateBoolMatch</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateBoolMatch(OwnedPtr&lt;Expr&gt; selector, OwnedPtr&lt;Expr&gt; trueBranch, OwnedPtr&lt;Expr&gt; falseBranch, Ptr&lt;Ty&gt; t</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateBoolMatch.html">CreateBoolMatch</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateBoolMatch(OwnedPtr&lt;Expr&gt; selector, OwnedPtr&lt;Expr&gt; trueBranch, OwnedPtr&lt;Expr&gt; falseBranch, Ptr&lt;Ty&gt; t</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCall.html">CreateCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCall(Ptr&lt;FuncDecl&gt; fd, Ptr&lt;File&gt; curFile, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCallExpr.html">CreateCallExpr</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCallExpr(VarDecl&amp; vd, Decl&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCatchBlock.html">CreateCatchBlock</a></span>
+<div class="desc">Create catch block, like { var tok = Tokens() tok = tok + Token(TokenKind::ILLEGAL) return unsafePointerCastFromUint8Array(@{}) }.</div>
+<div class="sig">void CreateCatchBlock(TryExpr&amp; tryExpr, const Position&amp; pos, bool printStack = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCatchPattern.html">CreateCatchPattern</a></span>
+<div class="desc">Create ExceptTypePattern, like : &#x27;catch : (e: Exception)&#x27; or &#x27;catch : (e: MacroWithContextException)&#x27;</div>
+<div class="sig">void CreateCatchPattern(TryExpr&amp; tryExpr, const std::string&amp; exceptionTypeStr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCatchReturnExpr.html">CreateCatchReturnExpr</a></span>
+<div class="desc">Create return expression, like : return unsafePointerCastFromUint8Array(@{}).</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCatchReturnExpr(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCommonCall.html">CreateCommonCall</a></span>
+<div class="desc">Create common macro call, like : ident(params)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCommonCall(const std::string&amp; ident, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateCompoundAssignExpr.html">CreateCompoundAssignExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateCompoundAssignExpr(OwnedPtr&lt;Expr&gt; left, OwnedPtr&lt;Expr&gt; right, TokenKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateConstructorMarkerClassDecl.html">CreateConstructorMarkerClassDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ClassDecl&gt; CreateConstructorMarkerClassDecl()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateConvInt64.html">CreateConvInt64</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TypeConvExpr&gt; CreateConvInt64(VarDecl&amp; vd, Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateFinallyBlock.html">CreateFinallyBlock</a></span>
+<div class="desc">创建</div>
+<div class="sig">static void CreateFinallyBlock(TryExpr&amp; tryExpr, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateFirstFlag.html">CreateFirstFlag</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateFirstFlag(const RangeExpr&amp; rangeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateFirstIf.html">CreateFirstIf</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateFirstIf(const ForInExpr&amp; forInExpr, VarDecl&amp; firstFlag, OwnedPtr&lt;AssignExpr&gt;&amp;&amp; update)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateFuncType.html">CreateFuncType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Type&gt; CreateFuncType(Ptr&lt;FuncTy&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateGenericConstraints.html">CreateGenericConstraints</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateGenericConstraints(Generic&amp; generic)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateGenericParamDecl.html">CreateGenericParamDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;GenericParamDecl&gt; CreateGenericParamDecl(Decl&amp; decl, const std::string&amp; name, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateGenericParamDecl.html">CreateGenericParamDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;GenericParamDecl&gt; CreateGenericParamDecl(Decl&amp; decl, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateGuard.html">CreateGuard</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateGuard(ForInExpr&amp; forInExpr, BinaryExpr&amp; rangeCond, const bool isClose)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateIllegalTokensDecl.html">CreateIllegalTokensDecl</a></span>
+<div class="desc">Create var decl, like : var tok : Tokens = Tokens() + Token(TokenKind.ILLEGAL)</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateIllegalTokensDecl(const std::string argName, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateIndexVar.html">CreateIndexVar</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateIndexVar(const ForInExpr&amp; forInExpr, const RangeExpr&amp; rangeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateInitCall.html">CreateInitCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateInitCall(const std::pair&lt;Ptr&lt;FuncDecl&gt;, Ptr&lt;Ty&gt;&gt; initDeclInfo,
+    std::vector&lt;OwnedPtr&lt;Expr&gt;&gt;&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, FuncDecl&amp; javaRefGetter, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, VarDecl&amp; javaref, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, FuncDecl&amp; javaRefGetter)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, VarDecl&amp; javaref)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, ClassLikeDecl&amp; mirrorLike)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateLetIter.html">CreateLetIter</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateLetIter(ASTContext&amp; ctx, VarPattern&amp; vp, ForInExpr&amp; forInExpr, VarDecl&amp; index)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateMainInvokeDecl.html">CreateMainInvokeDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncDecl&gt; CreateMainInvokeDecl(OwnedPtr&lt;FuncBody&gt;&amp;&amp; funcBody, const FuncDecl&amp; mainFunc, Ty&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateMatchExpr.html">CreateMatchExpr</a></span>
+<div class="desc">Create the following match expression. match (freshExc) { case Some(v) =&gt; throw v case None =&gt; noneBody }</div>
+<div class="sig">OwnedPtr&lt;MatchExpr&gt; CreateMatchExpr(FuncTy&amp; someTy, VarDecl&amp; freshExc, OwnedPtr&lt;Expr&gt; noneBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateMemCall.html">CreateMemCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline OwnedPtr&lt;CallExpr&gt; CreateMemCall(OwnedPtr&lt;Expr&gt; base, Ptr&lt;FuncDecl&gt; fd, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateMemberCall.html">CreateMemberCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateMemberCall(OwnedPtr&lt;Expr&gt; receiver, Ptr&lt;FuncDecl&gt; fd, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateMirrorConstructorCall.html">CreateMirrorConstructorCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateMirrorConstructorCall(const ImportManager&amp; importManager, OwnedPtr&lt;Expr&gt; entity, Ptr&lt;Ty&gt; mirrorTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateNoneCaseForForInIter.html">CreateNoneCaseForForInIter</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;MatchCase&gt; CreateNoneCaseForForInIter(Ptr&lt;Decl&gt; optionDecl, Expr&amp; refLoop, Ptr&lt;Ty&gt; caseTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateOptionalChainCallSome.html">CreateOptionalChainCallSome</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateOptionalChainCallSome(OwnedPtr&lt;Expr&gt;&amp;&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateParamsAndArgs.html">CreateParamsAndArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline void CreateParamsAndArgs(const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; origParams, std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; pa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateParamsAndArgs.html">CreateParamsAndArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig"> CreateParamsAndArgs(origParams, params, call, [](Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateQuoteDesugarExpr.html">CreateQuoteDesugarExpr</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateQuoteDesugarExpr(const QuoteExpr&amp; qexpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRangeCond.html">CreateRangeCond</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;BinaryExpr&gt; CreateRangeCond(const ForInExpr&amp; forInExpr, VarDecl&amp; index, VarDecl&amp; rangeStop, const TokenKind&amp; op</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRangeExprArgs.html">CreateRangeExprArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt; CreateRangeExprArgs(const RangeExpr&amp; re)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateReadingForInExpr.html">CreateReadingForInExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ForInExpr&gt; CreateReadingForInExpr(const std::tuple&lt;std::string, std::string, std::string&gt;&amp; declArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateReadingVarDecl.html">CreateReadingVarDecl</a></span>
+<div class="desc">Create var decl, like : let bufParam: RefArray&lt;UInt8&gt; = Array&lt;UInt8&gt;(paramSize, repeat: 0).</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateReadingVarDecl(const Position&amp; newPos, const std::pair&lt;std::string, std::string&gt;&amp; declArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateReceiverExpr.html">CreateReceiverExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateReceiverExpr(Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefErr.html">CreateRefErr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefErr(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefExc.html">CreateRefExc</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExc(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefForFieldAccess.html">CreateRefForFieldAccess</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefForFieldAccess(Ptr&lt;Decl&gt; outerDecl, FuncBody&amp; funcBody, AccessorKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefNone.html">CreateRefNone</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefNone(EnumTy&amp; enumTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefSome.html">CreateRefSome</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefSome(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRefValue.html">CreateRefValue</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefValue(FuncTy&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateReturnExpr.html">CreateReturnExpr</a></span>
+<div class="desc">Create return expression, like : return unsafePointerCastFromUint8Array(tBuffer).</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateReturnExpr(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateRuntimePreparedTypePattern.html">CreateRuntimePreparedTypePattern</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TypePattern&gt; CreateRuntimePreparedTypePattern(TypeManager&amp; typeManager, OwnedPtr&lt;Pattern&gt; pattern, OwnedPtr&lt;Typ</div></div><div class="mi pub">
+<span class="nm"><a href="../function/sema/CreateSelector.html">CreateSelector</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateSelector(OwnedPtr&lt;Expr&gt;&amp;&amp; expr)</div></div></div><h2>源文件 (175)</h2><div class="fl"><div class="fi">include/cangjie/Sema/CommonTypeAlias.h</div><div class="fi">include/cangjie/Sema/GenericInstantiationManager.h</div><div class="fi">include/cangjie/Sema/TestManager.h</div><div class="fi">include/cangjie/Sema/TypeChecker.h</div><div class="fi">include/cangjie/Sema/TypeManager.h</div><div class="fi">src/Sema/Assumption.cpp</div><div class="fi">src/Sema/BuiltInOperatorUtil.cpp</div><div class="fi">src/Sema/CJMP/CheckCJMP.cpp</div><div class="fi">src/Sema/CJMP/CheckCJMPAnnotations.cpp</div><div class="fi">src/Sema/CJMP/MPTypeCheckerImpl.h</div><div class="fi">src/Sema/CheckFuncInline.cpp</div><div class="fi">src/Sema/CheckFunctionLinkage.cpp</div><div class="fi">src/Sema/CheckTypeCompatible.cpp</div><div class="fi">src/Sema/CheckUnusedImportImpl.cpp</div><div class="fi">src/Sema/Collector.cpp</div><div class="fi">src/Sema/Collector.h</div><div class="fi">src/Sema/ConstEvaluationChecker.cpp</div><div class="fi">src/Sema/DeclAttributeChecker.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/AsExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/BinaryExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/CallExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Coalescing.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Create.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/EffectHandlers.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/ForInExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/FuncParam.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/IfExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/IsExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Package.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/RangeExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/StrInterpolationExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/TryExpr.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck/Utils.cpp</div><div class="fi">src/Sema/Desugar/AfterTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/AutoBoxing.h</div><div class="fi">src/Sema/Desugar/DesugarAfterInstantiation.cpp</div><div class="fi">src/Sema/Desugar/DesugarBeforeTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/DesugarInTypeCheck.cpp</div><div class="fi">src/Sema/Desugar/DesugarMacro.cpp</div><div class="fi">src/Sema/Desugar/DesugarMacro.h</div><div class="fi">src/Sema/DiagSuppressor.h</div><div class="fi">src/Sema/Diags.cpp</div><div class="fi">src/Sema/EliminateRecursiveTypes.cpp</div><div class="fi">src/Sema/EnumSugarChecker.h</div><div class="fi">src/Sema/EnumSugarTargetsFinder.h</div><div class="fi">src/Sema/ExtendBoxMarker.h</div><div class="fi">src/Sema/ExtraScopes.cpp</div><div class="fi">src/Sema/ExtraScopes.h</div><div class="fi">src/Sema/FFI/CFFICheck.cpp</div><div class="fi">src/Sema/GenericInstantiation/GenericInstantiationContext.cpp</div><div class="fi">src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.cpp</div><div class="fi">src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.h</div><div class="fi">src/Sema/GenericInstantiation/ImplUtils.h</div><div class="fi">src/Sema/GenericInstantiation/InstantiatedExtendRecorder.h</div><div class="fi">src/Sema/GenericInstantiation/PartialInstantiation.cpp</div><div class="fi">src/Sema/GenericInstantiation/PartialInstantiation.h</div><div class="fi">src/Sema/IncrementalUtils.cpp</div><div class="fi">src/Sema/InheritanceChecker/GenericInheritanceChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/InstantiatedChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/MemberSignature.h</div><div class="fi">src/Sema/InheritanceChecker/MergeInheritedMemberHelper.cpp</div><div class="fi">src/Sema/InheritanceChecker/StructInheritanceChecker.cpp</div><div class="fi">src/Sema/InheritanceChecker/StructInheritanceChecker.h</div><div class="fi">src/Sema/JoinAndMeet.cpp</div><div class="fi">src/Sema/JoinAndMeet.h</div><div class="fi">src/Sema/LegalityOfUsage/CheckInternalTypeUse.cpp</div><div class="fi">src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div><div class="fi">src/Sema/LegalityOfUsage/InitializationChecker.cpp</div><div class="fi">src/Sema/LegalityOfUsage/InitializationChecker.h</div><div class="fi">src/Sema/LegalityOfUsage/LegalityOfUsage.cpp</div><div class="fi">src/Sema/LocalTypeArgumentSynthesis.cpp</div><div class="fi">src/Sema/LocalTypeArgumentSynthesis.h</div><div class="fi">src/Sema/LookUpImpl.cpp</div><div class="fi">src/Sema/MultiTypeSubstUtils.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarCJMapping.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarJavaImpl.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DiagsInterop.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/EscapeChecks.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h</div><div class="fi">src/Sema/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirror.cpp</div><div class="fi">src/Sema/NativeFFI/Java/BeforeTypeCheck/Utils.cpp</div><div class="fi">src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.cpp</div><div class="fi">src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.h</div><div class="fi">src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.cpp</div><div class="fi">src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h</div><div class="fi">src/Sema/NativeFFI/Java/TypeCheck/DiagsInterop.cpp</div><div class="fi">src/Sema/NativeFFI/Java/TypeCheck/InheritanceChecker.cpp</div><div class="fi">src/Sema/NativeFFI/Java/TypeCheck/TypeCheckAnnotation.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/CheckObjCFuncTypeArguments.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Context.h</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarImpls.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarMirrors.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/GenerateFwdClass.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCFuncCall.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCPointerAccess.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/BeforeTypeCheck/Desugar.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.h</div><div class="fi">src/Sema/NativeFFI/ObjC/TypeCheck/CheckForeignName.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/TypeCheck/Context.h</div><div class="fi">src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h</div><div class="fi">src/Sema/NativeFFI/ObjC/TypeCheck/TypeCheckAnnotation.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/ASTFactory.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/ASTFactory.h</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/Common.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/Handler.h</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.h</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/NameGenerator.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/NameGenerator.h</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/OCStructInheritanceCheckerImpl.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/TypeMapper.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h</div><div class="fi">src/Sema/NativeFFI/Utils.cpp</div><div class="fi">src/Sema/NativeFFI/Utils.h</div><div class="fi">src/Sema/PatternUsefulness.cpp</div><div class="fi">src/Sema/Plugin/ParseJson.cpp</div><div class="fi">src/Sema/Plugin/ParseJson.h</div><div class="fi">src/Sema/Plugin/PluginCustomAnnoChecker.cpp</div><div class="fi">src/Sema/Plugin/PluginCustomAnnoChecker.h</div><div class="fi">src/Sema/PreCheck.cpp</div><div class="fi">src/Sema/Promotion.h</div><div class="fi">src/Sema/ScopeManager.cpp</div><div class="fi">src/Sema/ScopeManager.h</div><div class="fi">src/Sema/Test/MockContext.h</div><div class="fi">src/Sema/Test/MockManager.cpp</div><div class="fi">src/Sema/Test/MockManager.h</div><div class="fi">src/Sema/Test/MockSupportManager.cpp</div><div class="fi">src/Sema/Test/MockSupportManager.h</div><div class="fi">src/Sema/Test/MockUtils.cpp</div><div class="fi">src/Sema/Test/MockUtils.h</div><div class="fi">src/Sema/Test/TestManager.cpp</div><div class="fi">src/Sema/TyVarConstraintGraph.h</div><div class="fi">src/Sema/TypeArgumentInference.cpp</div><div class="fi">src/Sema/TypeCheckAccess.cpp</div><div class="fi">src/Sema/TypeCheckAnnotation.cpp</div><div class="fi">src/Sema/TypeCheckBuiltinExpr.cpp</div><div class="fi">src/Sema/TypeCheckCall.cpp</div><div class="fi">src/Sema/TypeCheckClassLike.cpp</div><div class="fi">src/Sema/TypeCheckDecl.cpp</div><div class="fi">src/Sema/TypeCheckExpr/AssignExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/BinaryExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/Diags.cpp</div><div class="fi">src/Sema/TypeCheckExpr/IfAvailableExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/IfExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/JumpExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LambdaExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LitConstExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/LoopExprs.cpp</div><div class="fi">src/Sema/TypeCheckExpr/NameReferenceExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/QuoteExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr/UnaryExpr.cpp</div><div class="fi">src/Sema/TypeCheckExpr.cpp</div><div class="fi">src/Sema/TypeCheckExtend.cpp</div><div class="fi">src/Sema/TypeCheckForLSP.cpp</div><div class="fi">src/Sema/TypeCheckGeneric.cpp</div><div class="fi">src/Sema/TypeCheckMatchExpr.cpp</div><div class="fi">src/Sema/TypeCheckOverflow.cpp</div><div class="fi">src/Sema/TypeCheckPattern.cpp</div><div class="fi">src/Sema/TypeCheckReference.cpp</div><div class="fi">src/Sema/TypeCheckType.cpp</div><div class="fi">src/Sema/TypeCheckUtil.cpp</div><div class="fi">src/Sema/TypeCheckUtil.h</div><div class="fi">src/Sema/TypeChecker.cpp</div><div class="fi">src/Sema/TypeCheckerImpl.h</div><div class="fi">src/Sema/TypeManager.cpp</div><div class="fi">src/Sema/Utils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

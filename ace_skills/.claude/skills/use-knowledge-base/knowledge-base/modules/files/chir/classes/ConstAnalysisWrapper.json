@@ -1,0 +1,123 @@
+{
+  "moduleId": "chir",
+  "className": "ConstAnalysisWrapper",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+  "implFiles": [],
+  "description": "wrapper class of constant analysis pass, using to do parallel or check works",
+  "baseClasses": [],
+  "nestedTypes": [
+    "AnalysisStrategy"
+  ],
+  "methods": [
+    {
+      "name": "ConstAnalysisWrapper",
+      "signature": "explicit ConstAnalysisWrapper(CHIRBuilder& builder)",
+      "description": "wrapper of const analysis",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackageInSerial",
+      "signature": "RunOnPackageInSerial(package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackageInParallel",
+      "signature": "RunOnPackageInParallel(package, isDebug, threadNum, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncResult",
+      "signature": "Results<ConstDomain>* CheckFuncResult(const Func& func)",
+      "description": "return result of analysis for certain function",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncActiveResult",
+      "signature": "Results<ConstPoolDomain>* CheckFuncActiveResult(const Func& func)",
+      "description": "return result of analysis for certain function",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvalidateAllAnalysisResults",
+      "signature": "void InvalidateAllAnalysisResults()",
+      "description": "clear analysis result",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChooseAnalysisStrategy",
+      "signature": "AnalysisStrategy ChooseAnalysisStrategy(const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBlockSize",
+      "signature": "static size_t GetBlockSize(const Expression& expr)",
+      "description": "Compute block size helpers",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CountBlockSize",
+      "signature": "static size_t CountBlockSize(const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SetUpGlobalVarState",
+      "signature": "SetUpGlobalVarState(*package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetUpGlobalVarState",
+      "signature": "SetUpGlobalVarState(*package, isDebug, std::forward<Args>(args) ...)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "taskQueue",
+      "signature": "Utils::TaskQueue taskQueue(threadNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

@@ -1,0 +1,3850 @@
+{
+  "moduleId": "chir",
+  "generatedAt": "2026-03-21T12:58:18.477833+00:00",
+  "fileCount": 199,
+  "totalClasses": 386,
+  "totalFreeFunctions": 782,
+  "files": [
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/AST2CHIR.h",
+      "description": "",
+      "classes": [
+        "AST2CHIR",
+        "AST2CHIRBuilder"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/PrintNode.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h",
+        "cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+        "cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/CHIRType.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/IncrementalCompilation/CompilationCache.h",
+        "cangjie/Mangle/CHIRMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AST2CHIRNodeMap",
+        "Has",
+        "Set",
+        "Get",
+        "TryGet",
+        "Erase"
+      ],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Mangle/CHIRMangler.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.h",
+      "description": "",
+      "classes": [
+        "CollectLocalConstDecl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+      "description": "",
+      "classes": [
+        "GlobalDeclAnalysis",
+        "VarCirDepsChecker",
+        "FileCirDepsChecker"
+      ],
+      "freeFunctions": [
+        "DepsUnit",
+        "AddDeps",
+        "AddUsers"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/GenericInstantiationManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h",
+      "description": "",
+      "classes": [
+        "GlobalVarInitializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/ImplicitImportedFuncMgr.h",
+      "description": "",
+      "classes": [
+        "ImplicitImportedFunc",
+        "ImplicitImportedFuncMgr",
+        "ImplicitImportedFuncRegister"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "description": "",
+      "classes": [
+        "Translator",
+        "InstCalleeInfo",
+        "FinallyControlVal",
+        "ScopeContext",
+        "LeftValueInfo",
+        "BindingConfig",
+        "SecondSwitchInfo",
+        "EnumMatchInfo"
+      ],
+      "freeFunctions": [
+        "GetBlockByAST",
+        "CreateBlock",
+        "TryCreateWithOV",
+        "TryCreateCastWithOV",
+        "TryCreateExceptionTerminator",
+        "Visit",
+        "GetCurrentFunc",
+        "match",
+        "CreateWrappedTypeCast",
+        "CreateWrappedTypeCast"
+      ],
+      "includes": [
+        "cangjie/AST/NodeX.h",
+        "cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/ExceptionTypeMapping.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/CHIRType.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ActiveStatePool.h",
+      "description": "",
+      "classes": [
+        "FullStatePool",
+        "ActiveStateNode",
+        "ActiveStatePool"
+      ],
+      "freeFunctions": [
+        "MapJoin",
+        "MapJoin"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Analysis/ValueDomain.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/Analysis.h",
+      "description": "",
+      "classes": [
+        "Analysis"
+      ],
+      "freeFunctions": [
+        "Join",
+        "IsBottom",
+        "ToString"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/AnalysisWrapper.h",
+      "description": "",
+      "classes": [
+        "AnalysisWrapper"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SignExtend64",
+        "IsPowerOf2",
+        "Count",
+        "Count",
+        "Count",
+        "Count",
+        "Clz",
+        "Clo",
+        "Count",
+        "Count",
+        "Count",
+        "Count",
+        "Ctz",
+        "Cto",
+        "Count",
+        "Count",
+        "Popcnt"
+      ],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/BoolDomain.h",
+      "description": "",
+      "classes": [
+        "BoolDomain"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+      "description": "",
+      "classes": [
+        "CallGraph",
+        "Node",
+        "Edge",
+        "CallGraphAnalysis",
+        "StackElement"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Optimization/Devirtualization.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ConstAnalysis.h",
+      "description": "",
+      "classes": [
+        "ConstValue",
+        "ConstBoolVal",
+        "ConstRuneVal",
+        "ConstStrVal",
+        "ConstUIntVal",
+        "ConstIntVal",
+        "ConstFloatVal",
+        "ConstAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/ValueAnalysis.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/Checker/OverflowChecking.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+      "description": "",
+      "classes": [
+        "ConstAnalysisWrapper"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/Analysis/ConstAnalysis.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ConstMemberVarCollector.h",
+      "description": "",
+      "classes": [
+        "ConstMemberVarCollector",
+        "MemberInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Expression/Expression.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ConstantRange.h",
+      "description": "",
+      "classes": [
+        "ConstantRange",
+        "Formatter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/SInt.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+      "description": "",
+      "classes": [
+        "DevirtualizationInfo",
+        "InheritanceInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/ConstMemberVarCollector.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/Engine.h",
+      "description": "",
+      "classes": [
+        "Engine"
+      ],
+      "freeFunctions": [
+        "LambdaState"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Results.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/FlatSet.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsTop",
+        "SetToBound",
+        "GetElem",
+        "UpdateElem"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "description": "",
+      "classes": [
+        "GenKillAnalysis"
+      ],
+      "freeFunctions": [
+        "Gen",
+        "Kill",
+        "GenAll",
+        "KillAll",
+        "PropagateFrom",
+        "IsTrueAt"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h",
+      "description": "",
+      "classes": [
+        "GetOrThrowResultDomain",
+        "GetOrThrowResultAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/Analysis/FlatSet.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h",
+      "description": "",
+      "classes": [
+        "MaybeInitDomain",
+        "MaybeInitAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/MaybeUninitAnalysis.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/MaybeUninitAnalysis.h",
+      "description": "",
+      "classes": [
+        "ConstructorInitInfo",
+        "MaybeUninitDomain",
+        "MaybeUninitAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/GenKillAnalysis.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h",
+      "description": "",
+      "classes": [
+        "ReachingDefinitionDomain",
+        "ReachingDefinitionAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/Analysis/FlatSet.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/Results.h",
+      "description": "",
+      "classes": [
+        "Results"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/SInt.h",
+      "description": "",
+      "classes": [
+        "SIntFormatterBase",
+        "SInt",
+        "Formatter"
+      ],
+      "freeFunctions": [
+        "FromUnsigned",
+        "FromUnsigned"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/SIntDomain.h",
+      "description": "",
+      "classes": [
+        "SIntDomain",
+        "SymbolicFormatter",
+        "Formatter",
+        "SymbolicBoundsMapIterator",
+        "CHIRArithmeticBinopArgs",
+        "CHIRRelIntBinopArgs"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/BoolDomain.h",
+        "cangjie/CHIR/Analysis/ConstantRange.h",
+        "cangjie/CHIR/Analysis/SInt.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/TypeAnalysis.h",
+      "description": "",
+      "classes": [
+        "TypeValue",
+        "TypeAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+        "cangjie/CHIR/Analysis/ValueAnalysis.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/Utils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MapJoin",
+        "VectorJoin",
+        "ToRange",
+        "CutOffHighBits"
+      ],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/IR/DebugLocation.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ValueAnalysis.h",
+      "description": "",
+      "classes": [
+        "State",
+        "ValueAnalysis"
+      ],
+      "freeFunctions": [
+        "IsTrackedGV",
+        "HandleNonNullLiteralValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/ActiveStatePool.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Analysis/ValueDomain.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ValueDomain.h",
+      "description": "",
+      "classes": [
+        "AbstractObject",
+        "Ref",
+        "ValueDomain"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+      "description": "",
+      "classes": [
+        "ValueRange",
+        "BoolRange",
+        "SIntRange",
+        "RangeAnalysis"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/BoolDomain.h",
+        "cangjie/CHIR/Analysis/SIntDomain.h",
+        "cangjie/CHIR/Analysis/ValueAnalysis.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/CHIR.h",
+      "description": "",
+      "classes": [
+        "ToCHIR"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/AST2CHIR.h",
+        "cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/CHIRChecker.h",
+      "description": "",
+      "classes": [
+        "CHIRChecker",
+        "VirMethodFullContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/ComputeAnnotations.h",
+      "description": "",
+      "classes": [
+        "AnnoInstanceValue",
+        "AnnoInstanceClassInst",
+        "ConstEvalResult"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/OverflowChecking.h",
+      "description": "",
+      "classes": [
+        "OverflowChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/TypeCastCheck.h",
+      "description": "",
+      "classes": [
+        "TypeCastCheck"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/UnreachableBranchCheck.h",
+      "description": "",
+      "classes": [
+        "UnreachableBranchCheck"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/ConstAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Checker/VarInitCheck.h",
+      "description": "",
+      "classes": [
+        "VarInitCheck"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/MaybeInitAnalysis.h",
+        "cangjie/CHIR/Analysis/MaybeUninitAnalysis.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/AnnoInfo.h",
+      "description": "",
+      "classes": [
+        "AnnoInfo",
+        "AnnoPair"
+      ],
+      "freeFunctions": [
+        "JsonName",
+        "Worker"
+      ],
+      "includes": [
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Annotation.h",
+      "description": "",
+      "classes": [
+        "Annotation",
+        "NeedCheckArrayBound",
+        "NeedCheckCast",
+        "DebugLocationInfoForWarning",
+        "LinkTypeInfo",
+        "WrappedRawMethod",
+        "SkipCheck",
+        "NeverOverflowInfo",
+        "IsAutoEnvClass",
+        "IsCapturedClassInCC",
+        "EnumCaseIndex",
+        "VirMethodOffset",
+        "OverrideSrcFuncType",
+        "AnnotationMap",
+        "AnnoFactoryInfo",
+        "GeneratedFromForIn"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Linkage.h",
+        "cangjie/CHIR/IR/DebugLocation.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/AttributeInfo.h",
+      "description": "",
+      "classes": [
+        "AttributeInfo"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Base.h",
+      "description": "",
+      "classes": [
+        "Base"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Annotation.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/CHIRBuilder.h",
+      "description": "",
+      "classes": [
+        "CHIRBuilder"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/ConstantUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/CHIRContext.h",
+      "description": "",
+      "classes": [
+        "TypePtrHash",
+        "TypePtrEqual",
+        "CHIRContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/DebugLocation.h",
+      "description": "",
+      "classes": [
+        "Position",
+        "DebugLocation"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Expression/Expression.h",
+      "description": "",
+      "classes": [
+        "ExprKindMgr",
+        "Expression",
+        "UnaryExpression",
+        "BinaryExpression",
+        "Constant",
+        "Allocate",
+        "Load",
+        "Store",
+        "GetElementRef",
+        "GetElementByName",
+        "StoreElementRef",
+        "StoreElementByName",
+        "FuncCallContext",
+        "VirMethodContext",
+        "InvokeCallContext",
+        "FuncCall",
+        "Apply",
+        "DynamicDispatch",
+        "Invoke",
+        "GetRTTI",
+        "GetRTTIStatic",
+        "InvokeStatic",
+        "TypeCast",
+        "InstanceOf",
+        "Box",
+        "UnBox",
+        "TransformToGeneric",
+        "TransformToConcrete",
+        "UnBoxToRef",
+        "Tuple",
+        "Field",
+        "FieldByName",
+        "RawArrayAllocate",
+        "RawArrayLiteralInit",
+        "RawArrayInitByValue",
+        "VArray",
+        "VArrayBuilder",
+        "GetException",
+        "IntrisicCallContext",
+        "Intrinsic",
+        "If",
+        "Loop",
+        "ForIn",
+        "BGExecutionOrder",
+        "ForInRange",
+        "ForInIter",
+        "ForInClosedRange",
+        "Lambda",
+        "Debug",
+        "Spawn",
+        "GetInstantiateValue"
+      ],
+      "freeFunctions": [
+        "foo",
+        "foo",
+        "goo",
+        "init",
+        "foo",
+        "goo"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/IntrinsicKind.h",
+        "cangjie/CHIR/IR/Value/LiteralValue.h",
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/CHIR/IR/Expression/ExprKind.inc",
+        "cangjie/CHIR/IR/Expression/ExprKind.inc",
+        "cangjie/CHIR/IR/Expression/ExprKind.inc",
+        "cangjie/CHIR/IR/Expression/ExprKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+      "description": "",
+      "classes": [
+        "ExpressionBase",
+        "FuncCallBase",
+        "ApplyBase",
+        "DynamicDispatchBase",
+        "InvokeBase",
+        "InvokeStaticBase",
+        "UnaryExprBase",
+        "BinaryExprBase",
+        "SpawnBase",
+        "IntrinsicBase",
+        "AllocateBase",
+        "RawArrayAllocateBase"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+      "description": "",
+      "classes": [
+        "Terminator",
+        "GoTo",
+        "Branch",
+        "MultiBranch",
+        "Exit",
+        "RaiseException",
+        "ExpressionWithException",
+        "FuncCallWithException",
+        "ApplyWithException",
+        "DynamicDispatchWithException",
+        "InvokeWithException",
+        "InvokeStaticWithException",
+        "IntOpWithException",
+        "TypeCastWithException",
+        "IntrinsicWithException",
+        "AllocateWithException",
+        "RawArrayAllocateWithException",
+        "SpawnWithException"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Expression.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Package.h",
+      "description": "",
+      "classes": [
+        "Package"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/CHIRType.h",
+      "description": "",
+      "classes": [
+        "CHIRTypeCache",
+        "CHIRType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/ClassDef.h",
+      "description": "",
+      "classes": [
+        "ClassDef"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/CustomTypeDef.h",
+      "description": "",
+      "classes": [
+        "MemberVarInfo",
+        "CustomTypeDef"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/EnumDef.h",
+      "description": "",
+      "classes": [
+        "EnumCtorInfo",
+        "EnumDef"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/ExtendDef.h",
+      "description": "",
+      "classes": [
+        "ExtendDef"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "description": "",
+      "classes": [
+        "TypeConverter",
+        "ExprTypeConverter",
+        "ValueTypeConverter",
+        "CustomDefTypeConverter",
+        "PrivateTypeConverter",
+        "PrivateTypeConverterNoInvokeOriginal",
+        "TypeConverterForCC"
+      ],
+      "freeFunctions": [
+        "VisitDef",
+        "InitCustomTypeDefTable",
+        "VisitExpr",
+        "InitExprVTable",
+        "VisitValue",
+        "VisitValueDefaultImpl",
+        "InitValueVTable"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/StructDef.h",
+      "description": "",
+      "classes": [
+        "StructDef"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Type/Type.h",
+      "description": "",
+      "classes": [
+        "Type",
+        "BuiltinType",
+        "NumericType",
+        "FloatType",
+        "IntType",
+        "FuncType",
+        "CustomType",
+        "ClassType",
+        "StructType",
+        "EnumType",
+        "TupleType",
+        "RefType",
+        "BoxType",
+        "ThisType",
+        "RawArrayType",
+        "VArrayType",
+        "RuneType",
+        "BooleanType",
+        "UnitType",
+        "NothingType",
+        "CStringType",
+        "CPointerType",
+        "GenericType",
+        "VoidType"
+      ],
+      "freeFunctions": [
+        "HashCombine",
+        "HashValue",
+        "HashValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/AttributeInfo.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+      "description": "",
+      "classes": [
+        "LiteralValue",
+        "BoolLiteral",
+        "RuneLiteral",
+        "StringLiteral",
+        "IntLiteral",
+        "FloatLiteral",
+        "UnitLiteral",
+        "NullLiteral"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/IR/Value/Value.h",
+      "description": "",
+      "classes": [
+        "Value",
+        "Parameter",
+        "LocalVar",
+        "GlobalVarBase",
+        "GlobalVar",
+        "AbstractMethodParam",
+        "AbstractMethodInfo",
+        "ImportedValue",
+        "Block",
+        "BlockGroup",
+        "FuncBody",
+        "FuncBase",
+        "Func",
+        "ImportedFunc",
+        "ImportedVar"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/AnnoInfo.h",
+        "cangjie/CHIR/IR/AttributeInfo.h",
+        "cangjie/CHIR/IR/Base.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/BCHIR.h",
+      "description": "",
+      "classes": [
+        "Bchir",
+        "CodePosition",
+        "Definition",
+        "SClassInfo",
+        "ClassInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/OpCodes.h",
+        "cangjie/CHIR/Interpreter/InterpreterValue.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/BCHIRInterpreter.h",
+      "description": "",
+      "classes": [
+        "BCHIRInterpreter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/BCHIRPrinter.h",
+        "cangjie/CHIR/Interpreter/BCHIRResult.h",
+        "cangjie/CHIR/Interpreter/InterpreterArena.h",
+        "cangjie/CHIR/Interpreter/InterpreterEnv.h",
+        "cangjie/CHIR/Interpreter/InterpreterStack.h",
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h",
+        "cangjie/CHIR/Checker/OverflowChecking.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/BCHIRLinker.h",
+      "description": "",
+      "classes": [
+        "BCHIRLinker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/BCHIRPrinter.h",
+      "description": "",
+      "classes": [
+        "BCHIRPrinter",
+        "DefinitionPrinter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/OpCodes.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/BCHIRResult.h",
+      "description": "",
+      "classes": [
+        "INotRun",
+        "IException",
+        "ISuccess"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h",
+      "description": "",
+      "classes": [
+        "CHIR2BCHIR",
+        "Context"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/BCHIRPrinter.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/ConstEval.h",
+      "description": "",
+      "classes": [
+        "IVal2CHIR",
+        "ConstEvalPass"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/InterpreterArena.h",
+      "description": "",
+      "classes": [
+        "Arena"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/InterpreterEnv.h",
+      "description": "",
+      "classes": [
+        "Env"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/InterpreterStack.h",
+      "description": "",
+      "classes": [
+        "ControlState",
+        "InterpreterStack"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/InterpreterValueUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/InterpreterValue.h",
+      "description": "",
+      "classes": [
+        "IInvalid",
+        "IUInt8",
+        "IUInt16",
+        "IUInt32",
+        "IUInt64",
+        "IUIntNat",
+        "IInt8",
+        "IInt16",
+        "IInt32",
+        "IInt64",
+        "IIntNat",
+        "IFloat16",
+        "IFloat32",
+        "IFloat64",
+        "IRune",
+        "IBool",
+        "IUnit",
+        "INullptr",
+        "IPointer",
+        "ITuple",
+        "IArray",
+        "IObject",
+        "ITuplePtr",
+        "IArrayPtr",
+        "IObjectPtr",
+        "IFunc"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/InterpreterValueUtils.h",
+      "description": "",
+      "classes": [
+        "IValUtils"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Interpreter/InterpreterValue.h",
+        "cangjie/CHIR/Interpreter/BCHIR.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/OpCodes.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetOpCodeArgSize",
+        "GetOpCodeLabel",
+        "OpHasExceptionHandler"
+      ],
+      "includes": [
+        "cangjie/Utils/Utils.h",
+        "cangjie/CHIR/Interpreter/OpCodes.inc",
+        "cangjie/CHIR/Interpreter/OpCodes.inc",
+        "cangjie/CHIR/Interpreter/OpCodes.inc",
+        "cangjie/CHIR/Interpreter/OpCodes.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Interpreter/Utils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MangleMethodName",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/CHIR/Interpreter/InterpreterValue.h",
+        "cangjie/CHIR/Interpreter/OpCodes.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/ArrayLambdaOpt.h",
+      "description": "",
+      "classes": [
+        "ArrayLambdaOpt"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/ArrayListConstStartOpt.h",
+      "description": "",
+      "classes": [
+        "ArrayListConstStartOpt"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Optimization/FunctionInline.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/BlockGroupCopyHelper.h",
+      "description": "",
+      "classes": [
+        "BlockGroupCopyHelper"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/ConstPropagation.h",
+      "description": "",
+      "classes": [
+        "ConstPropagation",
+        "RewriteInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/ConstAnalysis.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Optimization/DeadCodeElimination.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/DeadCodeElimination.h",
+      "description": "",
+      "classes": [
+        "DeadCodeElimination"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/Devirtualization.h",
+      "description": "",
+      "classes": [
+        "Devirtualization",
+        "RewriteInfo",
+        "FuncSig"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/AnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+        "cangjie/CHIR/Analysis/TypeAnalysis.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/FunctionInline.h",
+      "description": "",
+      "classes": [
+        "FunctionInline"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/GetRefToArrayElem.h",
+      "description": "",
+      "classes": [
+        "GetRefToArrayElem"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/LambdaInline.h",
+      "description": "",
+      "classes": [
+        "LambdaInline"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Optimization/FunctionInline.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/MergeBlocks.h",
+      "description": "",
+      "classes": [
+        "MergeBlocks"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Option/Option.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/OptFuncRetType.h",
+      "description": "",
+      "classes": [
+        "OptFuncRetType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/RangePropagation.h",
+      "description": "",
+      "classes": [
+        "RangePropagation",
+        "RewriteInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Analysis/AnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Optimization/DeadCodeElimination.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/RedundantFutureRemoval.h",
+      "description": "",
+      "classes": [
+        "RedundantFutureRemoval"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/RedundantGetOrThrowElimination.h",
+      "description": "",
+      "classes": [
+        "RedundantGetOrThrowElimination"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/RedundantLoadElimination.h",
+      "description": "",
+      "classes": [
+        "RedundantLoadElimination"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/UnitUnify.h",
+      "description": "",
+      "classes": [
+        "UnitUnify"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Optimization/UselessAllocateElimination.h",
+      "description": "",
+      "classes": [
+        "UselessAllocateElimination"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Serializer/CHIRDeserializer.h",
+      "description": "",
+      "classes": [
+        "CHIRDeserializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Serializer/CHIRSerializer.h",
+      "description": "",
+      "classes": [
+        "CHIRSerializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/BoxRecursionValueType.h",
+      "description": "",
+      "classes": [
+        "BoxRecursionValueType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/ClosureConversion.h",
+      "description": "",
+      "classes": [
+        "ClosureConversion"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/FlatForInExpr.h",
+      "description": "",
+      "classes": [
+        "FlatForInExpr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/GenerateVTable/GenerateVTable.h",
+      "description": "",
+      "classes": [
+        "GenerateVTable"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.h",
+      "description": "",
+      "classes": [
+        "UpdateOperatorVTable",
+        "RewriteVtableInfo",
+        "RewriteInfoOrdering"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/GenerateVTable/VTableGenerator.h",
+      "description": "",
+      "classes": [
+        "VTableGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/GenerateVTable/WrapMutFunc.h",
+      "description": "",
+      "classes": [
+        "WrapMutFunc"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.h",
+      "description": "",
+      "classes": [
+        "WrapVirtualFunc",
+        "WrapperFuncGenericTable"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/IncrementalCompilation/CompilationCache.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/MarkClassHasInited.h",
+      "description": "",
+      "classes": [
+        "MarkClassHasInited"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/NoSideEffectMarker.h",
+      "description": "",
+      "classes": [
+        "NoSideEffectMarker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/ReplaceSrcCodeImportedVal.h",
+      "description": "",
+      "classes": [
+        "ReplaceSrcCodeImportedVal"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/SanitizerCoverage.h",
+      "description": "",
+      "classes": [
+        "SanitizerCoverage"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Transformation/UpdateMemberVarPath.h",
+      "description": "",
+      "classes": [
+        "UpdateMemberVarPath"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/CHIRCasting.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/CHIRPrinter.h",
+      "description": "",
+      "classes": [
+        "CHIRPrinter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/CHIR.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/DiagAdapter.h",
+      "description": "",
+      "classes": [
+        "DiagAdapter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/StringWrapper.h",
+      "description": "",
+      "classes": [
+        "StringWrapper"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/UserDefinedType.h",
+      "description": "",
+      "classes": [
+        "FuncSigInfo",
+        "FuncCallType",
+        "VirtualMethodInfo",
+        "VTableInType",
+        "VTableInDef",
+        "VTableSearchRes"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/CHIR/IR/AttributeInfo.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/Utils.h",
+      "description": "",
+      "classes": [
+        "StaticInitInfo",
+        "FuncInfo",
+        "GenericTypeConvertor"
+      ],
+      "freeFunctions": [
+        "AddElement",
+        "AddElements",
+        "HasElement",
+        "InitDeps",
+        "AddDep",
+        "AddDeps",
+        "GetDep",
+        "IsSemanticAbstractInstance",
+        "IsEnumOption",
+        "GetOutputPath",
+        "SetSkipPrintWarning",
+        "MergeEffectMap"
+      ],
+      "includes": [
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/Type/CHIRType.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/Visitor/SimpleIterator.h",
+      "description": "",
+      "classes": [
+        "SimpleIterator"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/CHIR/Utils/Visitor/Visitor.h",
+      "description": "",
+      "classes": [
+        "Visitor"
+      ],
+      "freeFunctions": [
+        "Walk",
+        "Walk",
+        "Walk"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/Visitor/SimpleIterator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/AST2CHIR.cpp",
+      "description": "",
+      "classes": [
+        "CA"
+      ],
+      "freeFunctions": [
+        "foo",
+        "BuildPackageAccessLevel"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/AST2CHIR.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/CHIR/AST2CHIR/AST2CHIRChecker.h",
+        "cangjie/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.h",
+        "cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+        "cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/ParallelUtil.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Errorln",
+        "CheckPrimitiveType",
+        "CheckTypeArgs",
+        "CheckTupleType",
+        "CheckFuncType",
+        "CheckMethodType",
+        "CheckStructType",
+        "CheckClassType",
+        "CheckInterfaceType",
+        "CheckEnumType",
+        "CheckRawArrayType",
+        "CheckVArrayType",
+        "CheckCPointerType",
+        "CheckType",
+        "CheckClass",
+        "CheckInterface",
+        "GetParentCustomTypeDef",
+        "CheckInheritDeclGlobalMember",
+        "CheckAbstractMethod",
+        "CheckLocalVar",
+        "CheckInheritDeclMembers",
+        "CheckClassLike",
+        "CheckEnum",
+        "CheckStruct",
+        "CheckFunc",
+        "CheckVar",
+        "AST2CHIRCheckCustomTypeDef",
+        "AST2CHIRCheckValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/AST2CHIRChecker.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "description": "",
+      "classes": [
+        "A"
+      ],
+      "freeFunctions": [
+        "GetFuncLinkage",
+        "IsLocalConstFuncInStaticMember",
+        "SetGlobalVarLinkageType",
+        "init",
+        "foo",
+        "ConvertImportedFunctionType",
+        "SetCustomTypeDefAttr",
+        "ParentIsOtherExtendGrandParent",
+        "constexpr",
+        "CollectCommonMatchedDecls",
+        "CollectMethodNames",
+        "ProcessExtends",
+        "ProcessExtendsByCommonDecl",
+        "RemoveUnusedCJMPExtends",
+        "ConvertSpecificMemberMethods"
+      ],
+      "includes": [
+        "cangjie/AST/Utils.h",
+        "cangjie/CHIR/AST2CHIR/AST2CHIR.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/ConstantUtils.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Mangle/CHIRManglingUtils.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/CHIR/IR/Type/PrivateTypeConverter.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ShouldSkipSelf",
+        "foo",
+        "ShouldSkipChildren",
+        "init",
+        "goo",
+        "foo",
+        "goo",
+        "foo1",
+        "foo2",
+        "foo"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DoesStaticInitDependOnStaticVar",
+        "ReplaceCommonDependenciesWithSpecific",
+        "SaveCJMPDependencies",
+        "RestoreCJMPDependencies"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetPackageInitFuncName",
+        "GetFileInitFuncName",
+        "GetGVInitFuncName",
+        "GetVarInitName",
+        "FlattenPatternName",
+        "GenerateWildcardVarIdent",
+        "GetGVInitNameForPattern",
+        "packageName",
+        "IsSimpleLiteralValue",
+        "GetBlockWithInitializers",
+        "NeedInitGlobalVarByInitFunc",
+        "CanInitBeGenerated",
+        "DropExitNodeOfInitializer",
+        "constexpr",
+        "DoNotGenerateInitForImport",
+        "pkg_init_suffix",
+        "FindApplyIn"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h",
+        "cangjie/AST/Node.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/MarkClassHasInited.cpp",
+      "description": "",
+      "classes": [
+        "CA",
+        "CA",
+        "CA"
+      ],
+      "freeFunctions": [
+        "IsObjCMirror",
+        "IsJavaMirror",
+        "IsMirror",
+        "builder",
+        "init",
+        "init",
+        "init"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/MarkClassHasInited.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateAnnotation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetIdentifierToPrint"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateArrayLit.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsArrayEleTypePrimitive"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateBlock.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectInstantiatedFuncNodes",
+        "IsUnnecessarySuperCall",
+        "CollectBlockBodyNodes"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsNonConstructorMemberFunc",
+        "IsCallRegularInit",
+        "IsCtorCall",
+        "runInCommon",
+        "CanActualFuncBeMovedInSpecific",
+        "foo",
+        "goo",
+        "foo",
+        "IsCallingConstructor",
+        "f"
+      ],
+      "includes": [
+        "cangjie/AST/AttributePack.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/CHIR/Utils/ConstantUtils.h",
+        "cangjie/CHIR/IR/IntrinsicKind.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateClassDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DeclaredInDifferentFiles"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/Mangle/CHIRTypeManglingUtils.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateEnumDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SkipConstructorInSpecificMerging"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp",
+      "description": "",
+      "classes": [
+        "TranslateForInExpr",
+        "ForinBGs"
+      ],
+      "freeFunctions": [
+        "ForInClosedRange",
+        "TranslateForInClosedRangeOne"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/IR/Package.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetGenericDecl",
+        "IsCopiedSrcFuncFromInterface",
+        "IsMemberFuncOfBox",
+        "IsMemberFuncOfExtend",
+        "NeedCreateDebugForFirstParam",
+        "GetSuperInstanceVarSize",
+        "HasDelegatedThisCall",
+        "init"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/IR/AttributeInfo.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp",
+      "description": "",
+      "classes": [
+        "TranslateCondCtrlExpr",
+        "DanglingBlock",
+        "TranslateIfExpr",
+        "TranslateWhileExpr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintDebugMessage",
+        "HasTypeOfNothing",
+        "GetSourceExprByMatchExpr",
+        "GetConstPatternVal",
+        "GetRealEnumPattern",
+        "IsOptimizableEnumPatterns",
+        "WithoutEnumSubPattern"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp",
+      "description": "",
+      "classes": [
+        "A"
+      ],
+      "freeFunctions": [
+        "InheritedChainHasCommon",
+        "FuncDeclIsOpen",
+        "IsInsideCFuncLambda",
+        "foo",
+        "goo",
+        "goo",
+        "foo",
+        "goo",
+        "goo",
+        "foo",
+        "goo",
+        "foo",
+        "goo"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/ConstantUtils.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateTryExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HasTypeOfNothing"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateVarDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ShouldCreateAlloc"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/TranslateASTNode/Translator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ShouldInGlobalTable"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/AST2CHIR/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "TranslateFunctionGenericUpperBounds",
+        "AdjustVarInitType",
+        "AdjustFuncType",
+        "GetDeclLoc",
+        "TranslateLocationWithoutScope",
+        "GetGenericParamType",
+        "GetNameOfDefinedPackage",
+        "BuildAttr",
+        "BuildVarDeclAttr",
+        "IsStructMutFunction",
+        "CollectFrozenFuncDecl",
+        "IsLocalVarDecl",
+        "IsSrcImportedDecl",
+        "IsSrcCodeImportedGlobalDecl",
+        "IsSymbolImportedDecl",
+        "GetOuterDecl",
+        "IsLocalFunc",
+        "IsOverflowOperator",
+        "CanBeIntegerType",
+        "IsOverflowOperator",
+        "OverflowStrategyPrefix",
+        "SetCompileTimeValueFlagRecursivly",
+        "GetMemberVarByName",
+        "GetInstMemberTypeByName",
+        "AddRefIfFuncIsMutOrClass"
+      ],
+      "includes": [
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/Arithmetic.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SignExtend64"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Arithmetic.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/BoolDomain.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LogicalAnd",
+        "LogicalOr"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/BoolDomain.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/ConstantRange.cpp",
+      "description": "",
+      "classes": [
+        "ConstantRangeFormatterLock"
+      ],
+      "freeFunctions": [
+        "PreferFromBool",
+        "GetPreferredRange"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/ConstantRange.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/DevirtualizationInfo.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetRuntimeTypeFromLambda",
+        "GetRuntimeTypeFromFunc"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/Casting.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/GetOrThrowResultAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ArgIdxMap"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/MaybeUninitAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SaveAllocateMap"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/MaybeUninitAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/ReachingDefinitionAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "allocateIdxMap"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/SInt.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ToWidth",
+        "GetDigit"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/SInt.h",
+        "cangjie/CHIR/Analysis/Arithmetic.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/SIntDomain.cpp",
+      "description": "",
+      "classes": [
+        "SIntDomainMergeImpl"
+      ],
+      "freeFunctions": [
+        "From",
+        "SymbolicNeg",
+        "IsSaturating",
+        "NumericBoundToSignedSymbolicBound",
+        "ComputeAdd",
+        "ComputeSub",
+        "ComputeMul",
+        "ComputeDiv",
+        "ComputeMod",
+        "ToBool",
+        "Neg",
+        "Unless",
+        "Lt",
+        "Le",
+        "Ge",
+        "Gt",
+        "UnlessBothUnordered",
+        "Neg",
+        "PartialCompare",
+        "IsUnsignedCompareToZero",
+        "Compare",
+        "TrueOnSameSymbol",
+        "ComputeArithmeticBinop",
+        "NCSameSignessInner",
+        "NumericConversionWithSameSigness",
+        "TruncWithUpperWrapped",
+        "NCU2SInner",
+        "NumericConversionU2S",
+        "NumericConversionU2SSameWidth",
+        "NCS2UInnerTrunc",
+        "NCS2UInnerExtend",
+        "NumericConversionS2U",
+        "NumericConversion",
+        "ComputeTypeCastNumericBound"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/SIntDomain.h",
+        "cangjie/CHIR/Analysis/BoolDomain.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/TypeAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetRealGenericRetType",
+        "GetInnerTypeFromMemberAccess",
+        "CheckMemberDefineInWhichParent",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/TypeAnalysis.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAllFathers",
+        "IsUnsignedArithmetic",
+        "GetRefName",
+        "GetObjName",
+        "GetObjChildName",
+        "ToPosition",
+        "ToPosInfo",
+        "IsInitialisingMemberVar",
+        "IsApplyToLambda",
+        "IsGetOrThrowFunction",
+        "LeastCommonSuperClass",
+        "IsStructEnum",
+        "IsRefEnum",
+        "TryGetInstanceVarInitFromApply",
+        "GetLambdaCapturedVarsRecursively"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CanAnalyse",
+        "GetDefaultIntCache",
+        "IsBasicBinaryExpr",
+        "GenerateTypeRangePrompt",
+        "RaiseArithmeticOverflowError",
+        "CheckDivZero",
+        "CheckSingleValueOverflow"
+      ],
+      "includes": [
+        "cangjie/CHIR/Analysis/ValueRangeAnalysis.h",
+        "cangjie/CHIR/Checker/OverflowChecking.h",
+        "cangjie/CHIR/Analysis/Arithmetic.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/CHIR.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "FlattenEffectMap",
+        "IsDesugaredNoneStaticConstructor",
+        "GetNoneStaticMemberVars",
+        "GetRawMangledName",
+        "GetRawMangledNameSet",
+        "UpdateOptEffectMapBecauseOfInit",
+        "DropOutIllegalString",
+        "UpdateEffectMapToString",
+        "EmitCHIR"
+      ],
+      "includes": [
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/Analysis/ConstAnalysisWrapper.h",
+        "cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+        "cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+        "cangjie/CHIR/Utils/CHIRPrinter.h",
+        "cangjie/CHIR/Checker/UnreachableBranchCheck.h",
+        "cangjie/CHIR/Checker/VarInitCheck.h",
+        "cangjie/CHIR/Checker/CHIRChecker.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/GenerateVTable.h",
+        "cangjie/CHIR/Interpreter/ConstEval.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h",
+        "cangjie/CHIR/Serializer/CHIRSerializer.h",
+        "cangjie/CHIR/Optimization/ArrayLambdaOpt.h",
+        "cangjie/CHIR/Optimization/ArrayListConstStartOpt.h",
+        "cangjie/CHIR/Transformation/BoxRecursionValueType.h",
+        "cangjie/CHIR/Transformation/ClosureConversion.h",
+        "cangjie/CHIR/Optimization/ConstPropagation.h",
+        "cangjie/CHIR/Optimization/DeadCodeElimination.h",
+        "cangjie/CHIR/Optimization/Devirtualization.h",
+        "cangjie/CHIR/Transformation/FlatForInExpr.h",
+        "cangjie/CHIR/Optimization/FunctionInline.h",
+        "cangjie/CHIR/Optimization/GetRefToArrayElem.h",
+        "cangjie/CHIR/Transformation/MarkClassHasInited.h",
+        "cangjie/CHIR/Optimization/MergeBlocks.h",
+        "cangjie/CHIR/Transformation/NoSideEffectMarker.h",
+        "cangjie/CHIR/Optimization/RangePropagation.h",
+        "cangjie/CHIR/Optimization/RedundantFutureRemoval.h",
+        "cangjie/CHIR/Optimization/RedundantGetOrThrowElimination.h",
+        "cangjie/CHIR/Optimization/RedundantLoadElimination.h",
+        "cangjie/CHIR/Transformation/ReplaceSrcCodeImportedVal.h",
+        "cangjie/CHIR/Transformation/SanitizerCoverage.h",
+        "cangjie/CHIR/Transformation/UpdateMemberVarPath.h",
+        "cangjie/CHIR/Optimization/UnitUnify.h",
+        "cangjie/CHIR/Optimization/UselessAllocateElimination.h",
+        "cangjie/CHIR/Optimization/OptFuncRetType.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/MetaTransformation/MetaTransform.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/CHIR/Checker/TypeCastCheck.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/AnnotationChecker.cpp",
+      "description": "",
+      "classes": [
+        "AnnotationInfo",
+        "CustomAnnoInstance",
+        "CustomAnnoInfoOnType",
+        "CustomAnnoInfoOnDecl",
+        "AnnotationTranslator",
+        "AnnotationTarget",
+        "AnnotationChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/Interpreter/ConstEval.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/CHIRChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IndexToString",
+        "IsStructOrCStruct",
+        "IsOptionalCType",
+        "IsCType",
+        "IsCTypeInVArray",
+        "IsCTypeInInout",
+        "GetExpressionString",
+        "CheckTypeMustBeRef",
+        "ValueSymbolToString",
+        "GenericTypeIsInContainer",
+        "IsUnreachableApply",
+        "FuncCanBeDynamicDispatch",
+        "CalculateAllUpperBounds",
+        "Generic1IsEqualOrSubTypeOfGeneric2",
+        "foo",
+        "foo",
+        "VectorTypesToString",
+        "IsBoxRefType",
+        "IsFuncTypeOrClosureBaseRefType",
+        "ConvertToNullLiteral",
+        "GetOwnerFuncOrLambda",
+        "CollectFuncAndGenericTypesRecursively",
+        "GetFuncIdentifier",
+        "isAllowedToHaveAbstractMethod",
+        "foo",
+        "foo",
+        "foo",
+        "goo",
+        "foo"
+      ],
+      "includes": [
+        "cangjie/CHIR/Checker/CHIRChecker.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "description": "",
+      "classes": [
+        "EnumCtorConstChecker",
+        "DeclHolder",
+        "MemberDeclHolder",
+        "ConstSubPkgGetter"
+      ],
+      "freeFunctions": [
+        "CreateValue",
+        "CreateEnumValue",
+        "CreateValueOfCustomTypeDef",
+        "GetValue",
+        "CreateValue",
+        "GetValue",
+        "CreateAnnoInstFromConstEval",
+        "CreateAnnoInstFromConstEvalRes",
+        "IsConstEnumCtor",
+        "ComputeAnnotations"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/CHIR/Checker/ComputeAnnotations.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/OverflowChecking.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Binpow"
+      ],
+      "includes": [
+        "cangjie/CHIR/Checker/OverflowChecking.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/TypeCastCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsNativeFIIType",
+        "GetClassName"
+      ],
+      "includes": [
+        "cangjie/CHIR/Checker/TypeCastCheck.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Expression.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/UnreachableBranchCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetKeyWordBySourceExpr",
+        "match"
+      ],
+      "includes": [
+        "cangjie/CHIR/Checker/UnreachableBranchCheck.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Checker/VarInitCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HasFuncCallWithNothingRetVal",
+        "IsGetElemRefViaDefMember",
+        "IsStoreViaDefMember"
+      ],
+      "includes": [
+        "cangjie/CHIR/Checker/VarInitCheck.h",
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/Analysis/MaybeInitAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/CHIRBuilder.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "TryUpdateExistingValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Mangle/CHIRMangler.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/CHIRContext.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DivideArray"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Expression/Expression.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAllSuperClassDefs",
+        "Expression",
+        "thisType",
+        "FuncCall",
+        "virMethodCtx",
+        "DynamicDispatch",
+        "DynamicDispatch",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "instantiatedTypeArgs",
+        "Expression",
+        "Expression",
+        "genericTypeParams",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "Expression",
+        "ForIn",
+        "ForIn"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Utils/StringWrapper.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Expression/Terminator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Expression",
+        "Terminator",
+        "Terminator",
+        "thisType",
+        "FuncCallWithException",
+        "CheckVirFuncInvokeInfo",
+        "virMethodCtx",
+        "DynamicDispatchWithException",
+        "DynamicDispatchWithException",
+        "ExpressionWithException",
+        "instantiatedTypeArgs",
+        "elementType",
+        "ExpressionWithException",
+        "ExpressionWithException",
+        "Terminator",
+        "Terminator",
+        "Terminator"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Type/CHIRType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetIdentifierOfGenericTy"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Type/CHIRType.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Type/EnumDef.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintParamTypes"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Type/Type.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HashArgTypes",
+        "PrintArgTys",
+        "CustomType",
+        "CollectGenericReplaceTable",
+        "CollectReplaceTableForExtendedType",
+        "CustomType",
+        "CustomType",
+        "GetFieldOfType",
+        "CalculateGenericTyMappingImpl",
+        "TupleTypeIsEqualOrSub",
+        "FuncTypeIsEqualOrSub",
+        "GetAutoEnvGenericBase",
+        "ConvertClosureTypeToFuncType",
+        "ClosureTypeIsEqualOrSub"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Value/LiteralValue.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LiteralValue",
+        "LiteralValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Value/LiteralValue.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/IR/Value/Value.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "genericTypeParams"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Interpreter/BCHIRInterpreter.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "constexpr",
+        "IsOverflowAfterExp",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIRInterpreter.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Interpreter/BCHIRLinker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIRPrinter.h",
+        "cangjie/CHIR/Interpreter/Utils.h",
+        "cangjie/CHIR/Interpreter/BCHIRLinker.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Interpreter/BCHIRPrinter.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DefaultFunctionKind2String"
+      ],
+      "includes": [
+        "cangjie/CHIR/Interpreter/BCHIRPrinter.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/CHIR/IR/IntrinsicKind.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Interpreter/CHIR2BCHIR.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "constexpr",
+        "CollectMethods",
+        "AddClassInfo",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/CHIR/Interpreter/CHIR2BCHIR.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Interpreter/Utils.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Interpreter/ConstEval.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "RunInterpreter"
+      ],
+      "includes": []
+    },
+    {
+      "path": "src/CHIR/Optimization/ArrayListConstStartOpt.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InWhiteList"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/ArrayListConstStartOpt.h",
+        "cangjie/CHIR/Analysis/Analysis.h",
+        "cangjie/CHIR/Analysis/ConstAnalysis.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/BlockGroupCopyHelper.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "FixCastProblemAfterInst"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/BlockGroupCopyHelper.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/PrivateTypeConverter.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/ConstPropagation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SkipCP"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/ConstPropagation.h",
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/IR/Annotation.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DumpForDebug",
+        "AllUsersIsExprKind",
+        "CheckUsersOfExpr",
+        "foo",
+        "GetFuncIdent",
+        "ClearRemovedFuncParamDftValHostFunc",
+        "ReflectPackageIsUsed",
+        "IsExternalDecl",
+        "CreateNullReturnValue",
+        "HandleFuncWithNothingParamter",
+        "HandleNothingTerminator",
+        "GetBranchTargetSucc",
+        "GetMultiBranchTargetSucc"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/DeadCodeElimination.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/Devirtualization.cpp",
+      "description": "",
+      "classes": [
+        "BuiltinOpInfo"
+      ],
+      "freeFunctions": [
+        "GetEntryBlock",
+        "foo",
+        "goo",
+        "BuiltinOpCreateNewApply",
+        "BuiltinOpCreateNewBinary",
+        "CreateInstFuncMangleName",
+        "BuildOrphanTypeReplaceTable",
+        "FindFunctionInVtable"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/Devirtualization.h",
+        "cangjie/CHIR/Optimization/DeadCodeElimination.h",
+        "cangjie/CHIR/Analysis/DevirtualizationInfo.h",
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Optimization/BlockGroupCopyHelper.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/FunctionInline.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InBlackList",
+        "InWhiteList",
+        "OnlyCalledOnce",
+        "IsHotSpotCall",
+        "FunctionWithLambdaArg",
+        "CalculateThreshold",
+        "GetExprSize",
+        "CountFuncSize",
+        "GetEntryBlock",
+        "GetExitBlocks",
+        "ReplaceFuncArgs"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/FunctionInline.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/CHIR/Optimization/BlockGroupCopyHelper.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/LambdaInline.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckLambdaUsingForMultiThread",
+        "g"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/LambdaInline.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MergeIntoPredecessor",
+        "MergeGotoOnlyBlock",
+        "CopyBlock",
+        "MergeForInCondBlock",
+        "SkipMergeBlock"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/MergeBlocks.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/OptFuncRetType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAllGlobalFuncs",
+        "RemoveOldRetValue"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/OptFuncRetType.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/RangePropagation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckSingleBool",
+        "CheckSingleSInt",
+        "RecordLoadEffectMap",
+        "RecordFieldEffectMap",
+        "GetVArraySizeList"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/RangePropagation.h",
+        "cangjie/CHIR/Analysis/ConstAnalysis.h",
+        "cangjie/CHIR/Analysis/Engine.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/RedundantLoadElimination.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ModifyApplyCalleeInfo"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/RedundantLoadElimination.h",
+        "cangjie/CHIR/Analysis/Engine.h",
+        "cangjie/CHIR/Analysis/ReachingDefinitionAnalysis.h",
+        "cangjie/CHIR/Analysis/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Optimization/UnitUnify.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "NeedUnify"
+      ],
+      "includes": [
+        "cangjie/CHIR/Optimization/UnitUnify.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Serializer/CHIRDeserializer.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateAttr",
+        "GetMangleNameFromIdentifier",
+        "GetFeatures"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ICEUtil.h",
+        "cangjie/Basic/Version.h",
+        "CHIRDeserializerImpl.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Serializer/CHIRDeserializerImpl.h",
+      "description": "",
+      "classes": [
+        "CHIRDeserializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Serializer/CHIRSerializerImpl.h",
+      "description": "",
+      "classes": [
+        "CHIRSerializer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Serializer/CHIRSerializer.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsExpectedValueType",
+        "IsRecursionType",
+        "GetTargetType",
+        "LeftIsBoxTypeOfRight",
+        "BoxStoreElementRefSrcValueIfNeed",
+        "UnBoxGetElementRefResIfNeed",
+        "BoxTupleOpIfNeed",
+        "InsertUnBoxAfterField",
+        "CastEnumTypeToTupleWithBoxArg",
+        "FieldAndTypeCastNeedUnBox",
+        "UnBoxFieldResIfNeed"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/BoxRecursionValueType.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsCalleeOfApply",
+        "IsMutableVarType",
+        "CollectNestedLambdaExpr",
+        "GetAllGenericType",
+        "SetAutoEnvImplDefAttr",
+        "SetAutoEnvBaseDefAttr",
+        "SetLiftedLambdaAttr",
+        "SetMemberMethodAttr",
+        "FuncTypeHasGenericT",
+        "IsCFuncOrInCFunc",
+        "NeedAddThisType",
+        "GetFuncGenericTypeParamNum",
+        "GetInstTypeParamsForCustomTypeDef",
+        "RemoveGetInstantiateValue",
+        "GetFuncTypeWithoutThisPtrFromAutoEnvType",
+        "PrintMutableVarInfo",
+        "PrintNestedFuncInfo",
+        "InstantiateAutoEnvBaseType",
+        "LiftCustomDefType",
+        "CreateVirtualFuncInAutoEnvBaseDef",
+        "GetMethodTypeInAutoEnvGenericDef",
+        "GenerateSrcCodeIdentifier",
+        "ReplaceEnvVarWithMemberVar",
+        "ReplaceThisTypeInApplyAndInvoke",
+        "CreateGenericTypeParamForAutoEnvImplDef",
+        "CastTypeFromAutoEnvRefToFuncType",
+        "foo",
+        "foo",
+        "PrintGlobalFuncInfo",
+        "PrintImportedFuncInfo",
+        "ApplyNeedConvertToInvoke",
+        "ApplyWithExceptionNeedConvertToInvokeWithException",
+        "TypeCastNeedConvertToBox",
+        "TypeCastNeedConvertToUnBox",
+        "BoxNeedConvertToTypeCast",
+        "UnBoxNeedConvertToTypeCast",
+        "OperandNeedTypeCast",
+        "GetFieldBaseType",
+        "FieldRetValNeedWrapper",
+        "IsAutoEnvGenericType",
+        "AddTypeCastForOperand",
+        "ReplaceOperandWithAutoEnvWrapperClass",
+        "srcCodeImportedFuncs",
+        "zoo",
+        "goo"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/ClosureConversion.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/GenerateVTable.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Optimization/FunctionInline.h",
+        "cangjie/CHIR/Optimization/LambdaInline.h",
+        "cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Mangle/CHIRManglingUtils.h",
+        "cangjie/Mangle/CHIRTypeManglingUtils.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/FlatForInExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "builder",
+        "MoveBlocksToParentBG",
+        "ReplaceExitWithGoto",
+        "GetEntryBlock",
+        "MoveExpressionAfterForIn"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/FlatForInExpr.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/GenerateVTable/GenerateVTable.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CalleeIsMutFuncFromParent"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/GenerateVTable/GenerateVTable.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/VTableGenerator.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/WrapMutFunc.h",
+        "cangjie/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Mangle/CHIRManglingUtils.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/TaskQueue.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsPossiblyOverflowOperator",
+        "IsBuiltinOverflowOperator",
+        "ToExprKind"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/Mangle/CHIRManglingUtils.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/GenerateVTable/VTableGenerator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "FuncMayBeInVtable",
+        "UpdateInstanceAttr",
+        "TypeIsMatched",
+        "CollectBrotherDefs",
+        "builder"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/GenerateVTable/VTableGenerator.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/GenerateVTable/WrapMutFunc.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAllInstantiatedParentType2",
+        "GetTargetInheritanceList"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/GenerateVTable/WrapMutFunc.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/ExtendDef.h",
+        "cangjie/CHIR/Utils/UserDefinedType.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "FuncTypeMatch",
+        "JudgeIfNeedVirtualWrapper",
+        "foo",
+        "foo",
+        "TryDeleteVirtuallWrapperFunc",
+        "foo",
+        "foo",
+        "foo_wrapper"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/AST2CHIR/Utils.h",
+        "cangjie/Mangle/CHIRManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ReplaceCustomTypeDefVtable",
+        "ReplaceCustomTypeDefAndExtendVtable",
+        "ReplaceParentAndSubClassVtable",
+        "ReplaceMethodAndStaticVar",
+        "IsEmptyInitFunc",
+        "RemoveFromPackage"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/ReplaceSrcCodeImportedVal.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateNonMemberApply",
+        "CreateMemberApply",
+        "GetStringSanConvFunc",
+        "GetTraceCompareType",
+        "GetTraceCompareSyscallName"
+      ],
+      "includes": [
+        "cangjie/CHIR/Transformation/SanitizerCoverage.h",
+        "cangjie/CHIR/Analysis/Utils.h",
+        "cangjie/CHIR/Utils/ConstantUtils.h",
+        "cangjie/CHIR/Utils/DiagAdapter.h",
+        "cangjie/CHIR/IR/IntrinsicKind.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Utils/CHIRPrinter.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ReplaceAll"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/CHIRPrinter.h",
+        "cangjie/CHIR/CHIR.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Utils/ToStringUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintIndent",
+        "GetGenericConstaintsStr",
+        "GetBlockStr",
+        "GetBlockGroupStr",
+        "GetGenericTypeParamsStr",
+        "GetGenericTypeParamsConstraintsStr",
+        "GetLambdaStr",
+        "FuncSymbolStr",
+        "GetFuncStr",
+        "GetImportedValueStr",
+        "GetImportedFuncStr",
+        "GetExceptionsStr",
+        "AddCommaOrNot",
+        "PackageAccessLevelToString",
+        "CustomTypeKindToString",
+        "BoolToString",
+        "ThisTypeToString",
+        "InstTypeArgsToString",
+        "SuccessorsToString",
+        "ExprOperandsToString",
+        "ExprWithExceptionOperandsToString",
+        "OverflowToString"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/ToStringUtils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CHIR/Utils/Utils.cpp",
+      "description": "",
+      "classes": [
+        "VisitStackElem"
+      ],
+      "freeFunctions": [
+        "CheckFuncName",
+        "CheckParentTy",
+        "CheckParametersTy",
+        "CheckReturnTy",
+        "CheckPkgName",
+        "IsExpectedFunction",
+        "PrintOptInfo",
+        "GetFuncKindFromAST",
+        "IsVirtualFunction",
+        "foo",
+        "goo",
+        "IsInterfaceStaticMethod",
+        "TopologicalSort",
+        "AddExpressionsToGlobalInitFunc",
+        "GetStaticMemberVars",
+        "GetNonStaticMemberVars",
+        "GetNonStaticSuperMemberVars",
+        "IsCrossPackage",
+        "IsNestedBlockOf",
+        "CreateNewTypeWithArgs",
+        "ReplaceRawGenericArgType",
+        "ReplaceThisTypeToConcreteType",
+        "ConvertRealFuncTypeToVirtualFuncType",
+        "TypeCastIfNeeded",
+        "HasGenericInNonFuncScope",
+        "TransformGenericIfNeeded",
+        "LeftTypeIsBoxOfRightType",
+        "BoxIfNeeded",
+        "TypeCastOrBoxIfNeeded",
+        "HasNothingType",
+        "ReplaceUsesWithWrapper",
+        "IsStaticInit",
+        "IsStaticInit",
+        "IsSuperOrThisCall",
+        "GetAllInstantiatedParentType",
+        "GetInstMapFromCustomDefAndParent",
+        "CreateBoxTypeRef",
+        "ConvertFuncParamsAndRetType",
+        "CollectNonExtendParentDefs",
+        "ParentDefIsFromExtend",
+        "GetOutDefDeclaredTypes",
+        "GetMethodIdxInAutoEnvObject",
+        "GetExpectedInstType",
+        "IsOptionLike",
+        "GetSelectorType",
+        "IsEnumSelectorType",
+        "IsOptionLike",
+        "GetSelectorType",
+        "GetExtendedInterfaceDefs",
+        "CheckCustomTypeDefIsExpected",
+        "IsCoreAny",
+        "IsCoreObject",
+        "IsCoreOption",
+        "IsCoreFuture",
+        "IsClosureConversionEnvClass",
+        "IsCapturedClass",
+        "GetTopLevelFunc",
+        "GetVisiableGenericTypes",
+        "GetVisiableGenericTypes",
+        "GetVisiableGenericTypes",
+        "GetVisiableGenericTypes",
+        "GetVisiableGenericTypes",
+        "GetVisiableGenericTypes",
+        "GetFuncParams",
+        "GetReturnValue",
+        "GetFuncType",
+        "IsStructOrExtendMethod",
+        "IsConstructor",
+        "GetCastOriginalTarget",
+        "IsInstanceVarInit",
+        "GetSuperTypesRecusively",
+        "MeetAutoEnvBase",
+        "ParamTypeIsEquivalent",
+        "GetInstParentType",
+        "GetInstParentCustomTyOfCallee",
+        "foo",
+        "foo",
+        "foo_Bool",
+        "foo",
+        "foo",
+        "foo_Bool",
+        "foo",
+        "GetInstParentCustomTypeForApplyCallee",
+        "GetInstParentCustomTypeForAweCallee",
+        "GetFuncIndexInVTable",
+        "GetBuiltinTypeWithVTable",
+        "GetInstSubType",
+        "TypeIsMatched",
+        "VirMethodTypeIsMatched",
+        "VirMethodParamTypeIsMatched",
+        "VirMethodReturnTypeIsMatched",
+        "RemoveBoxTypeShellIfNeed",
+        "CreateBoxRefTypeIfNeed",
+        "GetInstParentType",
+        "ReturnTypeShouldBeVoid",
+        "GetRefDims",
+        "IsSTDFunction",
+        "GetNonDebugUsers"
+      ],
+      "includes": [
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/Visitor/Visitor.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    }
+  ]
+}

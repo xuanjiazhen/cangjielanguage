@@ -1,0 +1,247 @@
+{
+  "moduleId": "mangle",
+  "className": "BaseMangler",
+  "type": "class",
+  "headerFile": "include/cangjie/Mangle/BaseMangler.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BaseMangler",
+      "signature": "BaseMangler()",
+      "description": "The constructor of class BaseMangler",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseMangler",
+      "signature": "BaseMangler(const std::string& delimiter) : moduleDelimiter(delimiter)",
+      "description": "The constructor of class BaseMangler",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Mangle",
+      "signature": "std::string Mangle(const AST::Decl& decl) const",
+      "description": "Helper function for mangling decl name",
+      "visibility": "public",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Mangle",
+      "signature": "std::string Mangle(const AST::Decl& decl, const std::vector<Ptr<AST::Node>>& prefix) const",
+      "description": "Helper function for mangling decl name with prefix path",
+      "visibility": "public",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ManglePackage",
+      "signature": "std::string ManglePackage(const AST::Decl& decl) const",
+      "description": "Obtain package mangled name",
+      "visibility": "public",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleLambda",
+      "signature": "std::string MangleLambda(const AST::LambdaExpr& lambda, const std::vector<Ptr<AST::Node>>& prefix) const",
+      "description": "Obtain lambda mangled name",
+      "visibility": "public",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMangledLocalFuncIndex",
+      "signature": "std::string GetMangledLocalFuncIndex(const AST::FuncDecl& decl) const",
+      "description": "Obtain local function mangled index",
+      "visibility": "public",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLocalVariable",
+      "signature": "bool IsLocalVariable(const AST::Decl& decl) const",
+      "description": "Check whether the decl is local variable decl",
+      "visibility": "public",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLocalFunc",
+      "signature": "bool IsLocalFunc(const AST::FuncDecl& funcDecl) const",
+      "description": "Check whether the function decl is local function decl",
+      "visibility": "public",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleType",
+      "signature": "std::string MangleType(const AST::Ty& ty) const",
+      "description": "Helper function for mangling type name",
+      "visibility": "public",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrefixOfType",
+      "signature": "std::string GetPrefixOfType(const AST::Ty& ty) const",
+      "description": "Obtain mangling type prefix string",
+      "visibility": "public",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectLocalDecls",
+      "signature": "void CollectLocalDecls(ManglerContext& ctx, AST::Package& pkg) const",
+      "description": "Collect variable or lambda to calculate index",
+      "visibility": "public",
+      "line": 356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExportId",
+      "signature": "void MangleExportId(AST::Package& pkg)",
+      "description": "Export id for AST::Package",
+      "visibility": "public",
+      "line": 363,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExportId",
+      "signature": "std::string MangleExportId(AST::Decl& decl) const",
+      "description": "Export id for AST::decl",
+      "visibility": "public",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareContextForPackage",
+      "signature": "std::unique_ptr<ManglerContext> PrepareContextForPackage(const Ptr<AST::Package> pkg)",
+      "description": "Obtain ManglerContext of package",
+      "visibility": "public",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashToBase62",
+      "signature": "static std::string HashToBase62(const std::string& input)",
+      "description": "Convert file name to hash value and then to base 62 number",
+      "visibility": "public",
+      "line": 407,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsHashable",
+      "signature": "static bool IsHashable(const std::string& str)",
+      "description": "Determine whether str is hashable",
+      "visibility": "public",
+      "line": 415,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FileNameWithoutExtension",
+      "signature": "static std::string FileNameWithoutExtension(const std::string& fileName)",
+      "description": "Determine whether fileName ends with \".cj\", if yes, strip it",
+      "visibility": "public",
+      "line": 423,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFullPackageName",
+      "signature": "std::string MangleFullPackageName(const std::string& packageName) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 434,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleFullPackageName",
+      "signature": "std::string MangleFullPackageName(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleEntryFunction",
+      "signature": "virtual std::optional<std::string> MangleEntryFunction(const AST::FuncDecl& funcDecl) const",
+      "description": "Mangle `main` func and `test.entry` func",
+      "visibility": "protected",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "MangleVarDecl",
+      "signature": "std::string MangleVarDecl(const AST::Decl& decl, const::std::vector<Ptr<AST::Node>>& prefix) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 451,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOuterDecl",
+      "signature": "Ptr<const AST::Decl> GetOuterDecl(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ManglePackageNameForGeneric",
+      "signature": "std::string ManglePackageNameForGeneric(const AST::Decl& decl) const",
+      "description": "Iterate parent declarations of the decl and itself to find a generic package name, where the generic declaration is declared",
+      "visibility": "private",
+      "line": 466,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleGenericType",
+      "signature": "std::string MangleGenericType(const AST::Ty& ty) const",
+      "description": "",
+      "visibility": "private",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MangleExportIdForGenericParamDecl",
+      "signature": "void MangleExportIdForGenericParamDecl(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 477,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 176
+}

@@ -1,0 +1,52 @@
+{
+  "moduleId": "chir",
+  "className": "Edge",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Kind",
+    "Node"
+  ],
+  "methods": [
+    {
+      "name": "Edge",
+      "signature": "Edge() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Edge",
+      "signature": "explicit Edge(Node* n, Kind k)",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNode",
+      "signature": "inline Node* GetNode() const",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetKind",
+      "signature": "inline Kind GetKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 61
+}

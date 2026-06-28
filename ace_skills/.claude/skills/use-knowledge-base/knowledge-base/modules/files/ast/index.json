@@ -1,0 +1,882 @@
+{
+  "moduleId": "ast",
+  "generatedAt": "2026-03-21T12:58:18.394329+00:00",
+  "fileCount": 33,
+  "totalClasses": 182,
+  "totalFreeFunctions": 273,
+  "files": [
+    {
+      "path": "include/cangjie/AST/ASTCasting.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf",
+        "IsInstanceOf"
+      ],
+      "includes": [
+        "cangjie/AST/NodeX.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/ASTContext.h",
+      "description": "",
+      "classes": [
+        "InvertedIndex",
+        "ASTContext",
+        "Candidate"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Searcher.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/AST/Cache.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/AttributePack.h",
+      "description": "",
+      "classes": [
+        "AttributePack"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/AST/Cache.h",
+      "description": "",
+      "classes": [
+        "CacheEntry",
+        "CacheKey",
+        "CacheKeyHash",
+        "TypeCheckCache",
+        "MemSig",
+        "MemSigHash"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Clone.h",
+      "description": "",
+      "classes": [
+        "ASTCloner"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/NodeX.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Comment.h",
+      "description": "",
+      "classes": [
+        "Comment",
+        "CommentGroup",
+        "CommentGroups"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Lex/Token.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Identifier.h",
+      "description": "",
+      "classes": [
+        "Identifier",
+        "SrcIdentifier"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Position.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/IntLiteral.h",
+      "description": "",
+      "classes": [
+        "IntLiteral"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Match.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "As"
+      ],
+      "includes": [
+        "cangjie/AST/NodeX.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Node.h",
+      "description": "",
+      "classes": [
+        "Node",
+        "Modifier",
+        "Annotation",
+        "Reference",
+        "Type",
+        "InvalidType",
+        "RefType",
+        "ThisType",
+        "PrimitiveType",
+        "ParenType",
+        "QualifiedType",
+        "OptionType",
+        "ConstantType",
+        "VArrayType",
+        "FuncType",
+        "TupleType",
+        "GenericConstraint",
+        "Generic",
+        "DeclHash",
+        "Decl",
+        "InheritableDecl",
+        "BuiltInDecl",
+        "GenericParamDecl",
+        "VarDeclAbstract",
+        "VarDecl",
+        "VarWithPatternDecl",
+        "FuncParam",
+        "DummyBody",
+        "EnumDecl",
+        "TypeAliasDecl",
+        "FuncParamList",
+        "FuncBody",
+        "FuncDecl",
+        "MacroDecl",
+        "MainDecl",
+        "PrimaryCtorDecl",
+        "PropDecl",
+        "StructBody",
+        "StructDecl",
+        "InterfaceBody",
+        "ClassLikeDecl",
+        "InterfaceDecl",
+        "ClassBody",
+        "ClassDecl",
+        "ExtendDecl",
+        "InvalidDecl",
+        "Pattern",
+        "InvalidPattern",
+        "ConstPattern",
+        "WildcardPattern",
+        "VarPattern",
+        "TuplePattern",
+        "TypePattern",
+        "EnumPattern",
+        "VarOrEnumPattern",
+        "ExceptTypePattern",
+        "CommandTypePattern",
+        "Expr",
+        "WildcardExpr",
+        "Block",
+        "IfExpr",
+        "LetPatternDestructor",
+        "TokenPart",
+        "QuoteExpr",
+        "MatchCase",
+        "MatchCaseOther",
+        "MatchExpr",
+        "Handler",
+        "TryExpr",
+        "ThrowExpr",
+        "PerformExpr",
+        "ResumeExpr",
+        "ReturnExpr",
+        "JumpExpr",
+        "ForInExpr",
+        "WhileExpr",
+        "DoWhileExpr",
+        "OverloadableExpr",
+        "AssignExpr",
+        "IncOrDecExpr",
+        "UnaryExpr",
+        "BinaryExpr",
+        "IsExpr",
+        "AsExpr",
+        "RangeExpr",
+        "SubscriptExpr",
+        "InterpolationExpr",
+        "StrInterpolationExpr",
+        "LitConstExpr",
+        "MacroInvocation",
+        "MacroExpandExpr",
+        "MacroExpandDecl",
+        "MacroExpandParam",
+        "FuncArg",
+        "CallExpr",
+        "NameReferenceExpr",
+        "MemberAccess",
+        "ParenExpr",
+        "LambdaExpr",
+        "TrailingClosureExpr",
+        "OptionalExpr",
+        "OptionalChainExpr",
+        "ArrayLit",
+        "ArrayExpr",
+        "PointerExpr",
+        "TupleLit",
+        "TypeConvExpr",
+        "RefExpr",
+        "PrimitiveTypeExpr",
+        "InvalidExpr",
+        "FeatureId",
+        "FeaturesSet",
+        "FeaturesDirective",
+        "ImportContent",
+        "ImportSpec",
+        "PackageSpec",
+        "File",
+        "Package",
+        "PackageDecl",
+        "SpawnExpr",
+        "SynchronizedExpr",
+        "CmpNodeByPos"
+      ],
+      "freeFunctions": [
+        "ConverVector",
+        "CompNodeByPos"
+      ],
+      "includes": [
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Comment.h",
+        "cangjie/AST/Identifier.h",
+        "cangjie/AST/IntLiteral.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Basic/Linkage.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Basic/InteropCJPackageConfigReader.h",
+        "cangjie/Lex/Token.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/AST/ASTKind.inc",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/NodeX.h",
+      "description": "",
+      "classes": [
+        "IfAvailableExpr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Query.h",
+      "description": "",
+      "classes": [
+        "Query"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Position.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/ReferenceType.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsReferenceType"
+      ],
+      "includes": [
+        "cangjie/AST/Types.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/ScopeManagerApi.h",
+      "description": "",
+      "classes": [
+        "ScopeManagerApi"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Symbol.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Searcher.h",
+      "description": "",
+      "classes": [
+        "TrieNode",
+        "Trie",
+        "PosSearchApi",
+        "Sort",
+        "Searcher"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Query.h",
+        "cangjie/AST/Symbol.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Symbol.h",
+      "description": "",
+      "classes": [
+        "HashID",
+        "SymbolApi",
+        "Symbol"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Types.h",
+      "description": "",
+      "classes": [
+        "Ty",
+        "InitialTy",
+        "InvalidTy",
+        "QuestTy",
+        "PrimitiveTy",
+        "NothingTy",
+        "AnyTy",
+        "ArrayTy",
+        "VArrayTy",
+        "PointerTy",
+        "CStringTy",
+        "TupleTy",
+        "FuncTy",
+        "Config",
+        "UnionTy",
+        "IntersectionTy",
+        "ClassLikeTy",
+        "InterfaceTy",
+        "ClassTy",
+        "ClassThisTy",
+        "TypeAliasTy",
+        "GenericsTy",
+        "EnumTy",
+        "RefEnumTy",
+        "StructTy",
+        "CmpTyByName"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Lex/Token.h",
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/AST/TypeKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Utils.h",
+      "description": "",
+      "classes": [
+        "FloatTypeInfo",
+        "VarDeclWithPosition"
+      ],
+      "freeFunctions": [
+        "IsPureAnnotation",
+        "IsInstanceConstructor",
+        "IsStaticInitializer",
+        "IsClassOrEnumConstructor",
+        "IsGlobalOrMember",
+        "IsInstanceMember",
+        "IsGlobalOrStaticVar",
+        "IsInheritableClass",
+        "InsideAtJavaDecl",
+        "IsCompatibleAccessLevel",
+        "IsNestedFunc",
+        "IsDefaultImplementation",
+        "CanBeSrcExported",
+        "IsInstMemberVarInGenericDecl",
+        "IsCommonWithoutDefault",
+        "IsStaticVar",
+        "IsMemberVarShouldBeSrcExported",
+        "foo",
+        "init"
+      ],
+      "includes": [
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/AST/Walker.h",
+      "description": "",
+      "classes": [
+        "WalkerT"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/AST/ASTContext.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "cleaner",
+        "enabler"
+      ],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/AST/ASTTypeValidator.cpp",
+      "description": "",
+      "classes": [
+        "ASTTypeValidator"
+      ],
+      "freeFunctions": [
+        "ValidateUsedNodes"
+      ],
+      "includes": [
+        "cangjie/AST/ASTTypeValidator.h"
+      ]
+    },
+    {
+      "path": "src/AST/Cache.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectTargets",
+        "RestoreTargets"
+      ],
+      "includes": [
+        "cangjie/AST/Cache.h",
+        "cangjie/Utils/Casting.h"
+      ]
+    },
+    {
+      "path": "src/AST/Clone.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DefaultVisitFunc",
+        "SetIsClonedSourceCode",
+        "CopyBasicInfo",
+        "CloneGeneric",
+        "CloneMacroInvocation",
+        "CopyNodeField"
+      ],
+      "includes": [
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/NodeX.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Basic/Print.h"
+      ]
+    },
+    {
+      "path": "src/AST/Create.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CopyNodeScopeInfo",
+        "CopyFileID",
+        "CopyNodeWithFileID",
+        "CreateUnitExpr",
+        "CreateUnaryExpr",
+        "CreateBinaryExpr",
+        "CreateBreakExpr",
+        "CreateBoolLit",
+        "CreateReturnExpr",
+        "CreateForInExpr",
+        "CreateAssignExpr",
+        "CreateFuncArg",
+        "CreateRefTypeInCore",
+        "CreateFuncArgForOptional",
+        "CreateFuncParamForOptional",
+        "CreateFuncDecl",
+        "CreateFuncBody",
+        "CreateFuncParam",
+        "CreateFuncParamList",
+        "CreateBlock",
+        "CreateVarDecl",
+        "CreateTmpVarDecl",
+        "CreateVarPattern",
+        "CreateRefExpr",
+        "CreateRefExpr",
+        "CreateRefExprInCore",
+        "CreateRefExprInAST",
+        "CreateRefExpr",
+        "CreateRefExpr",
+        "CreateRefType",
+        "CreateRefType",
+        "CreateArrayLit",
+        "CreateMemberAccess",
+        "CreateMemberAccess",
+        "CreateConstraintForFFI",
+        "CreateMatchCase",
+        "CreateMatchExpr",
+        "CreateLitConstExpr",
+        "CreateTupleLit",
+        "CreateCallExpr",
+        "CreateLambdaExpr",
+        "CreateFuncParamList",
+        "CreateIfExpr",
+        "CreateTupleAccess",
+        "CreateThrowExpr",
+        "CreatePerformExpr",
+        "CreateTypePattern",
+        "CreateImportSpec"
+      ],
+      "includes": [
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/AST/IntLiteral.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ParseByteIntLitString",
+        "GetRealTypeKindOfNative",
+        "CalcWrappingValue",
+        "CalcWrappingValue"
+      ],
+      "includes": [
+        "cangjie/AST/IntLiteral.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/AST/Node.cpp",
+      "description": "",
+      "classes": [
+        "Span"
+      ],
+      "freeFunctions": [
+        "NextSpan",
+        "GetMacroCallEndPos",
+        "GetMacroCallEndPosforLsp",
+        "GetMacroSourcePos"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/AST/PrintNode.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Println",
+        "PrintIndentOnly",
+        "PrintModifiers",
+        "PrintTarget",
+        "LinkageToString",
+        "PrintBasic",
+        "PrintIndentTokens",
+        "PrintMacroInvocation",
+        "PrintPackage",
+        "PrintFile",
+        "PrintMacroExpandParam",
+        "PrintGenericParamDecl",
+        "PrintAnnotation",
+        "PrintAnnotations",
+        "PrintFuncParam",
+        "PrintFuncParamList",
+        "PrintMacroDecl",
+        "PrintFuncDecl",
+        "PrintPrimaryCtorDecl",
+        "PrintMainDecl",
+        "PrintGeneric",
+        "PrintFuncBody",
+        "PrintPropDecl",
+        "PrintMacroExpandDecl",
+        "PrintVarWithPatternDecl",
+        "PrintVarDecl",
+        "PrintBasicpeAliasDecl",
+        "PrintClassDecl",
+        "PrintInterfaceDecl",
+        "PrintEnumDecl",
+        "PrintStructDecl",
+        "PrintExtendDecl",
+        "PrintIfExpr",
+        "PrintMatchCase",
+        "PrintMatchExpr",
+        "PrintTryExpr",
+        "PrintThrowExpr",
+        "PrintPerformExpr",
+        "PrintResumeExpr",
+        "PrintReturnExpr",
+        "PrintJumpExpr",
+        "PrintForInExpr",
+        "PrintWhileExpr",
+        "PrintDoWhileExpr",
+        "PrintAssignExpr",
+        "PrintIncOrDecExpr",
+        "PrintUnaryExpr",
+        "PrintBinaryExpr",
+        "PrintRangeExpr",
+        "PrintSubscriptExpr",
+        "PrintMemberAccess",
+        "PrintOptionalExpr",
+        "PrintOptionalChainExpr",
+        "PrintLetPatternDestructor",
+        "PrintFuncArg",
+        "PrintCallExpr",
+        "PrintParenExpr",
+        "PrintLambdaExpr",
+        "PrintLitConstExpr",
+        "PrintInterpolationExpr",
+        "PrintStrInterpolationExpr",
+        "PrintArrayLit",
+        "PrintArrayExpr",
+        "PrintTupleLit",
+        "PrintBasicpeConvExpr",
+        "PrintRefExpr",
+        "PrintSpawnExpr",
+        "PrintSynchronizedExpr",
+        "PrintIfAvailableExpr",
+        "PrintBlock",
+        "PrintInterfaceBody",
+        "PrintClassBody",
+        "PrintStructBody",
+        "PrintIsExpr",
+        "PrintAsExpr",
+        "PrintTokenPart",
+        "PrintQuoteExpr",
+        "PrintMacroExpandExpr",
+        "PrintRefType",
+        "PrintParenType",
+        "PrintFuncType",
+        "PrintTupleType",
+        "PrintThisType",
+        "PrintPrimitiveType",
+        "PrintOptionType",
+        "PrintVArrayType",
+        "PrintQualifiedType",
+        "PrintGenericConstraint",
+        "PrintConstPattern",
+        "PrintTuplePattern",
+        "PrintBasicpePattern",
+        "PrintVarPattern",
+        "PrintEnumPattern",
+        "PrintExceptTypePattern",
+        "PrintVarOrEnumPattern",
+        "PrintCommandTypePattern",
+        "PrintFeatureId",
+        "PrintFeaturesSet",
+        "PrintFeaturesDirective",
+        "PrintPackageSpec",
+        "PrintImportSpec",
+        "PrintNode",
+        "PrintNode"
+      ],
+      "includes": [
+        "cangjie/AST/PrintNode.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/AST/Query.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "OpToStr"
+      ],
+      "includes": [
+        "cangjie/AST/Query.h",
+        "QueryParser.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/AST/QueryParser.h",
+      "description": "",
+      "classes": [
+        "QueryParser"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Query.h",
+        "cangjie/Parse/Parser.h"
+      ]
+    },
+    {
+      "path": "src/AST/RecoverDesugar.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "UnsetCallExprOfNode",
+        "TryRecoverFunctionCallExpr",
+        "RecoverToPipelineExpr",
+        "RecoverToCompositionExpr",
+        "RecoverToSubscriptExpr",
+        "RecoverToUnaryExpr",
+        "RecoverToBinaryExpr",
+        "RecoverToAssignExpr",
+        "RecoverCallFromArrayExpr",
+        "RecoverToCallExpr",
+        "RecoverFromVariadicCallExpr"
+      ],
+      "includes": [
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/AST/Match.h"
+      ]
+    },
+    {
+      "path": "src/AST/Searcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "NormalizeQuery"
+      ],
+      "includes": [
+        "cangjie/AST/Searcher.h",
+        "QueryParser.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/StdUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/AST/Types.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HashNominalTy",
+        "IsJavaGeneric",
+        "CompTyByNames"
+      ],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/AST/TypeKind.inc"
+      ]
+    },
+    {
+      "path": "src/AST/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddCurFile",
+        "AddMacroAttr",
+        "SortModifierByPos",
+        "IsMemberParam",
+        "IsSingleRuneStringLiteral",
+        "IsSingleByteStringLiteral",
+        "GetSizeDecl",
+        "GetPrimitiveUpperBoundTy",
+        "GetFloatTypeInfoByKind",
+        "InitializeLitConstValue",
+        "SetOuterFunctionDecl",
+        "IsInDeclWithAttribute",
+        "FlattenVarWithPatternDecl",
+        "GetAnnotatedDeclKindString",
+        "IsPackageMemberAccess",
+        "IsThisOrSuper",
+        "GetImportedItemFullName",
+        "IsCondition",
+        "DoesNotHaveEnumSubpattern",
+        "GetAccessLevel",
+        "GetAttrByAccessLevel",
+        "GetAccessLevelStr",
+        "GetAccessLevelStr",
+        "NeedPoint",
+        "ExtractArgumentsOfDeprecatedAnno",
+        "IsValidCFuncConstructorCall",
+        "IsVirtualMember",
+        "GetVarsInitializationOrderWithPositions",
+        "InsertPropGetterSignature",
+        "InsertPropSetterSignature",
+        "InsertPropConvertedByField",
+        "InsertMirrorVarProp",
+        "SetPositionAndCurFileByProvidedNode",
+        "IsImpl",
+        "IsJObject",
+        "IsJObject",
+        "IsMirror",
+        "IsCJMapping",
+        "IsObject",
+        "IsFwdClass",
+        "InsertJavaRefGetterStubWithBody",
+        "IsDeclAppropriateForSyntheticClassGeneration",
+        "GetSyntheticNameFromClassLike",
+        "InsertSyntheticClassDecl",
+        "GetSyntheticNameFromClassLike",
+        "IsDeclAppropriateForSyntheticClassGeneration",
+        "InsertSyntheticClassDecl"
+      ],
+      "includes": [
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/FloatFormat.h",
+        "cangjie/Utils/StdUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    }
+  ]
+}

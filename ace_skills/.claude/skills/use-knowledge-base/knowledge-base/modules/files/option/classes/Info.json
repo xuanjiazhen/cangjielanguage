@@ -1,0 +1,85 @@
+{
+  "moduleId": "option",
+  "className": "Info",
+  "type": "struct",
+  "headerFile": "include/cangjie/Option/Option.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToTripleString",
+      "signature": "std::string ToTripleString() const",
+      "description": "Convert triple information to format triple string",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToFullTripleString",
+      "signature": "std::string ToFullTripleString() const",
+      "description": "Convert triple information to full triple string",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEffectiveTripleString",
+      "signature": "std::string GetEffectiveTripleString() const",
+      "description": "Get effective triple string",
+      "visibility": "private",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ArchToString",
+      "signature": "std::string ArchToString() const",
+      "description": "Convert Arch type to string",
+      "visibility": "private",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OSToString",
+      "signature": "std::string OSToString() const",
+      "description": "Convert OS to string",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VendorToString",
+      "signature": "std::string VendorToString() const",
+      "description": "Convert vendor to string",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnvironmentToString",
+      "signature": "std::string EnvironmentToString() const",
+      "description": "Convert environment to string",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnvironmentToSimpleString",
+      "signature": "std::string EnvironmentToSimpleString() const",
+      "description": "Convert environment to string without api level",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 136
+}

@@ -1,0 +1,58 @@
+{
+  "moduleId": "modules",
+  "className": "DependencyGraph",
+  "type": "class",
+  "headerFile": "include/cangjie/Modules/ImportManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetDirectDependencyPackageDecls",
+      "signature": "const std::vector<Ptr<AST::PackageDecl>>& GetDirectDependencyPackageDecls(const std::string& fullPackageName)",
+      "description": "",
+      "visibility": "public",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependenciesForPackage",
+      "signature": "void AddDependenciesForPackage(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "",
+      "visibility": "public",
+      "line": 494,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependenciesForImport",
+      "signature": "void AddDependenciesForImport(AST::Package& pkg, const AST::ImportSpec& import)",
+      "description": "",
+      "visibility": "private",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependency",
+      "signature": "void AddDependency(const std::string& u, const std::string& v, const AST::ImportSpec& import)",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 482
+}

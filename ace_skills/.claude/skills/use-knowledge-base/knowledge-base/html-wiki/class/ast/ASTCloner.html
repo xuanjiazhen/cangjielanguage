@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTCloner - AST (抽象语法树) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html" class="active">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/ast.html">AST (抽象语法树)</a> / ASTCloner</div>
+<h1>ASTCloner</h1><p>克隆</p><div class="meta">模块: <a href="../../module/ast.html">AST (抽象语法树)</a> · 文件: include/cangjie/AST/Clone.h</div><h2>Private 方法 (83)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CloneArrayExpr">
+<span class="nm">CloneArrayExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ArrayExpr&gt; CloneArrayExpr(const ArrayExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneArrayLit">
+<span class="nm">CloneArrayLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ArrayLit&gt; CloneArrayLit(const ArrayLit&amp; al, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneAsExpr">
+<span class="nm">CloneAsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AsExpr&gt; CloneAsExpr(const AsExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneAssignExpr">
+<span class="nm">CloneAssignExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;AssignExpr&gt; CloneAssignExpr(const AssignExpr&amp; ae, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneBinaryExpr">
+<span class="nm">CloneBinaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;BinaryExpr&gt; CloneBinaryExpr(const BinaryExpr&amp; be, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneBlock">
+<span class="nm">CloneBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Block&gt; CloneBlock(const Block&amp; block, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneCallExpr">
+<span class="nm">CloneCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;CallExpr&gt; CloneCallExpr(const CallExpr&amp; ce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneClassBody">
+<span class="nm">CloneClassBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ClassBody&gt; CloneClassBody(const ClassBody&amp; cb, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneClassDecl">
+<span class="nm">CloneClassDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneClassDecl(const ClassDecl&amp; cd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneConstPattern">
+<span class="nm">CloneConstPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ConstPattern&gt; CloneConstPattern(const ConstPattern&amp; cp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneConstantType">
+<span class="nm">CloneConstantType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ConstantType&gt; CloneConstantType(const ConstantType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneDecl">
+<span class="nm">CloneDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneDecl(Ptr&lt;Decl&gt; decl, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneDoWhileExpr">
+<span class="nm">CloneDoWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;DoWhileExpr&gt; CloneDoWhileExpr(const DoWhileExpr&amp; dwe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneEnumDecl">
+<span class="nm">CloneEnumDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneEnumDecl(const EnumDecl&amp; ed, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneEnumPattern">
+<span class="nm">CloneEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;EnumPattern&gt; CloneEnumPattern(const EnumPattern&amp; ep, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneExceptTypePattern">
+<span class="nm">CloneExceptTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ExceptTypePattern&gt; CloneExceptTypePattern(const ExceptTypePattern&amp; etp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneExpr">
+<span class="nm">CloneExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ExprT&gt; CloneExpr(Ptr&lt;ExprT&gt; expr, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneExtendDecl">
+<span class="nm">CloneExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneExtendDecl(const ExtendDecl&amp; ed, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneForInExpr">
+<span class="nm">CloneForInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ForInExpr&gt; CloneForInExpr(const ForInExpr&amp; fie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneFuncArg">
+<span class="nm">CloneFuncArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;FuncArg&gt; CloneFuncArg(const FuncArg&amp; fa, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneFuncBody">
+<span class="nm">CloneFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;FuncBody&gt; CloneFuncBody(const FuncBody&amp; fb, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneFuncDecl">
+<span class="nm">CloneFuncDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneFuncDecl(const FuncDecl&amp; fd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneFuncParam">
+<span class="nm">CloneFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;VarDecl&gt; CloneFuncParam(const FuncParam&amp; fp, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneFuncType">
+<span class="nm">CloneFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;FuncType&gt; CloneFuncType(const FuncType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneGenericParamDecl">
+<span class="nm">CloneGenericParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneGenericParamDecl(const GenericParamDecl&amp; gpd)</div>
+
+</div><div class="mi priv" id="CloneIfAvailableExpr">
+<span class="nm">CloneIfAvailableExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;IfAvailableExpr&gt; CloneIfAvailableExpr(const IfAvailableExpr&amp; e, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneIfExpr">
+<span class="nm">CloneIfExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;IfExpr&gt; CloneIfExpr(const IfExpr&amp; ie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneImportSpec">
+<span class="nm">CloneImportSpec</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ImportSpec&gt; CloneImportSpec(const ImportSpec&amp; is, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneIncOrDecExpr">
+<span class="nm">CloneIncOrDecExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;IncOrDecExpr&gt; CloneIncOrDecExpr(const IncOrDecExpr&amp; ide, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneInterfaceBody">
+<span class="nm">CloneInterfaceBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;InterfaceBody&gt; CloneInterfaceBody(const InterfaceBody&amp; ib, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneInterfaceDecl">
+<span class="nm">CloneInterfaceDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneInterfaceDecl(const InterfaceDecl&amp; id, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneInterpolationExpr">
+<span class="nm">CloneInterpolationExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;InterpolationExpr&gt; CloneInterpolationExpr(const InterpolationExpr&amp; ie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneInvalidExpr">
+<span class="nm">CloneInvalidExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;InvalidExpr&gt; CloneInvalidExpr(const InvalidExpr&amp; ie)</div>
+
+</div><div class="mi priv" id="CloneIsExpr">
+<span class="nm">CloneIsExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;IsExpr&gt; CloneIsExpr(const IsExpr&amp; ie, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneJumpExpr">
+<span class="nm">CloneJumpExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;JumpExpr&gt; CloneJumpExpr(const JumpExpr&amp; je)</div>
+
+</div><div class="mi priv" id="CloneLambdaExpr">
+<span class="nm">CloneLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;LambdaExpr&gt; CloneLambdaExpr(const LambdaExpr&amp; le, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneLitConstExpr">
+<span class="nm">CloneLitConstExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;LitConstExpr&gt; CloneLitConstExpr(const LitConstExpr&amp; lce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneMacroExpandDecl">
+<span class="nm">CloneMacroExpandDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneMacroExpandDecl(const MacroExpandDecl&amp; med)</div>
+
+</div><div class="mi priv" id="CloneMacroExpandExpr">
+<span class="nm">CloneMacroExpandExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;MacroExpandExpr&gt; CloneMacroExpandExpr(const MacroExpandExpr&amp; mee, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneMatchCase">
+<span class="nm">CloneMatchCase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;MatchCase&gt; CloneMatchCase(const MatchCase&amp; mc, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneMatchExpr">
+<span class="nm">CloneMatchExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;MatchExpr&gt; CloneMatchExpr(const MatchExpr&amp; me, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneMemberAccess">
+<span class="nm">CloneMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;MemberAccess&gt; CloneMemberAccess(const MemberAccess&amp; ma, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneNode">
+<span class="nm">CloneNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;NodeT&gt; CloneNode(Ptr&lt;NodeT&gt; node, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneOptionType">
+<span class="nm">CloneOptionType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;OptionType&gt; CloneOptionType(const OptionType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneOptionalChainExpr">
+<span class="nm">CloneOptionalChainExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;OptionalChainExpr&gt; CloneOptionalChainExpr(const OptionalChainExpr&amp; oce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneOptionalExpr">
+<span class="nm">CloneOptionalExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;OptionalExpr&gt; CloneOptionalExpr(const OptionalExpr&amp; oe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneParenExpr">
+<span class="nm">CloneParenExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ParenExpr&gt; CloneParenExpr(const ParenExpr&amp; pe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneParenType">
+<span class="nm">CloneParenType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ParenType&gt; CloneParenType(const ParenType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="ClonePattern">
+<span class="nm">ClonePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Pattern&gt; ClonePattern(Ptr&lt;Pattern&gt; pattern, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="ClonePerformExpr">
+<span class="nm">ClonePerformExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;PerformExpr&gt; ClonePerformExpr(const PerformExpr&amp; pe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="ClonePointerExpr">
+<span class="nm">ClonePointerExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;PointerExpr&gt; ClonePointerExpr(const PointerExpr&amp; ptre, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="ClonePrimaryCtorDecl">
+<span class="nm">ClonePrimaryCtorDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; ClonePrimaryCtorDecl(const PrimaryCtorDecl&amp; pcd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="ClonePropDecl">
+<span class="nm">ClonePropDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; ClonePropDecl(const PropDecl&amp; pd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneQualifiedType">
+<span class="nm">CloneQualifiedType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;QualifiedType&gt; CloneQualifiedType(const QualifiedType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneQuoteExpr">
+<span class="nm">CloneQuoteExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;QuoteExpr&gt; CloneQuoteExpr(const QuoteExpr&amp; qe, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneRangeExpr">
+<span class="nm">CloneRangeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;RangeExpr&gt; CloneRangeExpr(const RangeExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneRefExpr">
+<span class="nm">CloneRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;RefExpr&gt; CloneRefExpr(const RefExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneRefType">
+<span class="nm">CloneRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;RefType&gt; CloneRefType(const RefType&amp; type, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneResumeExpr">
+<span class="nm">CloneResumeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ResumeExpr&gt; CloneResumeExpr(const ResumeExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneReturnExpr">
+<span class="nm">CloneReturnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ReturnExpr&gt; CloneReturnExpr(const ReturnExpr&amp; re, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneSpawnExpr">
+<span class="nm">CloneSpawnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;SpawnExpr&gt; CloneSpawnExpr(const SpawnExpr&amp; se, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneStructBody">
+<span class="nm">CloneStructBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;StructBody&gt; CloneStructBody(const StructBody&amp; sb, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneStructDecl">
+<span class="nm">CloneStructDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneStructDecl(const StructDecl&amp; sd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneSubscriptExpr">
+<span class="nm">CloneSubscriptExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;SubscriptExpr&gt; CloneSubscriptExpr(const SubscriptExpr&amp; se, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneSynchronizedExpr">
+<span class="nm">CloneSynchronizedExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;SynchronizedExpr&gt; CloneSynchronizedExpr(const SynchronizedExpr&amp; se, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneThrowExpr">
+<span class="nm">CloneThrowExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;ThrowExpr&gt; CloneThrowExpr(const ThrowExpr&amp; te, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTokenPart">
+<span class="nm">CloneTokenPart</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TokenPart&gt; CloneTokenPart(const TokenPart&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTryExpr">
+<span class="nm">CloneTryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TryExpr&gt; CloneTryExpr(const TryExpr&amp; te, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTupleLit">
+<span class="nm">CloneTupleLit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TupleLit&gt; CloneTupleLit(const TupleLit&amp; tl, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTuplePattern">
+<span class="nm">CloneTuplePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TuplePattern&gt; CloneTuplePattern(const TuplePattern&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTupleType">
+<span class="nm">CloneTupleType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TupleType&gt; CloneTupleType(const TupleType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneType">
+<span class="nm">CloneType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Type&gt; CloneType(Ptr&lt;Type&gt; type, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div><div class="mi priv" id="CloneTypeAliasDecl">
+<span class="nm">CloneTypeAliasDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneTypeAliasDecl(const TypeAliasDecl&amp; tad, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTypeConvExpr">
+<span class="nm">CloneTypeConvExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TypeConvExpr&gt; CloneTypeConvExpr(const TypeConvExpr&amp; tce, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneTypePattern">
+<span class="nm">CloneTypePattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;TypePattern&gt; CloneTypePattern(const TypePattern&amp; tp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneUnaryExpr">
+<span class="nm">CloneUnaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;UnaryExpr&gt; CloneUnaryExpr(const UnaryExpr&amp; ue, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneVArrayType">
+<span class="nm">CloneVArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;VArrayType&gt; CloneVArrayType(const VArrayType&amp; node, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneVarDecl">
+<span class="nm">CloneVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneVarDecl(const VarDecl&amp; vd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneVarOrEnumPattern">
+<span class="nm">CloneVarOrEnumPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;VarOrEnumPattern&gt; CloneVarOrEnumPattern(const VarOrEnumPattern&amp; vep, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneVarPattern">
+<span class="nm">CloneVarPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;VarPattern&gt; CloneVarPattern(const VarPattern&amp; vp, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneVarWithPatternDecl">
+<span class="nm">CloneVarWithPatternDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;Decl&gt; CloneVarWithPatternDecl(const VarWithPatternDecl&amp; vwpd, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneWhileExpr">
+<span class="nm">CloneWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static OwnedPtr&lt;WhileExpr&gt; CloneWhileExpr(const WhileExpr&amp; we, const VisitFunc&amp; visitor)</div>
+
+</div><div class="mi priv" id="CloneWithRearrange">
+<span class="nm">CloneWithRearrange</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Node&gt; CloneWithRearrange(Ptr&lt;Node&gt; node, const VisitFunc&amp; visitor = DefaultVisitFunc)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+{
+  "moduleId": "chir",
+  "className": "If",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "A high-level description for `if` in Cangjie. `If` expression will be desugared to `Branch` in the end",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetCondition",
+      "signature": "Value* GetCondition() const",
+      "description": "Get the condition of this If Expression",
+      "visibility": "public",
+      "line": 1785,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTrueBranch",
+      "signature": "BlockGroup* GetTrueBranch() const",
+      "description": "Get the true branch of this If Expression",
+      "visibility": "public",
+      "line": 1788,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFalseBranch",
+      "signature": "BlockGroup* GetFalseBranch() const",
+      "description": "Get the false branch of this If Expression",
+      "visibility": "public",
+      "line": 1791,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1796,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "If",
+      "signature": "explicit If(Value* cond, BlockGroup* thenBody, BlockGroup* elseBody, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1799,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~If",
+      "signature": "~If() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1800,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "If* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1802,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1777
+}

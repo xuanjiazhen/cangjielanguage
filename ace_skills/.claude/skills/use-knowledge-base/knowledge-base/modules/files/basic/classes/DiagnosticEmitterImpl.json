@@ -1,0 +1,229 @@
+{
+  "moduleId": "basic",
+  "className": "DiagnosticEmitterImpl",
+  "type": "class",
+  "headerFile": "src/Basic/DiagnosticEmitterImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Emit",
+      "signature": "bool Emit(bool enableOnlyHint = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInformation",
+      "signature": "void CollectInformation(std::vector<CollectedInfo>& vec, IntegratedString& str, bool isMain)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortAndCheck",
+      "signature": "void SortAndCheck(std::vector<CollectedInfo>& errorInfo) const",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDisplayedWidthFromSource",
+      "signature": "size_t GetDisplayedWidthFromSource(const std::string& source, const Range& range) const",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertSymbolNotFirstLine",
+      "signature": "void InsertSymbolNotFirstLine(CombinedLine& combinedLine, size_t loc, const CollectedInfo& info) const",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertHangingContents",
+      "signature": "HangingStr ConvertHangingContents(size_t line)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalyseMultiLineHanging",
+      "signature": "void AnalyseMultiLineHanging(const CollectedInfo& info, size_t combinedVecSize)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ColorizeCombinedVec",
+      "signature": "void ColorizeCombinedVec(SourceCombinedVec& combinedVec) const",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceCode",
+      "signature": "std::string GetSourceCode(std::vector<CollectedInfo>& errorInfo) const",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineErrorPrint",
+      "signature": "bool CombineErrorPrint(CollectedInfoMap& infoMap, SourceCombinedVec& combinedVec)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleUnprintableChar",
+      "signature": "void HandleUnprintableChar(SourceCombinedVec& combinedVec) const",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompressLineCode",
+      "signature": "void CompressLineCode(CollectedInfoMap& infoMap, SourceCombinedVec& bindLineCodes) const",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitErrorMessage",
+      "signature": "void EmitErrorMessage(DiagColor color, const std::string& err, const std::string& mes)",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitErrorLocation",
+      "signature": "void EmitErrorLocation(const Position& pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructAndEmitSourceCode",
+      "signature": "void ConstructAndEmitSourceCode(std::vector<CollectedInfo>& errorInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitSourceCode",
+      "signature": "void EmitSourceCode(SourceCombinedVec& combinedVec)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitNote",
+      "signature": "void EmitNote()",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitSingleNoteWithSource",
+      "signature": "void EmitSingleNoteWithSource(SubDiagnostic& note)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitSingleMessageWithoutSource",
+      "signature": "void EmitSingleMessageWithoutSource(const std::string& str, std::string host)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetHelpSubstituteSource",
+      "signature": "SourceCombinedVec GetHelpSubstituteSource(DiagHelp& help)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HelpSubstitutionToMap",
+      "signature": "SubstitutionMap HelpSubstitutionToMap(DiagHelp& help) const",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HelpSubstituteConvert",
+      "signature": "std::vector<CollectedInfo> HelpSubstituteConvert(DiagHelp& help, SourceCombinedVec& combinedVec) const",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitSingleHelpWithSource",
+      "signature": "void EmitSingleHelpWithSource(DiagHelp& help)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitHelp",
+      "signature": "void EmitHelp(std::vector<DiagHelp>& helps)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 67
+}

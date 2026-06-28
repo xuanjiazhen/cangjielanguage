@@ -1,0 +1,166 @@
+{
+  "moduleId": "macro",
+  "className": "MacroEvalMsgSerializer",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/MacroEvalMsgSerializer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SerializeDeflibMsg",
+      "signature": "void SerializeDeflibMsg(const std::unordered_set<std::string>& macrolibs, std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroCallMsg",
+      "signature": "void SerializeMacroCallMsg(const Cangjie::MacroCall& macCall, std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMacroCallResultMsg",
+      "signature": "bool SerializeMacroCallResultMsg(const MacroCall& macCall, std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeMultiCallsMsg",
+      "signature": "void SerializeMultiCallsMsg(const std::list<MacroCall*>& macCalls, std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeExitMsg",
+      "signature": "void SerializeExitMsg(std::vector<uint8_t>& bufferData, bool flag = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMacroMsgContenType",
+      "signature": "static MacroMsgFormat::MsgContent GetMacroMsgContenType(const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeDeflibMsg",
+      "signature": "static void DeSerializeDeflibMsg(std::list<std::string>& macroLibs, const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeRangeFromCall",
+      "signature": "static void DeSerializeRangeFromCall(Position& begin, Position& end, const MacroMsgFormat::MacroCall& callFmt)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeIdInfoFromCall",
+      "signature": "static void DeSerializeIdInfoFromCall(std::string& id, Position& pos, const MacroMsgFormat::MacroCall& callFmt)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeArgsFromCall",
+      "signature": "static void DeSerializeArgsFromCall(std::vector<Token>& args, const MacroMsgFormat::MacroCall& callFmt)",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeAttrsFromCall",
+      "signature": "static void DeSerializeAttrsFromCall(std::vector<Token>& attrs, const MacroMsgFormat::MacroCall& callFmt)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeIdInfoFromResult",
+      "signature": "static void DeSerializeIdInfoFromResult(std::string& id, Position& pos, const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeTksFromResult",
+      "signature": "static void DeSerializeTksFromResult(std::vector<Token>& tks, const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeStatusFromResult",
+      "signature": "static MacroEvalStatus DeSerializeStatusFromResult(const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeItemsFromResult",
+      "signature": "static void DeSerializeItemsFromResult(std::vector<ItemInfo>& items, const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeDiagsFromResult",
+      "signature": "static void DeSerializeDiagsFromResult(std::vector<Diagnostic>& diags, const std::vector<uint8_t>& bufferData)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MacroEvalMsgSerializer",
+      "signature": "MacroEvalMsgSerializer() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

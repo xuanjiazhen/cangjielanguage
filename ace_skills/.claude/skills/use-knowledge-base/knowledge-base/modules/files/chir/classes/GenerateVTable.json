@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "GenerateVTable",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/GenerateVTable/GenerateVTable.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CreateVTable",
+      "signature": "void CreateVTable()",
+      "description": "Create VTable",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateOperatorVirFunc",
+      "signature": "void UpdateOperatorVirFunc()",
+      "description": "Update VTable for operator func",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSrcFuncType",
+      "signature": "void SetSrcFuncType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMutFuncWrapper",
+      "signature": "void CreateMutFuncWrapper()",
+      "description": "Create wrapper func for mut method",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateFuncCall",
+      "signature": "void UpdateFuncCall()",
+      "description": "Update Invoke and InvokeStatic after computing virtual func offset",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

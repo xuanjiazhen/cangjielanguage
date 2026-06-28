@@ -1,0 +1,130 @@
+{
+  "moduleId": "codegen",
+  "className": "CGPkgContext",
+  "type": "class",
+  "headerFile": "src/CodeGen/CGPkgContext.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CGPkgContext",
+      "signature": "~CGPkgContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCHIRPackage",
+      "signature": "const CHIR::Package& GetCHIRPackage() const",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentPkgName",
+      "signature": "std::string GetCurrentPkgName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplicitUsedFunc",
+      "signature": "CHIR::FuncBase* GetImplicitUsedFunc(const std::string& funcMangledName)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCGModule",
+      "signature": "void AddCGModule(std::unique_ptr<CGModule>& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCGModules",
+      "signature": "const std::vector<std::unique_ptr<CGModule>>& GetCGModules()",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReleaseLLVMModules",
+      "signature": "std::vector<std::unique_ptr<llvm::Module>> ReleaseLLVMModules()",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddLocalizedSymbol",
+      "signature": "void AddLocalizedSymbol(const std::string& symName)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLocalizedSymbols",
+      "signature": "const std::set<std::string>& GetLocalizedSymbols()",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectSubTypeMap",
+      "signature": "void CollectSubTypeMap()",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedOuterTypeInfo",
+      "signature": "bool NeedOuterTypeInfo(const CHIR::ClassType& classType)",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCHIRGlobalValue",
+      "signature": "CHIR::Value* FindCHIRGlobalValue(const std::string& mangledName)",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 35
+}

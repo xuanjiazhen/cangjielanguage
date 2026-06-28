@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClosureConversion - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Transformation.html">Transformation</a> / ClosureConversion</div>
+<h1>ClosureConversion</h1><p>CHIR Normal Pass: mainly change lambda to normal global func and deal with related issues.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Transformation/ClosureConversion.h</div><h2>嵌套类型</h2><p>PrintType</p><h2>Public 方法 (4)</h2><div class="mi pub" id="Convert">
+<span class="nm">Convert</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Main process to do closure conversion</div>
+<div class="sig">void Convert()</div>
+
+</div><div class="mi pub" id="GetCCOutFuncsRawMangle">
+<span class="nm">GetCCOutFuncsRawMangle</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get mangle name from functions generated from closure conversion</div>
+<div class="sig">std::set&lt;std::string&gt; GetCCOutFuncsRawMangle() const</div>
+
+</div><div class="mi pub" id="GetUselessClassDef">
+<span class="nm">GetUselessClassDef</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get useless class def after closure conversion, will delete in remove useless pass</div>
+<div class="sig">std::unordered_set&lt;ClassDef*&gt; GetUselessClassDef() const</div>
+
+</div><div class="mi pub" id="GetUselessLambda">
+<span class="nm">GetUselessLambda</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get useless lambda after closure conversion, will delete in remove useless pass</div>
+<div class="sig">std::unordered_set&lt;Func*&gt; GetUselessLambda() const</div>
+
+</div><h2>Private 方法 (64)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="BoxAllMutableVars">
+<span class="nm">BoxAllMutableVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Value*&gt; BoxAllMutableVars(const std::vector&lt;Value*&gt;&amp; rawEnvs)</div>
+
+</div><div class="mi priv" id="BoxMutableVar">
+<span class="nm">BoxMutableVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Value* BoxMutableVar(LocalVar&amp; env)</div>
+
+</div><div class="mi priv" id="CastApplyArgAndRetIfNeed">
+<span class="nm">CastApplyArgAndRetIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastApplyArgAndRetIfNeed(Apply&amp; e)</div>
+
+</div><div class="mi priv" id="CastApplyWithExceptionArgAndRetIfNeed">
+<span class="nm">CastApplyWithExceptionArgAndRetIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastApplyWithExceptionArgAndRetIfNeed(ApplyWithException&amp; e)</div>
+
+</div><div class="mi priv" id="CastGetElementRefRetIfNeed">
+<span class="nm">CastGetElementRefRetIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastGetElementRefRetIfNeed(GetElementRef&amp; e)</div>
+
+</div><div class="mi priv" id="CastInvokeRetIfNeed">
+<span class="nm">CastInvokeRetIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastInvokeRetIfNeed(DynamicDispatch&amp; e)</div>
+
+</div><div class="mi priv" id="CastInvokeWithExceptionRetIfNeed">
+<span class="nm">CastInvokeWithExceptionRetIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastInvokeWithExceptionRetIfNeed(DynamicDispatchWithException&amp; e)</div>
+
+</div><div class="mi priv" id="CastRawArrayInitByValueArgIfNeed">
+<span class="nm">CastRawArrayInitByValueArgIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastRawArrayInitByValueArgIfNeed(RawArrayInitByValue&amp; e)</div>
+
+</div><div class="mi priv" id="CastSpawnArgIfNeed">
+<span class="nm">CastSpawnArgIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastSpawnArgIfNeed(Spawn&amp; e)</div>
+
+</div><div class="mi priv" id="CastTypeCastArgIfNeed">
+<span class="nm">CastTypeCastArgIfNeed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CastTypeCastArgIfNeed(TypeCast&amp; e)</div>
+
+</div><div class="mi priv" id="CollectNestedFunctions">
+<span class="nm">CollectNestedFunctions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Lambda*&gt; CollectNestedFunctions()</div>
+
+</div><div class="mi priv" id="ConvertApplyToInvoke">
+<span class="nm">ConvertApplyToInvoke</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertApplyToInvoke(Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="ConvertApplyWithExceptionToInvokeWithException">
+<span class="nm">ConvertApplyWithExceptionToInvokeWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertApplyWithExceptionToInvokeWithException(ApplyWithException&amp; apply)</div>
+
+</div><div class="mi priv" id="ConvertArgsType">
+<span class="nm">ConvertArgsType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Type*&gt; ConvertArgsType(const std::vector&lt;Type*&gt;&amp; types)</div>
+
+</div><div class="mi priv" id="ConvertBoxType">
+<span class="nm">ConvertBoxType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertBoxType(const BoxType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertCPointerType">
+<span class="nm">ConvertCPointerType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertCPointerType(const CPointerType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertClassType">
+<span class="nm">ConvertClassType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertClassType(const ClassType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertCompositionalType">
+<span class="nm">ConvertCompositionalType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertCompositionalType(const Type&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertEnumType">
+<span class="nm">ConvertEnumType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertEnumType(const EnumType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertExpressions">
+<span class="nm">ConvertExpressions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertExpressions()</div>
+
+</div><div class="mi priv" id="ConvertFuncArgsAndRetType">
+<span class="nm">ConvertFuncArgsAndRetType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">FuncType* ConvertFuncArgsAndRetType(const FuncType&amp; oldFuncTy)</div>
+
+</div><div class="mi priv" id="ConvertFuncType">
+<span class="nm">ConvertFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertFuncType(const FuncType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertGlobalFunctions">
+<span class="nm">ConvertGlobalFunctions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertGlobalFunctions()</div>
+
+</div><div class="mi priv" id="ConvertImportedFunctions">
+<span class="nm">ConvertImportedFunctions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertImportedFunctions()</div>
+
+</div><div class="mi priv" id="ConvertNestedFunctions">
+<span class="nm">ConvertNestedFunctions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConvertNestedFunctions(const std::vector&lt;Lambda*&gt;&amp; funcs)</div>
+
+</div><div class="mi priv" id="ConvertRawArrayType">
+<span class="nm">ConvertRawArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertRawArrayType(const RawArrayType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertRefType">
+<span class="nm">ConvertRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertRefType(const RefType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertStructType">
+<span class="nm">ConvertStructType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertStructType(const StructType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertTupleType">
+<span class="nm">ConvertTupleType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertTupleType(const TupleType&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertTypeToClosureType">
+<span class="nm">ConvertTypeToClosureType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertTypeToClosureType(Type&amp; type)</div>
+
+</div><div class="mi priv" id="ConvertVArrayType">
+<span class="nm">ConvertVArrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Type* ConvertVArrayType(const VArrayType&amp; type)</div>
+
+</div><div class="mi priv" id="CreateAutoEnvWrapper">
+<span class="nm">CreateAutoEnvWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* CreateAutoEnvWrapper(const std::string&amp; className, ClassType&amp; superClassType)</div>
+
+</div><div class="mi priv" id="CreateBoxClassDef">
+<span class="nm">CreateBoxClassDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* CreateBoxClassDef(Type&amp; type)</div>
+
+</div><div class="mi priv" id="CreateBoxClassObj">
+<span class="nm">CreateBoxClassObj</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">LocalVar* CreateBoxClassObj(const LocalVar&amp; env, const ClassDef&amp; classDef)</div>
+
+</div><div class="mi priv" id="CreateGenericMethodInAutoEnvWrapper">
+<span class="nm">CreateGenericMethodInAutoEnvWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* CreateGenericMethodInAutoEnvWrapper(ClassDef&amp; autoEnvWrapperDef)</div>
+
+</div><div class="mi priv" id="CreateInstMethodInAutoEnvWrapper">
+<span class="nm">CreateInstMethodInAutoEnvWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateInstMethodInAutoEnvWrapper(ClassDef&amp; autoEnvWrapperDef, Func&amp; genericFunc)</div>
+
+</div><div class="mi priv" id="CreateMemberVarInAutoEnvWrapper">
+<span class="nm">CreateMemberVarInAutoEnvWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateMemberVarInAutoEnvWrapper(ClassDef&amp; autoEnvWrapperDef)</div>
+
+</div><div class="mi priv" id="CreateVTableForAutoEnvDef">
+<span class="nm">CreateVTableForAutoEnvDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateVTableForAutoEnvDef()</div>
+
+</div><div class="mi priv" id="DoFunctionInlineForLambda">
+<span class="nm">DoFunctionInlineForLambda</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DoFunctionInlineForLambda()</div>
+
+</div><div class="mi priv" id="GenerateGlobalFuncIdentifier">
+<span class="nm">GenerateGlobalFuncIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateGlobalFuncIdentifier(const Lambda&amp; lambda)</div>
+
+</div><div class="mi priv" id="GenerateInstantiatedClassType">
+<span class="nm">GenerateInstantiatedClassType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassType* GenerateInstantiatedClassType(ClassType&amp; autoEnvImplType, const Expression&amp; user, Value&amp; srcFunc)</div>
+
+</div><div class="mi priv" id="GetOrCreateAutoEnvBaseDef">
+<span class="nm">GetOrCreateAutoEnvBaseDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateAutoEnvBaseDef(const FuncType&amp; funcType)</div>
+
+</div><div class="mi priv" id="GetOrCreateAutoEnvImplDef">
+<span class="nm">GetOrCreateAutoEnvImplDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateAutoEnvImplDef(FuncBase&amp; func, ClassDef&amp; superClassDef)</div>
+
+</div><div class="mi priv" id="GetOrCreateAutoEnvImplDef">
+<span class="nm">GetOrCreateAutoEnvImplDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateAutoEnvImplDef(Lambda&amp; func, ClassDef&amp; superClassDef, const std::vector&lt;Value*&gt;&amp; boxedEnvs)</div>
+
+</div><div class="mi priv" id="GetOrCreateAutoEnvWrapper">
+<span class="nm">GetOrCreateAutoEnvWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateAutoEnvWrapper(ClassType&amp; instAutoEnvBaseType)</div>
+
+</div><div class="mi priv" id="GetOrCreateGenericAutoEnvBaseDef">
+<span class="nm">GetOrCreateGenericAutoEnvBaseDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateGenericAutoEnvBaseDef(size_t paramNum)</div>
+
+</div><div class="mi priv" id="GetOrCreateInstAutoEnvBaseDef">
+<span class="nm">GetOrCreateInstAutoEnvBaseDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ClassDef* GetOrCreateInstAutoEnvBaseDef(const FuncType&amp; funcType, ClassDef&amp; superClass)</div>
+
+</div><div class="mi priv" id="InlineLambda">
+<span class="nm">InlineLambda</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InlineLambda(const std::vector&lt;Lambda*&gt;&amp; funcs)</div>
+
+</div><div class="mi priv" id="LambdaCanBeInlined">
+<span class="nm">LambdaCanBeInlined</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool LambdaCanBeInlined(const Expression&amp; user, const FuncBase&amp; lambda)</div>
+
+</div><div class="mi priv" id="LiftGenericTypes">
+<span class="nm">LiftGenericTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LiftGenericTypes()</div>
+
+</div><div class="mi priv" id="LiftNestedFunctionWithCFuncType">
+<span class="nm">LiftNestedFunctionWithCFuncType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LiftNestedFunctionWithCFuncType(Lambda&amp; nestedFunc)</div>
+
+</div><div class="mi priv" id="LiftType">
+<span class="nm">LiftType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LiftType()</div>
+
+</div><div class="mi priv" id="ModifyTypeMismatchInExpr">
+<span class="nm">ModifyTypeMismatchInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ModifyTypeMismatchInExpr()</div>
+
+</div><div class="mi priv" id="RecordDuplicateLambdaName">
+<span class="nm">RecordDuplicateLambdaName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RecordDuplicateLambdaName(const Lambda&amp; func)</div>
+
+</div><div class="mi priv" id="ReplaceEnvWithBoxObjMemberVar">
+<span class="nm">ReplaceEnvWithBoxObjMemberVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReplaceEnvWithBoxObjMemberVar(LocalVar&amp; env, LocalVar&amp; boxObj, LocalVar&amp; lValue)</div>
+
+</div><div class="mi priv" id="ReplaceUserPoint">
+<span class="nm">ReplaceUserPoint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReplaceUserPoint(FuncBase&amp; srcFunc, Expression&amp; user, ClassDef&amp; autoEnvImplDef)</div>
+
+</div><div class="mi priv" id="SetBoxClassAsMutableVar">
+<span class="nm">SetBoxClassAsMutableVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;LocalVar*, LocalVar*&gt; SetBoxClassAsMutableVar(LocalVar&amp; rValue, const std::string&amp; srcCodeIdentifier)</div>
+
+</div><div class="mi priv" id="WrapApplyRetVal">
+<span class="nm">WrapApplyRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapApplyRetVal(Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="WrapApplyWithExceptionRetVal">
+<span class="nm">WrapApplyWithExceptionRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapApplyWithExceptionRetVal(ApplyWithException&amp; apply)</div>
+
+</div><div class="mi priv" id="WrapFieldRetVal">
+<span class="nm">WrapFieldRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapFieldRetVal(Field&amp; field)</div>
+
+</div><div class="mi priv" id="WrapGetElementRefRetVal">
+<span class="nm">WrapGetElementRefRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapGetElementRefRetVal(GetElementRef&amp; getEleRef)</div>
+
+</div><div class="mi priv" id="WrapInvokeRetVal">
+<span class="nm">WrapInvokeRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapInvokeRetVal(DynamicDispatch&amp; e)</div>
+
+</div><div class="mi priv" id="WrapInvokeWithExceptionRetVal">
+<span class="nm">WrapInvokeWithExceptionRetVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapInvokeWithExceptionRetVal(DynamicDispatchWithException&amp; e)</div>
+
+</div><div class="mi priv" id="WrapTypeCastSrcVal">
+<span class="nm">WrapTypeCastSrcVal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WrapTypeCastSrcVal(TypeCast&amp; typecast)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

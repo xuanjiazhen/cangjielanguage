@@ -1,0 +1,220 @@
+{
+  "moduleId": "driver",
+  "className": "ToolChain",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Toolchains/ToolChain.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "driver",
+      "signature": ": driver(driver) , driverOptions(driverOptions), backendCmds(backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeLibraryPaths",
+      "signature": "virtual void InitializeLibraryPaths()",
+      "description": "Initialize library paths",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "virtual bool PrepareDependencyPath() = 0",
+      "description": "Prepare dependency path",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ProcessGeneration",
+      "signature": "virtual bool ProcessGeneration(std::vector<TempFileInfo>& input) = 0",
+      "description": "Process generation",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CheckAndAddPathTo",
+      "signature": "CheckAndAddPathTo(cRuntimeLibraryPaths, path)",
+      "description": "",
+      "visibility": "protected",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptionsOfBuiltinLibs",
+      "signature": "void GenerateLinkOptionsOfBuiltinLibs(Tool& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLinkOptionsOfBuiltinLibsForStaticLink",
+      "signature": "virtual void GenerateLinkOptionsOfBuiltinLibsForStaticLink(Tool& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateLinkOptionsOfBuiltinLibsForDyLink",
+      "signature": "virtual void GenerateLinkOptionsOfBuiltinLibsForDyLink(Tool& tool) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AppendObjectsFromInput",
+      "signature": "void AppendObjectsFromInput(std::vector<std::tuple<std::string, uint64_t>>& inputOrderTuples)",
+      "description": "",
+      "visibility": "protected",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendLibrariesFromInput",
+      "signature": "void AppendLibrariesFromInput(std::vector<std::tuple<std::string, uint64_t>>& inputOrderTuples)",
+      "description": "",
+      "visibility": "protected",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendLinkOptionFromInput",
+      "signature": "void AppendLinkOptionFromInput(std::vector<std::tuple<std::string, uint64_t>>& inputOrderTuples)",
+      "description": "",
+      "visibility": "protected",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendLinkOptionsFromInput",
+      "signature": "void AppendLinkOptionsFromInput(std::vector<std::tuple<std::string, uint64_t>>& inputOrderTuples)",
+      "description": "",
+      "visibility": "protected",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortInputlibraryFileAndAppend",
+      "signature": "void SortInputlibraryFileAndAppend(Tool& tool, const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateObjTool",
+      "signature": "void GenerateObjTool(const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOutputFileInfo",
+      "signature": "TempFileInfo GetOutputFileInfo(const std::vector<TempFileInfo>& objFiles) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNewFileInfoWrapper",
+      "signature": "TempFileInfo CreateNewFileInfoWrapper(const std::vector<TempFileInfo>& objFiles, TempFileKind kind) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArchFolderName",
+      "signature": "std::string GetArchFolderName(const Triple::ArchType& arch) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateRuntimePath",
+      "signature": "void GenerateRuntimePath(Tool& tool)",
+      "description": "",
+      "visibility": "protected",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ComputeLibPaths",
+      "signature": "virtual std::vector<std::string> ComputeLibPaths() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ComputeBinPaths",
+      "signature": "virtual std::vector<std::string> ComputeBinPaths() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "FindToolPath",
+      "signature": "return FindToolPath(toolName, morePaths...)",
+      "description": "",
+      "visibility": "protected",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCangjieLLVMToolPath",
+      "signature": "std::string FindCangjieLLVMToolPath(const std::string& toolName) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindUserToolPath",
+      "signature": "std::string FindUserToolPath(const std::string& toolName) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

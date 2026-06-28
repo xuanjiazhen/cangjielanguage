@@ -1,0 +1,166 @@
+{
+  "moduleId": "sema",
+  "className": "Utils",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Utils",
+      "signature": "Utils(ImportManager& importManager, TypeManager& typeManager, Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionTy",
+      "signature": "Ptr<Ty> GetOptionTy(Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionDecl",
+      "signature": "Ptr<EnumDecl> GetOptionDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionNoneRef",
+      "signature": "OwnedPtr<Expr> CreateOptionNoneRef(Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionSomeCall",
+      "signature": "OwnedPtr<Expr> CreateOptionSomeCall(OwnedPtr<Expr> expr, Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOptionSomeRef",
+      "signature": "OwnedPtr<Expr> CreateOptionSomeRef(Ptr<Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJObjectDecl",
+      "signature": "Ptr<ClassLikeDecl> GetJObjectDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJStringDecl",
+      "signature": "Ptr<ClassLikeDecl> GetJStringDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStringDecl",
+      "signature": "StructDecl& GetStringDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaClassNormalizeSignature",
+      "signature": "std::string GetJavaClassNormalizeSignature(const Ty& cjtype) const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaTypeSignature",
+      "signature": "std::string GetJavaTypeSignature(const Ty& cjtype, std::string fullpackageName = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaTypeSignature",
+      "signature": "std::string GetJavaTypeSignature(Ty& retTy, const std::vector<Ptr<Ty>>& args, std::string fullpackageName = \"\")",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamJavaSignature",
+      "signature": "std::string GetParamJavaSignature(const Ptr<Ty> ty, std::string fullpackageName)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaObjectTypeName",
+      "signature": "std::string GetJavaObjectTypeName(const Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionSomeDecl",
+      "signature": "Ptr<Decl> GetOptionSomeDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOptionNoneDecl",
+      "signature": "Ptr<Decl> GetOptionNoneDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJavaLangDecl",
+      "signature": "Ptr<ClassLikeDecl> GetJavaLangDecl(const std::string& identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 35
+}

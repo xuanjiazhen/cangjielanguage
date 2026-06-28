@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IR - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / IR</div>
+<h1>IR</h1><div class="desc-badge">CHIR 中间表示核心数据结构，包括指令、基本块、函数等</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">10</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">27</div><div class="l">类</div></div>
+<div class="stat"><div class="n">4</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="IR_Expression.html">Expression</a></h3>
+<div class="desc">CHIR 表达式节点定义</div>
+<div class="meta"><span>5 文件</span><span>81 类</span></div></div><div class="subdir-card">
+<h3><a href="IR_Type.html">Type</a></h3>
+<div class="desc">CHIR 类型系统，定义 CHIR 层面的类型表示</div>
+<div class="meta"><span>11 文件</span><span>40 类</span></div></div><div class="subdir-card">
+<h3><a href="IR_Value.html">Value</a></h3>
+<div class="desc">CHIR 值节点定义</div>
+<div class="meta"><span>4 文件</span><span>23 类</span></div></div></div><h2>类 (27)</h2><div class="card">
+<h3><a href="../../class/chir/AnnoFactoryInfo.html">AnnoFactoryInfo</a></h3>
+<div class="desc">Each annotation object is translated to a global var for consteval requirements. This records all the translated global variables.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/AnnoInfo.html">AnnoInfo</a></h3>
+<div class="desc">generate an instance of user defined annotation class, e.g  @JsonName[&quot;worker_name&quot;] public let name: String, @JsonName[&quot;worker_age&quot;] public let age: Int64 ){} }  here class Worker has two member vars: name and age, and both use user-defined annotation `JsonName`, so each of two member var has `AnnoInfo` to indicate a compiler-added function that is used to create instance of `class JsonName`, the `mangledName` in `AnnoInfo` record the mangledName of the compiler-added function.  respectively, the two compiler-added funcs are $Anno_CN7default6Worker4nameE and $Anno_CN7default6Worker3ageE.  the former will create `JsonName` and pass &quot;worker_name&quot; as argument to `JsonName`&#x27;s constructor, similarly, the latter will pass &quot;worker_age&quot; to `JsonName`&#x27;s constructor.  finally, the mangledName is used to generate metadata in CodeGen.</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/AnnoInfo.h</div></div><div class="card">
+<h3><a href="../../class/chir/AnnoPair.html">AnnoPair</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/AnnoInfo.h</div></div><div class="card">
+<h3><a href="../../class/chir/Annotation.html">Annotation</a></h3>
+<div class="desc">Built-in or custom Annotation.</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/AnnotationMap.html">AnnotationMap</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/AttributeInfo.html">AttributeInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/AttributeInfo.h</div></div><div class="card">
+<h3><a href="../../class/chir/Base.html">Base</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Base.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRBuilder.html">CHIRBuilder</a></h3>
+<div class="desc">CHIR 构建器，提供创建 CHIR 指令和基本块的便捷接口</div>
+<div class="meta">27 方法 · include/cangjie/CHIR/IR/CHIRBuilder.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIRContext.html">CHIRContext</a></h3>
+<div class="desc"></div>
+<div class="meta">20 方法 · include/cangjie/CHIR/IR/CHIRContext.h</div></div><div class="card">
+<h3><a href="../../class/chir/DebugLocation.html">DebugLocation</a></h3>
+<div class="desc">A Debug location in source code</div>
+<div class="meta">15 方法 · include/cangjie/CHIR/IR/DebugLocation.h</div></div><div class="card">
+<h3><a href="../../class/chir/DebugLocationInfoForWarning.html">DebugLocationInfoForWarning</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/EnumCaseIndex.html">EnumCaseIndex</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/GeneratedFromForIn.html">GeneratedFromForIn</a></h3>
+<div class="desc">This type is used to track CHIR node generated from for-in expr translation, so const propagation may optimise on them even in O0.</div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/IsAutoEnvClass.html">IsAutoEnvClass</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/IsCapturedClassInCC.html">IsCapturedClassInCC</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/LinkTypeInfo.html">LinkTypeInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/NeedCheckArrayBound.html">NeedCheckArrayBound</a></h3>
+<div class="desc">R: CodeGen W: ConstAnalysis</div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/NeedCheckCast.html">NeedCheckCast</a></h3>
+<div class="desc">W: AST2CHIR, Transformation/Devirtualization R: IRChecker</div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/NeverOverflowInfo.html">NeverOverflowInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/OverrideSrcFuncType.html">OverrideSrcFuncType</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/Package.html">Package</a></h3>
+<div class="desc">A Package Node represents a package contains multi files and imports.</div>
+<div class="meta">53 方法 · include/cangjie/CHIR/IR/Package.h</div></div><div class="card">
+<h3><a href="../../class/chir/Position.html">Position</a></h3>
+<div class="desc">A position in a source file. Line and column start at 1 (byte count for column).</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/IR/DebugLocation.h</div></div><div class="card">
+<h3><a href="../../class/chir/SkipCheck.html">SkipCheck</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypePtrEqual.html">TypePtrEqual</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/CHIRContext.h</div></div><div class="card">
+<h3><a href="../../class/chir/TypePtrHash.html">TypePtrHash</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/IR/CHIRContext.h</div></div><div class="card">
+<h3><a href="../../class/chir/VirMethodOffset.html">VirMethodOffset</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><div class="card">
+<h3><a href="../../class/chir/WrappedRawMethod.html">WrappedRawMethod</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/IR/Annotation.h</div></div><h2>函数 (4)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DivideArray.html">DivideArray</a></span>
+<div class="desc"></div>
+<div class="sig">static void DivideArray(size_t len, size_t threadNum, std::vector&lt;std::vector&lt;size_t&gt;&gt;&amp; indexs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/JsonName.html">JsonName</a></span>
+<div class="desc"></div>
+<div class="sig">*     public const JsonName(public let name: String)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryUpdateExistingValue.html">TryUpdateExistingValue</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt;
+void TryUpdateExistingValue(T* existing, const std::set&lt;std::string&gt;&amp; newFeatures)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Worker.html">Worker</a></span>
+<div class="desc"></div>
+<div class="sig">* Worker(*         @JsonName[&quot;worker_name&quot;]
+ *         public let name: String,
+ *         @JsonName[&quot;worker_age&quot;]
+ *   </div></div><h2>源文件 (10)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/IR/AnnoInfo.h</div><div class="fi">include/cangjie/CHIR/IR/Annotation.h</div><div class="fi">include/cangjie/CHIR/IR/AttributeInfo.h</div><div class="fi">include/cangjie/CHIR/IR/Base.h</div><div class="fi">include/cangjie/CHIR/IR/CHIRBuilder.h</div><div class="fi">include/cangjie/CHIR/IR/CHIRContext.h</div><div class="fi">include/cangjie/CHIR/IR/DebugLocation.h</div><div class="fi">include/cangjie/CHIR/IR/Package.h</div><div class="fi">src/CHIR/IR/CHIRBuilder.cpp</div><div class="fi">src/CHIR/IR/CHIRContext.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

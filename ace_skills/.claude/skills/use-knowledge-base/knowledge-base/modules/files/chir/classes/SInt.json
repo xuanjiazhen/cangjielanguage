@@ -1,0 +1,1264 @@
+{
+  "moduleId": "chir",
+  "className": "SInt",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Analysis/SInt.h",
+  "implFiles": [],
+  "description": "SInt number to unify unsigned and signed number and its operator",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SInt",
+      "signature": "SInt(IntWidth width, WordType val)",
+      "description": "Region: constructors & getters",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(const SInt& other)",
+      "description": "copy constructor with width and value.",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(SInt&& other)",
+      "description": "move constructor with width and value.",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(unsigned val)",
+      "description": "implicit constructors from unsigned values.",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(unsigned long val)",
+      "description": "implicit constructors from unsigned long values.",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(unsigned long long val)",
+      "description": "implicit constructors from unsigned long long values.",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(int) = delete",
+      "description": "Prevent unexpected sign extension",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(long) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(long long) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SInt",
+      "signature": "SInt(IntWidth width, const std::string& str, Radix radix)",
+      "description": "Construct an SInt with given width from string, which represents the SInt by radix. Should any error occurs during the construction (i.e. width not enough, incorrect character in radix), that error is NOT handled.",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UVal",
+      "signature": "WordType UVal() const",
+      "description": "return unsigned value",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SVal",
+      "signature": "int64_t SVal() const",
+      "description": "return signed value",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Width",
+      "signature": "IntWidth Width() const",
+      "description": "output width of SInt",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Zero",
+      "signature": "static SInt Zero(IntWidth w)",
+      "description": "Region: get static constants",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UMaxValue",
+      "signature": "static SInt UMaxValue(IntWidth w)",
+      "description": "Gets the maximum unsigned value of SInt of width \\p width",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SMaxValue",
+      "signature": "static SInt SMaxValue(IntWidth w)",
+      "description": "Gets the maximum signed value of SInt of width \\p width",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UMinValue",
+      "signature": "static SInt UMinValue(IntWidth w)",
+      "description": "Gets the minimum unsigned value of SInt of width \\p width",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SMinValue",
+      "signature": "static SInt SMinValue(IntWidth w)",
+      "description": "Gets the minimum signed value of SInt of width \\p width",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "AllOnes",
+      "signature": "static SInt AllOnes(IntWidth w)",
+      "description": "Get all zero SInt of input width",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "BitMask",
+      "signature": "static SInt BitMask(IntWidth w, unsigned no)",
+      "description": "Get a bit mask integer with exactly \\p no bit set",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "BitMask",
+      "signature": "static SInt BitMask(IntWidth w, unsigned loBit, unsigned hiBit)",
+      "description": "Get a bit mask integer with bits from \\p loBit to \\p hiBit set.",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "WrappedBitMask",
+      "signature": "static SInt WrappedBitMask(IntWidth w, unsigned loBit, unsigned hiBit)",
+      "description": "Get a bit mask integer with wrapping. If \\p loBit > \\p hiBit, the behaviour is same as the non-wrapped version; If \\p loBit <= \\p hiBit, bits from \\p hiBit to width - 1 and bits from 0 to \\p loBit are all set. Specifically if \\p loBit == \\p hiBit, the result has all bits within \\p width set.",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetHighBitsSet",
+      "signature": "static SInt GetHighBitsSet(IntWidth w, unsigned highBits)",
+      "description": "Set an SInt of width \\p width, with exactly high \\p highBits set",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLowBitsSet",
+      "signature": "static SInt GetLowBitsSet(IntWidth w, unsigned lowBits)",
+      "description": "Set an SInt of width \\p width, with exactly low \\p lowBits set",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOneBitSet",
+      "signature": "static SInt GetOneBitSet(IntWidth w, unsigned pos)",
+      "description": "Set the selected bit \\p pos to one with width length.",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNeg",
+      "signature": "bool IsNeg() const",
+      "description": "Region: value tests Determine if this SInt is negative",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNonNeg",
+      "signature": "bool IsNonNeg() const",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPositive",
+      "signature": "bool IsPositive() const",
+      "description": "",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSignBitSet",
+      "signature": "bool IsSignBitSet() const",
+      "description": "Determine if this SInt is non negative",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSignBitClear",
+      "signature": "bool IsSignBitClear() const",
+      "description": "Determine if this SInt is negative",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOneBitSet",
+      "signature": "bool IsOneBitSet(unsigned no) const",
+      "description": "Determine if this SInt has only the specified bit set.",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAllOnes",
+      "signature": "bool IsAllOnes() const",
+      "description": "Determine if all bits are set",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsZero",
+      "signature": "bool IsZero() const",
+      "description": "Is certain number.",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOne",
+      "signature": "bool IsOne() const",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUMaxValue",
+      "signature": "bool IsUMaxValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSMaxValue",
+      "signature": "bool IsSMaxValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUMinValue",
+      "signature": "bool IsUMinValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSMinValue",
+      "signature": "bool IsSMinValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUIntN",
+      "signature": "bool IsUIntN(unsigned n) const",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSIntN",
+      "signature": "bool IsSIntN(unsigned n) const",
+      "description": "Check if this SInt has an \\p n-bits signed value",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPowerOf2",
+      "signature": "bool IsPowerOf2() const",
+      "description": "Check if value is power of 2.",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNegatedPowerOf2",
+      "signature": "bool IsNegatedPowerOf2() const",
+      "description": "Check if value is negated power of 2.",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSignMask",
+      "signature": "bool IsSignMask() const",
+      "description": "Check if this SInt is returned by SignMask",
+      "visibility": "private",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToBool",
+      "signature": "bool ToBool() const",
+      "description": "change Sint to bool.",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetULimitedValue",
+      "signature": "uint64_t GetULimitedValue(uint64_t maxv = UINT64_MAX) const",
+      "description": "Returns the value of this SInt saturate to \\p maxv",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSplat",
+      "signature": "bool IsSplat(unsigned splatSizeInBits) const",
+      "description": "Check if this SInt consists of a repeated bit pattern e.g. 0x01010101 is a splat of 8. \\p splatSizeInBits must divide \\f width without remainder",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMask",
+      "signature": "bool IsMask(unsigned bits) const",
+      "description": "Check if val is mask with input bits, bits < BITS_PER_WORD",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HighBits",
+      "signature": "SInt HighBits(unsigned num) const",
+      "description": "Returns a SInt with the same width as this, and with low bits zero-masked and high bits right shift to the least significant bits",
+      "visibility": "private",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LowBits",
+      "signature": "SInt LowBits(unsigned num) const",
+      "description": "Returns a SInt with the same width as this, and with high bits zero-masked",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSameValue",
+      "signature": "static bool IsSameValue(const SInt& a, const SInt& b)",
+      "description": "Check if the two SInt has the same value after ZExt one of them if needed.",
+      "visibility": "private",
+      "line": 220,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "Formatter ToString(bool asUnsigned, Radix radix = Radix::R10) const",
+      "description": "format SInt to beauty format.",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AShr",
+      "signature": "SInt AShr(unsigned count) const",
+      "description": "Arithmetic right shift, that is, the sign bit is preserved when the left operand is a negative number",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AShrInPlace",
+      "signature": "void AShrInPlace(unsigned count)",
+      "description": "",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LShr",
+      "signature": "SInt LShr(unsigned count) const",
+      "description": "Logical right shift, that is, the sign bit is lost when the left operand is a negative number",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LShrInPlace",
+      "signature": "void LShrInPlace(unsigned count)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ashr",
+      "signature": "SInt Ashr(const SInt& count) const",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LShr",
+      "signature": "SInt LShr(const SInt& count) const",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LShrInPlace",
+      "signature": "void LShrInPlace(const SInt& count)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Shl",
+      "signature": "SInt Shl(unsigned count) const",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Shl",
+      "signature": "SInt Shl(const SInt& count) const",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Concat",
+      "signature": "SInt Concat(const SInt& v) const",
+      "description": "Concatenate the bits from \\p v onto the bottom of this RR: what does this mean?",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UDiv",
+      "signature": "SInt UDiv(const SInt& rhs) const",
+      "description": "Divide and remainder operations. Note that division and remainder never overflow.",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UDiv",
+      "signature": "SInt UDiv(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SDiv",
+      "signature": "SInt SDiv(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SDiv",
+      "signature": "SInt SDiv(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "URem",
+      "signature": "SInt URem(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "URem",
+      "signature": "SInt URem(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SRem",
+      "signature": "SInt SRem(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SRem",
+      "signature": "SInt SRem(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SAddOvf",
+      "signature": "SInt SAddOvf(const SInt& rhs, bool& overflow) const",
+      "description": "Arithmetic operations with an additional flag \\p overflow that indicates this operation has overflow or not",
+      "visibility": "private",
+      "line": 294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UAddOvf",
+      "signature": "SInt UAddOvf(const SInt& rhs, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SSubOvf",
+      "signature": "SInt SSubOvf(const SInt& rhs, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "USubOvf",
+      "signature": "SInt USubOvf(const SInt& rhs, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SMulOvf",
+      "signature": "SInt SMulOvf(const SInt& rhs, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 298,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UMulOvf",
+      "signature": "SInt UMulOvf(const SInt& rhs, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SShlOvf",
+      "signature": "SInt SShlOvf(const SInt& count, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UShlOvf",
+      "signature": "SInt UShlOvf(const SInt& count, bool& overflow) const",
+      "description": "",
+      "visibility": "private",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SAddSat",
+      "signature": "SInt SAddSat(const SInt& rhs) const",
+      "description": "Arithmetic operations with saturates the result",
+      "visibility": "private",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UAddSat",
+      "signature": "SInt UAddSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SSubSat",
+      "signature": "SInt SSubSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "USubSat",
+      "signature": "SInt USubSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SMulSat",
+      "signature": "SInt SMulSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 308,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UMulSat",
+      "signature": "SInt UMulSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SDivSat",
+      "signature": "SInt SDivSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SShlSat",
+      "signature": "SInt SShlSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UShlSat",
+      "signature": "SInt UShlSat(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "At",
+      "signature": "bool At(unsigned bit) const",
+      "description": "at operator to get certain bit.",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ult",
+      "signature": "bool Ult(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ult",
+      "signature": "bool Ult(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Slt",
+      "signature": "bool Slt(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Slt",
+      "signature": "bool Slt(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ule",
+      "signature": "bool Ule(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ule",
+      "signature": "bool Ule(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sle",
+      "signature": "bool Sle(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 329,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sle",
+      "signature": "bool Sle(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 330,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ugt",
+      "signature": "bool Ugt(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ugt",
+      "signature": "bool Ugt(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sgt",
+      "signature": "bool Sgt(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sgt",
+      "signature": "bool Sgt(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Uge",
+      "signature": "bool Uge(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Uge",
+      "signature": "bool Uge(uint64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sge",
+      "signature": "bool Sge(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Sge",
+      "signature": "bool Sge(int64_t rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UMin",
+      "signature": "static SInt UMin(const SInt& lhs, const SInt& rhs)",
+      "description": "",
+      "visibility": "private",
+      "line": 340,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SMin",
+      "signature": "static SInt SMin(const SInt& lhs, const SInt& rhs)",
+      "description": "",
+      "visibility": "private",
+      "line": 341,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UMax",
+      "signature": "static SInt UMax(const SInt& lhs, const SInt& rhs)",
+      "description": "",
+      "visibility": "private",
+      "line": 342,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SMax",
+      "signature": "static SInt SMax(const SInt& lhs, const SInt& rhs)",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Intersects",
+      "signature": "bool Intersects(const SInt& other) const",
+      "description": "Check if any bit is set to true in both operands",
+      "visibility": "private",
+      "line": 346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSubsetOf",
+      "signature": "bool IsSubsetOf(const SInt& other) const",
+      "description": "Check if all bits set in this SInt are also set in the other",
+      "visibility": "private",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Trunc",
+      "signature": "SInt Trunc(IntWidth w) const",
+      "description": "Truncate to SInt width \\p width",
+      "visibility": "private",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TruncUSat",
+      "signature": "SInt TruncUSat(IntWidth w) const",
+      "description": "Truncate this SInt as unsigned to another unisgned with a new width. If the truncation cannot be lossless, return max value.",
+      "visibility": "private",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TruncSSat",
+      "signature": "SInt TruncSSat(IntWidth w) const",
+      "description": "Truncate this SInt as signed to another signed with a new width. If the truncation cannot be lossless, return the saturated value.",
+      "visibility": "private",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SExt",
+      "signature": "SInt SExt(IntWidth w) const",
+      "description": "Extend this SInt as signed to a new width.",
+      "visibility": "private",
+      "line": 360,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ZExt",
+      "signature": "SInt ZExt(IntWidth w) const",
+      "description": "Extend this SInt as unsigned to a new width.",
+      "visibility": "private",
+      "line": 362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetAllBits",
+      "signature": "void SetAllBits()",
+      "description": "Region: manipulating functions Set all bits to one",
+      "visibility": "private",
+      "line": 366,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBit",
+      "signature": "void SetBit(unsigned pos)",
+      "description": "Set the selected bit \\p pos to one",
+      "visibility": "private",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBits",
+      "signature": "void SetBits(unsigned lo, unsigned hi)",
+      "description": "Set from \\p lo to \\p hi bits to one",
+      "visibility": "private",
+      "line": 372,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetLowBits",
+      "signature": "void SetLowBits(unsigned lo)",
+      "description": "set low bits to one.",
+      "visibility": "private",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetHighBits",
+      "signature": "void SetHighBits(unsigned hi)",
+      "description": "set high bits to one.",
+      "visibility": "private",
+      "line": 378,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearBit",
+      "signature": "void ClearBit(unsigned pos)",
+      "description": "clear position to zero.",
+      "visibility": "private",
+      "line": 381,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlipAllBits",
+      "signature": "void FlipAllBits()",
+      "description": "flip all bits.",
+      "visibility": "private",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FlipBit",
+      "signature": "void FlipBit(unsigned pos)",
+      "description": "flip position bit.",
+      "visibility": "private",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Neg",
+      "signature": "void Neg()",
+      "description": "Negate this value in place",
+      "visibility": "private",
+      "line": 390,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ActiveBits",
+      "signature": "unsigned ActiveBits() const",
+      "description": "indicate active bits.",
+      "visibility": "private",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SignificantBits",
+      "signature": "unsigned SignificantBits() const",
+      "description": "get significant bits.",
+      "visibility": "private",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetZExtValue",
+      "signature": "uint64_t GetZExtValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSExtValue",
+      "signature": "int64_t GetSExtValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 402,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clz",
+      "signature": "unsigned Clz() const",
+      "description": "Count leading zeroes",
+      "visibility": "private",
+      "line": 405,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clo",
+      "signature": "unsigned Clo() const",
+      "description": "Count leading ones",
+      "visibility": "private",
+      "line": 408,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumSignBits",
+      "signature": "unsigned GetNumSignBits() const",
+      "description": "Get the number of leading bits of this SInt that are equal to its sign bit",
+      "visibility": "private",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Ctz",
+      "signature": "unsigned Ctz() const",
+      "description": "Count trailing zeroes",
+      "visibility": "private",
+      "line": 414,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Cto",
+      "signature": "unsigned Cto() const",
+      "description": "Count trailing ones",
+      "visibility": "private",
+      "line": 417,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Popcnt",
+      "signature": "unsigned Popcnt() const",
+      "description": "Count population",
+      "visibility": "private",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBitsSetFrom",
+      "signature": "static SInt GetBitsSetFrom(IntWidth w, unsigned lo)",
+      "description": "set bits  and return new value.",
+      "visibility": "private",
+      "line": 423,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MaskBit",
+      "signature": "static uint64_t MaskBit(unsigned pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 429,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearUnusedBits",
+      "signature": "SInt& ClearUnusedBits()",
+      "description": "",
+      "visibility": "private",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromString",
+      "signature": "void FromString(const std::string& str, Radix radix)",
+      "description": "",
+      "visibility": "private",
+      "line": 433,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UCmp",
+      "signature": "int UCmp(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 435,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SCmp",
+      "signature": "int SCmp(const SInt& rhs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 436,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 71
+}

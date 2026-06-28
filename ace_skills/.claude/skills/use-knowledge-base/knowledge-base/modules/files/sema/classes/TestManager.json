@@ -1,0 +1,292 @@
+{
+  "moduleId": "sema",
+  "className": "TestManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Sema/TestManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PreparePackageForTestIfNeeded",
+      "signature": "void PreparePackageForTestIfNeeded(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkDeclsForTestIfNeeded",
+      "signature": "void MarkDeclsForTestIfNeeded(std::vector<Ptr<AST::Package>> pkgs) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeclOpenToMock",
+      "signature": "static bool IsDeclOpenToMock(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeclGeneratedForTest",
+      "signature": "static bool IsDeclGeneratedForTest(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMockAccessor",
+      "signature": "static bool IsMockAccessor(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "~TestManager",
+      "signature": "~TestManager()",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareToMock",
+      "signature": "void PrepareToMock(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCreateMock",
+      "signature": "void HandleCreateMock(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMockClassIfNeededAndGet",
+      "signature": "Ptr<AST::ClassDecl> GenerateMockClassIfNeededAndGet(const AST::CallExpr& callExpr, AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAccessors",
+      "signature": "void GenerateAccessors(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceCallsWithAccessors",
+      "signature": "void ReplaceCallsWithAccessors(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceCallsToForeignFunctions",
+      "signature": "void ReplaceCallsToForeignFunctions(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleEnsurePreparedToMock",
+      "signature": "void HandleEnsurePreparedToMock(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedDeclInCurrentPackage",
+      "signature": "Ptr<AST::ClassLikeDecl> GetInstantiatedDeclInCurrentPackage(const Ptr<const AST::ClassLikeTy> classLikeToMockTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIfNoMockSupportDependencies",
+      "signature": "void CheckIfNoMockSupportDependencies(const AST::Package& curPkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsThereMockUsage",
+      "signature": "bool IsThereMockUsage(AST::Package& pkg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCreateMockCall",
+      "signature": "AST::VisitAction HandleCreateMockCall(AST::CallExpr& callExpr, AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapWithRequireMockObjectIfNeeded",
+      "signature": "void WrapWithRequireMockObjectIfNeeded(Ptr<AST::Expr> expr, Ptr<AST::Decl> target)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMockAnnotatedLambda",
+      "signature": "AST::VisitAction HandleMockAnnotatedLambda(const AST::LambdaExpr& lambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportDoesntSupportMocking",
+      "signature": "void ReportDoesntSupportMocking(const AST::Expr& reportOn, const std::string& name, const std::string& package)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportDoesntSupportFrozen",
+      "signature": "void ReportDoesntSupportFrozen(const AST::Expr& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportUnsupportedType",
+      "signature": "void ReportUnsupportedType(const AST::Expr& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportNotInTestMode",
+      "signature": "void ReportNotInTestMode(const AST::Expr& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportMockDisabled",
+      "signature": "void ReportMockDisabled(const AST::Expr& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportWrongStaticDecl",
+      "signature": "void ReportWrongStaticDecl(const AST::Expr& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareDecls",
+      "signature": "void PrepareDecls(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareToSpy",
+      "signature": "void PrepareToSpy(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportFrozenRequired",
+      "signature": "void ReportFrozenRequired(const AST::FuncDecl& reportOn)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkMockCreationContainingGenericFuncs",
+      "signature": "void MarkMockCreationContainingGenericFuncs(AST::Package& pkg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDeclsToExportForTest",
+      "signature": "void HandleDeclsToExportForTest(std::vector<Ptr<AST::Package>> pkgs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInternalDeclUsages",
+      "signature": "void CollectInternalDeclUsages(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 35
+}

@@ -1,0 +1,1338 @@
+{
+  "moduleId": "basic",
+  "className": "Diagnostic",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "Diagnostic contains all diagnostic information. regular variable name: diagnostic",
+  "baseClasses": [],
+  "nestedTypes": [
+    "DiagnosticInfo",
+    "DiagHandlerKind",
+    "DiagnosticHandler",
+    "OldHashFunc",
+    "OldEqualFunc",
+    "DiagnosticEngine",
+    "CompilerDiagnosticHandler",
+    "hashFunc",
+    "equalFunc",
+    "DiagnosticBuilder"
+  ],
+  "methods": [
+    {
+      "name": "kind",
+      "signature": "kind(kind) , args",
+      "description": "",
+      "visibility": "public",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValid",
+      "signature": "bool IsValid() const",
+      "description": "",
+      "visibility": "public",
+      "line": 395,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBegin",
+      "signature": "Position GetBegin()",
+      "description": "",
+      "visibility": "public",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnd",
+      "signature": "Position GetEnd()",
+      "description": "",
+      "visibility": "public",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetErrorMessage",
+      "signature": "std::string GetErrorMessage()",
+      "description": "",
+      "visibility": "public",
+      "line": 398,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagCategory",
+      "signature": "DiagCategory GetDiagCategory() const",
+      "description": "",
+      "visibility": "public",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagKind",
+      "signature": "int GetDiagKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 400,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBadOtherHints",
+      "signature": "void HandleBadOtherHints()",
+      "description": "",
+      "visibility": "public",
+      "line": 401,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnoseCategory",
+      "signature": "static DiagCategory GetDiagnoseCategory(DiagKind diagKind)",
+      "description": "",
+      "visibility": "public",
+      "line": 402,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnoseCategory",
+      "signature": "static DiagCategory GetDiagnoseCategory(DiagKindRefactor diagKind)",
+      "description": "",
+      "visibility": "public",
+      "line": 403,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertArguments",
+      "signature": "static std::string InsertArguments(std::string& rawString, std::vector<std::string>& arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 404,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPrevDiag",
+      "signature": "void SetPrevDiag(Position pos, std::string str)",
+      "description": "",
+      "visibility": "public",
+      "line": 456,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasPrevDiag",
+      "signature": "bool HasPrevDiag(Position pos, std::string str)",
+      "description": "",
+      "visibility": "public",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitCategoryDiagnostics",
+      "signature": "void EmitCategoryDiagnostics(DiagCategory cate)",
+      "description": "",
+      "visibility": "public",
+      "line": 487,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitCategoryDiagnosticInfos",
+      "signature": "void EmitCategoryDiagnosticInfos(DiagCategory cate, std::vector<DiagnosticInfo>& diagOut)",
+      "description": "",
+      "visibility": "public",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnoseGroup",
+      "signature": "void EmitDiagnoseGroup()",
+      "description": "",
+      "visibility": "public",
+      "line": 489,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnosesInJson",
+      "signature": "void EmitDiagnosesInJson() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnose",
+      "signature": "void EmitDiagnose(Diagnostic d)",
+      "description": "",
+      "visibility": "public",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticInfo",
+      "signature": "DiagnosticInfo GetDiagnosticInfo(Diagnostic d)",
+      "description": "",
+      "visibility": "public",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveDiagnostics",
+      "signature": "bool SaveDiagnostics(const Diagnostic& d)",
+      "description": "Save all diagnostic to a structure. For deduplication or some tools may need read from it.",
+      "visibility": "public",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CanBeEmitted",
+      "signature": "bool CanBeEmitted(const DiagCategory& d)",
+      "description": "The current strategy is that diagnostic will not be reported if preceding stage have some errors, but it will have some improper circumstance if the error has no relationship with previous stage error. Consider delete this strategy in the future.",
+      "visibility": "public",
+      "line": 542,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDiagnose",
+      "signature": "void HandleDiagnose(Diagnostic& d) override",
+      "description": "",
+      "visibility": "public",
+      "line": 543,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheTheCountInJsonFormat",
+      "signature": "void CacheTheCountInJsonFormat()",
+      "description": "",
+      "visibility": "public",
+      "line": 561,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CompilerDiagnosticHandler",
+      "signature": "~CompilerDiagnosticHandler() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 562,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "DiagnosticBuilder(DiagnosticEngine& diag, Diagnostic diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 585,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "DiagnosticBuilder(const DiagnosticBuilder& p) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "myDiag",
+      "signature": "Diagnostic myDiag(pos, end, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "myDiag",
+      "signature": "Diagnostic myDiag(begin, end, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "AddNote(node.GetBegin() , kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 607,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 619,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(range, arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "AddHint(MakeRange(node.GetBegin() , node.GetEnd()), arguments)",
+      "description": "",
+      "visibility": "public",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHint",
+      "signature": "void AddHint(const Range& range, std::vector<std::string>& arguments)",
+      "description": "AddHint will insert the mark and hint message both into error. Like: ''' ... `source code` ~~~~ `hint message` ... '''",
+      "visibility": "public",
+      "line": 658,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const SubDiagnostic& sub)",
+      "description": "",
+      "visibility": "public",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const Range& range, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const AST::Node& node, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const AST::Node& node, const Range& range, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNote",
+      "signature": "void AddNote(const Position& pos, const std::string& note)",
+      "description": "",
+      "visibility": "public",
+      "line": 678,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHelp",
+      "signature": "void AddHelp(const DiagHelp& help)",
+      "description": "",
+      "visibility": "public",
+      "line": 680,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DiagnosticBuilder",
+      "signature": "~DiagnosticBuilder()",
+      "description": "",
+      "visibility": "public",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticCache",
+      "signature": "DiagnosticCache()",
+      "description": "",
+      "visibility": "public",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToExclude",
+      "signature": "void ToExclude(const DiagnosticEngine& diagBefore)",
+      "description": "Remember the diags already in the diags before type check and exclude them later",
+      "visibility": "public",
+      "line": 693,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BackUp",
+      "signature": "void BackUp(const DiagnosticEngine& diagAfter)",
+      "description": "",
+      "visibility": "public",
+      "line": 694,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Restore",
+      "signature": "void Restore(DiagnosticEngine& dst)",
+      "description": "",
+      "visibility": "public",
+      "line": 695,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExtractKey",
+      "signature": "static DiagCacheKey ExtractKey(const DiagnosticEngine& diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 696,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NoError",
+      "signature": "bool NoError() const",
+      "description": "",
+      "visibility": "public",
+      "line": 697,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticEngine",
+      "signature": "DiagnosticEngine(const DiagnosticEngine& p) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 714,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticEngine",
+      "signature": "DiagnosticEngine()",
+      "description": "",
+      "visibility": "public",
+      "line": 716,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DiagnosticEngine",
+      "signature": "~DiagnosticEngine() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 717,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIsEmitter",
+      "signature": "void SetIsEmitter(bool emitter)",
+      "description": "@{ The two api below are used by CJLint and lsp.",
+      "visibility": "public",
+      "line": 721,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDisableWarning",
+      "signature": "void SetDisableWarning(bool dis)",
+      "description": "",
+      "visibility": "public",
+      "line": 722,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasSourceManager",
+      "signature": "bool HasSourceManager()",
+      "description": "@} @{ Getters & setters.",
+      "visibility": "public",
+      "line": 726,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIsEmitter",
+      "signature": "bool GetIsEmitter() const",
+      "description": "",
+      "visibility": "public",
+      "line": 727,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIsDumpErrCnt",
+      "signature": "void SetIsDumpErrCnt(bool dump)",
+      "description": "",
+      "visibility": "public",
+      "line": 728,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIsDumpErrCnt",
+      "signature": "bool GetIsDumpErrCnt() const",
+      "description": "",
+      "visibility": "public",
+      "line": 729,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSourceManager",
+      "signature": "void SetSourceManager(SourceManager* sm)",
+      "description": "",
+      "visibility": "public",
+      "line": 730,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceManager",
+      "signature": "SourceManager& GetSourceManager() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 731,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LockFirstErrorCategory",
+      "signature": "std::lock_guard<std::mutex> LockFirstErrorCategory()",
+      "description": "",
+      "visibility": "public",
+      "line": 732,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FirstErrorCategory",
+      "signature": "const std::optional<DiagCategory>& FirstErrorCategory() const",
+      "description": "",
+      "visibility": "public",
+      "line": 733,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDisableDiagDeep",
+      "signature": "int32_t GetDisableDiagDeep() const",
+      "description": "",
+      "visibility": "public",
+      "line": 734,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStoredDiags",
+      "signature": "const std::vector<Diagnostic>& GetStoredDiags() const",
+      "description": "",
+      "visibility": "public",
+      "line": 735,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetStoredDiags",
+      "signature": "void SetStoredDiags(std::vector<Diagnostic>&& value)",
+      "description": "",
+      "visibility": "public",
+      "line": 736,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnableDiagnose",
+      "signature": "bool GetEnableDiagnose() const",
+      "description": "",
+      "visibility": "public",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableDiagnose",
+      "signature": "void EnableDiagnose(const std::vector<Diagnostic>& diags)",
+      "description": "",
+      "visibility": "public",
+      "line": 738,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeStoredDiags",
+      "signature": "std::vector<Diagnostic> ConsumeStoredDiags()",
+      "description": "",
+      "visibility": "public",
+      "line": 739,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagFilter",
+      "signature": "bool DiagFilter(Diagnostic& diagnostic) noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 741,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "void AddMacroCallNote(Diagnostic& diagnostic, const AST::Node& node, const Position& pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 743,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Prepare",
+      "signature": "void Prepare()",
+      "description": "",
+      "visibility": "public",
+      "line": 746,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Commit",
+      "signature": "void Commit()",
+      "description": "",
+      "visibility": "public",
+      "line": 747,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearTransaction",
+      "signature": "void ClearTransaction()",
+      "description": "",
+      "visibility": "public",
+      "line": 748,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableCheckRangeErrorCodeRatherICE",
+      "signature": "void EnableCheckRangeErrorCodeRatherICE()",
+      "description": "",
+      "visibility": "public",
+      "line": 751,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableCheckRangeErrorCodeRatherICE",
+      "signature": "void DisableCheckRangeErrorCodeRatherICE()",
+      "description": "",
+      "visibility": "public",
+      "line": 752,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCheckRangeErrorCodeRatherICE",
+      "signature": "bool IsCheckRangeErrorCodeRatherICE() const",
+      "description": "",
+      "visibility": "public",
+      "line": 753,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDiagEngineErrorCode",
+      "signature": "void SetDiagEngineErrorCode(DiagEngineErrorCode errorCode)",
+      "description": "",
+      "visibility": "public",
+      "line": 754,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, Diagnostic{})",
+      "description": "",
+      "visibility": "public",
+      "line": 769,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(start, end, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 771,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 772,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Diagnose",
+      "signature": "return Diagnose(pos, pos + 1, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 784,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 793,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(begin, begin + 1, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 797,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 798,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 799,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Diagnose",
+      "signature": "return Diagnose(pos, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 801,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 809,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(node.GetBegin() , node.GetEnd(), kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 813,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, node.begin)",
+      "description": "",
+      "visibility": "public",
+      "line": 814,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 815,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Diagnose",
+      "signature": "return Diagnose(node.GetBegin() , kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 817,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, Diagnostic{})",
+      "description": "",
+      "visibility": "public",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(DEFAULT_POSITION, DEFAULT_POSITION, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 830,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 831,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 844,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 845,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRange",
+      "signature": "CheckRange(Diagnostic::GetDiagnoseCategory(kind) , range)",
+      "description": "",
+      "visibility": "public",
+      "line": 853,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 854,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 855,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 863,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 864,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 872,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, node.begin)",
+      "description": "",
+      "visibility": "public",
+      "line": 874,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 875,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 885,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 887,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 888,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRange",
+      "signature": "CheckRange(Diagnostic::GetDiagnoseCategory(kind) , range)",
+      "description": "",
+      "visibility": "public",
+      "line": 895,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, newRange, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 897,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, range.begin)",
+      "description": "",
+      "visibility": "public",
+      "line": 899,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 900,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "diagnostic",
+      "signature": "Diagnostic diagnostic(true, range, kind, args...)",
+      "description": "",
+      "visibility": "public",
+      "line": 908,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMacroCallNote",
+      "signature": "AddMacroCallNote(diagnostic, node, token.Begin() )",
+      "description": "",
+      "visibility": "public",
+      "line": 910,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticBuilder",
+      "signature": "return DiagnosticBuilder(*this, diagnostic)",
+      "description": "",
+      "visibility": "public",
+      "line": 912,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertArgsToDiagMessage",
+      "signature": "void ConvertArgsToDiagMessage(Diagnostic& diagnostic) noexcept",
+      "description": "Convert unformat diagnostic message to real diagnostic message.",
+      "visibility": "public",
+      "line": 919,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RegisterHandler",
+      "signature": "void RegisterHandler(std::unique_ptr<DiagnosticHandler>&& h)",
+      "description": "Register diagnostic observer to diagnostic engine.",
+      "visibility": "public",
+      "line": 923,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RegisterHandler",
+      "signature": "void RegisterHandler(DiagFormat format)",
+      "description": "",
+      "visibility": "public",
+      "line": 925,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncreaseErrorCount",
+      "signature": "void IncreaseErrorCount(DiagCategory category)",
+      "description": "",
+      "visibility": "public",
+      "line": 927,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncreaseWarningCount",
+      "signature": "void IncreaseWarningCount(DiagCategory category)",
+      "description": "",
+      "visibility": "public",
+      "line": 929,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncreaseErrorCount",
+      "signature": "void IncreaseErrorCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 931,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWarningCount",
+      "signature": "uint64_t GetWarningCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 933,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetErrorCount",
+      "signature": "uint64_t GetErrorCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 935,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncreaseWarningPrintCount",
+      "signature": "void IncreaseWarningPrintCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 937,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWarningPrintCount",
+      "signature": "unsigned int GetWarningPrintCount() const",
+      "description": "",
+      "visibility": "public",
+      "line": 938,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IncreaseErrorPrintCount",
+      "signature": "void IncreaseErrorPrintCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 939,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetErrorPrintCount",
+      "signature": "unsigned int GetErrorPrintCount() const",
+      "description": "",
+      "visibility": "public",
+      "line": 940,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMaxNumOfDiags",
+      "signature": "std::optional<unsigned int> GetMaxNumOfDiags() const",
+      "description": "",
+      "visibility": "public",
+      "line": 941,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSupressedUnusedMain",
+      "signature": "bool IsSupressedUnusedMain(const Diagnostic& diagnostic) noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 942,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDiagnostic",
+      "signature": "void HandleDiagnostic(Diagnostic& diagnostic) noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 943,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitCategoryDiagnostics",
+      "signature": "void EmitCategoryDiagnostics(DiagCategory cate)",
+      "description": "",
+      "visibility": "public",
+      "line": 945,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCategoryDiagnosticsString",
+      "signature": "DiagEngineErrorCode GetCategoryDiagnosticsString(DiagCategory cate, std::string& diagOut)",
+      "description": "",
+      "visibility": "public",
+      "line": 947,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCategoryDiagnosticInfos",
+      "signature": "DiagEngineErrorCode GetCategoryDiagnosticInfos(DiagCategory cate, std::vector<DiagnosticInfo>& diagOut)",
+      "description": "",
+      "visibility": "public",
+      "line": 948,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitCategoryGroup",
+      "signature": "void EmitCategoryGroup()",
+      "description": "",
+      "visibility": "public",
+      "line": 949,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetErrorCountLimit",
+      "signature": "void SetErrorCountLimit(std::optional<unsigned int> errorCountLimit)",
+      "description": "",
+      "visibility": "public",
+      "line": 951,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCategoryDiagnostic",
+      "signature": "std::vector<Diagnostic> GetCategoryDiagnostic(DiagCategory cate)",
+      "description": "",
+      "visibility": "public",
+      "line": 953,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearError",
+      "signature": "void ClearError()",
+      "description": "",
+      "visibility": "public",
+      "line": 955,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Reset",
+      "signature": "void Reset()",
+      "description": "",
+      "visibility": "public",
+      "line": 957,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDiagnoseStatus",
+      "signature": "void SetDiagnoseStatus(bool enable)",
+      "description": "Set the status of diagnostic engine.",
+      "visibility": "public",
+      "line": 963,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnoseStatus",
+      "signature": "bool GetDiagnoseStatus() const",
+      "description": "Get the status of diagnostic engine.",
+      "visibility": "public",
+      "line": 968,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReportErrorAndWarningCount",
+      "signature": "void ReportErrorAndWarningCount()",
+      "description": "Report the number of errors and warnings.",
+      "visibility": "public",
+      "line": 973,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StashDisableDiagnoseStatus",
+      "signature": "StashDisableDiagnoseStatus(DiagnosticEngine* e, bool hasTargetType)",
+      "description": "",
+      "visibility": "public",
+      "line": 981,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StashDisableDiagnoseStatus",
+      "signature": "~StashDisableDiagnoseStatus() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 982,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCategoryDiagnosticsSortedByRange",
+      "signature": "std::vector<Diagnostic> GetCategoryDiagnosticsSortedByRange(DiagCategory cate) const",
+      "description": "Get all diagnostics of the diag category, and they are sorted by range(Sorted by begin position in ascending order. If the begins are the same, sorted by end position in ascending order.)",
+      "visibility": "private",
+      "line": 576,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HardDisable",
+      "signature": "bool HardDisable() const",
+      "description": "",
+      "visibility": "private",
+      "line": 999,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRange",
+      "signature": "void CheckRange(DiagCategory cate, const Range& range)",
+      "description": "",
+      "visibility": "private",
+      "line": 1000,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableDiagnose",
+      "signature": "std::vector<Diagnostic> DisableDiagnose()",
+      "description": "",
+      "visibility": "private",
+      "line": 1003,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableDiagnose",
+      "signature": "void EnableDiagnose()",
+      "description": "",
+      "visibility": "private",
+      "line": 1004,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 317
+}

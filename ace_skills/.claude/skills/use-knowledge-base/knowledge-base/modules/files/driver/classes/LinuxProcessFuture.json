@@ -1,0 +1,33 @@
+{
+  "moduleId": "driver",
+  "className": "LinuxProcessFuture",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/ToolFuture.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ToolFuture"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "LinuxProcessFuture",
+      "signature": "explicit LinuxProcessFuture(pid_t pid) : pid(pid)",
+      "description": "The constructor of class LinuxProcessFuture",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetState",
+      "signature": "State GetState() override",
+      "description": "Get status of the asynchronous operation indicated by 'LinuxProcessFuture'",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 110
+}

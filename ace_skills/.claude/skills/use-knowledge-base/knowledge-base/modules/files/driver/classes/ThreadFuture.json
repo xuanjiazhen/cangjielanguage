@@ -1,0 +1,33 @@
+{
+  "moduleId": "driver",
+  "className": "ThreadFuture",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/ToolFuture.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ToolFuture"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ThreadFuture",
+      "signature": "explicit ThreadFuture(std::future<bool>&& input) : future(std::move(input))",
+      "description": "The constructor of class ThreadFuture",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetState",
+      "signature": "State GetState() override",
+      "description": "Get status of the asynchronous operation indicated by 'ThreadFuture'",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 67
+}

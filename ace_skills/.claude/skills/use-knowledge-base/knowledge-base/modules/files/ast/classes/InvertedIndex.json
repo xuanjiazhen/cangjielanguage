@@ -1,0 +1,40 @@
+{
+  "moduleId": "ast",
+  "className": "InvertedIndex",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/ASTContext.h",
+  "implFiles": [],
+  "description": "Lucene like inverted index.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Reset",
+      "signature": "void Reset()",
+      "description": "Clear all indexes.",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Index",
+      "signature": "void Index(AST::Symbol* symbol, bool withTrie = true)",
+      "description": "Build inverted index.",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Delete",
+      "signature": "void Delete(AST::Symbol* symbol)",
+      "description": "Delete inverted index.",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

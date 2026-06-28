@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InitializationChecker - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a> / InitializationChecker</div>
+<h1>InitializationChecker</h1><p>检查器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/LegalityOfUsage/InitializationChecker.h</div><h2>嵌套类型</h2><p>A</p><h2>Public 方法 (1)</h2><div class="mi pub" id="checker">
+<span class="nm">checker</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">InitializationChecker checker(compilerInstance, ctx)</div>
+
+</div><h2>Private 方法 (30)</h2><div class="mi priv" id="CheckIllegalMemberAccess">
+<span class="nm">CheckIllegalMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckIllegalMemberAccess(const AST::Expr&amp; expr, const AST::Decl&amp; target, const AST::Node&amp; targetStruct)</div>
+
+</div><div class="mi priv" id="CheckInitInAssignExpr">
+<span class="nm">CheckInitInAssignExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInAssignExpr(const AST::AssignExpr&amp; ae)</div>
+
+</div><div class="mi priv" id="CheckInitInBinaryExpr">
+<span class="nm">CheckInitInBinaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInBinaryExpr(const AST::BinaryExpr&amp; be)</div>
+
+</div><div class="mi priv" id="CheckInitInClassDecl">
+<span class="nm">CheckInitInClassDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitInClassDecl(const AST::ClassDecl&amp; cd)</div>
+
+</div><div class="mi priv" id="CheckInitInCondition">
+<span class="nm">CheckInitInCondition</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInCondition(AST::Expr&amp; e)</div>
+
+</div><div class="mi priv" id="CheckInitInExpr">
+<span class="nm">CheckInitInExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check whether the refExpr used in expr is initialized.</div>
+<div class="sig">bool CheckInitInExpr(Ptr&lt;AST::Node&gt; node)</div>
+
+</div><div class="mi priv" id="CheckInitInExtendDecl">
+<span class="nm">CheckInitInExtendDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitInExtendDecl(const AST::ExtendDecl&amp; ed)</div>
+
+</div><div class="mi priv" id="CheckInitInForInExpr">
+<span class="nm">CheckInitInForInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInForInExpr(const AST::ForInExpr&amp; fie)</div>
+
+</div><div class="mi priv" id="CheckInitInFuncBody">
+<span class="nm">CheckInitInFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitInFuncBody(const AST::FuncBody&amp; fb)</div>
+
+</div><div class="mi priv" id="CheckInitInIfExpr">
+<span class="nm">CheckInitInIfExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check the initialization status of the if expression</div>
+<div class="sig">bool CheckInitInIfExpr(AST::IfExpr&amp; ie)</div>
+
+</div><div class="mi priv" id="CheckInitInLoop">
+<span class="nm">CheckInitInLoop</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check the initialization status in the Loop, and unset the initialization to the variables out of the loop if</div>
+<div class="sig">void CheckInitInLoop(Ptr&lt;AST::Block&gt; block, bool shouldUnset = true)</div>
+
+</div><div class="mi priv" id="CheckInitInMatchExpr">
+<span class="nm">CheckInitInMatchExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check the initialization status of the match expression</div>
+<div class="sig">bool CheckInitInMatchExpr(AST::MatchExpr&amp; me)</div>
+
+</div><div class="mi priv" id="CheckInitInMemberAccess">
+<span class="nm">CheckInitInMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInMemberAccess(AST::MemberAccess&amp; ma)</div>
+
+</div><div class="mi priv" id="CheckInitInRefExpr">
+<span class="nm">CheckInitInRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInRefExpr(const AST::RefExpr&amp; re)</div>
+
+</div><div class="mi priv" id="CheckInitInTryExpr">
+<span class="nm">CheckInitInTryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInTryExpr(const AST::TryExpr&amp; te)</div>
+
+</div><div class="mi priv" id="CheckInitInVarDecl">
+<span class="nm">CheckInitInVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitInVarDecl(AST::VarDecl&amp; vd)</div>
+
+</div><div class="mi priv" id="CheckInitInVarWithPatternDecl">
+<span class="nm">CheckInitInVarWithPatternDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitInVarWithPatternDecl(AST::VarWithPatternDecl&amp; vpd)</div>
+
+</div><div class="mi priv" id="CheckInitInWhileExpr">
+<span class="nm">CheckInitInWhileExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckInitInWhileExpr(const AST::WhileExpr&amp; we)</div>
+
+</div><div class="mi priv" id="CheckInitialization">
+<span class="nm">CheckInitialization</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckInitialization(Ptr&lt;AST::Node&gt; n)</div>
+
+</div><div class="mi priv" id="CheckLetFlag">
+<span class="nm">CheckLetFlag</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check whether</div>
+<div class="sig">void CheckLetFlag(const AST::Expr&amp; ae, const AST::Expr&amp; expr)</div>
+
+</div><div class="mi priv" id="CheckNonCommonVariablesInitInCommonDecl">
+<span class="nm">CheckNonCommonVariablesInitInCommonDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckNonCommonVariablesInitInCommonDecl(const AST::InheritableDecl&amp; id)</div>
+
+</div><div class="mi priv" id="CheckStaticInitForTypeDecl">
+<span class="nm">CheckStaticInitForTypeDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckStaticInitForTypeDecl(const AST::InheritableDecl&amp; id)</div>
+
+</div><div class="mi priv" id="CollectDecls">
+<span class="nm">CollectDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CollectDeclsInfo CollectDecls(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="CollectToDeclsInfo">
+<span class="nm">CollectToDeclsInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectToDeclsInfo(const OwnedPtr&lt;AST::Decl&gt;&amp; decl, CollectDeclsInfo&amp; info)</div>
+
+</div><div class="mi priv" id="IsOrderRelated">
+<span class="nm">IsOrderRelated</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsOrderRelated(const AST::Node&amp; checkNode, AST::Node&amp; targetNode, bool isClassLikeOrStruct) const</div>
+
+</div><div class="mi priv" id="IsVarUsedBeforeDefinition">
+<span class="nm">IsVarUsedBeforeDefinition</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsVarUsedBeforeDefinition(const AST::Node&amp; checkNode, AST::Node&amp; targetNode) const</div>
+
+</div><div class="mi priv" id="RecordInstanceVariableUsage">
+<span class="nm">RecordInstanceVariableUsage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RecordInstanceVariableUsage(const AST::Decl&amp; target)</div>
+
+</div><div class="mi priv" id="UpdateInitializationStatus">
+<span class="nm">UpdateInitializationStatus</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateInitializationStatus(const AST::AssignExpr&amp; assign, AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="UpdateScopeStatus">
+<span class="nm">UpdateScopeStatus</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateScopeStatus(const AST::Node&amp; node)</div>
+
+</div><div class="mi priv" id="ctx">
+<span class="nm">ctx</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">: ctx(ctx) , diag(ci.diag), opts</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

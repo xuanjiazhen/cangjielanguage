@@ -1,0 +1,134 @@
+{
+  "moduleId": "sema",
+  "className": "BaseNameFinder",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/TypeCheckForLSP.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "RefNodeWalker<BaseName>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~BaseNameFinder",
+      "signature": "~BaseNameFinder() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(re.ref.identifier)",
+      "description": "",
+      "visibility": "protected",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(ma.baseExpr.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(\"$type\")",
+      "description": "",
+      "visibility": "protected",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(\"String\")",
+      "description": "",
+      "visibility": "protected",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(\"JString\")",
+      "description": "",
+      "visibility": "protected",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(lce.stringValue)",
+      "description": "",
+      "visibility": "protected",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(ce.baseFunc.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(se.baseExpr.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(oe.baseExpr.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "return VisitNode(tce.expr.get() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitNode",
+      "signature": "arrayStr << VisitNode(child.get() ).value",
+      "description": "",
+      "visibility": "protected",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BaseName",
+      "signature": "return BaseName(arrayStr.str() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 115
+}

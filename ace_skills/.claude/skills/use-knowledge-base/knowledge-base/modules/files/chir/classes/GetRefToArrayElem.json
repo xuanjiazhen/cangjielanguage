@@ -1,0 +1,31 @@
+{
+  "moduleId": "chir",
+  "className": "GetRefToArrayElem",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/GetRefToArrayElem.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: ARRAY_GET_UNCHECKED intrinsic optimization.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "static void RunOnPackage(const Package& package, CHIRBuilder& builder)",
+      "description": "Main process to ARRAY_GET_UNCHECKED intrinsic optimization",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "static void RunOnFunc(const Func& func, CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 26,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

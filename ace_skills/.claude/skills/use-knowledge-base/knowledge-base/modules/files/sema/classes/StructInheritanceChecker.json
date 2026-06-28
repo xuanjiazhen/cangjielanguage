@@ -1,0 +1,411 @@
+{
+  "moduleId": "sema",
+  "className": "StructInheritanceChecker",
+  "type": "class",
+  "headerFile": "src/Sema/InheritanceChecker/StructInheritanceChecker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "InstantiatedContext"
+  ],
+  "methods": [
+    {
+      "name": "diag",
+      "signature": ": diag(diag) , typeManager(manger), pkg(pkg), importManager(importManager), opts",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StructInheritanceChecker",
+      "signature": "~StructInheritanceChecker() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Check",
+      "signature": "void Check()",
+      "description": "Collect and check decls declared inside given pkg node tree when node is not imported.",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MoveStructInheritedMembers",
+      "signature": "std::unordered_map<Ptr<const InheritableDecl>, MemberMap> MoveStructInheritedMembers()",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMembersWithInheritedDecls",
+      "signature": "void CheckMembersWithInheritedDecls(const InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAndCheckInheritedInterfaces",
+      "signature": "MemberMap GetAndCheckInheritedInterfaces(const InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAndCheckInheritedMembers",
+      "signature": "MemberMap GetAndCheckInheritedMembers(const InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVisibleExtendMembersForExtend",
+      "signature": "std::pair<MemberMap, MemberMap> GetVisibleExtendMembersForExtend(const InheritableDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateOverriddenFuncDeclCache",
+      "signature": "void UpdateOverriddenFuncDeclCache(Ptr<Decl> child, Ptr<Decl> parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForOverriddenMember",
+      "signature": "void DiagnoseForOverriddenMember(const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForInheritedMember",
+      "signature": "void DiagnoseForInheritedMember(const MemberSignature& parent, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForInheritedInterfaces",
+      "signature": "void DiagnoseForInheritedInterfaces(const MemberSignature& interface, const MemberMap& implDecls) const",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIncompleteOverrideOrImplOfExtend",
+      "signature": "void CheckIncompleteOverrideOrImplOfExtend(const MemberSignature& interface, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForUnimplementedInterfaces",
+      "signature": "void DiagnoseForUnimplementedInterfaces(const MemberMap& members, const Decl& structDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForConflictInheritance",
+      "signature": "void DiagnoseForConflictInheritance(const InheritableDecl& decl, const MemberMap& members) const",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseInheritedInsconsistType",
+      "signature": "void DiagnoseInheritedInsconsistType(const MemberSignature& member, const Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSameNameInheritanceInfo",
+      "signature": "void CheckSameNameInheritanceInfo(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInheritanceAttributes",
+      "signature": "void CheckInheritanceAttributes(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPropertyInheritance",
+      "signature": "void CheckPropertyInheritance(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericTypeArgInfo",
+      "signature": "void CheckGenericTypeArgInfo(const Decl& parent, const Decl& child)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGenericTypeArgInfo",
+      "signature": "void CheckGenericTypeArgInfo(const MemberSignature& parent, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInheritanceForInterface",
+      "signature": "void CheckInheritanceForInterface(const MemberSignature& interface, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplementationRelation",
+      "signature": "bool CheckImplementationRelation(const MemberSignature& parent, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMutModifierCompatible",
+      "signature": "void CheckMutModifierCompatible(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAccessVisibility",
+      "signature": "void CheckAccessVisibility(const Decl& parent, const Decl& child, const Decl& diagNode) const",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExtendedDefaultImpl",
+      "signature": "bool IsExtendedDefaultImpl(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendMemberValid",
+      "signature": "bool CheckExtendMemberValid(const MemberSignature& parent, const Decl& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBuiltInOperatorFuncInExtend",
+      "signature": "bool IsBuiltInOperatorFuncInExtend(const MemberSignature& member, const Decl& structDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReturnOverrideByGeneric",
+      "signature": "bool CheckReturnOverrideByGeneric(const FuncTy& parentTy, const FuncTy& childTy) const",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllUpperBoundsConfliction",
+      "signature": "void CheckAllUpperBoundsConfliction()",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUpperBoundsConfliction",
+      "signature": "void CheckUpperBoundsConfliction(const Generic& generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNativeFFI",
+      "signature": "void CheckNativeFFI(const MemberSignature& parent, const MemberSignature& child) const",
+      "description": "Checks related to NativeFFI",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBuiltInUnaryOperatorFunc",
+      "signature": "void CreateBuiltInUnaryOperatorFunc(TokenKind op, ExtendDecl& ed) const",
+      "description": "Generates the built-in operator function and adds to ed.members. e.g. operator func -(): Int64 { return -this }",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBuiltInBinaryOperatorFunc",
+      "signature": "void CreateBuiltInBinaryOperatorFunc(TokenKind op, Ptr<Ty> rightTy, ExtendDecl& ed, TypeKind returnTyKind) const",
+      "description": "Generates the built-in operator function and adds to ed.members. e.g. operator func +(right: Int64): Int64 { return this + right }",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstDupFuncsInNominalDecls",
+      "signature": "void CheckInstDupFuncsInNominalDecls()",
+      "description": "Walk source package and checking inside instantiated decls to find whether there conflict members existing in instantiated nominal decls.",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstDupFuncsRecursively",
+      "signature": "VisitAction CheckInstDupFuncsRecursively(Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstMemberSignatures",
+      "signature": "void CheckInstMemberSignatures(const InheritableDecl& decl, const std::vector<Ptr<Ty>>& instTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstantiatedDecl",
+      "signature": "void CheckInstantiatedDecl(Decl& decl, const std::vector<Ptr<Ty>>& instTys)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WillCauseInfiniteInstantiation",
+      "signature": "bool WillCauseInfiniteInstantiation(const Node& triggerNode, const Decl& decl, const std::vector<Ptr<Ty>>& instTys)",
+      "description": "Check whether the given decl instantiation info may cause infinite instantiation.",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnoseForInstantiatedMember",
+      "signature": "void DiagnoseForInstantiatedMember(const MemberSignature& parent, const MemberSignature& child) const",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstWithCStructTypeArg",
+      "signature": "void CheckInstWithCStructTypeArg(const Node& node)",
+      "description": "CStruct checking methods.",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCStruct",
+      "signature": "void CheckCStruct(const Ty& ty, const Type& typeArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCStructArgument",
+      "signature": "void CheckCStructArgument(const Ty& ty, const Type& typeArg)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllNeedCheckExtended",
+      "signature": "std::vector<Ptr<const ExtendDecl>> GetAllNeedCheckExtended()",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

@@ -1,0 +1,474 @@
+{
+  "moduleId": "frontend",
+  "className": "CompilerInstance",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/CompilerInstance.h",
+  "implFiles": [],
+  "description": "The base compiler instance, holds the data which has full compile lifetime.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CompileStrategy",
+    "MacroExpansion",
+    "MacroEvaluation",
+    "TypeChecker",
+    "GenericInstantiationManager",
+    "FullCompileStrategy",
+    "IncrementalCompileStrategy",
+    "CHIRInfo",
+    "SrcCodeChangeState",
+    "SrcCodeCacheInfo"
+  ],
+  "methods": [
+    {
+      "name": "CompilerInstance",
+      "signature": "CompilerInstance(CompilerInvocation& invocation, DiagnosticEngine& diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitCompilerInstance",
+      "signature": "virtual bool InitCompilerInstance()",
+      "description": "Initialize the compilation flow by 1) check pre-conditions 2) set the action functions in compilation flow",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Compile",
+      "signature": "virtual bool Compile(CompileStage stage = CompileStage::CHIR)",
+      "description": "Perform compile to some",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformPluginLoad",
+      "signature": "bool PerformPluginLoad()",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformParse",
+      "signature": "virtual bool PerformParse()",
+      "description": "Perform parse.",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformConditionCompile",
+      "signature": "virtual bool PerformConditionCompile()",
+      "description": "Perform conditonal compilation.",
+      "visibility": "public",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformImportPackage",
+      "signature": "virtual bool PerformImportPackage()",
+      "description": "Perform import package.",
+      "visibility": "public",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformMacroExpand",
+      "signature": "virtual bool PerformMacroExpand()",
+      "description": "Perform macro expand.",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformIncrementalScopeAnalysis",
+      "signature": "virtual bool PerformIncrementalScopeAnalysis()",
+      "description": "Perform AST diff to get incremental compilation scope.",
+      "visibility": "public",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CalculateASTCache",
+      "signature": "bool CalculateASTCache()",
+      "description": "",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformSema",
+      "signature": "virtual bool PerformSema()",
+      "description": "Perform typecheck and other semantic check jobs.",
+      "visibility": "public",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformDesugarAfterSema",
+      "signature": "virtual bool PerformDesugarAfterSema()",
+      "description": "Perform desugar after sema.",
+      "visibility": "public",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformGenericInstantiation",
+      "signature": "virtual bool PerformGenericInstantiation()",
+      "description": "Perform generic instantiation.",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformOverflowStrategy",
+      "signature": "virtual bool PerformOverflowStrategy()",
+      "description": "Perform overflow strategy.",
+      "visibility": "public",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformMangling",
+      "signature": "virtual bool PerformMangling()",
+      "description": "Perform Mangle.",
+      "visibility": "public",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateCHIRForPkg",
+      "signature": "bool GenerateCHIRForPkg(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCHIRCompilation",
+      "signature": "virtual bool PerformCHIRCompilation()",
+      "description": "",
+      "visibility": "public",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "DumpTokens",
+      "signature": "virtual bool DumpTokens()",
+      "description": "Dump the parsed tokens for debugging.",
+      "visibility": "public",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "DumpSymbols",
+      "signature": "virtual void DumpSymbols()",
+      "description": "Dump the symbols for debugging.",
+      "visibility": "public",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "DumpMacro",
+      "signature": "virtual void DumpMacro()",
+      "description": "Dump the expanded macro for debugging.",
+      "visibility": "public",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetSourcePackages",
+      "signature": "std::vector<Ptr<AST::Package>> GetSourcePackages()",
+      "description": "Get raw ptrs of source Packages after Compile.",
+      "visibility": "public",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceManager",
+      "signature": "SourceManager& GetSourceManager()",
+      "description": "Get Source Manager.",
+      "visibility": "public",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetASTContextByPackage",
+      "signature": "ASTContext* GetASTContextByPackage(Ptr<AST::Package> pkg) const",
+      "description": "Get ASTContext by Package.",
+      "visibility": "public",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImportPackages",
+      "signature": "bool ImportPackages()",
+      "description": "Import all packages from other libs.",
+      "visibility": "public",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateAndWriteCachedInfoToDisk",
+      "signature": "bool UpdateAndWriteCachedInfoToDisk()",
+      "description": "",
+      "visibility": "public",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "Errorln(\"close plugin dynamic library failed.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeCacheInfo&& info) = default",
+      "description": "",
+      "visibility": "public",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(const SrcCodeCacheInfo& info) = default",
+      "description": "",
+      "visibility": "public",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(const std::string& code) : code(code)",
+      "description": "",
+      "visibility": "public",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(std::string&& code) : code(std::move(code))",
+      "description": "",
+      "visibility": "public",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeChangeState state, const std::string& code) : state(state), code(code)",
+      "description": "",
+      "visibility": "public",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeChangeState state, std::string&& code) : state(state), code(std::move(code))",
+      "description": "",
+      "visibility": "public",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCHIRContext",
+      "signature": "CHIR::CHIRContext& GetCHIRContext()",
+      "description": "Get the CHIRContext",
+      "visibility": "public",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstAnalysisWrapper",
+      "signature": "const CHIR::ConstAnalysisWrapper& GetConstAnalysisWrapper() const",
+      "description": "",
+      "visibility": "public",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCHIRPackages",
+      "signature": "std::vector<CHIR::Package*> GetAllCHIRPackages() const",
+      "description": "",
+      "visibility": "public",
+      "line": 477,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeserializeCHIR",
+      "signature": "bool DeserializeCHIR()",
+      "description": "",
+      "visibility": "public",
+      "line": 539,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreeCHIRData",
+      "signature": "void FreeCHIRData()",
+      "description": "Manually destruct chirData",
+      "visibility": "public",
+      "line": 550,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ModularizeCompilation",
+      "signature": "bool ModularizeCompilation()",
+      "description": "",
+      "visibility": "protected",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergePackages",
+      "signature": "void MergePackages()",
+      "description": "",
+      "visibility": "protected",
+      "line": 573,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSourceToMember",
+      "signature": "void AddSourceToMember()",
+      "description": "",
+      "visibility": "protected",
+      "line": 575,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ManglingHelpFunction",
+      "signature": "void ManglingHelpFunction(const BaseMangler& baseMangler)",
+      "description": "",
+      "visibility": "protected",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheCompileArgs",
+      "signature": "void CacheCompileArgs()",
+      "description": "",
+      "visibility": "protected",
+      "line": 580,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheSemaUsage",
+      "signature": "void CacheSemaUsage(SemanticInfo&& info)",
+      "description": "",
+      "visibility": "protected",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateMangleNameForCachedInfo",
+      "signature": "void UpdateMangleNameForCachedInfo()",
+      "description": "",
+      "visibility": "protected",
+      "line": 582,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DetectCangjieHome",
+      "signature": "bool DetectCangjieHome()",
+      "description": "",
+      "visibility": "private",
+      "line": 586,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DetectCangjieModules",
+      "signature": "bool DetectCangjieModules()",
+      "description": "",
+      "visibility": "private",
+      "line": 589,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCachedInfo",
+      "signature": "virtual void UpdateCachedInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 599,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "WriteCachedInfo",
+      "signature": "bool WriteCachedInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 600,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ShouldWriteCacheFile",
+      "signature": "bool ShouldWriteCacheFile() const",
+      "description": "",
+      "visibility": "private",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 109
+}

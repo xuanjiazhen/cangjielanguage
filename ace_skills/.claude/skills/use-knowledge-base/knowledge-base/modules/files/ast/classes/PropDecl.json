@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "PropDecl",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "A PropDecl node represents a property declaration.",
+  "baseClasses": [
+    "VarDecl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~PropDecl",
+      "signature": "~PropDecl() override = default",
+      "description": "A PropDecl node represents a property declaration.  struct PropDecl : VarDecl { Position leftCurlPos; < The postion of '{'.  std::vector<OwnedPtr<FuncDecl>> getters; std::vector<OwnedPtr<FuncDecl>> setters; Position rightCurlPos; < The postion of '}'.",
+      "visibility": "private",
+      "line": 1352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExportedDecl",
+      "signature": "bool IsExportedDecl() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOpen",
+      "signature": "bool IsOpen() const noexcept override",
+      "description": "",
+      "visibility": "private",
+      "line": 1358,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1347
+}

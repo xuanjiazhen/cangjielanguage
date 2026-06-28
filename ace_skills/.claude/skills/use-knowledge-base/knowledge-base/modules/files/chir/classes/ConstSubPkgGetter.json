@@ -1,0 +1,177 @@
+{
+  "moduleId": "chir",
+  "className": "ConstSubPkgGetter",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/Checker/ComputeAnnotations.cpp"
+  ],
+  "description": "Get const sub-pkg of a package. Only decls that are possibly valid in const expressions are kept. After that, use \\ref RestoreOriginalPkg to restore to the previous state of the package. Both the member functions can be called only once.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ConstSubPkgGetter",
+      "signature": "explicit ConstSubPkgGetter(AST::Package& p) : pkg",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TakeSubPkg",
+      "signature": "TakeSubPkg(*file)",
+      "description": "",
+      "visibility": "private",
+      "line": 455,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "KeepConstMembersIfAny",
+      "signature": "KeepConstMembersIfAny(pkg.genericInstantiatedDecls, m[&pkg])",
+      "description": "",
+      "visibility": "private",
+      "line": 457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalFile",
+      "signature": "RestoreOriginalFile(*file)",
+      "description": "",
+      "visibility": "private",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalMembers",
+      "signature": "RestoreOriginalMembers(pkg.genericInstantiatedDecls, c->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 466,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalMembers",
+      "signature": "RestoreOriginalMembers(file.decls, c->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 486,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalMembers",
+      "signature": "RestoreOriginalMembers(file.exportedInternalDecls, c->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 489,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalDecl",
+      "signature": "RestoreOriginalDecl(*res.back() )",
+      "description": "",
+      "visibility": "private",
+      "line": 507,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(i == decls.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalMembers",
+      "signature": "RestoreOriginalMembers(decl.GetMemberDecls() , c->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 521,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RestoreOriginalMembers",
+      "signature": "RestoreOriginalMembers(e->constructors, c->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 525,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "KeepConstMembersIfAny",
+      "signature": "KeepConstMembersIfAny(file.decls, m[&file])",
+      "description": "",
+      "visibility": "private",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "KeepConstMembersIfAny",
+      "signature": "KeepConstMembersIfAny(file.exportedInternalDecls, cache2[&file])",
+      "description": "",
+      "visibility": "private",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TakeSubPkg",
+      "signature": "return TakeSubPkg(*d)",
+      "description": "",
+      "visibility": "private",
+      "line": 551,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstType",
+      "signature": "IsConstType(var->ty) )",
+      "description": "",
+      "visibility": "private",
+      "line": 564,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TakeSubPkg",
+      "signature": "return TakeSubPkg(*StaticCast<InheritableDecl>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 629,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TakeSubPkg",
+      "signature": "return TakeSubPkg(*decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 641,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "KeepConstMembersIfAny",
+      "signature": "KeepConstMembersIfAny(type.GetMemberDecls() , m[&type])",
+      "description": "",
+      "visibility": "private",
+      "line": 686,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 449
+}

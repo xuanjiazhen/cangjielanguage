@@ -1,0 +1,228 @@
+{
+  "moduleId": "chir",
+  "className": "BlockGroup",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "Consist of a group of Blocks, included by Func、Lambda、For、Loop、If",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "Block",
+    "Lambda",
+    "ForIn"
+  ],
+  "methods": [
+    {
+      "name": "GetExpressionsNum",
+      "signature": "size_t GetExpressionsNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 559,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddBlock",
+      "signature": "void AddBlock(Block* block)",
+      "description": "",
+      "visibility": "public",
+      "line": 565,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddBlocks",
+      "signature": "void AddBlocks(const std::vector<Block*>& newBlocks)",
+      "description": "",
+      "visibility": "public",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBlockByIdx",
+      "signature": "Block* GetBlockByIdx(size_t idx) const",
+      "description": "",
+      "visibility": "public",
+      "line": 567,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBlocks",
+      "signature": "std::vector<Block*> GetBlocks() const",
+      "description": "",
+      "visibility": "public",
+      "line": 568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEntryBlock",
+      "signature": "Block* GetEntryBlock() const",
+      "description": "",
+      "visibility": "public",
+      "line": 570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEntryBlock",
+      "signature": "void SetEntryBlock(Block* block)",
+      "description": "",
+      "visibility": "public",
+      "line": 571,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc() const",
+      "description": "Get the func where this blockGroup located  if this blockGroup belongs to If/Loop/ForIn/Lambda, the method will also continue looking up until ownerFunc is not empty",
+      "visibility": "public",
+      "line": 582,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncOrLambdaBody",
+      "signature": "BlockGroup* GetFuncOrLambdaBody() const",
+      "description": "Retrieves the function or lambda body which this block group belongs to",
+      "visibility": "public",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOwnerFunc",
+      "signature": "Func* GetOwnerFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 590,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOwnerFunc",
+      "signature": "void SetOwnerFunc(Func* func)",
+      "description": "",
+      "visibility": "public",
+      "line": 591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOwnerExpression",
+      "signature": "Expression* GetOwnerExpression() const",
+      "description": "",
+      "visibility": "public",
+      "line": 593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "BlockGroup* Clone(CHIRBuilder& builder, Func& newFunc) const",
+      "description": "",
+      "visibility": "public",
+      "line": 595,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "BlockGroup* Clone(CHIRBuilder& builder, Lambda& newLambda) const",
+      "description": "",
+      "visibility": "public",
+      "line": 596,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BlockGroup",
+      "signature": "explicit BlockGroup(std::string identifier)",
+      "description": "",
+      "visibility": "private",
+      "line": 598,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~BlockGroup",
+      "signature": "~BlockGroup() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 599,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearBlockGroup",
+      "signature": "void ClearBlockGroup()",
+      "description": "",
+      "visibility": "private",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearBlocksOnly",
+      "signature": "void ClearBlocksOnly()",
+      "description": "",
+      "visibility": "private",
+      "line": 603,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOwnedFuncOnly",
+      "signature": "void SetOwnedFuncOnly(Func* newFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOwnerExpression",
+      "signature": "void SetOwnerExpression(Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 607,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveBlock",
+      "signature": "void RemoveBlock(Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 609,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneBlocks",
+      "signature": "void CloneBlocks(CHIRBuilder& builder, BlockGroup& parent) const",
+      "description": "",
+      "visibility": "private",
+      "line": 611,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 548
+}

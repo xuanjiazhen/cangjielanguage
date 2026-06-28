@@ -1,0 +1,121 @@
+{
+  "moduleId": "sema",
+  "className": "JoinAndMeet",
+  "type": "class",
+  "headerFile": "src/Sema/JoinAndMeet.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Join",
+      "signature": "ErrOrTy Join(bool sprsErr = true)",
+      "description": "Calculate the join (i.e. least upper bound) of two types. sprsErr: suppress error messages. We opt in reporting the summary of errors after the join (meet) finishes and the error messages produced along the calculation are regarded as logs for debuging. Turn the sprsErr from true to false when debuging this module.",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "JoinAsVisibleTy",
+      "signature": "ErrOrTy JoinAsVisibleTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Meet",
+      "signature": "ErrOrTy Meet(bool sprsErr = true)",
+      "description": "Calculate the meet (i.e. greatest lower bound) of two types.",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MeetAsVisibleTy",
+      "signature": "ErrOrTy MeetAsVisibleTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineErrMsg",
+      "signature": "static std::string CombineErrMsg(ErrMsg& msgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ToUserVisibleTy",
+      "signature": "Ptr<AST::Ty> ToUserVisibleTy(Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BatchJoin",
+      "signature": "Ptr<AST::Ty> BatchJoin(const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BatchMeet",
+      "signature": "Ptr<AST::Ty> BatchMeet(const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "JoinOrMeetFuncTy",
+      "signature": "Ptr<AST::Ty> JoinOrMeetFuncTy(const DualMode& mode, const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "JoinOrMeetTupleTy",
+      "signature": "Ptr<AST::Ty> JoinOrMeetTupleTy(const DualMode& mode, const std::set<Ptr<AST::Ty>>& tys)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFinalErrMsgs",
+      "signature": "void AddFinalErrMsgs(const AST::Ty& ty, bool isJoin)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInputValid",
+      "signature": "bool IsInputValid() const",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 30
+}

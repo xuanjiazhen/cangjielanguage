@@ -1,0 +1,294 @@
+{
+  "moduleId": "chir",
+  "className": "SIntDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/SIntDomain.h",
+  "implFiles": [],
+  "description": "domain structure of SInt, using as value to const analysis",
+  "baseClasses": [],
+  "nestedTypes": [
+    "SymbolicBoundsMapIterator"
+  ],
+  "methods": [
+    {
+      "name": "SIntDomain",
+      "signature": "SIntDomain(const ConstantRange& numeric, bool isUnsigned)",
+      "description": "Construct an SInt domain with \\p numeric as numeric range \\p isUnsigned indicates whether the numeric range is a unsigned range or a signed range symbolic ranges are always stored as signed ranges",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SIntDomain",
+      "signature": "SIntDomain(const SIntDomain& other) = default",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SIntDomain",
+      "signature": "SIntDomain(SIntDomain&& other) = default",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~SIntDomain",
+      "signature": "~SIntDomain() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SIntDomain",
+      "signature": "SIntDomain(const ConstantRange& numeric, SymbolicBoundsMap&& symbolics, bool isUnsigned)",
+      "description": "Construct an SIntDomain with \\p numeric as numeric range and \\p symbolics as symbolic range This is usually used only for internal constructs. Note that each numeric bound of symbolic ranges must be non trivial.",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SIntDomain",
+      "signature": "SIntDomain(const ConstantRange& numeric, PtrSymbol symbol, const ConstantRange& symbolicBound)",
+      "description": "Constructs an SIntDomain with \\p numeric as numeric range and one pair of symbolic range represented by {\\p symbol, \\p symbolicBound}.",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTop",
+      "signature": "bool IsTop() const",
+      "description": "check domain is top",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNonTrivial",
+      "signature": "bool IsNonTrivial() const",
+      "description": "check domain is non top",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBottom",
+      "signature": "bool IsBottom() const",
+      "description": "check domain is bottom",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "Formatter ToString(bool asUnsigned, Radix radix = Radix::R10) const",
+      "description": "beauty printer for SIntDomain with specific unsigned flag and radix.",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "Formatter ToString() const",
+      "description": "default beauty printer for SIntDomain.",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "From",
+      "signature": "static Mem<SIntDomain> From(const LiteralValue& literal)",
+      "description": "static constructor from CHIR literal value",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FromNumeric",
+      "signature": "static Mem<SIntDomain> FromNumeric(RelationalOperation rel, const SInt& value, bool isUnsigned)",
+      "description": "static constructor from SInt value and relation, for example < 10",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FromSymbolic",
+      "signature": "static Mem<SIntDomain> FromSymbolic(RelationalOperation rel, PtrSymbol symbol, IntWidth width, bool isUnsigned)",
+      "description": "static constructor from symbol and relation",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Top",
+      "signature": "static Mem<SIntDomain> Top(IntWidth width, bool isUnsigned)",
+      "description": "static constructor of top domain",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Bottom",
+      "signature": "static Mem<SIntDomain> Bottom(IntWidth width, bool isUnsigned)",
+      "description": "static constructor of bottom domain",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "NumericBound",
+      "signature": "const ConstantRange& NumericBound() const&",
+      "description": "Get constant range from domain.",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NumericBound",
+      "signature": "ConstantRange NumericBound() &&",
+      "description": "Get constant range from domain.",
+      "visibility": "public",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Width",
+      "signature": "IntWidth Width() const",
+      "description": "Get domain width.",
+      "visibility": "public",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnsigned",
+      "signature": "bool IsUnsigned() const",
+      "description": "whether domain is unsigned.",
+      "visibility": "public",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SymbolicBoundsMapIterator",
+      "signature": "SymbolicBoundsMapIterator(const SymbolicBoundsMap& map)",
+      "description": "iterator constructor for symbolic bounds.",
+      "visibility": "public",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "std::map<PtrSymbol, ConstantRange>::const_iterator Begin() const",
+      "description": "get begin iterator.",
+      "visibility": "public",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "std::map<PtrSymbol, ConstantRange>::const_iterator End() const",
+      "description": "get end iterator.",
+      "visibility": "public",
+      "line": 172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Empty",
+      "signature": "bool Empty() const",
+      "description": "check whether map is empty.",
+      "visibility": "public",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SymbolicBounds",
+      "signature": "SymbolicBoundsMapIterator SymbolicBounds() const",
+      "description": "get symbolic bounds from SIntDomain.",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindSymbolicBound",
+      "signature": "const ConstantRange* FindSymbolicBound(PtrSymbol symbol) const",
+      "description": "Returns a pointer to the ConstantRange if this domain has a bound against \\p symbol, or null pointer otherwise",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSingleValue",
+      "signature": "bool IsSingleValue() const",
+      "description": "check if constant range in domain is single value. [a, a+1)",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToWidth",
+      "signature": "static IntWidth ToWidth(const Ptr<Type>& type)",
+      "description": "get width from CHIR type",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Intersects",
+      "signature": "static Mem<SIntDomain> Intersects(const Mem<SIntDomain>& lhs, const Mem<SIntDomain>& rhs)",
+      "description": "get intersect domain from two domains.",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Unions",
+      "signature": "static Mem<SIntDomain> Unions(const Mem<SIntDomain>& lhs, const Mem<SIntDomain>& rhs)",
+      "description": "get union domain from two domains.",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSame",
+      "signature": "bool IsSame(const SIntDomain& domain) const",
+      "description": "check whether domain is same as input domain.",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

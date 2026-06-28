@@ -1,0 +1,40 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "ASTCacheCalculator",
+  "type": "class",
+  "headerFile": "include/cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+  "implFiles": [],
+  "description": "a class that computes the information necessary to be kept for further incremental compilation, and also data that may later be used to analyse changed decls since last compilation.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ASTCacheCalculator",
+      "signature": "ASTCacheCalculator(const AST::Package& p, const std::pair<bool, bool>& srcInfo)",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ASTCacheCalculator",
+      "signature": "~ASTCacheCalculator()",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walk",
+      "signature": "void Walk() const",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

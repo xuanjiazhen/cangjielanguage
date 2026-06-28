@@ -1,0 +1,73 @@
+{
+  "moduleId": "chir",
+  "className": "InstanceOf",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Judge whether an object is specific type, we will get a result in runtime.  Cangjie Code: interface I {} class A <: I {} var x: I = A() println(x is A)  // judge whether `x`'s type is class `A` in runtime",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetObject",
+      "signature": "Value* GetObject() const",
+      "description": "Get the object to test against",
+      "visibility": "public",
+      "line": 1232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const",
+      "description": "Get the tested type",
+      "visibility": "public",
+      "line": 1235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstanceOf",
+      "signature": "explicit InstanceOf(Value* operand, Type* ty, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InstanceOf",
+      "signature": "~InstanceOf() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "InstanceOf* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1245,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1223
+}

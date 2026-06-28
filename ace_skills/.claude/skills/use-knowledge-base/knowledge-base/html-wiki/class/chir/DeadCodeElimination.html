@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeadCodeElimination - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Optimization.html">Optimization</a> / DeadCodeElimination</div>
+<h1>DeadCodeElimination</h1><p>CHIR Opt Pass: summary of useless code elimination pass.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Optimization/DeadCodeElimination.h</div><h2>Public 方法 (8)</h2><div class="mi pub" id="ClearUnreachableMarkBlock">
+<span class="nm">ClearUnreachableMarkBlock</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to remove blocks which is marked unreachable</div>
+<div class="sig">void ClearUnreachableMarkBlock(const Package&amp; package) const</div>
+
+</div><div class="mi pub" id="DeadCodeElimination">
+<span class="nm">DeadCodeElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor for dead code elimination pass</div>
+<div class="sig">explicit DeadCodeElimination(CHIRBuilder&amp; builder, DiagAdapter&amp; diag, const Package&amp; curPkg)</div>
+
+</div><div class="mi pub" id="NothingTypeExprElimination">
+<span class="nm">NothingTypeExprElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to delete nothing type</div>
+<div class="sig">void NothingTypeExprElimination(const Package&amp; package, bool isDebug)</div>
+
+</div><div class="mi pub" id="ReportUnusedCode">
+<span class="nm">ReportUnusedCode</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to report unused block warning</div>
+<div class="sig">void ReportUnusedCode(const Package&amp; package, const GlobalOptions&amp; opts)</div>
+
+</div><div class="mi pub" id="UnreachableBlockElimination">
+<span class="nm">UnreachableBlockElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to do unreachable block elimination</div>
+<div class="sig">void UnreachableBlockElimination(const Package&amp; package, bool isDebug) const</div>
+
+</div><div class="mi pub" id="UnreachableBlockElimination">
+<span class="nm">UnreachableBlockElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to do unreachable block elimination</div>
+<div class="sig">void UnreachableBlockElimination(const std::vector&lt;const Func*&gt;&amp; funcs, bool isDebug) const</div>
+
+</div><div class="mi pub" id="UselessExprElimination">
+<span class="nm">UselessExprElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to do useless expr elimination</div>
+<div class="sig">void UselessExprElimination(const Package&amp; package, bool isDebug) const</div>
+
+</div><div class="mi pub" id="UselessFuncElimination">
+<span class="nm">UselessFuncElimination</span> <span class="tag tag-pub">public</span>
+<div class='desc'>process to do useless function elimination</div>
+<div class="sig">void UselessFuncElimination(Package&amp; package, const GlobalOptions&amp; opts)</div>
+
+</div><h2>Private 方法 (24)</h2><div class="mi priv" id="BreakBranchConnection">
+<span class="nm">BreakBranchConnection</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void BreakBranchConnection(const Block&amp; block) const</div>
+
+</div><div class="mi priv" id="CheckAllUsersIsNotUse">
+<span class="nm">CheckAllUsersIsNotUse</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool CheckAllUsersIsNotUse(const Value&amp; value, const std::vector&lt;Expression*&gt;&amp; users)</div>
+
+</div><div class="mi priv" id="CheckOneUsers">
+<span class="nm">CheckOneUsers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckOneUsers(const std::vector&lt;Expression*&gt;&amp; users) const</div>
+
+</div><div class="mi priv" id="CheckTwoUsers">
+<span class="nm">CheckTwoUsers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckTwoUsers(const std::vector&lt;Expression*&gt;&amp; users) const</div>
+
+</div><div class="mi priv" id="CheckUselessBlock">
+<span class="nm">CheckUselessBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUselessBlock(const Block&amp; block) const</div>
+
+</div><div class="mi priv" id="CheckUselessExpr">
+<span class="nm">CheckUselessExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUselessExpr(const Expression&amp; expr, bool isReportWarning = false) const</div>
+
+</div><div class="mi priv" id="CheckUselessFunc">
+<span class="nm">CheckUselessFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUselessFunc(const Func&amp; func, const GlobalOptions&amp; opts, bool usingReflectPackage)</div>
+
+</div><div class="mi priv" id="ClearUnreachableMarkBlockForFunc">
+<span class="nm">ClearUnreachableMarkBlockForFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ClearUnreachableMarkBlockForFunc(const BlockGroup&amp; body) const</div>
+
+</div><div class="mi priv" id="DiagUnusedLambdaVariable">
+<span class="nm">DiagUnusedLambdaVariable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnusedLambdaVariable(const Debug&amp; expr)</div>
+
+</div><div class="mi priv" id="DiagUnusedVariable">
+<span class="nm">DiagUnusedVariable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnusedVariable(const Debug&amp; expr)</div>
+
+</div><div class="mi priv" id="DiagUnusedVariableForLocalVar">
+<span class="nm">DiagUnusedVariableForLocalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnusedVariableForLocalVar(const Debug&amp; expr, bool isDebug)</div>
+
+</div><div class="mi priv" id="DiagUnusedVariableForParam">
+<span class="nm">DiagUnusedVariableForParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagUnusedVariableForParam(const Debug&amp; expr)</div>
+
+</div><div class="mi priv" id="GetLiteralFromExprKind">
+<span class="nm">GetLiteralFromExprKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GetLiteralFromExprKind(const ExprKind&amp; kind) const</div>
+
+</div><div class="mi priv" id="GetUnreachableExpression">
+<span class="nm">GetUnreachableExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Expression&gt; GetUnreachableExpression(const CHIR::Block&amp; block, bool&amp; isNormal) const</div>
+
+</div><div class="mi priv" id="NothingTypeExprEliminationForFunc">
+<span class="nm">NothingTypeExprEliminationForFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void NothingTypeExprEliminationForFunc(BlockGroup&amp; funcBody, bool isDebug)</div>
+
+</div><div class="mi priv" id="ReportUnusedCodeInFunc">
+<span class="nm">ReportUnusedCodeInFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedCodeInFunc(const BlockGroup&amp; body, const GlobalOptions&amp; opts)</div>
+
+</div><div class="mi priv" id="ReportUnusedExpression">
+<span class="nm">ReportUnusedExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedExpression(Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="ReportUnusedFunc">
+<span class="nm">ReportUnusedFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedFunc(const Func&amp; func, const GlobalOptions&amp; opts)</div>
+
+</div><div class="mi priv" id="ReportUnusedGlobalVar">
+<span class="nm">ReportUnusedGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedGlobalVar(const GlobalVar&amp; globalVar)</div>
+
+</div><div class="mi priv" id="ReportUnusedLocalVariable">
+<span class="nm">ReportUnusedLocalVariable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedLocalVariable(const Expression&amp; expr, bool isDebug)</div>
+
+</div><div class="mi priv" id="TryReportUnusedOnExpr">
+<span class="nm">TryReportUnusedOnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TryReportUnusedOnExpr(Expression&amp; expr, const GlobalOptions&amp; opts, bool blockUsed)</div>
+
+</div><div class="mi priv" id="UnreachableBlockEliminationForFunc">
+<span class="nm">UnreachableBlockEliminationForFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UnreachableBlockEliminationForFunc(const BlockGroup&amp; body, bool isDebug) const</div>
+
+</div><div class="mi priv" id="UselessExprEliminationForFunc">
+<span class="nm">UselessExprEliminationForFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UselessExprEliminationForFunc(const Func&amp; func, bool isDebug) const</div>
+
+</div><div class="mi priv" id="UselessVariableCheckForFunc">
+<span class="nm">UselessVariableCheckForFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UselessVariableCheckForFunc(const BlockGroup&amp; funcBody, bool isDebug)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

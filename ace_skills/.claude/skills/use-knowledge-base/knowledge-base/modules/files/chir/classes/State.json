@@ -1,0 +1,331 @@
+{
+  "moduleId": "chir",
+  "className": "State",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ValueAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "AbstractDomain<State<ValueDomain",
+    "ValueStatePool>>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InitToTopOrTopRef",
+      "signature": "InitToTopOrTopRef(dest, isRef)",
+      "description": "",
+      "visibility": "public",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitToTopOrTopRef",
+      "signature": "InitToTopOrTopRef(dest, isRef)",
+      "description": "",
+      "visibility": "public",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAbstractValueWithTopBottom",
+      "signature": "return CheckAbstractValueWithTopBottom(absObj)",
+      "description": "",
+      "visibility": "public",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateWithoutChildren",
+      "signature": "PropagateWithoutChildren(src, dest, targetProgramState)",
+      "description": "",
+      "visibility": "public",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(srcChildren.size() >= destChildren.size())",
+      "description": "",
+      "visibility": "public",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateWithoutChildren",
+      "signature": "PropagateWithoutChildren(srcChildren[i], destChildren[i], targetProgramState)",
+      "description": "",
+      "visibility": "public",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(it->second.GetKind() == ValueDomain::ValueKind::REF)",
+      "description": "",
+      "visibility": "public",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(oRefIt->second) )",
+      "description": "",
+      "visibility": "public",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(refIt->second) )",
+      "description": "",
+      "visibility": "public",
+      "line": 344,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetChildren",
+      "signature": "return GetChildren(std::get<AbstractObject*>(refIt->second) )",
+      "description": "",
+      "visibility": "public",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!dest->GetType() || dest->GetType()->IsRef() || dest->GetType()->IsGeneric())",
+      "description": "",
+      "visibility": "public",
+      "line": 372,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Update",
+      "signature": "Update(dest, ref)",
+      "description": "",
+      "visibility": "public",
+      "line": 374,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetToBound",
+      "signature": "SetToBound(obj, /* isTop = */ true)",
+      "description": "",
+      "visibility": "public",
+      "line": 376,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!dest->GetType() || dest->GetType()->IsRef())",
+      "description": "",
+      "visibility": "public",
+      "line": 383,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(firstRef->IsRef() )",
+      "description": "",
+      "visibility": "public",
+      "line": 385,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Update",
+      "signature": "Update(dest, refOuter)",
+      "description": "",
+      "visibility": "public",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetToBound",
+      "signature": "SetToBound(obj, true)",
+      "description": "",
+      "visibility": "public",
+      "line": 392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(programState.Find(dest) == programState.End())",
+      "description": "",
+      "visibility": "private",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(src->IsFunc() )",
+      "description": "",
+      "visibility": "private",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "setChildState",
+      "signature": "setChildState(child, i)",
+      "description": "",
+      "visibility": "private",
+      "line": 519,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetToBound",
+      "signature": "SetToBound(obj, /* isTop = */ true)",
+      "description": "",
+      "visibility": "private",
+      "line": 536,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetNonTopChildrenStateToTop",
+      "signature": "SetNonTopChildrenStateToTop(GetChildren(obj) )",
+      "description": "",
+      "visibility": "private",
+      "line": 537,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(childIt != programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 550,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(srcChildren.size() == destChildren.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(srcStateIt != programState.End() )",
+      "description": "",
+      "visibility": "private",
+      "line": 569,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateWithoutChildren",
+      "signature": "PropagateWithoutChildren(srcObj, targetObj, &gs.programState)",
+      "description": "",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(obj) )",
+      "description": "",
+      "visibility": "private",
+      "line": 600,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(objChildren.size() == destChildren.size())",
+      "description": "",
+      "visibility": "private",
+      "line": 608,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "setChildState",
+      "signature": "setChildState(destChildren[i], i)",
+      "description": "",
+      "visibility": "private",
+      "line": 610,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateChildren",
+      "signature": "CreateChildren(dest, objChildren.size() , setChildState)",
+      "description": "",
+      "visibility": "private",
+      "line": 613,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<Ref*>(v2) )",
+      "description": "",
+      "visibility": "private",
+      "line": 626,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(v1) )",
+      "description": "",
+      "visibility": "private",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::holds_alternative<AbstractObject*>(v2) )",
+      "description": "",
+      "visibility": "private",
+      "line": 647,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(std::get<AbstractObject*>(v1) == std::get<AbstractObject*>(v2))",
+      "description": "",
+      "visibility": "private",
+      "line": 650,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(lhsObj && rhsObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 45
+}

@@ -1,0 +1,40 @@
+{
+  "moduleId": "chir",
+  "className": "TypeCastCheck",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Checker/TypeCastCheck.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TypeCastCheck",
+      "signature": "explicit TypeCastCheck(DiagAdapter& diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 17,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Package& package, size_t threadNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

@@ -1,0 +1,58 @@
+{
+  "moduleId": "basic",
+  "className": "InteropCJPackageConfigReader",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/InteropCJPackageConfigReader.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Parse",
+      "signature": "bool Parse(const std::string& filePath)",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackage",
+      "signature": "std::optional<PackageConfig> GetPackage(const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetApiStrategy",
+      "signature": "InteropCJStrategy GetApiStrategy(const std::string& packageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeStrategy",
+      "signature": "InteropCJGenericStrategyType GetGenericTypeStrategy(const std::string& packageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Validate",
+      "signature": "bool Validate() const",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 70
+}

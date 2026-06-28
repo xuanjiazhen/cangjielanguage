@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "ConstFloatVal",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Analysis/ConstAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ConstValue"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~ConstFloatVal",
+      "signature": "~ConstFloatVal() final = default",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "std::optional<std::unique_ptr<ConstValue>> Join(const ConstValue& rhs) const override",
+      "description": "join two state of const value, return nullopt if no change happened.",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "std::unique_ptr<ConstValue> Clone() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVal",
+      "signature": "double GetVal() const",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 140
+}

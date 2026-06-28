@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lex (词法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html" class="active">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Lex (词法分析)</div>
+
+<h1>Lex (词法分析)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">4</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">6</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">159</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">7</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="basic.html">Basic (基础设施)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (6)</h2><div class="card">
+<h3><a href="../class/lex/LexerImpl.html">LexerImpl</a></h3>
+<div class="desc">词法分析器实现，Lexer 的内部实现类</div>
+<div class="meta">118 方法 (16 public) · src/Lex/LexerImpl.h</div></div><div class="card">
+<h3><a href="../class/lex/Lexer.html">Lexer</a></h3>
+<div class="desc">词法分析器，将源代码字符流转换为 Token 序列</div>
+<div class="meta">27 方法 (27 public) · include/cangjie/Lex/Lexer.h</div></div><div class="card">
+<h3><a href="../class/lex/Token.html">Token</a></h3>
+<div class="desc">词法单元，携带 Token 类型和源码位置信息</div>
+<div class="meta">14 方法 (0 public) · include/cangjie/Lex/Token.h</div></div><div class="card">
+<h3><a href="../class/lex/LexerConfig.html">LexerConfig</a></h3>
+<div class="desc">arg pack for creation of LexerImpl</div>
+<div class="meta">0 方法 (0 public) · src/Lex/LexerImpl.h</div></div><div class="card">
+<h3><a href="../class/lex/PositionHash32.html">PositionHash32</a></h3>
+<div class="desc">Hash function for Position using Hash32</div>
+<div class="meta">0 方法 (0 public) · src/Lex/LexerImpl.h</div></div><div class="card">
+<h3><a href="../class/lex/StringPart.html">StringPart</a></h3>
+<div class="desc">Split string literal into string content and string expression.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Lex/Token.h</div></div><h2>自由函数 (7)</h2><div class="mi pub">
+<span class="nm"><a href="../function/lex/GetContextualKeyword.html">GetContextualKeyword</a></span>
+<div class="desc"></div>
+<div class="sig">const std::vector&lt;TokenKind&gt;&amp; GetContextualKeyword()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/IsContextualKeyword.html">IsContextualKeyword</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsContextualKeyword(std::string_view s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/IsExperimental.html">IsExperimental</a></span>
+<div class="desc">Check if a given token is experimental</div>
+<div class="sig">inline bool IsExperimental(const char* token)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/IsLegalEscape.html">IsLegalEscape</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsLegalEscape(int32_t ch)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/IsMacroEscape.html">IsMacroEscape</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsMacroEscape(char ch)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/IsSingleQuote.html">IsSingleQuote</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsSingleQuote(int32_t ch)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/lex/Len.html">Len</a></span>
+<div class="desc">Get the length of some TokenKind.</div>
+<div class="sig">inline int Len(TokenKind tokenKind)</div></div><h2>源文件 (4)</h2><div class="fl"><div class="fi">include/cangjie/Lex/Lexer.h</div><div class="fi">include/cangjie/Lex/Token.h</div><div class="fi">src/Lex/Lexer.cpp</div><div class="fi">src/Lex/LexerImpl.h</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

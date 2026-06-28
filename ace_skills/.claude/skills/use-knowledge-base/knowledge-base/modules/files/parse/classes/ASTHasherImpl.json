@@ -1,0 +1,375 @@
+{
+  "moduleId": "parse",
+  "className": "ASTHasherImpl",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Parse/ASTHasher.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ASTHasherImpl",
+      "signature": "ASTHasherImpl() : value",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(whatTypeToHash == NON_POSITION)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(sizeof...(inputs) != 0)",
+      "description": "",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "void",
+      "signature": "static void(*hashFuncMap[nodeKind]) (ASTHasherImpl&, Ptr<const Node>)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "void",
+      "signature": "static void(*hashFuncMapOnlyPosition[nodeKind]) (ASTHasherImpl&, Ptr<const Node>)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "void",
+      "signature": "static void(*hashFuncMapNonPosition[nodeKind]) (ASTHasherImpl&, Ptr<const Node>)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SUPERHash",
+      "signature": "SUPERHash(node.TestAttr(attr) )",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(whatTypeToHash != NON_POSITION)",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(expr.curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineHash",
+      "signature": "CombineHash(att)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(whatTypeToHash != NON_POSITION)",
+      "description": "",
+      "visibility": "private",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(decl.curFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(maTarget->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 497,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(refTarget->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 534,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(refTarget->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 690,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(refTarget->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(kind < nodeKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 787,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(whatTypeToHash == ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 788,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(hashFuncMap[kind])",
+      "description": "",
+      "visibility": "private",
+      "line": 789,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(hashFuncMapOnlyPosition[kind])",
+      "description": "",
+      "visibility": "private",
+      "line": 792,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(hashFuncMapNonPosition[kind])",
+      "description": "",
+      "visibility": "private",
+      "line": 795,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "private",
+      "line": 824,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "private",
+      "line": 856,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashConstraints",
+      "signature": "HashConstraints(*decl.generic)",
+      "description": "",
+      "visibility": "private",
+      "line": 899,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashGenericConstraints",
+      "signature": "HashGenericConstraints(*constraint.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 909,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashAnnotationsDeclBody",
+      "signature": "HashAnnotationsDeclBody(decl.annotations)",
+      "description": "",
+      "visibility": "private",
+      "line": 912,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "uppers",
+      "signature": "std::vector<Ptr<const Type>> uppers(upperBounds.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 918,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashDeclBody",
+      "signature": "HashDeclBody(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 931,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constraints",
+      "signature": "std::vector<std::pair<std::string, Ptr<const GenericConstraint>>> constraints(g.genericConstraints.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 938,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashGenericConstraints",
+      "signature": "HashGenericConstraints(*constraint.second)",
+      "description": "",
+      "visibility": "private",
+      "line": 945,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineHash",
+      "signature": "CombineHash(mod)",
+      "description": "",
+      "visibility": "private",
+      "line": 991,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashSpecificModifiers",
+      "signature": "HashSpecificModifiers(decl, {TokenKind::OPEN, TokenKind::ABSTRACT})",
+      "description": "",
+      "visibility": "private",
+      "line": 1006,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineHash",
+      "signature": "CombineHash(param->identifier.Val() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1016,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineHash",
+      "signature": "CombineHash(param->begin)",
+      "description": "",
+      "visibility": "private",
+      "line": 1025,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashAnnotationsNoOrder",
+      "signature": "HashAnnotationsNoOrder(cons)",
+      "description": "",
+      "visibility": "private",
+      "line": 1057,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "hashes",
+      "signature": "std::vector<hash_type> hashes(annos.size() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1062,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CombineTwoHashes",
+      "signature": "CombineTwoHashes(h)",
+      "description": "",
+      "visibility": "private",
+      "line": 1072,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashAnnotationsNoOrder",
+      "signature": "HashAnnotationsNoOrder(cons)",
+      "description": "",
+      "visibility": "private",
+      "line": 1085,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HashSpecificModifiers",
+      "signature": "HashSpecificModifiers(decl, {TokenKind::MUT})",
+      "description": "",
+      "visibility": "private",
+      "line": 1101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "private",
+      "line": 1104,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 127
+}

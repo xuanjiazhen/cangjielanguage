@@ -1,0 +1,271 @@
+{
+  "moduleId": "sema",
+  "className": "GlobalVarChecker",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/LegalityOfUsage/GlobalVarChecker.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DoCollect",
+      "signature": "void DoCollect(const Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectForVar",
+        "IsGlobalOrStaticOrConstVar"
+      ]
+    },
+    {
+      "name": "DoCheck",
+      "signature": "void DoCheck(const Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckCrossFile",
+        "CheckInSameFile"
+      ]
+    },
+    {
+      "name": "CollectForStaticVar",
+      "signature": "template <typename DeclType> void CollectForStaticVar(const Decl& structDecl)",
+      "description": "Collect all static variables in the class or struct. DeclType will be `ClassDecl` or `StructDecl`.",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectForStaticInit",
+        "CollectForVar",
+        "IsGlobalOrStaticOrConstVar",
+        "IsStaticInitializer",
+        "emplace",
+        "get"
+      ]
+    },
+    {
+      "name": "CollectForVar",
+      "signature": "void CollectForVar(const Decl& decl)",
+      "description": "For each global variable, we collect all other global variables it MAY use during the initialization. With a conservative strategy, the collecting phrase analyzes recursively all functions it refers, i.e., it conducts a context-insensitive reachability analysis.  ``` let g1 = foo() // g1 may use { g2 } though it will not use g2 actually. let g2 = 3     // g2 may use { } func foo() { let _ = bar // NO calling } func bar() { g2 = 4 }",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectVarUsageBFS",
+        "GetOrBuildNode",
+        "IsConst",
+        "TestAnyAttr"
+      ]
+    },
+    {
+      "name": "CollectVarUsageBFS",
+      "signature": "void CollectVarUsageBFS(const Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectVarUsageBFSImpl",
+        "count",
+        "empty",
+        "front",
+        "insert",
+        "pop",
+        "push"
+      ]
+    },
+    {
+      "name": "CollectVarUsageBFSImpl",
+      "signature": "void CollectVarUsageBFSImpl(const Node& node, std::queue<Ptr<const Node>>& worklist)",
+      "description": "",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CanBeIgnored",
+        "CollectInMemberAccessExpr",
+        "CollectInRefExpr",
+        "GetDefaultInitVariables",
+        "GetTargetIfShouldCollect",
+        "IsInstanceConstructor",
+        "VisitAction",
+        "Walk",
+        "Walker",
+        "a",
+        "constructor",
+        "emplace",
+        "exprs",
+        "get",
+        "init",
+        "push",
+        "walker"
+      ]
+    },
+    {
+      "name": "CollectForStaticInit",
+      "signature": "void CollectForStaticInit(const FuncDecl& staticInit, const std::unordered_set<Ptr<Decl>>& staticVars)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CollectVarUsageBFS",
+        "DiagnoseRefactor",
+        "EnableAttr",
+        "GetOrBuildNode",
+        "GetTarget",
+        "TestAttr",
+        "Val",
+        "VisitAction",
+        "Walk",
+        "Walker",
+        "count",
+        "emplace",
+        "get"
+      ]
+    },
+    {
+      "name": "GetDefaultInitVariables",
+      "signature": "std::vector<Ptr<VarDecl>> GetDefaultInitVariables(Decl& outerDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": []
+    },
+    {
+      "name": "GetDefaultInitVariablesInStruct",
+      "signature": "template <ASTKind Kind> std::vector<Ptr<VarDecl>> GetDefaultInitVariablesInStruct(Decl& structDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "TestAttr",
+        "get",
+        "push_back"
+      ]
+    },
+    {
+      "name": "CollectInRefExpr",
+      "signature": "void CollectInRefExpr(const AST::RefExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddEdge",
+        "IsRefGlobalOrStaticVar",
+        "TestAnyAttr"
+      ]
+    },
+    {
+      "name": "CollectInMemberAccessExpr",
+      "signature": "void CollectInMemberAccessExpr(const MemberAccess& ma)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddEdge",
+        "IsGlobalOrStaticOrConstVar"
+      ]
+    },
+    {
+      "name": "CheckInSameFile",
+      "signature": "bool CheckInSameFile() const",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CheckVarUsageForDefNode"
+      ]
+    },
+    {
+      "name": "CheckVarUsageForDefNode",
+      "signature": "bool CheckVarUsageForDefNode(const DefNode& defNode) const",
+      "description": "",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "Diagnose",
+        "GetTarget",
+        "IsInSameFile",
+        "Val"
+      ]
+    },
+    {
+      "name": "CheckCrossFile",
+      "signature": "void CheckCrossFile(const Package& package)",
+      "description": "Though we can reorder the initialization order of global variables from different files, we must obey that variables in a same file are initialized in their definition order. Thus, we add a fake def-use edge between variables in the same file. ``` let g = bar() let h = baz() let u = baz() ``` We add fake def-use edges: h <- g, u <- g, u <- h; thus, we ensure that `g` will be initialized first; then, `h` and `u` are initialized.",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddInitializationOrderEdge",
+        "CheckByToposort"
+      ]
+    },
+    {
+      "name": "AddInitializationOrderEdge",
+      "signature": "void AddInitializationOrderEdge(const File& file)",
+      "description": "",
+      "visibility": "private",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddEdge",
+        "get"
+      ]
+    },
+    {
+      "name": "CheckByToposort",
+      "signature": "void CheckByToposort()",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "ToposortDFS"
+      ]
+    },
+    {
+      "name": "ToposortDFS",
+      "signature": "bool ToposortDFS(DefNode& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "Diagnose"
+      ]
+    }
+  ],
+  "line": 242
+}

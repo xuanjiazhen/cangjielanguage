@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaSourceCodeGenerator - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_Java.html">Java</a> / <a href="../../subdir/sema/NativeFFI_Java_JavaCodeGenerator.html">JavaCodeGenerator</a> / JavaSourceCodeGenerator</div>
+<h1>JavaSourceCodeGenerator</h1><p>代码生成</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h</div><h2>继承</h2><p><a href="../../class/sema/AbstractSourceCodeGenerator.html">AbstractSourceCodeGenerator</a></p><h2>嵌套类型</h2><p>CJMappingInterface_fwd</p><h2>Public 方法 (1)</h2><div class="mi pub" id="IsDeclAppropriateForGeneration">
+<span class="nm">IsDeclAppropriateForGeneration</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsDeclAppropriateForGeneration(const Decl&amp; declArg)</div>
+
+</div><h2>Private 方法 (44)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AddAllCtorsForCJMappingEnum">
+<span class="nm">AddAllCtorsForCJMappingEnum</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddAllCtorsForCJMappingEnum(const EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="AddAttachCJObject">
+<span class="nm">AddAttachCJObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddAttachCJObject()</div>
+
+</div><div class="mi priv" id="AddCJLockField">
+<span class="nm">AddCJLockField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddCJLockField()</div>
+
+</div><div class="mi priv" id="AddClassAnalyser">
+<span class="nm">AddClassAnalyser</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddClassAnalyser()</div>
+
+</div><div class="mi priv" id="AddClassAnalyserCtorParams">
+<span class="nm">AddClassAnalyserCtorParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddClassAnalyserCtorParams()</div>
+
+</div><div class="mi priv" id="AddClassDeclaration">
+<span class="nm">AddClassDeclaration</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddClassDeclaration()</div>
+
+</div><div class="mi priv" id="AddConstructor">
+<span class="nm">AddConstructor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructor(const FuncDecl&amp; ctor, const std::string&amp; superCall, bool isForCangjie)</div>
+
+</div><div class="mi priv" id="AddConstructor">
+<span class="nm">AddConstructor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructor(const FuncDecl&amp; ctor)</div>
+
+</div><div class="mi priv" id="AddConstructors">
+<span class="nm">AddConstructors</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddConstructors()</div>
+
+</div><div class="mi priv" id="AddDetachCJObject">
+<span class="nm">AddDetachCJObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddDetachCJObject()</div>
+
+</div><div class="mi priv" id="AddEndClassParenthesis">
+<span class="nm">AddEndClassParenthesis</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddEndClassParenthesis()</div>
+
+</div><div class="mi priv" id="AddEqualOrIdentityMethod">
+<span class="nm">AddEqualOrIdentityMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddEqualOrIdentityMethod(bool hasHascodeMethod, bool hasEqualsMethod, bool hasToStringMethod)</div>
+
+</div><div class="mi priv" id="AddFinalize">
+<span class="nm">AddFinalize</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddFinalize()</div>
+
+</div><div class="mi priv" id="AddGuardClass">
+<span class="nm">AddGuardClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddGuardClass()</div>
+
+</div><div class="mi priv" id="AddGuardField">
+<span class="nm">AddGuardField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddGuardField()</div>
+
+</div><div class="mi priv" id="AddHeader">
+<span class="nm">AddHeader</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddHeader()</div>
+
+</div><div class="mi priv" id="AddHeaderWithPackageName">
+<span class="nm">AddHeaderWithPackageName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddHeaderWithPackageName(std::string&amp; curPackageName)</div>
+
+</div><div class="mi priv" id="AddImport">
+<span class="nm">AddImport</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::string AddImport(Ptr&lt;Ty&gt; ty, std::set&lt;std::string&gt;* javaImports, const std::string* curPackageName)</div>
+
+</div><div class="mi priv" id="AddInstanceMethod">
+<span class="nm">AddInstanceMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInstanceMethod(const FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="AddInterfaceDeclaration">
+<span class="nm">AddInterfaceDeclaration</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInterfaceDeclaration()</div>
+
+</div><div class="mi priv" id="AddInterfaceFwdClass">
+<span class="nm">AddInterfaceFwdClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>This Class is used to forward default call to CJ side. final class CJMappingInterface_fwd { private CJMappingInterface_fwd() {} static { loadLibrary(&quot;UNNAMED&quot;); }  public static native void foo_default_impl(CJMappingInterface selfobj); }</div>
+<div class="sig">void AddInterfaceFwdClass()</div>
+
+</div><div class="mi priv" id="AddInterfaceFwdClassNativeMethod">
+<span class="nm">AddInterfaceFwdClassNativeMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInterfaceFwdClassNativeMethod()</div>
+
+</div><div class="mi priv" id="AddInterfaceMethods">
+<span class="nm">AddInterfaceMethods</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddInterfaceMethods()</div>
+
+</div><div class="mi priv" id="AddLoadLibrary">
+<span class="nm">AddLoadLibrary</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddLoadLibrary()</div>
+
+</div><div class="mi priv" id="AddMethods">
+<span class="nm">AddMethods</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddMethods()</div>
+
+</div><div class="mi priv" id="AddNativeDeleteCJObject">
+<span class="nm">AddNativeDeleteCJObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddNativeDeleteCJObject()</div>
+
+</div><div class="mi priv" id="AddNativeDetachCJObject">
+<span class="nm">AddNativeDetachCJObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddNativeDetachCJObject()</div>
+
+</div><div class="mi priv" id="AddNativeInitCJObject">
+<span class="nm">AddNativeInitCJObject</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddNativeInitCJObject(const std::vector&lt;OwnedPtr&lt;Cangjie::AST::FuncParam&gt;&gt;&amp; params, const FuncDecl&amp; ctor)</div>
+
+</div><div class="mi priv" id="AddOverrideMaskField">
+<span class="nm">AddOverrideMaskField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddOverrideMaskField()</div>
+
+</div><div class="mi priv" id="AddPrivateCtorForCJMappring">
+<span class="nm">AddPrivateCtorForCJMappring</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddPrivateCtorForCJMappring()</div>
+
+</div><div class="mi priv" id="AddPrivateCtorForCJMappringEnum">
+<span class="nm">AddPrivateCtorForCJMappringEnum</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddPrivateCtorForCJMappringEnum()</div>
+
+</div><div class="mi priv" id="AddProperties">
+<span class="nm">AddProperties</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddProperties()</div>
+
+</div><div class="mi priv" id="AddSelfIdField">
+<span class="nm">AddSelfIdField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddSelfIdField()</div>
+
+</div><div class="mi priv" id="AddStaticMethod">
+<span class="nm">AddStaticMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddStaticMethod(const FuncDecl&amp; funcDecl)</div>
+
+</div><div class="mi priv" id="AddTupleItemMethod">
+<span class="nm">AddTupleItemMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddTupleItemMethod()</div>
+
+</div><div class="mi priv" id="ConstructResult">
+<span class="nm">ConstructResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConstructResult() override</div>
+
+</div><div class="mi priv" id="GenerateConstructorDecl">
+<span class="nm">GenerateConstructorDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateConstructorDecl(const FuncDecl&amp; func, bool isForCangjie)</div>
+
+</div><div class="mi priv" id="GenerateConstructorForEnumDecl">
+<span class="nm">GenerateConstructorForEnumDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateConstructorForEnumDecl(const OwnedPtr&lt;Decl&gt;&amp; ctor)</div>
+
+</div><div class="mi priv" id="GenerateConstructorSuperCall">
+<span class="nm">GenerateConstructorSuperCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateConstructorSuperCall(const FuncBody&amp; body, std::vector&lt;std::string&gt;&amp; nativeArgs)</div>
+
+</div><div class="mi priv" id="GenerateFuncParamClasses">
+<span class="nm">GenerateFuncParamClasses</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateFuncParamClasses(const std::vector&lt;OwnedPtr&lt;FuncParamList&gt;&gt;&amp; paramLists)</div>
+
+</div><div class="mi priv" id="GenerateFuncParams">
+<span class="nm">GenerateFuncParams</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateFuncParams(const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params, bool isNativeMethod = false)</div>
+
+</div><div class="mi priv" id="GenerateLambdaJavaSourceCode">
+<span class="nm">GenerateLambdaJavaSourceCode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateLambdaJavaSourceCode()</div>
+
+</div><div class="mi priv" id="GenerateLambdaParamType">
+<span class="nm">GenerateLambdaParamType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateLambdaParamType(bool isVar = false)</div>
+
+</div><div class="mi priv" id="GenerateLambdaRetType">
+<span class="nm">GenerateLambdaRetType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string GenerateLambdaRetType()</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

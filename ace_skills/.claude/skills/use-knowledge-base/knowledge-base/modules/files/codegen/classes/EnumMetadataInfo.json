@@ -1,0 +1,60 @@
+{
+  "moduleId": "codegen",
+  "className": "EnumMetadataInfo",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeMetadata.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "MetadataInfo"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GenerateAllEnumsMetadata",
+      "signature": "return GenerateAllEnumsMetadata()",
+      "description": "",
+      "visibility": "public",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAllEnumsMetadata",
+      "signature": "void GenerateAllEnumsMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateEnumMetadata",
+      "signature": "void GenerateEnumMetadata(const CHIR::EnumDef& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateEnumConstructorMetadata",
+      "signature": "llvm::MDTuple* GenerateEnumConstructorMetadata(const CHIR::EnumDef& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCtorFn",
+      "signature": "std::string GenerateCtorFn(const CHIR::EnumDef& enumDef, size_t index, const std::string& qualifiedName)",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 213
+}

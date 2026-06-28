@@ -1,0 +1,2119 @@
+{
+  "moduleId": "parse",
+  "className": "ParserImpl",
+  "type": "class",
+  "headerFile": "src/Parse/ParserImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CombinatorInfo",
+    "ParserScope",
+    "ChainScope",
+    "MPParserImpl",
+    "FFIParserImpl",
+    "JFFIParserImpl",
+    "OCFFIParserImpl",
+    "ParserContext"
+  ],
+  "methods": [
+    {
+      "name": "~ParserImpl",
+      "signature": "~ParserImpl()",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLineNum",
+      "signature": "size_t GetLineNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTopLevel",
+      "signature": "OwnedPtr<AST::File> ParseTopLevel()",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseExpr(ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseType",
+      "signature": "OwnedPtr<AST::Type> ParseType()",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableCustomAnno",
+      "signature": "Parser& EnableCustomAnno()",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetProcessedTokens",
+      "signature": "std::size_t GetProcessedTokens() const",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrimaryDeclIdentRawValue",
+      "signature": "std::string GetPrimaryDeclIdentRawValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetModuleName",
+      "signature": "Parser& SetModuleName(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPrimaryDecl",
+      "signature": "void SetPrimaryDecl(const std::string& decl, bool isRawId = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetForImport",
+      "signature": "Parser& SetForImport(const bool isForImport)",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCurFile",
+      "signature": "Parser& SetCurFile(Ptr<AST::File> curFile)",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompileOptions",
+      "signature": "void SetCompileOptions(const GlobalOptions& opts)",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticEngine",
+      "signature": "DiagnosticEngine& GetDiagnosticEngine() const",
+      "description": "",
+      "visibility": "public",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Skip",
+      "signature": "bool Skip(TokenKind kind)",
+      "description": "",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Peek",
+      "signature": "const Token& Peek()",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Next",
+      "signature": "void Next()",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Peek",
+      "signature": "return Peek() .kind == kind",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Peek",
+      "signature": "return Peek() .kind >= rangeLeft && Peek().kind <= rangeRight",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(const std::vector<TokenKind>& kinds, bool skipNewline = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingCombinator",
+      "signature": "bool SeeingCombinator(const std::vector<TokenKind>& kinds)",
+      "description": "See several tokens without space between them, skip all the tokens except the last token.",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingTokenAndCombinator",
+      "signature": "bool SeeingTokenAndCombinator(TokenKind kind, const std::vector<TokenKind>& cmb)",
+      "description": "Whether the next token is of the given token type and follows the given combined token",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipCombinator",
+      "signature": "void SkipCombinator(const std::vector<TokenKind>& kinds)",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingAnnotationLambdaExpr",
+      "signature": "return SeeingAnnotationLambdaExpr() || SeeingAnnotationTrailingClosure(",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipAmbiguousToken",
+      "signature": "bool SkipAmbiguousToken()",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipCombinedDoubleArrow",
+      "signature": "bool SkipCombinedDoubleArrow()",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::IMPORT) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::PROTECTED, TokenKind::IMPORT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::PRIVATE, TokenKind::IMPORT})",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::PACKAGE)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::FEATURES)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing({TokenKind::MACRO, TokenKind::PACKAGE})",
+      "description": "",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DetectPrematureEnd",
+      "signature": "bool DetectPrematureEnd()",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipBlank",
+      "signature": "void SkipBlank(TokenKind blank0, TokenKind blank1 = TokenKind::SENTINEL)",
+      "description": "",
+      "visibility": "private",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupDeclHandler",
+      "signature": "static DeclHandler LookupDeclHandler(TokenKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupExprHandler",
+      "signature": "static ExprHandler LookupExprHandler(TokenKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupSeenCombinator",
+      "signature": "const CombinatorInfo* LookupSeenCombinator()",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupDiagExpectedIdentifierHandler",
+      "signature": "static DiagIdentifierHandler LookupDiagExpectedIdentifierHandler(AST::ASTKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Precedence",
+      "signature": "uint8_t Precedence(TokenKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Init",
+      "signature": "void Init()",
+      "description": "Common initializer shared among constructors.",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AttachCommentToFile",
+      "signature": "void AttachCommentToFile(Ptr<AST::File> node)",
+      "description": "Attach comment group to the ast nodes in File",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AttachCommentToNodes",
+      "signature": "void AttachCommentToNodes(std::vector<OwnedPtr<Node>>& nodes)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingExprOperator",
+      "signature": "bool SeeingExprOperator()",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExprOperator",
+      "signature": "Token GetExprOperator()",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipExprOperator",
+      "signature": "void SkipExprOperator()",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingNamedFuncArgs",
+      "signature": "bool SeeingNamedFuncArgs()",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingKeywordAndOperater",
+      "signature": "bool SeeingKeywordAndOperater()",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingKeywordWithDecl",
+      "signature": "bool SeeingKeywordWithDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingParamInMacroCallExpr",
+      "signature": "bool SeeingParamInMacroCallExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingIdentifierAndTargetOp",
+      "signature": "bool SeeingIdentifierAndTargetOp(const std::vector<TokenKind>& tokenKinds)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingInvaildParamListInLambdaExpr",
+      "signature": "bool SeeingInvaildParamListInLambdaExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingInvaildOperaterInLambdaExpr",
+      "signature": "bool SeeingInvaildOperaterInLambdaExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingAnnotationTrailingClosure",
+      "signature": "bool SeeingAnnotationTrailingClosure(const std::vector<TokenKind>& tokenKinds)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRawIdentifier",
+      "signature": "bool IsRawIdentifier(const std::string& identifier) const",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseNameFromRawIdentifier",
+      "signature": "std::string ParseNameFromRawIdentifier(const std::string& rawIdentifier) const",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIdentifierFromToken",
+      "signature": "SrcIdentifier ParseIdentifierFromToken(const Token& token) const",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExpectIdentifierWithPos",
+      "signature": "SrcIdentifier ExpectIdentifierWithPos(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExpectPackageIdentWithPos",
+      "signature": "SrcIdentifier ExpectPackageIdentWithPos(AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExpectOperatorIdentifier",
+      "signature": "std::string ExpectOperatorIdentifier(AST::FuncDecl& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupExprsFollowedCommas",
+      "signature": "return LookupExprsFollowedCommas(ek) != nullptr",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing({TokenKind::AT, TokenKind::IDENTIFIER, TokenKind::LCURL}) && SeeingBuiltinAnnotation()",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Peek",
+      "signature": "return Peek() .kind == TokenKind::FEATURES",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingExpr",
+      "signature": "bool SeeingExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingModifier",
+      "signature": "bool SeeingModifier()",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing({TokenKind::INT8, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 330,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::INT32, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::INTNATIVE, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::UINT16, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::UINT64, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::FLOAT16, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::FLOAT64, TokenKind::LPAREN}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing({TokenKind::INT8, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::INT32, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::INTNATIVE, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 342,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::UINT16, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::UINT64, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 344,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::FLOAT16, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::FLOAT64, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 346,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::BOOLEAN, TokenKind::DOT}) || Seeing(",
+      "description": "",
+      "visibility": "private",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "Seeing({TokenKind::NOTHING, TokenKind::DOT})",
+      "description": "",
+      "visibility": "private",
+      "line": 348,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Skip",
+      "signature": "Skip(TokenKind::NOTEQ) || Skip(TokenKind::BITAND) || Skip(TokenKind::BITXOR) || Skip(TokenKind::BITOR)",
+      "description": "",
+      "visibility": "private",
+      "line": 356,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Next",
+      "signature": "Next()",
+      "description": "",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipAndReturnOverloadingOperator",
+      "signature": "Token SkipAndReturnOverloadingOperator()",
+      "description": "Skip all overloading operator and return the operator's token.",
+      "visibility": "private",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIfAvailable",
+      "signature": "OwnedPtr<AST::IfAvailableExpr> ParseIfAvailable()",
+      "description": "A valid ifAvailable expression has the following form. @IfAvailable(paramName: arg, lambda1, lambda2)",
+      "visibility": "private",
+      "line": 391,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingPrimaryIdentifer",
+      "signature": "bool SeeingPrimaryIdentifer()",
+      "description": "",
+      "visibility": "private",
+      "line": 403,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::INIT) || SeeingPrimaryIdentifer()",
+      "description": "",
+      "visibility": "private",
+      "line": 409,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::IDENTIFIER) && (lookahead == \"get\" || lookahead == \"set\")",
+      "description": "",
+      "visibility": "private",
+      "line": 422,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "return Seeing(TokenKind::INIT)",
+      "description": "",
+      "visibility": "private",
+      "line": 432,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeingImport",
+      "signature": "SeeingImport()",
+      "description": "",
+      "visibility": "private",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SpreadAttrAndConsume",
+      "signature": "void SpreadAttrAndConsume(Ptr<const AST::Node> source, Ptr<AST::Node> target, std::vector<TokenKind>&& kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CanMatchBracketInStack",
+      "signature": "bool CanMatchBracketInStack()",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipPairedBrackets",
+      "signature": "void SkipPairedBrackets()",
+      "description": "",
+      "visibility": "private",
+      "line": 451,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeCommon",
+      "signature": "bool ConsumeCommon(bool& flag)",
+      "description": "Common part of all consume strategies.",
+      "visibility": "private",
+      "line": 455,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TargetTokenConsumedControl",
+      "signature": "void TargetTokenConsumedControl(bool& flag, bool targetTokenConsumed)",
+      "description": "Control if consume target token.",
+      "visibility": "private",
+      "line": 460,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntilDecl",
+      "signature": "void ConsumeUntilDecl(TokenKind kind = TokenKind::SENTINEL)",
+      "description": "Consume tokens until start of declaration.",
+      "visibility": "private",
+      "line": 464,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntilDeclOrNL",
+      "signature": "void ConsumeUntilDeclOrNL(TokenKind kind = TokenKind::SENTINEL)",
+      "description": "Consume tokens until start of declaration.",
+      "visibility": "private",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntil",
+      "signature": "void ConsumeUntil(TokenKind kind, bool targetTokenConsumed = true)",
+      "description": "Consume tokens until target token, and if newline consumed the skipNL will be true.",
+      "visibility": "private",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntilAny",
+      "signature": "void ConsumeUntilAny(std::vector<TokenKind>&& tokens, bool targetTokenConsumed = true)",
+      "description": "Consume tokens until target tokens, and if newline consumed the skipNL will be true. If token NL is among target tokens, it will be always consumed.",
+      "visibility": "private",
+      "line": 478,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntilAny",
+      "signature": "void ConsumeUntilAny(const std::function<bool() >& functor, bool targetTokenConsumed = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 480,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryConsumeUntilAny",
+      "signature": "bool TryConsumeUntilAny(std::vector<TokenKind> tokens)",
+      "description": "",
+      "visibility": "private",
+      "line": 482,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AssignCurFile",
+      "signature": "void AssignCurFile(const OwnedPtr<AST::File>& file) const",
+      "description": "",
+      "visibility": "private",
+      "line": 495,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseWhenModifierHandler",
+      "signature": "void ParseWhenModifierHandler(std::vector<OwnedPtr<AST::Decl>>& ret, std::vector<OwnedPtr<AST::Annotation>>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 496,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePackageHeader",
+      "signature": "OwnedPtr<AST::PackageSpec> ParsePackageHeader(std::set<AST::Modifier>&& modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 498,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePackageHeaderEnd",
+      "signature": "bool ParsePackageHeaderEnd()",
+      "description": "",
+      "visibility": "private",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAndHandleUnexpectedTopLevelDeclAfterFeatures",
+      "signature": "void CheckAndHandleUnexpectedTopLevelDeclAfterFeatures()",
+      "description": "",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExpectedTokenAfterFeaturesOrPackage",
+      "signature": "bool IsExpectedTokenAfterFeaturesOrPackage(bool allowPackageKeyword)",
+      "description": "",
+      "visibility": "private",
+      "line": 504,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTopLevelDecls",
+      "signature": "void ParseTopLevelDecls(AST::File& file, std::vector<OwnedPtr<AST::Annotation>>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 505,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTopLevelDecl",
+      "signature": "void ParseTopLevelDecl(AST::File& file, std::vector<OwnedPtr<AST::Annotation>>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 506,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAnnotations",
+      "signature": "void ParseAnnotations(PtrVector<AST::Annotation>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 507,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBeginToAnnotationsBegin",
+      "signature": "void SetBeginToAnnotationsBegin(Node& node, const PtrVector<Annotation>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 508,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseCustomAnnotation",
+      "signature": "OwnedPtr<AST::Annotation> ParseCustomAnnotation()",
+      "description": "",
+      "visibility": "private",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAnnotation",
+      "signature": "OwnedPtr<AST::Annotation> ParseAnnotation()",
+      "description": "",
+      "visibility": "private",
+      "line": 510,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseModifiers",
+      "signature": "void ParseModifiers(std::set<AST::Modifier>& modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 511,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ImplementConsumeStrategy",
+      "signature": "void ImplementConsumeStrategy(ScopeKind sc)",
+      "description": "",
+      "visibility": "private",
+      "line": 524,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagMissingPropertyBody",
+      "signature": "void DiagMissingPropertyBody(AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 527,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePropBody",
+      "signature": "void ParsePropBody(const std::set<AST::Modifier>& modifiers, AST::PropDecl& propDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 528,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePropMemberDecl",
+      "signature": "OwnedPtr<AST::FuncDecl> ParsePropMemberDecl(const std::set<AST::Modifier>& modifiers)",
+      "description": "",
+      "visibility": "private",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncGenericConstraints",
+      "signature": "void ParseFuncGenericConstraints(const AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePropMemberBody",
+      "signature": "void ParsePropMemberBody(const ScopeKind& scopeKind, AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 531,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncParameters",
+      "signature": "void ParseFuncParameters(const ScopeKind& scopeKind, AST::FuncBody& fb)",
+      "description": "",
+      "visibility": "private",
+      "line": 532,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallTokens",
+      "signature": "bool ParseMacroCallTokens(TokenKind left, std::vector<Token>& tokens)",
+      "description": "",
+      "visibility": "private",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallTokens",
+      "signature": "bool ParseMacroCallTokens(const TokenKind& left, const TokenKind& right, std::vector<Token>& tokens, bool isAttr)",
+      "description": "",
+      "visibility": "private",
+      "line": 536,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallEscapeTokens",
+      "signature": "bool ParseMacroCallEscapeTokens(const TokenKind& left, std::vector<Token>& tokens, bool isAttr)",
+      "description": "",
+      "visibility": "private",
+      "line": 537,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseNodeToTokens",
+      "signature": "void ParseNodeToTokens(const AST::Node& node, const Token& begin, std::vector<Token>& tokens)",
+      "description": "",
+      "visibility": "private",
+      "line": 538,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallAttr",
+      "signature": "void ParseMacroCallAttr(AST::MacroInvocation& invocation)",
+      "description": "",
+      "visibility": "private",
+      "line": 539,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallArgsWithParen",
+      "signature": "void ParseMacroCallArgsWithParen(AST::MacroInvocation& invocation)",
+      "description": "",
+      "visibility": "private",
+      "line": 542,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroCallIdentifier",
+      "signature": "bool ParseMacroCallIdentifier(AST::MacroInvocation& invocation, AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 549,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncBody",
+      "signature": "OwnedPtr<AST::FuncBody> ParseFuncBody(ScopeKind scopeKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 553,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMacroParamType",
+      "signature": "void CheckMacroParamType(AST::Type& type, bool isReturnTy = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 554,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroBody",
+      "signature": "OwnedPtr<AST::FuncBody> ParseMacroBody(AST::MacroDecl& macro)",
+      "description": "",
+      "visibility": "private",
+      "line": 555,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroParameterList",
+      "signature": "OwnedPtr<AST::FuncParamList> ParseMacroParameterList()",
+      "description": "",
+      "visibility": "private",
+      "line": 556,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseEllipsisParameter",
+      "signature": "void ParseEllipsisParameter(AST::FuncParam& funcParam)",
+      "description": "",
+      "visibility": "private",
+      "line": 557,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseParameter",
+      "signature": "void ParseParameter(ScopeKind scopeKind, AST::FuncParam& fp)",
+      "description": "",
+      "visibility": "private",
+      "line": 558,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAssignInParam",
+      "signature": "void ParseAssignInParam(AST::FuncParam& fp)",
+      "description": "",
+      "visibility": "private",
+      "line": 559,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseParameterList",
+      "signature": "OwnedPtr<AST::FuncParamList> ParseParameterList(ScopeKind scopeKind = ScopeKind::UNKNOWN_SCOPE)",
+      "description": "",
+      "visibility": "private",
+      "line": 560,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSetterAnnotations",
+      "signature": "void CheckSetterAnnotations(std::vector<OwnedPtr<AST::Annotation>>& annos, const Ptr<AST::Node> setter)",
+      "description": "",
+      "visibility": "private",
+      "line": 561,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetterAnnotations",
+      "signature": "void CheckGetterAnnotations(std::vector<OwnedPtr<AST::Annotation>>& annos, const Ptr<AST::Node> getter)",
+      "description": "",
+      "visibility": "private",
+      "line": 562,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLetOrVarInParamList",
+      "signature": "void ParseLetOrVarInParamList(const ScopeKind& scopeKind, AST::FuncParam& fp, Position& memberStartPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 565,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIntrinsicFunc",
+      "signature": "template <typename T> void CheckIntrinsicFunc(T& fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 566,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseInterfaceDeclOrClassDeclGeneric",
+      "signature": "void ParseInterfaceDeclOrClassDeclGeneric(AST::InheritableDecl& ret)",
+      "description": "",
+      "visibility": "private",
+      "line": 569,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetDefaultFunc",
+      "signature": "void SetDefaultFunc(ScopeKind scopeKind, AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 570,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseCaseBody",
+      "signature": "void ParseCaseBody(AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 571,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseEnumBody",
+      "signature": "void ParseEnumBody(AST::EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 572,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseEnumConstructorWithArgs",
+      "signature": "OwnedPtr<AST::Decl> ParseEnumConstructorWithArgs(const Token& id, PtrVector<AST::Annotation>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 573,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseNoArgsEnumConstructor",
+      "signature": "OwnedPtr<AST::Decl> ParseNoArgsEnumConstructor(const Token& id, PtrVector<AST::Annotation>& annos)",
+      "description": "",
+      "visibility": "private",
+      "line": 574,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseStructBody",
+      "signature": "OwnedPtr<AST::StructBody> ParseStructBody(AST::StructDecl& sd)",
+      "description": "",
+      "visibility": "private",
+      "line": 575,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseStructInheritedTypes",
+      "signature": "void ParseStructInheritedTypes(AST::StructDecl& structDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 576,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExtendedType",
+      "signature": "void ParseExtendedType(AST::ExtendDecl& extendDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 577,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExtendBody",
+      "signature": "void ParseExtendBody(AST::ExtendDecl& ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 578,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseRefType",
+      "signature": "OwnedPtr<AST::RefType> ParseRefType(bool onlyRef = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 579,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseBaseType",
+      "signature": "OwnedPtr<AST::Type> ParseBaseType()",
+      "description": "",
+      "visibility": "private",
+      "line": 580,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQualifiedType",
+      "signature": "OwnedPtr<AST::Type> ParseQualifiedType()",
+      "description": "",
+      "visibility": "private",
+      "line": 581,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseVarrayType",
+      "signature": "OwnedPtr<AST::Type> ParseVarrayType()",
+      "description": "",
+      "visibility": "private",
+      "line": 582,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTypeWithParen",
+      "signature": "OwnedPtr<AST::Type> ParseTypeWithParen()",
+      "description": "",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePrefixType",
+      "signature": "OwnedPtr<AST::Type> ParsePrefixType()",
+      "description": "",
+      "visibility": "private",
+      "line": 591,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseGenericParamDecl",
+      "signature": "OwnedPtr<AST::GenericParamDecl> ParseGenericParamDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 592,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseGeneric",
+      "signature": "OwnedPtr<AST::Generic> ParseGeneric()",
+      "description": "",
+      "visibility": "private",
+      "line": 593,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTypeArguments",
+      "signature": "std::pair<bool, std::vector<OwnedPtr<AST::Type>>> ParseTypeArguments(ExprKind ek = ExprKind::UNKNOWN_EXPR)",
+      "description": "return type is `<bool, vector<unique_ptr<Type>>>` 1. `bool` indicates whether source input `<...>` is (recognized as) a `generic arg list` 2. vector contains parsed `Type`",
+      "visibility": "private",
+      "line": 598,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeArgsMaybeConfusedWithExprWithComma",
+      "signature": "bool TypeArgsMaybeConfusedWithExprWithComma(const std::vector<OwnedPtr<AST::Type>>& typeArgs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 599,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypesMaybeConfusedWithExprWithComma",
+      "signature": "bool TypesMaybeConfusedWithExprWithComma(const std::vector<Ptr<AST::Type>>& types) const",
+      "description": "",
+      "visibility": "private",
+      "line": 600,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLegFollowForGenArgInExprWithComma",
+      "signature": "bool IsLegFollowForGenArgInExprWithComma(ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 602,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseGenericConstraints",
+      "signature": "std::vector<OwnedPtr<AST::GenericConstraint>> ParseGenericConstraints()",
+      "description": "",
+      "visibility": "private",
+      "line": 603,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseGenericUpperBound",
+      "signature": "bool ParseGenericUpperBound(const OwnedPtr<AST::GenericConstraint>& genericConstraint)",
+      "description": "",
+      "visibility": "private",
+      "line": 604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasModifier",
+      "signature": "static bool HasModifier(const std::set<AST::Modifier>& modifiers, TokenKind tk)",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HasAnnotation",
+      "signature": "static bool HasAnnotation(const std::vector<OwnedPtr<AST::Annotation>>& annos, AST::AnnotationKind ak)",
+      "description": "",
+      "visibility": "private",
+      "line": 606,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLeftValueExpression",
+      "signature": "bool IsLeftValueExpression(const OwnedPtr<AST::Expr>& expr, const Token& tok)",
+      "description": "",
+      "visibility": "private",
+      "line": 608,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLeftAuxExpression",
+      "signature": "bool IsLeftAuxExpression(const OwnedPtr<AST::Expr>& expr, const Token& tok)",
+      "description": "",
+      "visibility": "private",
+      "line": 609,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMacroExprRules",
+      "signature": "bool CheckMacroExprRules(const Token& pre, const Token& tok, AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 610,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MakeOperatorExpr",
+      "signature": "OwnedPtr<AST::Expr> MakeOperatorExpr(OwnedPtr<AST::Expr>& lExpr, const Token& oTok)",
+      "description": "",
+      "visibility": "private",
+      "line": 611,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNoneAssociative",
+      "signature": "bool IsNoneAssociative(const Token& tok) const",
+      "description": "",
+      "visibility": "private",
+      "line": 612,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RegisterRightExpr",
+      "signature": "void RegisterRightExpr(const OwnedPtr<AST::Expr>& expr, OwnedPtr<AST::Expr>&& rExpr)",
+      "description": "Register \\param rExpr as part of \\param expr, taking its memory and set necessary values. This should be called on right expr of a binary expr, or initializer of an initialization/assignment expr, for example.",
+      "visibility": "private",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetUnsafe",
+      "signature": "void SetUnsafe(Ptr<AST::Node> node, const std::set<AST::Modifier>& modifiers = {})",
+      "description": "",
+      "visibility": "private",
+      "line": 617,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIncOrDec",
+      "signature": "void ParseIncOrDec(OwnedPtr<AST::Expr>& baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 618,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseUnaryExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseUnaryExpr(ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 619,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseBaseExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseBaseExpr(OwnedPtr<AST::Expr> expr = nullptr, ExprKind ek = ExprKind::ALL)",
+      "description": "Parse UnaryExpr, PrefixExpr, PostfixExpr, or AtomExpr",
+      "visibility": "private",
+      "line": 621,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseExpr(const Token& preT, OwnedPtr<AST::Expr> expr = nullptr, ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 623,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseExprWithRightExprOrType",
+      "signature": "void ParseExprWithRightExprOrType(OwnedPtr<AST::Expr>& base, const Token& tok, ExprKind ek)",
+      "description": "",
+      "visibility": "private",
+      "line": 624,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConditionExpr",
+      "signature": "static bool IsConditionExpr(ExprKind ek)",
+      "description": "",
+      "visibility": "private",
+      "line": 625,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIndexAccess",
+      "signature": "OwnedPtr<AST::Expr> ParseIndexAccess()",
+      "description": "",
+      "visibility": "private",
+      "line": 627,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLetPattern",
+      "signature": "OwnedPtr<AST::LetPatternDestructor> ParseLetPattern(ExprKind ek)",
+      "description": "",
+      "visibility": "private",
+      "line": 628,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseSubscriptExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseSubscriptExpr(OwnedPtr<AST::Expr> baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 629,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMemberAccess",
+      "signature": "OwnedPtr<AST::MemberAccess> ParseMemberAccess(OwnedPtr<AST::Expr> baseExpr, ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseCallExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseCallExpr(OwnedPtr<AST::Expr> baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseSuffix",
+      "signature": "AST::SuffixKind ParseSuffix(OwnedPtr<AST::Expr>& baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 632,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseBaseExprPostfix",
+      "signature": "void ParseBaseExprPostfix(OwnedPtr<AST::Expr>& baseExpr, ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 633,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuestSuffixExpr",
+      "signature": "void ParseQuestSuffixExpr(OwnedPtr<AST::Expr>& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 634,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAtom",
+      "signature": "OwnedPtr<AST::Expr> ParseAtom(ExprKind ek = ExprKind::ALL)",
+      "description": "",
+      "visibility": "private",
+      "line": 635,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNeedToCreateOptionalChain",
+      "signature": "bool IsNeedToCreateOptionalChain(TokenKind token, AST::Expr& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 636,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLeftParenExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseLeftParenExpr()",
+      "description": "Parses expressions starting with '('  - ParenExpr    -- parenthesized expressions - UnitExpr     -- the 0-tuple '()' - TupleLiteral -- a tuple",
+      "visibility": "private",
+      "line": 644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLeftParenExprInKind",
+      "signature": "OwnedPtr<AST::Expr> ParseLeftParenExprInKind(ExprKind ek)",
+      "description": "",
+      "visibility": "private",
+      "line": 645,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTupleLitForParenExpr",
+      "signature": "OwnedPtr<AST::TupleLit> ParseTupleLitForParenExpr(const Position& leftParenPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTupleLitForParenExprComma",
+      "signature": "OwnedPtr<AST::TupleLit> ParseTupleLitForParenExprComma(const Position& leftParenPos, OwnedPtr<AST::Expr> expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 647,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseArrayLitExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseArrayLitExpr()",
+      "description": "Parses expressions starting with '[': array literals. like: [1, 2, 3]",
+      "visibility": "private",
+      "line": 651,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTypeConvExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseTypeConvExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 652,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseBreakJumpExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseBreakJumpExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 653,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseContinueJumpExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseContinueJumpExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 654,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLitConst",
+      "signature": "OwnedPtr<AST::Expr> ParseLitConst()",
+      "description": "",
+      "visibility": "private",
+      "line": 655,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseNegativeLiteral",
+      "signature": "OwnedPtr<AST::Expr> ParseNegativeLiteral()",
+      "description": "",
+      "visibility": "private",
+      "line": 656,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseInterpolationExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseInterpolationExpr(const std::string& value, const Position& pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 657,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessStringInterpolation",
+      "signature": "OwnedPtr<AST::Expr> ProcessStringInterpolation(const Token& token)",
+      "description": "Combines zero or more string fragments into a concatenation of these fragments. String fragments are either literal strings, or string interpolations, arbitrary expressions wrapped in code that converts that expression's result to a string.",
+      "visibility": "private",
+      "line": 665,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseTrailingClosureExpr",
+      "signature": "OwnedPtr<AST::TrailingClosureExpr> ParseTrailingClosureExpr(OwnedPtr<AST::Expr> baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 666,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMacroExprOrLambdaExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseMacroExprOrLambdaExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 667,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseAnnotationLambdaExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseAnnotationLambdaExpr(bool isTailClosure = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncParamListInLambdaExpr",
+      "signature": "OwnedPtr<AST::FuncParamList> ParseFuncParamListInLambdaExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 669,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncParam",
+      "signature": "OwnedPtr<FuncParam> ParseFuncParam()",
+      "description": "",
+      "visibility": "private",
+      "line": 670,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseFuncBodyInLambdaExpr",
+      "signature": "OwnedPtr<AST::FuncBody> ParseFuncBodyInLambdaExpr(bool isTailClosure = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 671,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLambdaExpr",
+      "signature": "OwnedPtr<AST::LambdaExpr> ParseLambdaExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 672,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseVArrayExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseVArrayExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 673,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseLambdaExprWithTrailingClosure",
+      "signature": "OwnedPtr<AST::LambdaExpr> ParseLambdaExprWithTrailingClosure()",
+      "description": "",
+      "visibility": "private",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIfExpr",
+      "signature": "OwnedPtr<AST::Expr> ParseIfExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 675,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseElse",
+      "signature": "void ParseElse(AST::IfExpr& ret)",
+      "description": "",
+      "visibility": "private",
+      "line": 676,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeUntilIfExprEnd",
+      "signature": "void ConsumeUntilIfExprEnd()",
+      "description": "",
+      "visibility": "private",
+      "line": 677,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCondition",
+      "signature": "bool CheckCondition(AST::Expr* e)",
+      "description": "Check if the given condition is has a condition subclause. Side Effects: if a non &&, || is used to connect to conditions, emit a diagnostic. \\returns whether this condition contains a condition subclause. The return value is only meant to be used recursively, and it DOES NOT mean whether the condition is good or not.",
+      "visibility": "private",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseThrowExpr",
+      "signature": "OwnedPtr<AST::ThrowExpr> ParseThrowExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 683,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePerformExpr",
+      "signature": "OwnedPtr<AST::PerformExpr> ParsePerformExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 684,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseResumeExpr",
+      "signature": "OwnedPtr<AST::ResumeExpr> ParseResumeExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 685,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseThisOrSuper",
+      "signature": "OwnedPtr<AST::RefExpr> ParseThisOrSuper() const",
+      "description": "",
+      "visibility": "private",
+      "line": 687,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseReturnExpr",
+      "signature": "OwnedPtr<AST::ReturnExpr> ParseReturnExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 688,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuoteExpr",
+      "signature": "OwnedPtr<AST::QuoteExpr> ParseQuoteExpr()",
+      "description": "Parse quote expr functions begin",
+      "visibility": "private",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuoteTokens",
+      "signature": "void ParseQuoteTokens(AST::QuoteExpr& qe)",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterNormalMod",
+      "signature": "void EnterNormalMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 699,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitNormalMod",
+      "signature": "void ExitNormalMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 700,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterQuoteExprMod",
+      "signature": "void EnterQuoteExprMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitQuoteExprMod",
+      "signature": "void ExitQuoteExprMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 702,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterQuoteInterpolateMod",
+      "signature": "void EnterQuoteInterpolateMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 703,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitQuoteInterpolateMod",
+      "signature": "void ExitQuoteInterpolateMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 704,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuoteDollarInterpolationWithParen",
+      "signature": "void ParseQuoteDollarInterpolationWithParen(AST::QuoteExpr& qe)",
+      "description": "",
+      "visibility": "private",
+      "line": 705,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuoteDollarInterpolation",
+      "signature": "void ParseQuoteDollarInterpolation(AST::QuoteExpr& qe)",
+      "description": "",
+      "visibility": "private",
+      "line": 706,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseQuoteEscapeToken",
+      "signature": "void ParseQuoteEscapeToken(std::vector<Token>& tokens)",
+      "description": "",
+      "visibility": "private",
+      "line": 707,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePatternsInCase",
+      "signature": "void ParsePatternsInCase(const OwnedPtr<AST::MatchCase>& matchCase, const AST::MatchExpr& matchExpr)",
+      "description": "Parse match expr functions begin",
+      "visibility": "private",
+      "line": 710,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMatchCases",
+      "signature": "void ParseMatchCases(AST::MatchExpr& matchExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 711,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMatchNoSelector",
+      "signature": "void ParseMatchNoSelector(AST::MatchExpr& matchExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 712,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseMatchExpr",
+      "signature": "OwnedPtr<AST::MatchExpr> ParseMatchExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 713,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 61
+}

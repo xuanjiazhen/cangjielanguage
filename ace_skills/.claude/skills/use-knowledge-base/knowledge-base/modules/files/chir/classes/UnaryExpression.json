@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "UnaryExpression",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Unary expression, including Neg, Not and BitNot.  Cangjie Code: var x = 1 var y = -x // kind is Neg",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetOperand",
+      "signature": "Value* GetOperand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 350,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~UnaryExpression",
+      "signature": "~UnaryExpression() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "UnaryExpression* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 361,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 334
+}

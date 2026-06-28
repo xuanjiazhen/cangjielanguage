@@ -1,0 +1,135 @@
+{
+  "moduleId": "frontend-tool",
+  "generatedAt": "2026-03-21T12:58:18.762013+00:00",
+  "fileCount": 6,
+  "totalClasses": 4,
+  "totalFreeFunctions": 14,
+  "files": [
+    {
+      "path": "include/cangjie/FrontendTool/CjdCompilerInstance.h",
+      "description": "",
+      "classes": [
+        "CjdCompilerInstance"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/FrontendTool/DefaultCompilerInstance.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/FrontendTool/DefaultCompilerInstance.h",
+      "description": "",
+      "classes": [
+        "DefaultCompilerInstance"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/FrontendTool/IncrementalCompilerInstance.h",
+      "description": "",
+      "classes": [
+        "IncrementalCompilerInstance"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/FrontendTool/DefaultCompilerInstance.h",
+        "cangjie/IncrementalCompilation/CachedMangleMap.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+        "cangjie/Parse/ASTHasher.h"
+      ]
+    },
+    {
+      "path": "src/FrontendTool/DefaultCompilerInstance.cpp",
+      "description": "",
+      "classes": [
+        "DefaultCIImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/FrontendTool/DefaultCompilerInstance.h",
+        "llvm/Bitcode/BitcodeWriter.h",
+        "llvm/IR/Verifier.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/CodeGen/EmitPackageIR.h",
+        "cangjie/Driver/StdlibMap.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Modules/PackageManager.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Signal.h"
+      ]
+    },
+    {
+      "path": "src/FrontendTool/FrontendTool.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InitializeCompilerInvocation",
+        "PerformDumpAction",
+        "IsEmptyInputFile",
+        "HandleEmptyInputFileSituation",
+        "ExecuteCompile"
+      ],
+      "includes": [
+        "cangjie/FrontendTool/FrontendTool.h",
+        "cangjie/AST/PrintNode.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/CHIR/Serializer/CHIRDeserializer.h",
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/FrontendTool/CjdCompilerInstance.h",
+        "cangjie/FrontendTool/DefaultCompilerInstance.h",
+        "cangjie/FrontendTool/IncrementalCompilerInstance.h",
+        "cangjie/Macro/InvokeUtil.h",
+        "cangjie/Modules/PackageManager.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/Signal.h"
+      ]
+    },
+    {
+      "path": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetCachedSplitNum",
+        "CheckCachedBitcode",
+        "CheckCachedBitcodeInfo",
+        "CheckCachedObjFile",
+        "CheckCachedBitcodeInfoForLTO",
+        "HasSimpleInitialiser",
+        "IterateAllExportableDecls",
+        "UpdateIncrRemovedDeclsForVirtualFuncDep",
+        "UpdateIncrRemovedDeclsForVarInitDep"
+      ],
+      "includes": [
+        "cangjie/FrontendTool/IncrementalCompilerInstance.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Modules/PackageManager.h",
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/Sema/IncrementalUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "llvm/IR/Constants.h",
+        "llvm/IR/Metadata.h",
+        "llvm/IR/Module.h",
+        "llvm/IRReader/IRReader.h",
+        "llvm/Support/SourceMgr.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+        "cangjie/Utils/Signal.h"
+      ]
+    }
+  ]
+}

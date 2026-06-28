@@ -1,0 +1,319 @@
+{
+  "moduleId": "sema",
+  "className": "Collector",
+  "type": "class",
+  "headerFile": "src/Sema/Collector.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BuildSymbolTable",
+      "signature": "void BuildSymbolTable(ASTContext& ctx, Ptr<AST::Node> node, bool buildTrie = true)",
+      "description": "Build the SymbolTable from",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSymbol",
+      "signature": "static void AddSymbol(ASTContext& ctx, const NodeInfo& nodeInfo, bool buildTrie = true)",
+      "description": "Add a symbol with info",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdatePosLimit",
+      "signature": "void UpdatePosLimit(AST::Package& package)",
+      "description": "Update the pos limit of source code position.",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectPackageNode",
+      "signature": "void CollectPackageNode(ASTContext& ctx, AST::Package& package, bool buildTrie)",
+      "description": "A set of functions to collect symbols of corresponding AST node.",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFileNode",
+      "signature": "void CollectFileNode(ASTContext& ctx, AST::File& file, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotations",
+      "signature": "void CollectAnnotations(ASTContext& ctx, const std::vector<OwnedPtr<AST::Annotation>>& annotations, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectGeneric",
+      "signature": "void CollectGeneric(ASTContext& ctx, AST::Decl& outerDecl, const AST::Generic& generic, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectClassDecl",
+      "signature": "void CollectClassDecl(ASTContext& ctx, AST::ClassDecl& cd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectClassBody",
+      "signature": "void CollectClassBody(ASTContext& ctx, const AST::ClassBody& cb, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInterfaceDecl",
+      "signature": "void CollectInterfaceDecl(ASTContext& ctx, AST::InterfaceDecl& id, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInterfaceBody",
+      "signature": "void CollectInterfaceBody(ASTContext& ctx, const AST::InterfaceBody& ib, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectEnumDecl",
+      "signature": "void CollectEnumDecl(ASTContext& ctx, AST::EnumDecl& ed, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectStructDecl",
+      "signature": "void CollectStructDecl(ASTContext& ctx, AST::StructDecl& sd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectStructBody",
+      "signature": "void CollectStructBody(ASTContext& ctx, const AST::StructBody& rb, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectExtendDecl",
+      "signature": "void CollectExtendDecl(ASTContext& ctx, AST::ExtendDecl& ed, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMainDecl",
+      "signature": "void CollectMainDecl(ASTContext& ctx, AST::MainDecl& md, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFuncDecl",
+      "signature": "void CollectFuncDecl(ASTContext& ctx, AST::FuncDecl& fd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectFuncBody",
+      "signature": "void CollectFuncBody(ASTContext& ctx, AST::FuncBody& fb, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectPropDecl",
+      "signature": "void CollectPropDecl(ASTContext& ctx, AST::PropDecl& pd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectVarWithPatternDecl",
+      "signature": "void CollectVarWithPatternDecl(ASTContext& ctx, AST::VarWithPatternDecl& vpd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectVarDecl",
+      "signature": "void CollectVarDecl(ASTContext& ctx, AST::VarDecl& vd, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectTypeAliasDecl",
+      "signature": "void CollectTypeAliasDecl(ASTContext& ctx, AST::TypeAliasDecl& tad, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectIfExpr",
+      "signature": "void CollectIfExpr(ASTContext& ctx, AST::IfExpr& ie, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectCondition",
+      "signature": "void CollectCondition(ASTContext& ctx, AST::Expr& e, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectWhileExpr",
+      "signature": "void CollectWhileExpr(ASTContext& ctx, AST::WhileExpr& we, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectLitConstExpr",
+      "signature": "void CollectLitConstExpr(ASTContext& ctx, AST::LitConstExpr& lce, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectStrInterpolationExpr",
+      "signature": "void CollectStrInterpolationExpr(ASTContext& ctx, AST::StrInterpolationExpr& sie, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInterpolationExpr",
+      "signature": "void CollectInterpolationExpr(ASTContext& ctx, AST::InterpolationExpr& ie, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectTryExpr",
+      "signature": "void CollectTryExpr(ASTContext& ctx, AST::TryExpr& te, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectSpawnExpr",
+      "signature": "void CollectSpawnExpr(ASTContext& ctx, AST::SpawnExpr& se, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMacroExpandDecl",
+      "signature": "void CollectMacroExpandDecl(ASTContext& ctx, AST::MacroExpandDecl& med, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectQuoteExpr",
+      "signature": "void CollectQuoteExpr(ASTContext& ctx, AST::QuoteExpr& qe, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMacroExpandExpr",
+      "signature": "void CollectMacroExpandExpr(ASTContext& ctx, AST::MacroExpandExpr& mee, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMacroExpandParam",
+      "signature": "void CollectMacroExpandParam(ASTContext& ctx, AST::MacroExpandParam& mep, bool buildTrie)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 32
+}

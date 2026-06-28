@@ -1,0 +1,85 @@
+{
+  "moduleId": "chir",
+  "className": "FunctionInline",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/FunctionInline.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: do function inline for CHIR IR.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Run",
+      "signature": "void Run(Func& func)",
+      "description": "Main process to do function inline",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEffectMap",
+      "signature": "const OptEffectCHIRMap& GetEffectMap() const",
+      "description": "Get effect map after this pass",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DoFunctionInline",
+      "signature": "void DoFunctionInline(const Apply& apply, const std::string& name)",
+      "description": "Main process to do function inline per apply",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCanRewrite",
+      "signature": "bool CheckCanRewrite(const Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordEffectMap",
+      "signature": "void RecordEffectMap(const Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceFuncResult",
+      "signature": "void ReplaceFuncResult(LocalVar* resNew, LocalVar* resOld)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGroupDebugLocation",
+      "signature": "void SetGroupDebugLocation(const std::vector<Block*>& blocks, const DebugLocation& loc)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InlineImpl",
+      "signature": "void InlineImpl(BlockGroup& bg)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

@@ -1,0 +1,184 @@
+{
+  "moduleId": "parse",
+  "className": "JFFIParserImpl",
+  "type": "class",
+  "headerFile": "src/Parse/NativeFFI/Java/JFFIParserImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~JFFIParserImpl",
+      "signature": "~JFFIParserImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotation",
+      "signature": "void CheckAnnotation(const Annotation& anno) const",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorSignature",
+      "signature": "void CheckMirrorSignature(ClassLikeDecl& decl, const PtrVector<Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplSignature",
+      "signature": "void CheckImplSignature(ClassLikeDecl& decl, const PtrVector<Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckJavaHasDefaultAnnotation",
+      "signature": "void CheckJavaHasDefaultAnnotation(const Annotation& anno) const",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAbstractFunction",
+      "signature": "bool IsAbstractFunction(const FuncDecl& fd, const Decl& outerDecl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaMirrorCannotHaveFinalizer",
+      "signature": "void DiagJavaMirrorCannotHaveFinalizer(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaMirrorCannotHavePrivateMember",
+      "signature": "void DiagJavaMirrorCannotHavePrivateMember(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaMirrorCannotHaveStaticInit",
+      "signature": "void DiagJavaMirrorCannotHaveStaticInit(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaMirrorCannotHaveConstMember",
+      "signature": "void DiagJavaMirrorCannotHaveConstMember(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaImplCannotBeGeneric",
+      "signature": "void DiagJavaImplCannotBeGeneric(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaImplCannotBeAbstract",
+      "signature": "void DiagJavaImplCannotBeAbstract(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaImplCannotBeSealed",
+      "signature": "void DiagJavaImplCannotBeSealed(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaMirrorCannotBeSealed",
+      "signature": "void DiagJavaMirrorCannotBeSealed(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagJavaImplCannotHaveStaticInit",
+      "signature": "void DiagJavaImplCannotHaveStaticInit(const Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorAnnoArgs",
+      "signature": "void CheckMirrorAnnoArgs(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplAnnoArgs",
+      "signature": "void CheckImplAnnoArgs(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorAnnoTarget",
+      "signature": "void CheckMirrorAnnoTarget(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplAnnoTarget",
+      "signature": "void CheckImplAnnoTarget(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

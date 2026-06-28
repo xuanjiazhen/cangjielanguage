@@ -1,0 +1,35 @@
+{
+  "moduleId": "frontend",
+  "className": "FrontendOptions",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/FrontendOptions.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "GlobalOptions"
+  ],
+  "nestedTypes": [
+    "DumpAction"
+  ],
+  "methods": [
+    {
+      "name": "FrontendOptions",
+      "signature": "FrontendOptions() : dumpAction(DumpAction::NO_ACTION)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseOption",
+      "signature": "virtual std::optional<bool> ParseOption(OptionArgInstance& arg) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 21
+}

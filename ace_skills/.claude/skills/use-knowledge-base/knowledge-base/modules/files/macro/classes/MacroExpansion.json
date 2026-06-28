@@ -1,0 +1,103 @@
+{
+  "moduleId": "macro",
+  "className": "MacroExpansion",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/MacroExpansion.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Execute",
+      "signature": "void Execute(AST::Package& package)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Execute",
+      "signature": "void Execute(std::vector<OwnedPtr<AST::Package>>& packages)",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMacros",
+      "signature": "void CollectMacros(AST::Package& package)",
+      "description": "Collect macro placeholder nodes in a package.",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvaluateMacros",
+      "signature": "void EvaluateMacros()",
+      "description": "Evaluate macro.",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessMacros",
+      "signature": "void ProcessMacros(AST::Package& package)",
+      "description": "Process macro information after macro expansion.",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceAST",
+      "signature": "void ReplaceAST(AST::Package& package)",
+      "description": "Replace AST after macro expansion.",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceEachMacro",
+      "signature": "void ReplaceEachMacro(MacroCall& macCall)",
+      "description": "Replace AST helper.",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReplacedEnumCaseMember",
+      "signature": "void CheckReplacedEnumCaseMember(MacroCall& macroNode, PtrVector<AST::Decl>& newNodes) const",
+      "description": "Check attribute if replaced node is enum case member.",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceEachMacroHelper",
+      "signature": "void ReplaceEachMacroHelper(MacroCall& macroNode, PtrVector<AST::Node>& newNodes) const",
+      "description": "Replace each macro node to target position.",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceEachFileNode",
+      "signature": "void ReplaceEachFileNode(const AST::File& file)",
+      "description": "Replace File Node.",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

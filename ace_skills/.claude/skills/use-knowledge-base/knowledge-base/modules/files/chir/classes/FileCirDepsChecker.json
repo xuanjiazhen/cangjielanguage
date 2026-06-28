@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "FileCirDepsChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "TarjanSort<Ptr<const AST::File>>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FileCirDepsChecker",
+      "signature": "FileCirDepsChecker(DiagAdapter& ciDiag, const std::vector<std::string>& vardiagLog)",
+      "description": "",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitFileDep",
+      "signature": "void InitFileDep(const FileDepMap& depMap)",
+      "description": "",
+      "visibility": "public",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DetectCircularDep",
+      "signature": "void DetectCircularDep() override",
+      "description": "",
+      "visibility": "public",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 181
+}

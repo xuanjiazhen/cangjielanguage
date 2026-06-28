@@ -1,0 +1,64 @@
+{
+  "moduleId": "codegen",
+  "className": "GlobalVariableGeneratorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CodeGen/EmitGlobalVariableIR.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "IRGeneratorImpl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "EmitIR",
+      "signature": "void EmitIR() override",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddCJString",
+        "CreateGlobalVar",
+        "CreateNullValue",
+        "GetBaseType",
+        "GetCGContext",
+        "GetCHIRPackage",
+        "GetGlobalVars",
+        "GetInitializer",
+        "GetLLVMContext",
+        "GetLLVMModule",
+        "GetOrInsertGlobalVariable",
+        "GetParentCustomTypeDef",
+        "GetRawValue",
+        "GetType",
+        "GetVal",
+        "HandleLiteralValue",
+        "IsString",
+        "MangleType",
+        "MaybeAlign",
+        "TestAttr",
+        "addAttribute",
+        "begin",
+        "end",
+        "find",
+        "get",
+        "getDataLayout",
+        "getName",
+        "getPrefTypeAlignment",
+        "getType",
+        "irBuilder",
+        "quickGVs",
+        "setAlignment",
+        "setConstant",
+        "setInitializer",
+        "setMetadata",
+        "str"
+      ]
+    }
+  ],
+  "line": 19
+}

@@ -1,0 +1,106 @@
+{
+  "moduleId": "chir",
+  "className": "FuncBody",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "FuncBody class is an interlayer.  FuncBody is used to keep parameters and body of function and lambda",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Func",
+    "Lambda"
+  ],
+  "methods": [
+    {
+      "name": "GetBody",
+      "signature": "BlockGroup* GetBody() const",
+      "description": "",
+      "visibility": "private",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveBody",
+      "signature": "void RemoveBody()",
+      "description": "",
+      "visibility": "private",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveParams",
+      "signature": "void RemoveParams()",
+      "description": "",
+      "visibility": "private",
+      "line": 632,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddParam",
+      "signature": "void AddParam(Parameter& param)",
+      "description": "",
+      "visibility": "private",
+      "line": 634,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParam",
+      "signature": "Parameter* GetParam(size_t index) const",
+      "description": "",
+      "visibility": "private",
+      "line": 635,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParams",
+      "signature": "const std::vector<Parameter*>& GetParams() const",
+      "description": "",
+      "visibility": "private",
+      "line": 636,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnValue",
+      "signature": "LocalVar* GetReturnValue() const",
+      "description": "",
+      "visibility": "private",
+      "line": 638,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetReturnValue",
+      "signature": "void SetReturnValue(LocalVar& ret)",
+      "description": "",
+      "visibility": "private",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearReturnValueOnly",
+      "signature": "void ClearReturnValueOnly()",
+      "description": "",
+      "visibility": "private",
+      "line": 640,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FuncBody",
+      "signature": "explicit FuncBody()",
+      "description": "",
+      "visibility": "private",
+      "line": 642,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 626
+}

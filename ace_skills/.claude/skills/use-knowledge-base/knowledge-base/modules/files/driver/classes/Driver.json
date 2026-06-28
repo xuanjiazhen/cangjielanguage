@@ -1,0 +1,58 @@
+{
+  "moduleId": "driver",
+  "className": "Driver",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/Driver.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Driver",
+      "signature": "Driver(const std::vector<std::string>& args, DiagnosticEngine& diag, const std::string& exeName = \"cjc\")",
+      "description": "The constructor of class Driver",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseArgs",
+      "signature": "bool ParseArgs()",
+      "description": "Parse arguments and setup options specified by user in the command",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnvironmentSetup",
+      "signature": "void EnvironmentSetup(const std::unordered_map<std::string, std::string>& environmentVars)",
+      "description": "Read necessary paths from environment variables and store them in GlobalOptions",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExecuteCompilation",
+      "signature": "bool ExecuteCompilation() const",
+      "description": "The main function of the compilation process",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeCompileToolchain",
+      "signature": "bool InvokeCompileToolchain() const",
+      "description": "Generate backend and linking commands",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

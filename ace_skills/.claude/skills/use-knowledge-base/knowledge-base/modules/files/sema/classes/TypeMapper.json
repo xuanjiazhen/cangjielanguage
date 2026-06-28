@@ -1,0 +1,346 @@
+{
+  "moduleId": "sema",
+  "className": "TypeMapper",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BuildFunctionalCType",
+      "signature": "MappedCType BuildFunctionalCType(const AST::FuncTy& funcType, const std::vector<TypeRep>& argTypes, const TypeRep& resultType, bool isBlock, ToString toString) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Cj2ObjCForObjC",
+      "signature": "MappedCType Cj2ObjCForObjC(const AST::Ty& from) const",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Cj2CType",
+      "signature": "Ptr<AST::Ty> Cj2CType(Ptr<AST::Ty> cjty) const",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCompatible",
+      "signature": "static bool IsObjCCompatible(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCMirror",
+      "signature": "static bool IsObjCMirror(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCMirrorSubtype",
+      "signature": "static bool IsObjCMirrorSubtype(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCImpl",
+      "signature": "static bool IsObjCImpl(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValidObjCMirror",
+      "signature": "static bool IsValidObjCMirror(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValidObjCMirrorSubtype",
+      "signature": "static bool IsValidObjCMirrorSubtype(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCImpl",
+      "signature": "static bool IsObjCImpl(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCMirror",
+      "signature": "static bool IsObjCMirror(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCPointer",
+      "signature": "static bool IsObjCPointer(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCPointer",
+      "signature": "static bool IsObjCPointer(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSyntheticWrapper",
+      "signature": "static bool IsSyntheticWrapper(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSyntheticWrapper",
+      "signature": "static bool IsSyntheticWrapper(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCObjectType",
+      "signature": "static bool IsObjCObjectType(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFunc",
+      "signature": "static bool IsObjCFunc(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFunc",
+      "signature": "static bool IsObjCFunc(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCBlock",
+      "signature": "static bool IsObjCBlock(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCBlock",
+      "signature": "static bool IsObjCBlock(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFuncOrBlock",
+      "signature": "static bool IsObjCFuncOrBlock(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFuncOrBlock",
+      "signature": "static bool IsObjCFuncOrBlock(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCId",
+      "signature": "static bool IsObjCId(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCId",
+      "signature": "static bool IsObjCId(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCJMapping",
+      "signature": "static bool IsObjCCJMapping(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCJMappingInterface",
+      "signature": "static bool IsObjCCJMappingInterface(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFwdClass",
+      "signature": "static bool IsObjCFwdClass(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFwdClass4Open",
+      "signature": "static bool IsObjCFwdClass4Open(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOneWayMapping",
+      "signature": "static bool IsOneWayMapping(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCJMappingMember",
+      "signature": "static bool IsObjCCJMappingMember(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValidCJMapping",
+      "signature": "static bool IsValidCJMapping(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCJMapping",
+      "signature": "static bool IsObjCCJMapping(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCCJMappingInterface",
+      "signature": "static bool IsObjCCJMappingInterface(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 80,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOneWayMapping",
+      "signature": "static bool IsOneWayMapping(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsPrimitiveMapping",
+      "signature": "static bool IsPrimitiveMapping(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFwdClass",
+      "signature": "static bool IsObjCFwdClass(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsObjCFwdClass4Open",
+      "signature": "static bool IsObjCFwdClass4Open(const AST::Ty& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 33
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NativeFFI/Java/AfterTypeCheck - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="NativeFFI.html">NativeFFI</a> / <a href="NativeFFI_Java.html">Java</a> / AfterTypeCheck</div>
+<h1>NativeFFI/Java/AfterTypeCheck</h1><div class="desc-badge">Java FFI 类型检查后处理，生成 Java 互操作桥接代码</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">11</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">7</div><div class="l">类</div></div>
+<div class="stat"><div class="n">101</div><div class="l">函数</div></div>
+</div><h2>类 (7)</h2><div class="card">
+<h3><a href="../../class/sema/DestructedJavaClassName.html">DestructedJavaClassName</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h</div></div><div class="card">
+<h3><a href="../../class/sema/InteropLibBridge.html">InteropLibBridge</a></h3>
+<div class="desc"></div>
+<div class="meta">111 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div></div><div class="card">
+<h3><a href="../../class/sema/JavaDesugarManager.html">JavaDesugarManager</a></h3>
+<div class="desc">解糖处理</div>
+<div class="meta">55 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/JavaInteropManager.html">JavaInteropManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">14 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h</div></div><div class="card">
+<h3><a href="../../class/sema/JavaInteropTypeChecker.html">JavaInteropTypeChecker</a></h3>
+<div class="desc">类型检查</div>
+<div class="meta">9 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/MemberJNISignature.html">MemberJNISignature</a></h3>
+<div class="desc">method or field jni signature</div>
+<div class="meta">6 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div></div><div class="card">
+<h3><a href="../../class/sema/Utils.html">Utils</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 · src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h</div></div><h2>函数 (101)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckEnumConstructorsUseJavaTypes.html">CheckEnumConstructorsUseJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckEnumConstructorsUseJavaTypes(DiagnosticEngine&amp; diag, EnumDecl&amp; enumDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckMemberDeclsUseJavaTypes.html">CheckMemberDeclsUseJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMemberDeclsUseJavaTypes(DiagnosticEngine&amp; diag, Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectJavaTypes.html">CollectJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypes(Ptr&lt;Ty&gt; ty, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; javaDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const Decl&amp; decl, Ptr&lt;Decl&gt; nonJavaOuterDecl = nullptr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const NameReferenceExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectJavaTypesAndDiag.html">CollectJavaTypesAndDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectJavaTypesAndDiag(DiagnosticEngine&amp; diag, const RefType&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectStaticRefs.html">CollectStaticRefs</a></span>
+<div class="desc">Collecting using static refs including fields and funcs and check whether using private static members.</div>
+<div class="sig">bool CollectStaticRefs(Ptr&lt;Expr&gt; expr, std::vector&lt;Ptr&lt;RefExpr&gt;&gt;&amp; staticRefs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectTypePatternsWithJavaClass.html">CollectTypePatternsWithJavaClass</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;TypePattern&gt;&gt; CollectTypePatternsWithJavaClass(Ptr&lt;Pattern&gt; pat)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectTypePatternsWithJavaClass.html">CollectTypePatternsWithJavaClass</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;TypePattern&gt;&gt; CollectTypePatternsWithJavaClass(const std::vector&lt;OwnedPtr&lt;Pattern&gt;&gt;&amp; patterns)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateCall.html">CreateCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCall(Ptr&lt;FuncDecl&gt; fd, Ptr&lt;File&gt; curFile, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateConstructorMarkerClassDecl.html">CreateConstructorMarkerClassDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ClassDecl&gt; CreateConstructorMarkerClassDecl()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, FuncDecl&amp; javaRefGetter, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, VarDecl&amp; javaref, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, FuncDecl&amp; javaRefGetter)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, VarDecl&amp; javaref)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr, ClassLikeDecl&amp; mirrorLike)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(ClassLikeDecl&amp; mirrorLike, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateJavaRefCall.html">CreateJavaRefCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaRefCall(OwnedPtr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateMirrorConstructorCall.html">CreateMirrorConstructorCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateMirrorConstructorCall(const ImportManager&amp; importManager, OwnedPtr&lt;Expr&gt; entity, Ptr&lt;Ty&gt; mirrorTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateTmpVarPattern.html">CreateTmpVarPattern</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarPattern&gt; CreateTmpVarPattern(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DestructJavaClassName.html">DestructJavaClassName</a></span>
+<div class="desc"></div>
+<div class="sig">DestructedJavaClassName DestructJavaClassName(const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagJavaDeclCannotBeExtendedWithInterface.html">DiagJavaDeclCannotBeExtendedWithInterface</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagJavaDeclCannotBeExtendedWithInterface(DiagnosticEngine&amp; diag, ExtendDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagJavaDeclCannotInheritPureCangjieType.html">DiagJavaDeclCannotInheritPureCangjieType</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagJavaDeclCannotInheritPureCangjieType(DiagnosticEngine&amp; diag, ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagJavaImplRedefinitionInJava.html">DiagJavaImplRedefinitionInJava</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagJavaImplRedefinitionInJava(DiagnosticEngine&amp; diag, const ClassLikeDecl&amp; decl, const ClassLikeDecl&amp; prevDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagJavaMirrorChildMustBeAnnotated.html">DiagJavaMirrorChildMustBeAnnotated</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagJavaMirrorChildMustBeAnnotated(DiagnosticEngine&amp; diag, const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagJavaTypesAsGenericParam.html">DiagJavaTypesAsGenericParam</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagJavaTypesAsGenericParam(DiagnosticEngine&amp; diag, const Node&amp; expr, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp;&amp; javaDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagUsageOfJavaTypes.html">DiagUsageOfJavaTypes</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagUsageOfJavaTypes(DiagnosticEngine&amp; diag, const Decl&amp; varDecl, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp;&amp; javaDecls, Ptr&lt;Decl&gt; non</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateSyntheticClassFuncStub.html">GenerateSyntheticClassFuncStub</a></span>
+<div class="desc">Generates a synthetic function stub based on an existing function declaration.  This function creates a clone of the provided function declaration (fd), replaces its outerDecl to synthetic class, and then inserts the modified function declaration into the specified synthetic class declaration</div>
+<div class="sig">void GenerateSyntheticClassFuncStub(ClassDecl&amp; synthetic, FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateSyntheticClassMemberStubs.html">GenerateSyntheticClassMemberStubs</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateSyntheticClassMemberStubs(ClassDecl&amp; synthetic, const MemberMap&amp; members)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateSyntheticClassPropStub.html">GenerateSyntheticClassPropStub</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateSyntheticClassPropStub(ClassDecl&amp; synthetic, PropDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateTypeMappingWithSelector.html">GenerateTypeMappingWithSelector</a></span>
+<div class="desc"></div>
+<div class="sig"> GenerateTypeMappingWithSelector([this](TypeKind kind, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateTypeMappingWithSelector.html">GenerateTypeMappingWithSelector</a></span>
+<div class="desc"></div>
+<div class="sig"> GenerateTypeMappingWithSelector([this](TypeKind kind, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenerateTypeMappingWithSelector.html">GenerateTypeMappingWithSelector</a></span>
+<div class="desc"></div>
+<div class="sig"> GenerateTypeMappingWithSelector([this, &amp;valueArg, &amp;curFile](TypeKind kind, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetArrayOperationKind.html">GetArrayOperationKind</a></span>
+<div class="desc"></div>
+<div class="sig">ArrayOperationKind GetArrayOperationKind(Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetConstructorMarkerClassName.html">GetConstructorMarkerClassName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetConstructorMarkerClassName()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetConstructorMarkerFQName.html">GetConstructorMarkerFQName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetConstructorMarkerFQName()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetCtorId.html">GetCtorId</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetCtorId(const FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetFQNameJoinBy.html">GetFQNameJoinBy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFQNameJoinBy(const std::string&amp; name, std::string_view separator)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetFQNameParts.html">GetFQNameParts</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; GetFQNameParts(std::string_view name)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetFwdClassField.html">GetFwdClassField</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;VarDecl&gt; GetFwdClassField(ClassDecl&amp; fwdDecl, std::string identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetFwdClassMethod.html">GetFwdClassMethod</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetFwdClassMethod(ClassDecl&amp; fwdDecl, std::string identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGeneratedConstructorInMirror.html">GetGeneratedConstructorInMirror</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGeneratedConstructorInMirror(ClassDecl&amp; mirror)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGeneratedJavaMirrorConstructor.html">GetGeneratedJavaMirrorConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGeneratedJavaMirrorConstructor(ClassLikeDecl&amp; mirror)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaEntityIsNullCall.html">GetJavaEntityIsNullCall</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;PropDecl&gt; GetJavaEntityIsNullCall(StructDecl&amp; entityDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaFQName.html">GetJavaFQName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetJavaFQName(const Decl&amp; decl, const std::string* genericActualName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaFQNameFromExtendDecl.html">GetJavaFQNameFromExtendDecl</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetJavaFQNameFromExtendDecl(const ExtendDecl&amp; extendDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaFQSourceCodeName.html">GetJavaFQSourceCodeName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetJavaFQSourceCodeName(const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaMemberName.html">GetJavaMemberName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetJavaMemberName(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaMirrorAnnoAttr.html">GetJavaMirrorAnnoAttr</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;std::string&gt; GetJavaMirrorAnnoAttr(const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaPackage.html">GetJavaPackage</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetJavaPackage(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaRefField.html">GetJavaRefField</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;VarDecl&gt; GetJavaRefField(ClassDecl&amp; mirrorLike)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaRefField.html">GetJavaRefField</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;VarDecl&gt; GetJavaRefField(ClassLikeDecl&amp; mirror)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJavaRefGetter.html">GetJavaRefGetter</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaRefGetter(ClassLikeDecl&amp; mirror)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetMangledJniInitCjObjectFuncName.html">GetMangledJniInitCjObjectFuncName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GetMangledJniInitCjObjectFuncName(const BaseMangler&amp; mangler, const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetMangledJniInitCjObjectFuncName.html">GetMangledJniInitCjObjectFuncName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GetMangledJniInitCjObjectFuncName(const BaseMangler&amp; mangler, const std::vector&lt;Ptr&lt;Ty&gt;&gt;&amp; types)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetMangledJniInitCjObjectFuncNameForEnum.html">GetMangledJniInitCjObjectFuncNameForEnum</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GetMangledJniInitCjObjectFuncNameForEnum(const BaseMangler&amp; mangler, const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetNativeFuncTy.html">GetNativeFuncTy</a></span>
+<div class="desc"></div>
+<div class="sig"> GetNativeFuncTy(params, [this](const FuncParam&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetOuterDeclKindName.html">GetOuterDeclKindName</a></span>
+<div class="desc"></div>
+<div class="sig">const std::string&amp; GetOuterDeclKindName(const Decl&amp; outerDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetSyntheticClass.html">GetSyntheticClass</a></span>
+<div class="desc"></div>
+<div class="sig">const Ptr&lt;ClassDecl&gt; GetSyntheticClass(const ImportManager&amp; importManager, const ClassLikeDecl&amp; cld)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetVarKindName.html">GetVarKindName</a></span>
+<div class="desc"></div>
+<div class="sig">const std::string&amp; GetVarKindName(const Decl&amp; varDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HasPredefinedJavaName.html">HasPredefinedJavaName</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasPredefinedJavaName(const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCJMapping.html">IsCJMapping</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJMapping(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCJMappingInterface.html">IsCJMappingInterface</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJMappingInterface(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCJMappingTuple.html">IsCJMappingTuple</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJMappingTuple(const Ptr&lt;Ty&gt;&amp; ty, std::unordered_set&lt;Ptr&lt;Ty&gt;&gt; tupleConfigs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsGeneratedJavaImplConstructor.html">IsGeneratedJavaImplConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsGeneratedJavaImplConstructor(const FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsGeneratedJavaMirrorConstructor.html">IsGeneratedJavaMirrorConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsGeneratedJavaMirrorConstructor(const FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsImpl.html">IsImpl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsImpl(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInstMember.html">IsInstMember</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInstMember(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInstantiationWithJavaTypeAllowed.html">IsInstantiationWithJavaTypeAllowed</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInstantiationWithJavaTypeAllowed(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInstantiationWithJavaTypeAllowed.html">IsInstantiationWithJavaTypeAllowed</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInstantiationWithJavaTypeAllowed(NameReferenceExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsJArray.html">IsJArray</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJArray(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsJArray.html">IsJArray</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJArray(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsJavaMirrorSubtype.html">IsJavaMirrorSubtype</a></span>
+<div class="desc">Checks if [ty] is direct or indirect child of @JavaMirror-annotated decl.</div>
+<div class="sig">inline bool IsJavaMirrorSubtype(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsJavaRefGetter.html">IsJavaRefGetter</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJavaRefGetter(const Decl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsMirror.html">IsMirror</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMirror(const Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsPrivateStaticMember.html">IsPrivateStaticMember</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsPrivateStaticMember(const Ptr&lt;Decl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsStaticMember.html">IsStaticMember</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsStaticMember(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsSynthetic.html">IsSynthetic</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSynthetic(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Java_CJMappingInterface_1fwd_foo_1default_1impl.html">Java_CJMappingInterface_1fwd_foo_1default_1impl</a></span>
+<div class="desc"></div>
+<div class="sig">* public func Java_CJMappingInterface_1fwd_foo_1default_1impl(env, _: jclass, javaref: jobject)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MakeJavaImplJavaNameRange.html">MakeJavaImplJavaNameRange</a></span>
+<div class="desc"></div>
+<div class="sig">Range MakeJavaImplJavaNameRange(const ClassLikeDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MangleJNIName.html">MangleJNIName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void MangleJNIName(std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Nodes.html">Nodes</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;OwnedPtr&lt;Ret&gt;&gt; Nodes(OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/NormalizeJavaSignature.html">NormalizeJavaSignature</a></span>
+<div class="desc"></div>
+<div class="sig">std::string NormalizeJavaSignature(const std::string&amp; sig)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ReplaceClassName.html">ReplaceClassName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ReplaceClassName(std::string&amp; classTypeSignature, std::string newSegment)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ShouldDesugarTypecheck.html">ShouldDesugarTypecheck</a></span>
+<div class="desc">类型检查</div>
+<div class="sig">bool ShouldDesugarTypecheck(Ptr&lt;Type&gt; type, Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/StringJoin.html">StringJoin</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename I&gt;
+std::string StringJoin(I begin, I end, std::string_view separator)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/TryGetSuperCall.html">TryGetSuperCall</a></span>
+<div class="desc"></div>
+<div class="sig">inline Ptr&lt;CallExpr&gt; TryGetSuperCall(const FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(expr, [&amp;usingThis, &amp;refParams](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(expr, [&amp;usingPrivate, &amp;staticRefs](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(member, [this, &amp;jimpl](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(pat, [&amp;res](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;expr, [&amp;varsMapping](Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;file, [this](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/WrapArg.html">WrapArg</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt;
+void WrapArg(std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt;* funcArgs, OwnedPtr&lt;T&gt;&amp;&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*
+     * public init(s: String)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*     public let javaref: Java_CFFI_JavaEntity
+     * 
+     *     public init(ref: Java_CFFI_JavaEntity)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/test.html">test</a></span>
+<div class="desc"></div>
+<div class="sig">* func test()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/test.html">test</a></span>
+<div class="desc"></div>
+<div class="sig">* func test()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/test2.html">test2</a></span>
+<div class="desc"></div>
+<div class="sig">* func test2()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/withExceptionHandling.html">withExceptionHandling</a></span>
+<div class="desc"></div>
+<div class="sig">* withExceptionHandling(env)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/withExceptionHandling.html">withExceptionHandling</a></span>
+<div class="desc"></div>
+<div class="sig">* withExceptionHandling(env)</div></div><h2>源文件 (11)</h2><div class="fl"><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarCJMapping.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarJavaImpl.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/DiagsInterop.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/EscapeChecks.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.cpp</div><div class="fi">src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+  "moduleId": "ast",
+  "className": "Identifier",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Identifier.h",
+  "implFiles": [],
+  "description": "Data class that stores the string value after NFC transformation, start location and length of a source code identifier. Note that the length of source code identifier may not equal to the length of \\ref value because of NFC transformation.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Identifier",
+      "signature": "Identifier() : v",
+      "description": "",
+      "visibility": "private",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Identifier",
+      "signature": "Identifier(std::string s, const Position& begin, const Position& end)",
+      "description": "",
+      "visibility": "private",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Identifier",
+      "signature": "Identifier(const Identifier& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Identifier",
+      "signature": "Identifier(Identifier&& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Valid",
+      "signature": "bool Valid() const",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetValue",
+      "signature": "SetValue(std::move(v1) )",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(beginPos.line == endPos.line)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetValue",
+      "signature": "void SetValue(std::string&& s)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

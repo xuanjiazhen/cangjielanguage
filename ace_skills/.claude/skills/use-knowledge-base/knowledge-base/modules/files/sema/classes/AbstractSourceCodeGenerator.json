@@ -1,0 +1,67 @@
+{
+  "moduleId": "sema",
+  "className": "AbstractSourceCodeGenerator",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "AbstractSourceCodeGenerator",
+      "signature": "explicit AbstractSourceCodeGenerator(const std::string& outputFilePath)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AbstractSourceCodeGenerator",
+      "signature": "AbstractSourceCodeGenerator(const std::string& outputFolderPath, const std::string& outputFileName)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Generate",
+      "signature": "void Generate()",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructResult",
+      "signature": "virtual void ConstructResult() = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AddWithIndent",
+      "signature": "void AddWithIndent(const std::string& indent, const std::string& s)",
+      "description": "",
+      "visibility": "protected",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WriteToOutputFile",
+      "signature": "bool WriteToOutputFile()",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 23
+}

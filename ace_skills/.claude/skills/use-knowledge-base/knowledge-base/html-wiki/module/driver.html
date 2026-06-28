@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Driver (编译驱动) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html" class="active">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Driver (编译驱动)</div>
+
+<h1>Driver (编译驱动)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">27</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">26</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">186</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">48</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="basic.html">Basic (基础设施)</a>, <a href="option.html">Option (编译选项)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="chir.html">CHIR (高级IR)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="option.html">Option (编译选项)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>子目录 (2)</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="../subdir/driver/Backend.html">Backend</a></h3>
+<div class="desc">编译后端驱动，协调代码生成和链接过程</div>
+<div class="meta"><span>3 文件</span><span>2 类</span><span>1 函数</span></div>
+</div><div class="subdir-card">
+<h3><a href="../subdir/driver/Toolchains.html">Toolchains</a></h3>
+<div class="desc">工具链抽象，封装不同平台的编译工具链配置</div>
+<div class="meta"><span>11 文件</span><span>12 类</span><span>3 函数</span></div>
+<div style="font-size:11px;margin-top:4px">子目录: <a href="../subdir/driver/Toolchains_CJNATIVE.html">CJNATIVE</a></div></div></div><h2>类 (22)</h2><div class="card">
+<h3><a href="../class/driver/ToolChain.html">ToolChain</a></h3>
+<div class="desc"></div>
+<div class="meta">23 方法 (4 public) · include/cangjie/Driver/Toolchains/ToolChain.h</div></div><div class="card">
+<h3><a href="../class/driver/Gnu.html">Gnu</a></h3>
+<div class="desc"></div>
+<div class="meta">20 方法 (2 public) · src/Driver/Toolchains/Gnu.h</div></div><div class="card">
+<h3><a href="../class/driver/MachO.html">MachO</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 (5 public) · src/Driver/Toolchains/MachO.h</div></div><div class="card">
+<h3><a href="../class/driver/TempFileManager.html">TempFileManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">16 方法 (6 public) · include/cangjie/Driver/TempFileManager.h</div></div><div class="card">
+<h3><a href="../class/driver/Tool.html">Tool</a></h3>
+<div class="desc"></div>
+<div class="meta">16 方法 (13 public) · include/cangjie/Driver/Tool.h</div></div><div class="card">
+<h3><a href="../class/driver/MinGW_CJNATIVE.html">MinGW_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (1 public) · src/Driver/Toolchains/CJNATIVE/MinGW_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/CJNATIVEBackend.html">CJNATIVEBackend</a></h3>
+<div class="desc">CJNATIVEBackend generates three different kind of tools representing three different compiling stages. The first stage is &#x27;opt&#x27;, which does some preprocessing on bitcode and outputs intermediate bitcode files. The second stage is &#x27;llc&#x27;, which compiles bitcode into object files. The final stage is &#x27;ld&#x27;, which links object files together and outputs an executable or a dynamic library. For each input bitcode file, an &#x27;opt&#x27; and a &#x27;llc&#x27; tool will be generated. Only one &#x27;ld&#x27; linker will be used to create an executable file from all the object files (including those given as input).</div>
+<div class="meta">12 方法 (2 public) · include/cangjie/Driver/Backend/CJNATIVEBackend.h</div></div><div class="card">
+<h3><a href="../class/driver/DriverOptions.html">DriverOptions</a></h3>
+<div class="desc"></div>
+<div class="meta">11 方法 (3 public) · include/cangjie/Driver/DriverOptions.h</div></div><div class="card">
+<h3><a href="../class/driver/Android_CJNATIVE.html">Android_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 (2 public) · src/Driver/Toolchains/CJNATIVE/Android_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/Linux_CJNATIVE.html">Linux_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (2 public) · src/Driver/Toolchains/CJNATIVE/Linux_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/Ohos_CJNATIVE.html">Ohos_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (2 public) · src/Driver/Toolchains/CJNATIVE/Ohos_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/GCCPathScanner.html">GCCPathScanner</a></h3>
+<div class="desc">GCCPathScanner searches some default paths in system for an available gcc installation.</div>
+<div class="meta">6 方法 (4 public) · include/cangjie/Driver/Toolchains/GCCPathScanner.h</div></div><div class="card">
+<h3><a href="../class/driver/Backend.html">Backend</a></h3>
+<div class="desc">Backend is an interface. An implementation of Backend generates one or more tools. A tool contains a tool name (e.g. llc, javac), some arguments (e.g. -O2, -static, -L.), and some necessary environment settings for generating an actual executable command. A tool represents a well-structured command. Backend itself does not execute any commands.</div>
+<div class="meta">5 方法 (2 public) · include/cangjie/Driver/Backend/Backend.h</div></div><div class="card">
+<h3><a href="../class/driver/Driver.html">Driver</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (5 public) · include/cangjie/Driver/Driver.h</div></div><div class="card">
+<h3><a href="../class/driver/IOS_CJNATIVE.html">IOS_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (2 public) · src/Driver/Toolchains/CJNATIVE/IOS_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/Darwin_CJNATIVE.html">Darwin_CJNATIVE</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 (2 public) · src/Driver/Toolchains/CJNATIVE/Darwin_CJNATIVE.h</div></div><div class="card">
+<h3><a href="../class/driver/Job.html">Job</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (3 public) · src/Driver/Job.h</div></div><div class="card">
+<h3><a href="../class/driver/LinuxProcessFuture.html">LinuxProcessFuture</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Driver/ToolFuture.h</div></div><div class="card">
+<h3><a href="../class/driver/ThreadFuture.html">ThreadFuture</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Driver/ToolFuture.h</div></div><div class="card">
+<h3><a href="../class/driver/WindowsProcessFuture.html">WindowsProcessFuture</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Driver/ToolFuture.h</div></div><div class="card">
+<h3><a href="../class/driver/ErrorFuture.html">ErrorFuture</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Driver/ToolFuture.h</div></div><div class="card">
+<h3><a href="../class/driver/ToolFuture.html">ToolFuture</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Driver/ToolFuture.h</div></div><h2>自由函数 (48)</h2><div class="mi pub">
+<span class="nm"><a href="../function/driver/CheckExecuteResult.html">CheckExecuteResult</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckExecuteResult(std::map&lt;std::string, std::unique_ptr&lt;ToolFuture&gt;&gt;&amp; checklist,
+    bool returnIfAnyToolFinished </div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/CheckOutputNameByTrustList.html">CheckOutputNameByTrustList</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckOutputNameByTrustList(const std::string&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/CreateTempDirName.html">CreateTempDirName</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::string CreateTempDirName(const std::string&amp; tempDir)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/DeleteInstance.html">DeleteInstance</a></span>
+<div class="desc"></div>
+<div class="sig">bool DeleteInstance(DefaultCompilerInstance* instance)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/FrontendCmdPrint.html">FrontendCmdPrint</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void FrontendCmdPrint(const GlobalOptions&amp; globalOptions, const std::string&amp; cangjieHome,
+    const std::vector&lt;std::str</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GenericHandleSanitizerRuntime.html">GenericHandleSanitizerRuntime</a></span>
+<div class="desc"></div>
+<div class="sig"> GenericHandleSanitizerRuntime(tool, &quot;asan&quot;, cangjieLibPath, [&amp;]()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GenericHandleSanitizerRuntime.html">GenericHandleSanitizerRuntime</a></span>
+<div class="desc"></div>
+<div class="sig"> GenericHandleSanitizerRuntime(tool, &quot;hwasan&quot;, cangjieLibPath, [&amp;]()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetCommandLineArgumentQuoted.html">GetCommandLineArgumentQuoted</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetCommandLineArgumentQuoted(const std::string&amp; arg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetDarwinSDKVersion.html">GetDarwinSDKVersion</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetDarwinSDKVersion(const std::string&amp; sdkPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetEffectiveOptimizationLevel.html">GetEffectiveOptimizationLevel</a></span>
+<div class="desc">优化</div>
+<div class="sig">GlobalOptions::OptimizationLevel GetEffectiveOptimizationLevel(const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetErrMessage.html">GetErrMessage</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetErrMessage(int error)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetSingleQuoted.html">GetSingleQuoted</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSingleQuoted(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetSystemErrorMessage.html">GetSystemErrorMessage</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSystemErrorMessage(DWORD errCode)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/GetSystemErrorMessage.html">GetSystemErrorMessage</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSystemErrorMessage(int error)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/IsWarningArg.html">IsWarningArg</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsWarningArg(const std::string&amp; arg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/LinkStaticLibrary.html">LinkStaticLibrary</a></span>
+<div class="desc"></div>
+<div class="sig">inline void LinkStaticLibrary(Tool&amp; tool, const std::string&amp; lib)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/MakeSingleToolBatch.html">MakeSingleToolBatch</a></span>
+<div class="desc"></div>
+<div class="sig">inline ToolBatch MakeSingleToolBatch(std::unique_ptr&lt;Tool&gt; tools)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/MakeTempDir.html">MakeTempDir</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; MakeTempDir(const std::string&amp; tempDir, bool fromEnvSetting)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/PrependToPaths.html">PrependToPaths</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; PrependToPaths(const std::string&amp; prefix, const std::vector&lt;std::string&gt;&amp; paths, bool quoted)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/RemoveDirRecursively.html">RemoveDirRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveDirRecursively(const std::wstring&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/RemoveDirRecursively.html">RemoveDirRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveDirRecursively(const std::string&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetCodeLayoutObfuscationOptions.html">SetCodeLayoutObfuscationOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetCodeLayoutObfuscationOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetCodeObfuscationOptions.html">SetCodeObfuscationOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetCodeObfuscationOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetLTOOptimizationLevelOptions.html">SetLTOOptimizationLevelOptions</a></span>
+<div class="desc">优化</div>
+<div class="sig">void SetLTOOptimizationLevelOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetLTOOptions.html">SetLTOOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetLTOOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetLTOOptions.html">SetLTOOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetLTOOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetMtripleOption.html">SetMtripleOption</a></span>
+<div class="desc"></div>
+<div class="sig">void SetMtripleOption(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetNewPassManagerOptions.html">SetNewPassManagerOptions</a></span>
+<div class="desc">管理器</div>
+<div class="sig">void SetNewPassManagerOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetNowTimeEncodedString.html">SetNowTimeEncodedString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string SetNowTimeEncodedString()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptimizationLevelOptions.html">SetOptimizationLevelOptions</a></span>
+<div class="desc">优化</div>
+<div class="sig">void SetOptimizationLevelOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptimizationLevelOptions.html">SetOptimizationLevelOptions</a></span>
+<div class="desc">优化</div>
+<div class="sig">void SetOptimizationLevelOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptionIf.html">SetOptionIf</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptionIf(SetFuncType setOptionHandler, bool condition, const std::string&amp; stringArg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptionStringArgs.html">SetOptionStringArgs</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptionStringArgs(SetFuncType setOptionHandler, const std::string&amp; stringArg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptions.html">SetOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptions.html">SetOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptions.html">SetOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions, const ToolOptionType typeFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetOptions.html">SetOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions, const std::vector&lt;ToolOptionType&gt;&amp; typ</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetPgoOptions.html">SetPgoOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetPgoOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetPgoOptions.html">SetPgoOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetPgoOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetTransparentOptions.html">SetTransparentOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetTransparentOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetTransparentOptions.html">SetTransparentOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetTransparentOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetTripleOptions.html">SetTripleOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetTripleOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetTripleOptions.html">SetTripleOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetTripleOptions(SetFuncType setOptionHandler, const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/SetVerifyOptions.html">SetVerifyOptions</a></span>
+<div class="desc"></div>
+<div class="sig">void SetVerifyOptions(SetFuncType setOptionHandler, [[maybe_unused]] const DriverOptions&amp; driverOptions)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/StartsWith.html">StartsWith</a></span>
+<div class="desc"></div>
+<div class="sig">bool StartsWith(const std::string str, const std::string prefix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/TempDirLegalityCheck.html">TempDirLegalityCheck</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; TempDirLegalityCheck(const std::string&amp; path, bool fromEnvSetting)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_integral_v&lt;T&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/driver/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_integral_v&lt;T&gt;)</div></div><h2>源文件 (27)</h2><div class="fl"><div class="fi">include/cangjie/Driver/Backend/Backend.h</div><div class="fi">include/cangjie/Driver/Backend/CJNATIVEBackend.h</div><div class="fi">include/cangjie/Driver/Driver.h</div><div class="fi">include/cangjie/Driver/DriverOptions.h</div><div class="fi">include/cangjie/Driver/TempFileInfo.h</div><div class="fi">include/cangjie/Driver/TempFileManager.h</div><div class="fi">include/cangjie/Driver/Tool.h</div><div class="fi">include/cangjie/Driver/ToolFuture.h</div><div class="fi">include/cangjie/Driver/Toolchains/GCCPathScanner.h</div><div class="fi">include/cangjie/Driver/Toolchains/ToolChain.h</div><div class="fi">src/Driver/Backend/Backend.cpp</div><div class="fi">src/Driver/Driver.cpp</div><div class="fi">src/Driver/Job.cpp</div><div class="fi">src/Driver/Job.h</div><div class="fi">src/Driver/TempFileManager.cpp</div><div class="fi">src/Driver/Tool.cpp</div><div class="fi">src/Driver/ToolOptions.cpp</div><div class="fi">src/Driver/Toolchains/CJNATIVE/Android_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/CJNATIVE/Darwin_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/CJNATIVE/IOS_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/CJNATIVE/Linux_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/CJNATIVE/MinGW_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/CJNATIVE/Ohos_CJNATIVE.h</div><div class="fi">src/Driver/Toolchains/Gnu.cpp</div><div class="fi">src/Driver/Toolchains/Gnu.h</div><div class="fi">src/Driver/Toolchains/MachO.h</div><div class="fi">src/Driver/Utils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

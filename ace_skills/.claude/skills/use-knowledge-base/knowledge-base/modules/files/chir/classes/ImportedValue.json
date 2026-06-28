@@ -1,0 +1,64 @@
+{
+  "moduleId": "chir",
+  "className": "ImportedValue",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "virtual Value"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder",
+    "ImportedVar",
+    "ImportedFunc"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 437,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourcePackageName",
+      "signature": "virtual const std::string& GetSourcePackageName() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "DestroySelf",
+      "signature": "virtual void DestroySelf()",
+      "description": "",
+      "visibility": "public",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ImportedValue",
+      "signature": "explicit ImportedValue()",
+      "description": "",
+      "visibility": "private",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ImportedValue",
+      "signature": "~ImportedValue() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 448,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 427
+}

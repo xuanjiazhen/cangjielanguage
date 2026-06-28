@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MockManager - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/Test.html">Test</a> / MockManager</div>
+<h1>MockManager</h1><p>管理器</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/Test/MockManager.h</div><h2>嵌套类型</h2><p>GeneratedClassResult</p><h2>Public 方法 (9)</h2><div class="mi pub" id="FindMockedClassOf">
+<span class="nm">FindMockedClassOf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static Ptr&lt;AST::ClassDecl&gt; FindMockedClassOf(const AST::ClassLikeDecl&amp; decl)</div>
+
+</div><div class="mi pub" id="GetMockKind">
+<span class="nm">GetMockKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static MockKind GetMockKind(const AST::CallExpr&amp; ce)</div>
+
+</div><div class="mi pub" id="HandleMockAnnotatedLambdaValue">
+<span class="nm">HandleMockAnnotatedLambdaValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void HandleMockAnnotatedLambdaValue(AST::Expr&amp; expr)</div>
+
+</div><div class="mi pub" id="IsMockCall">
+<span class="nm">IsMockCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsMockCall(const AST::CallExpr&amp; ce)</div>
+
+</div><div class="mi pub" id="IsMockClass">
+<span class="nm">IsMockClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsMockClass(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="LoadMockLibDecls">
+<span class="nm">LoadMockLibDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void LoadMockLibDecls()</div>
+
+</div><div class="mi pub" id="MockManager">
+<span class="nm">MockManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit MockManager(ImportManager&amp; importManager, TypeManager&amp; typeManager, const Ptr&lt;MockUtils&gt; mockUtils)</div>
+
+</div><div class="mi pub" id="WrapWithRequireMockObject">
+<span class="nm">WrapWithRequireMockObject</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void WrapWithRequireMockObject(AST::Expr&amp; receiverExpr)</div>
+
+</div><div class="mi pub" id="WriteGeneratedClasses">
+<span class="nm">WriteGeneratedClasses</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void WriteGeneratedClasses()</div>
+
+</div><h2>Private 方法 (18)</h2><div class="mi priv" id="AddAssignmentsForSuperFields">
+<span class="nm">AddAssignmentsForSuperFields</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddAssignmentsForSuperFields(const AST::FuncDecl&amp; constructorOfMockedDecl) const</div>
+
+</div><div class="mi priv" id="AddMockedInterface">
+<span class="nm">AddMockedInterface</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddMockedInterface(AST::ClassDecl&amp; mockedDecl, AST::VarDecl&amp; handlerFieldDecl)</div>
+
+</div><div class="mi priv" id="ComputeInstantiationNumberToMangleMockedDecl">
+<span class="nm">ComputeInstantiationNumberToMangleMockedDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">int ComputeInstantiationNumberToMangleMockedDecl(const AST::ClassLikeDecl&amp; declToMock)</div>
+
+</div><div class="mi priv" id="CreateDeclId">
+<span class="nm">CreateDeclId</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateDeclId(const AST::Decl&amp; decl, AST::File&amp; curFile) const</div>
+
+</div><div class="mi priv" id="CreateDeclKind">
+<span class="nm">CreateDeclKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateDeclKind(const AST::FuncDecl&amp; decl) const</div>
+
+</div><div class="mi priv" id="CreateFuncInfo">
+<span class="nm">CreateFuncInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateFuncInfo(AST::FuncDecl&amp; funcDecl, AST::File&amp; curFile)</div>
+
+</div><div class="mi priv" id="CreateOuterDeclInfo">
+<span class="nm">CreateOuterDeclInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateOuterDeclInfo(AST::FuncDecl&amp; funcDecl, AST::File&amp; curFile) const</div>
+
+</div><div class="mi priv" id="CreateParamsInfo">
+<span class="nm">CreateParamsInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ArrayLit&gt; CreateParamsInfo(const AST::FuncDecl&amp; decl, AST::File&amp; curFile) const</div>
+
+</div><div class="mi priv" id="CreateTypeParamsInfo">
+<span class="nm">CreateTypeParamsInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ArrayLit&gt; CreateTypeParamsInfo(const AST::FuncDecl&amp; decl, AST::File&amp; curFile) const</div>
+
+</div><div class="mi priv" id="FindDefaultValueForStubMethod">
+<span class="nm">FindDefaultValueForStubMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; FindDefaultValueForStubMethod(const Ptr&lt;AST::Ty&gt; retTy) const</div>
+
+</div><div class="mi priv" id="GenerateCallHandlerForMethodWithDefault">
+<span class="nm">GenerateCallHandlerForMethodWithDefault</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateCallHandlerForMethodWithDefault(AST::CallExpr&amp; callExpr)</div>
+
+</div><div class="mi priv" id="GetCurrentStaticHandler">
+<span class="nm">GetCurrentStaticHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; GetCurrentStaticHandler(const Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi priv" id="GetHandlerRefFromClass">
+<span class="nm">GetHandlerRefFromClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::RefExpr&gt; GetHandlerRefFromClass(const Ptr&lt;AST::ClassDecl&gt; decl)</div>
+
+</div><div class="mi priv" id="GetMockedObjectHandler">
+<span class="nm">GetMockedObjectHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; GetMockedObjectHandler(OwnedPtr&lt;AST::RefExpr&gt; objRef, const Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi priv" id="HandleMockAnnotatedLambdaWithAssignExpr">
+<span class="nm">HandleMockAnnotatedLambdaWithAssignExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMockAnnotatedLambdaWithAssignExpr(AST::AssignExpr&amp; assignExpr)</div>
+
+</div><div class="mi priv" id="HandleMockAnnotatedLambdaWithCall">
+<span class="nm">HandleMockAnnotatedLambdaWithCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMockAnnotatedLambdaWithCall(AST::CallExpr&amp; callExpr)</div>
+
+</div><div class="mi priv" id="HandleMockAnnotatedLambdaWithMemberAccess">
+<span class="nm">HandleMockAnnotatedLambdaWithMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMockAnnotatedLambdaWithMemberAccess(AST::MemberAccess&amp; ma, AST::Expr&amp; injectTo)</div>
+
+</div><div class="mi priv" id="HandleMockAnnotatedLambdaWithRefExpr">
+<span class="nm">HandleMockAnnotatedLambdaWithRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMockAnnotatedLambdaWithRefExpr(const AST::RefExpr&amp; refExpr, AST::Expr&amp; injectTo)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

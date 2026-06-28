@@ -1,0 +1,105 @@
+{
+  "moduleId": "chir",
+  "className": "MaybeInitAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/MaybeInitAnalysis.h",
+  "implFiles": [],
+  "description": "may be init analysis, analyse a status which values whether have been init",
+  "baseClasses": [
+    "GenKillAnalysis<MaybeInitDomain>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MaybeInitAnalysis",
+      "signature": "MaybeInitAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MaybeInitAnalysis",
+      "signature": "MaybeInitAnalysis(const Func* func, const ConstructorInitInfo* ctorInitInfo)",
+      "description": "may be init analysis constructor",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Bottom",
+      "signature": "MaybeInitDomain Bottom() override",
+      "description": "return Bottom of MaybeInitDomain",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeFuncEntryState",
+      "signature": "void InitializeFuncEntryState(MaybeInitDomain& state) override",
+      "description": "use input state to initialize entry state of functions",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateExpressionEffect",
+      "signature": "void PropagateExpressionEffect(MaybeInitDomain& state, const Expression* expression) override",
+      "description": "propagate state to next expression",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateTerminatorEffect",
+      "signature": "std::optional<Block*> PropagateTerminatorEffect(MaybeInitDomain& state, const Terminator* expression) override",
+      "description": "propagate state to next terminator",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleAllocateExpr",
+      "signature": "void HandleAllocateExpr(MaybeInitDomain& state, const Allocate* allocate)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleStoreExpr",
+      "signature": "void HandleStoreExpr(MaybeInitDomain& state, const Store* store)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleStoreElemRefExpr",
+      "signature": "void HandleStoreElemRefExpr(MaybeInitDomain& state, const StoreElementRef* store) const",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleApplyExpr",
+      "signature": "void HandleApplyExpr(MaybeInitDomain& state, const Apply* apply) const",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 76
+}

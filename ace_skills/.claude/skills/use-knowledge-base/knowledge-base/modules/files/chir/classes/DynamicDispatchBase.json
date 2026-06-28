@@ -1,0 +1,87 @@
+{
+  "moduleId": "chir",
+  "className": "DynamicDispatchBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "FuncCallBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DynamicDispatchBase",
+      "signature": "explicit DynamicDispatchBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DynamicDispatchBase",
+      "signature": "explicit DynamicDispatchBase(const DynamicDispatch* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DynamicDispatchBase",
+      "signature": "explicit DynamicDispatchBase(const DynamicDispatchWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "std::vector<GenericType*> GetGenericTypeParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodName",
+      "signature": "std::string GetMethodName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodType",
+      "signature": "FuncType* GetMethodType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethodOffset",
+      "signature": "size_t GetVirtualMethodOffset() const",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstSrcParentCustomTypeOfMethod",
+      "signature": "ClassType* GetInstSrcParentCustomTypeOfMethod(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 62
+}

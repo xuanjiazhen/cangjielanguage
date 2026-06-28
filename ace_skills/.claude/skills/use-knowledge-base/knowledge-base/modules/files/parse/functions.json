@@ -1,0 +1,524 @@
+{
+  "moduleId": "parse",
+  "functionCount": 74,
+  "functions": [
+    {
+      "name": "IsIdentifierOrContextualKeyword",
+      "signature": "inline bool IsIdentifierOrContextualKeyword(const TokenKind& kind)",
+      "description": "",
+      "file": "include/cangjie/Parse/Parser.h",
+      "line": 71
+    },
+    {
+      "name": "TrimPackagePath",
+      "signature": "std::string TrimPackagePath(const std::string& path)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 82
+    },
+    {
+      "name": "GetTrimmedPath",
+      "signature": "std::string GetTrimmedPath(AST::File* file)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 102
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(hasHash##NODE##Value<T, v>)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 1126
+    },
+    {
+      "name": "SortParentTypes",
+      "signature": "static std::vector<Ptr<Type>> SortParentTypes(const InheritableDecl& decl)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 1174
+    },
+    {
+      "name": "IsVisibleAPI",
+      "signature": "static bool IsVisibleAPI(const Decl& member)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 1244
+    },
+    {
+      "name": "GetVisibleAPIs",
+      "signature": "static std::vector<Ptr<const Decl>> GetVisibleAPIs(const std::vector<Ptr<Decl>>& allMembers)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 1253
+    },
+    {
+      "name": "GetFuncBody",
+      "signature": "static Ptr<FuncBody> GetFuncBody(const Decl& decl)",
+      "description": "",
+      "file": "src/Parse/ASTHasher.cpp",
+      "line": 1283
+    },
+    {
+      "name": "Begin",
+      "signature": "const Position Begin(CNode node)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 43
+    },
+    {
+      "name": "End",
+      "signature": "const Position End(CNode node)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 52
+    },
+    {
+      "name": "CNodeToString",
+      "signature": "std::string CNodeToString(CNode node)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 76
+    },
+    {
+      "name": "DumpPos",
+      "signature": "void DumpPos(File& file)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1193
+    },
+    {
+      "name": "CollectPtrsOfASTNodes",
+      "signature": "std::vector<CNode> CollectPtrsOfASTNodes(Ptr<File> node)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1242
+    },
+    {
+      "name": "SortNodesByRange",
+      "signature": "void SortNodesByRange(std::vector<CNode>& nodes)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1262
+    },
+    {
+      "name": "AppendCommentGroup",
+      "signature": "void AppendCommentGroup(const Comment& comment, std::vector<CommentGroup>& cgs)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1269
+    },
+    {
+      "name": "AddCommentToBackGroup",
+      "signature": "void AddCommentToBackGroup(const Comment& comment, std::vector<CommentGroup>& cgs)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1276
+    },
+    {
+      "name": "UpdateFollowInfoAndAppendCommentGroup",
+      "signature": "void UpdateFollowInfoAndAppendCommentGroup(const std::optional<size_t>& preTkIdxIgnTrivialStuff, const Comment& comment,\n    std::unordered_map<size_t, size_t>& cgPreInfo, std::vector<CommentGroup>& commentGroups)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1282
+    },
+    {
+      "name": "GetCommentKind",
+      "signature": "CommentKind GetCommentKind(const Token& token)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1291
+    },
+    {
+      "name": "UpdateCommentGroups",
+      "signature": "bool UpdateCommentGroups(const Token& tk, const Token& preTokenIgnoreNL,\n    const std::optional<size_t>& preTkIdxIgnTrivialStuff, std::vector<CommentGroup>& commentGroups,\n    std::unordered_map<size_t, size_t>& cgPreInfo)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1311
+    },
+    {
+      "name": "IsTrailCommentsInRuleOne",
+      "signature": "bool IsTrailCommentsInRuleOne(const CommentGroup cg, size_t cgIdx, Ptr<Node> node,\n    std::unordered_map<size_t, size_t>& cgFollowInfo, const std::vector<Token>& tkStream)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1341
+    },
+    {
+      "name": "AddComment",
+      "signature": "void AddComment(Node& node, CommentGroup& cg, CommentPlace place)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1389
+    },
+    {
+      "name": "AddTrailingComment",
+      "signature": "void AddTrailingComment(Node& node, CommentGroup& cg)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1408
+    },
+    {
+      "name": "AddLeadingComment",
+      "signature": "void AddLeadingComment(Node& node, CommentGroup& cg)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1413
+    },
+    {
+      "name": "AddInnerComment",
+      "signature": "void AddInnerComment(Node& node, CommentGroup& cg)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1418
+    },
+    {
+      "name": "AttachCommentToOuterNode",
+      "signature": "size_t AttachCommentToOuterNode(const std::vector<CNode>& nodes,\n    CommentGroupsLocInfo& cgInfo, size_t cgIdx, std::stack<size_t>& nodeStack)",
+      "description": "",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1437
+    },
+    {
+      "name": "AttachCommentToNode",
+      "signature": "size_t AttachCommentToNode(const std::vector<CNode>& nodes, size_t curNodeIdx,\n    CommentGroupsLocInfo& cgInfo, size_t cgIdx, std::stack<size_t>& nodeStack)",
+      "description": "Attach comment groups to node The control flow jump behavior of this loop: If the comment is before the node, continue. If both the comment and the next node are within range of the node, push the node to the stack and break. If only the comment are within range of the node, continue. If the comment is beyond the current outer node, attch comment to outer node and break If the comment and the node are not closely connected then break. If rule 1 is satisfied, continue. If the comment is beyond the current node and rule 1 is not satisfied and there is a next node in the range of the outer node then break. If the comment is beyond the current node and rule 1 is not satisfied and there is no next node in the range of the outer node then attach the subsequent comments in the range of the outer node and continue",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1482
+    },
+    {
+      "name": "CollectCommentGroups",
+      "signature": "CommentGroupsLocInfo CollectCommentGroups(const std::set<Token>& tokens)",
+      "description": "Collect comment groups from token stream",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1562
+    },
+    {
+      "name": "AttachCommentToSortedNodes",
+      "signature": "void AttachCommentToSortedNodes(std::vector<CNode>& nodes, CommentGroupsLocInfo& cgInfo, size_t cgIdx)",
+      "description": "Attach comment group to the ast nodes(sorted by range) \\param cgIdx: attach comment, start from index cgIdx",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1599
+    },
+    {
+      "name": "CollectFileCG",
+      "signature": "size_t CollectFileCG(const std::vector<CNode>& nodes, CommentGroupsLocInfo& cgInfo, Ptr<File> node)",
+      "description": "Return the index of the next comment group needs to be attached",
+      "file": "src/Parse/AttachComment.cpp",
+      "line": 1611
+    },
+    {
+      "name": "IsLitString",
+      "signature": "bool IsLitString(Ptr<Expr> expr)",
+      "description": "",
+      "file": "src/Parse/NativeFFI/FFIParserImpl.cpp",
+      "line": 25
+    },
+    {
+      "name": "DiagConflictingAnnos",
+      "signature": "void DiagConflictingAnnos(DiagnosticEngine &diag, Annotation &first, Annotation &second)",
+      "description": "",
+      "file": "src/Parse/NativeFFI/FFIParserImpl.cpp",
+      "line": 43
+    },
+    {
+      "name": "IsBuiltinAnnotation",
+      "signature": "bool IsBuiltinAnnotation(const std::string& moduleName, const std::string& identifier)",
+      "description": "",
+      "file": "src/Parse/ParseAnnotations.cpp",
+      "line": 157
+    },
+    {
+      "name": "AnnotationKindToString",
+      "signature": "std::string AnnotationKindToString(AnnotationKind kind)",
+      "description": "",
+      "file": "src/Parse/ParseAnnotations.cpp",
+      "line": 165
+    },
+    {
+      "name": "ParseZeroOrMoreSepTrailing",
+      "signature": " ParseZeroOrMoreSepTrailing([&ret](const Position& pos)",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 362
+    },
+    {
+      "name": "IsCondition",
+      "signature": "static bool IsCondition(const Expr& e)",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 372
+    },
+    {
+      "name": "CreateLambdaFromBlock",
+      "signature": "static OwnedPtr<LambdaExpr> CreateLambdaFromBlock(OwnedPtr<Block> block, const Expr& expr, OwnedPtr<FuncParamList> paramList)",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 500
+    },
+    {
+      "name": "DesugarTry",
+      "signature": "static void DesugarTry(const OwnedPtr<TryExpr>& expr)",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 517
+    },
+    {
+      "name": "ParseOneOrMoreWithSeparator",
+      "signature": " ParseOneOrMoreWithSeparator(TokenKind::COMMA, ret->commaPosVector, [this, &ret]()",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 1049
+    },
+    {
+      "name": "ConsumeUntilAny",
+      "signature": " ConsumeUntilAny([this]()",
+      "description": "",
+      "file": "src/Parse/ParseAtom.cpp",
+      "line": 1530
+    },
+    {
+      "name": "HasDefault",
+      "signature": "bool HasDefault(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/Parse/ParseCJMPDecl.cpp",
+      "line": 24
+    },
+    {
+      "name": "SetCJMPAttrs",
+      "signature": "void SetCJMPAttrs(AST::Decl& decl)",
+      "description": "",
+      "file": "src/Parse/ParseCJMPDecl.cpp",
+      "line": 56
+    },
+    {
+      "name": "GetDiagKind",
+      "signature": "std::string GetDiagKind(const AST::Node& node)",
+      "description": "",
+      "file": "src/Parse/ParseCJMPDecl.cpp",
+      "line": 86
+    },
+    {
+      "name": "CheckGenericDeclFrozen",
+      "signature": "static bool CheckGenericDeclFrozen(const AST::Decl& decl, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Parse/ParseCJMPDecl.cpp",
+      "line": 182
+    },
+    {
+      "name": "ParseOneOrMoreSepTrailing",
+      "signature": " ParseOneOrMoreSepTrailing([&ret](const Position commaPos)",
+      "description": "",
+      "file": "src/Parse/ParseDecl.cpp",
+      "line": 1800
+    },
+    {
+      "name": "IsCompoundAssign",
+      "signature": "inline bool IsCompoundAssign(TokenKind token)",
+      "description": "",
+      "file": "src/Parse/ParseExpr.cpp",
+      "line": 26
+    },
+    {
+      "name": "RemoveParsingIfCondExpr",
+      "signature": "static ExprKind RemoveParsingIfCondExpr(ExprKind ek)",
+      "description": "",
+      "file": "src/Parse/ParseExpr.cpp",
+      "line": 699
+    },
+    {
+      "name": "GetMemberAccessEndPos",
+      "signature": "static void GetMemberAccessEndPos(const OwnedPtr<MemberAccess>& ma)",
+      "description": "",
+      "file": "src/Parse/ParseExpr.cpp",
+      "line": 865
+    },
+    {
+      "name": "LookupMatchingCloseBracket",
+      "signature": "TokenKind LookupMatchingCloseBracket(TokenKind left)",
+      "description": "",
+      "file": "src/Parse/ParseMacro.cpp",
+      "line": 31
+    },
+    {
+      "name": "IsBuiltinMacro",
+      "signature": "static bool IsBuiltinMacro(const std::string& identifier)",
+      "description": "",
+      "file": "src/Parse/ParseMacro.cpp",
+      "line": 152
+    },
+    {
+      "name": "ParseInterplationString2OriginPosMap",
+      "signature": "static void ParseInterplationString2OriginPosMap(Token &strToken, MacroInvocation& pMacroInvocation, DiagnosticEngine &diag)",
+      "description": "",
+      "file": "src/Parse/ParseMacro.cpp",
+      "line": 476
+    },
+    {
+      "name": "GetEscapeTokenKinds",
+      "signature": "const std::vector<TokenKind>& GetEscapeTokenKinds()",
+      "description": "",
+      "file": "src/Parse/ParseQuote.cpp",
+      "line": 70
+    },
+    {
+      "name": "GenerateTokenPart",
+      "signature": "static void GenerateTokenPart(QuoteExpr& qe, std::vector<Token>& tokens)",
+      "description": "",
+      "file": "src/Parse/ParseQuote.cpp",
+      "line": 97
+    },
+    {
+      "name": "IsKeyWord",
+      "signature": "static inline bool IsKeyWord(const Token& t)",
+      "description": "",
+      "file": "src/Parse/ParserDiag.cpp",
+      "line": 71
+    },
+    {
+      "name": "ConvertToken",
+      "signature": "std::string ConvertToken(const Token& t)",
+      "description": "",
+      "file": "src/Parse/ParserDiag.cpp",
+      "line": 78
+    },
+    {
+      "name": "TraceBackNode",
+      "signature": "static Ptr<Node> TraceBackNode(std::vector<Ptr<Node>>& chainAST, std::vector<ASTKind> kinds)",
+      "description": "",
+      "file": "src/Parse/ParserDiag.cpp",
+      "line": 98
+    },
+    {
+      "name": "PrepareExpectNoModifierArg",
+      "signature": "void PrepareExpectNoModifierArg(const Node& node, std::string& arg, Range& range)",
+      "description": "",
+      "file": "src/Parse/ParserDiag.cpp",
+      "line": 648
+    },
+    {
+      "name": "CheckIfSeeingDecl",
+      "signature": "bool CheckIfSeeingDecl(const ScopeKind& scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserImpl.h",
+      "line": 942
+    },
+    {
+      "name": "SkipSemi",
+      "signature": "void SkipSemi()",
+      "description": "",
+      "file": "src/Parse/ParserImpl.h",
+      "line": 950
+    },
+    {
+      "name": "RevertPrimaryDecl",
+      "signature": "void RevertPrimaryDecl()",
+      "description": "",
+      "file": "src/Parse/ParserImpl.h",
+      "line": 955
+    },
+    {
+      "name": "ParseDiagnoseRefactor",
+      "signature": "DiagnosticBuilder ParseDiagnoseRefactor(DiagKindRefactor kind, const Position pos, Args&&... args)",
+      "description": "",
+      "file": "src/Parse/ParserImpl.h",
+      "line": 1057
+    },
+    {
+      "name": "LookupPrimitiveTypeKind",
+      "signature": "inline AST::TypeKind LookupPrimitiveTypeKind(TokenKind kind)",
+      "description": "",
+      "file": "src/Parse/ParserImpl.h",
+      "line": 1163
+    },
+    {
+      "name": "FindScopeInDef",
+      "signature": "const ScopeRuleEntry* FindScopeInDef(const ScopeRuleEntry* scopes, size_t count, ScopeKind scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 442
+    },
+    {
+      "name": "FindScopeEntry",
+      "signature": "const ScopeRuleEntry* FindScopeEntry(const DefRuleEntry* defs, size_t defCount, DefKind defKind, ScopeKind scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 468
+    },
+    {
+      "name": "FindConflictRule",
+      "signature": "const ConflictRule* FindConflictRule(const ConflictRule* rules, size_t count, TokenKind modifier)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 499
+    },
+    {
+      "name": "GetAttributeByModifier",
+      "signature": "std::optional<AST::Attribute> GetAttributeByModifier(TokenKind tokenKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 527
+    },
+    {
+      "name": "HasScopeRules",
+      "signature": "bool HasScopeRules(DefKind defKind, ScopeKind scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 566
+    },
+    {
+      "name": "IsScopeRulesEmpty",
+      "signature": "bool IsScopeRulesEmpty(DefKind defKind, ScopeKind scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 571
+    },
+    {
+      "name": "IsModifierAllowed",
+      "signature": "bool IsModifierAllowed(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 577
+    },
+    {
+      "name": "GetConflictingModifiers",
+      "signature": "ConflictArray GetConflictingModifiers(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 586
+    },
+    {
+      "name": "HasWarningRules",
+      "signature": "bool HasWarningRules(DefKind defKind, ScopeKind scopeKind)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 599
+    },
+    {
+      "name": "GetWarningConflicts",
+      "signature": "ConflictArray GetWarningConflicts(DefKind defKind, ScopeKind scopeKind, TokenKind modifier)",
+      "description": "",
+      "file": "src/Parse/ParserModifierRules.cpp",
+      "line": 605
+    },
+    {
+      "name": "LookupMatchingOpenBracket",
+      "signature": "TokenKind LookupMatchingOpenBracket(TokenKind kind)",
+      "description": "",
+      "file": "src/Parse/ParserUtils.cpp",
+      "line": 20
+    },
+    {
+      "name": "GetTypeFirst",
+      "signature": "const std::vector<TokenKind>& GetTypeFirst()",
+      "description": "",
+      "file": "src/Parse/ParserUtils.cpp",
+      "line": 47
+    },
+    {
+      "name": "LevenshteinDistance",
+      "signature": "unsigned LevenshteinDistance(const std::string& source, const std::string& target)",
+      "description": "case1: LevenshteinDistance(\"lassB\", \"classB\") => 1 case2: LevenshteinDistance(\"main\", \"intmian\") => 5",
+      "file": "src/Parse/ParserUtils.cpp",
+      "line": 494
+    }
+  ]
+}

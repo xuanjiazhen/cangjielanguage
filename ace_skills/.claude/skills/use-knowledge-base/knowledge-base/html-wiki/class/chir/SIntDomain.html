@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIntDomain - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / SIntDomain</div>
+<h1>SIntDomain</h1><p>domain structure of SInt, using as value to const analysis</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/SIntDomain.h</div><h2>嵌套类型</h2><p>SymbolicBoundsMapIterator</p><h2>Public 方法 (24)</h2><div class="mi pub" id="Begin">
+<span class="nm">Begin</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get begin iterator.</div>
+<div class="sig">std::map&lt;PtrSymbol, ConstantRange&gt;::const_iterator Begin() const</div>
+
+</div><div class="mi pub" id="Bottom">
+<span class="nm">Bottom</span> <span class="tag tag-pub">public</span>
+<div class='desc'>static constructor of bottom domain</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; Bottom(IntWidth width, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="Empty">
+<span class="nm">Empty</span> <span class="tag tag-pub">public</span>
+<div class='desc'>check whether map is empty.</div>
+<div class="sig">bool Empty() const</div>
+
+</div><div class="mi pub" id="End">
+<span class="nm">End</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get end iterator.</div>
+<div class="sig">std::map&lt;PtrSymbol, ConstantRange&gt;::const_iterator End() const</div>
+
+</div><div class="mi pub" id="From">
+<span class="nm">From</span> <span class="tag tag-pub">public</span>
+<div class='desc'>static constructor from CHIR literal value</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; From(const LiteralValue&amp; literal)</div>
+
+</div><div class="mi pub" id="FromNumeric">
+<span class="nm">FromNumeric</span> <span class="tag tag-pub">public</span>
+<div class='desc'>static constructor from SInt value and relation, for example &lt; 10</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; FromNumeric(RelationalOperation rel, const SInt&amp; value, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="FromSymbolic">
+<span class="nm">FromSymbolic</span> <span class="tag tag-pub">public</span>
+<div class='desc'>static constructor from symbol and relation</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; FromSymbolic(RelationalOperation rel, PtrSymbol symbol, IntWidth width, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="IsBottom">
+<span class="nm">IsBottom</span> <span class="tag tag-pub">public</span>
+<div class='desc'>check domain is bottom</div>
+<div class="sig">bool IsBottom() const</div>
+
+</div><div class="mi pub" id="IsNonTrivial">
+<span class="nm">IsNonTrivial</span> <span class="tag tag-pub">public</span>
+<div class='desc'>check domain is non top</div>
+<div class="sig">bool IsNonTrivial() const</div>
+
+</div><div class="mi pub" id="IsTop">
+<span class="nm">IsTop</span> <span class="tag tag-pub">public</span>
+<div class='desc'>check domain is top</div>
+<div class="sig">bool IsTop() const</div>
+
+</div><div class="mi pub" id="IsUnsigned">
+<span class="nm">IsUnsigned</span> <span class="tag tag-pub">public</span>
+<div class='desc'>whether domain is unsigned.</div>
+<div class="sig">bool IsUnsigned() const</div>
+
+</div><div class="mi pub" id="NumericBound">
+<span class="nm">NumericBound</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get constant range from domain.</div>
+<div class="sig">const ConstantRange&amp; NumericBound() const&amp;</div>
+
+</div><div class="mi pub" id="NumericBound">
+<span class="nm">NumericBound</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get constant range from domain.</div>
+<div class="sig">ConstantRange NumericBound() &amp;&amp;</div>
+
+</div><div class="mi pub" id="SIntDomain">
+<span class="nm">SIntDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Construct an SInt domain with \p numeric as numeric range \p isUnsigned indicates whether the numeric range is a unsigned range or a signed range symbolic ranges are always stored as signed ranges</div>
+<div class="sig">SIntDomain(const ConstantRange&amp; numeric, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="SIntDomain">
+<span class="nm">SIntDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Construct an SInt domain with \p numeric as numeric range \p isUnsigned indicates whether the numeric range is a unsigned range or a signed range symbolic ranges are always stored as signed ranges</div>
+<div class="sig">SIntDomain(const SIntDomain&amp; other) = default</div>
+
+</div><div class="mi pub" id="SIntDomain">
+<span class="nm">SIntDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Construct an SInt domain with \p numeric as numeric range \p isUnsigned indicates whether the numeric range is a unsigned range or a signed range symbolic ranges are always stored as signed ranges</div>
+<div class="sig">SIntDomain(SIntDomain&amp;&amp; other) = default</div>
+
+</div><div class="mi pub" id="SIntDomain">
+<span class="nm">SIntDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Construct an SIntDomain with \p numeric as numeric range and \p symbolics as symbolic range This is usually used only for internal constructs. Note that each numeric bound of symbolic ranges must be non trivial.</div>
+<div class="sig">SIntDomain(const ConstantRange&amp; numeric, SymbolicBoundsMap&amp;&amp; symbolics, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="SIntDomain">
+<span class="nm">SIntDomain</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Constructs an SIntDomain with \p numeric as numeric range and one pair of symbolic range represented by {\p symbol, \p symbolicBound}.</div>
+<div class="sig">SIntDomain(const ConstantRange&amp; numeric, PtrSymbol symbol, const ConstantRange&amp; symbolicBound)</div>
+
+</div><div class="mi pub" id="SymbolicBoundsMapIterator">
+<span class="nm">SymbolicBoundsMapIterator</span> <span class="tag tag-pub">public</span>
+<div class='desc'>iterator constructor for symbolic bounds.</div>
+<div class="sig">SymbolicBoundsMapIterator(const SymbolicBoundsMap&amp; map)</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>beauty printer for SIntDomain with specific unsigned flag and radix.</div>
+<div class="sig">Formatter ToString(bool asUnsigned, Radix radix = Radix::R10) const</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>default beauty printer for SIntDomain.</div>
+<div class="sig">Formatter ToString() const</div>
+
+</div><div class="mi pub" id="Top">
+<span class="nm">Top</span> <span class="tag tag-pub">public</span>
+<div class='desc'>static constructor of top domain</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; Top(IntWidth width, bool isUnsigned)</div>
+
+</div><div class="mi pub" id="Width">
+<span class="nm">Width</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get domain width.</div>
+<div class="sig">IntWidth Width() const</div>
+
+</div><div class="mi pub" id="~SIntDomain">
+<span class="nm">~SIntDomain</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~SIntDomain() = default</div>
+
+</div><h2>Private 方法 (7)</h2><div class="mi priv" id="FindSymbolicBound">
+<span class="nm">FindSymbolicBound</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns a pointer to the ConstantRange if this domain has a bound against \p symbol, or null pointer otherwise</div>
+<div class="sig">const ConstantRange* FindSymbolicBound(PtrSymbol symbol) const</div>
+
+</div><div class="mi priv" id="Intersects">
+<span class="nm">Intersects</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get intersect domain from two domains.</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; Intersects(const Mem&lt;SIntDomain&gt;&amp; lhs, const Mem&lt;SIntDomain&gt;&amp; rhs)</div>
+
+</div><div class="mi priv" id="IsSame">
+<span class="nm">IsSame</span> <span class="tag tag-priv">private</span>
+<div class='desc'>check whether domain is same as input domain.</div>
+<div class="sig">bool IsSame(const SIntDomain&amp; domain) const</div>
+
+</div><div class="mi priv" id="IsSingleValue">
+<span class="nm">IsSingleValue</span> <span class="tag tag-priv">private</span>
+<div class='desc'>check if constant range in domain is single value. [a, a+1)</div>
+<div class="sig">bool IsSingleValue() const</div>
+
+</div><div class="mi priv" id="SymbolicBounds">
+<span class="nm">SymbolicBounds</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get symbolic bounds from SIntDomain.</div>
+<div class="sig">SymbolicBoundsMapIterator SymbolicBounds() const</div>
+
+</div><div class="mi priv" id="ToWidth">
+<span class="nm">ToWidth</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get width from CHIR type</div>
+<div class="sig">static IntWidth ToWidth(const Ptr&lt;Type&gt;&amp; type)</div>
+
+</div><div class="mi priv" id="Unions">
+<span class="nm">Unions</span> <span class="tag tag-priv">private</span>
+<div class='desc'>get union domain from two domains.</div>
+<div class="sig">static Mem&lt;SIntDomain&gt; Unions(const Mem&lt;SIntDomain&gt;&amp; lhs, const Mem&lt;SIntDomain&gt;&amp; rhs)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

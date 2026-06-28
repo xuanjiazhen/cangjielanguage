@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrontendTool — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html" class="active">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / FrontendTool</div>
+
+<h1>FrontendTool</h1>
+<div class="stats">
+  <div class="stat"><div class="n">6</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">4</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">50</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">14</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="codegen.html">CodeGen (代码生成)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (4)</h2><div class="card">
+<h3><a href="../class/frontend-tool/DefaultCompilerInstance.html">DefaultCompilerInstance</a></h3>
+<div class="desc"></div>
+<div class="meta">19 方法 (16 public) · include/cangjie/FrontendTool/DefaultCompilerInstance.h</div></div><div class="card">
+<h3><a href="../class/frontend-tool/IncrementalCompilerInstance.html">IncrementalCompilerInstance</a></h3>
+<div class="desc"></div>
+<div class="meta">16 方法 (12 public) · include/cangjie/FrontendTool/IncrementalCompilerInstance.h</div></div><div class="card">
+<h3><a href="../class/frontend-tool/DefaultCIImpl.html">DefaultCIImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 (10 public) · src/FrontendTool/DefaultCompilerInstance.cpp</div></div><div class="card">
+<h3><a href="../class/frontend-tool/CjdCompilerInstance.html">CjdCompilerInstance</a></h3>
+<div class="desc">Compiler instance that compiles .cj.d file. This ci skips all stages after sema, except that it still produces a cjo file in CjoAndBchirSaving.</div>
+<div class="meta">2 方法 (2 public) · include/cangjie/FrontendTool/CjdCompilerInstance.h</div></div><h2>自由函数 (14)</h2><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/CheckCachedBitcode.html">CheckCachedBitcode</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCachedBitcode(const std::string&amp; packageName, size_t splitNum, const GlobalOptions&amp; globalOp)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/CheckCachedBitcodeInfo.html">CheckCachedBitcodeInfo</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCachedBitcodeInfo(const std::string&amp; packageName, const GlobalOptions&amp; options)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/CheckCachedBitcodeInfoForLTO.html">CheckCachedBitcodeInfoForLTO</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCachedBitcodeInfoForLTO(const GlobalOptions&amp; options, CompilationCache&amp; cachedInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/CheckCachedObjFile.html">CheckCachedObjFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCachedObjFile(const GlobalOptions&amp; options, CompilationCache&amp; cachedInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/ExecuteCompile.html">ExecuteCompile</a></span>
+<div class="desc"></div>
+<div class="sig">static bool ExecuteCompile(DefaultCompilerInstance&amp; instance)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/GetCachedSplitNum.html">GetCachedSplitNum</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;size_t&gt; GetCachedSplitNum(const std::string&amp; cachedCodeGenPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/HandleEmptyInputFileSituation.html">HandleEmptyInputFileSituation</a></span>
+<div class="desc"></div>
+<div class="sig">static bool HandleEmptyInputFileSituation(const DefaultCompilerInstance&amp; instance)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/HasSimpleInitialiser.html">HasSimpleInitialiser</a></span>
+<div class="desc"></div>
+<div class="sig">static bool HasSimpleInitialiser(const AST::VarDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/InitializeCompilerInvocation.html">InitializeCompilerInvocation</a></span>
+<div class="desc"></div>
+<div class="sig">static bool InitializeCompilerInvocation(CompilerInvocation&amp; ci, const std::vector&lt;std::string&gt;&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/IsEmptyInputFile.html">IsEmptyInputFile</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsEmptyInputFile(const DefaultCompilerInstance&amp; instance)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/IterateAllExportableDecls.html">IterateAllExportableDecls</a></span>
+<div class="desc">词法分析</div>
+<div class="sig"> IterateAllExportableDecls(*srcPkg, [this](auto&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/PerformDumpAction.html">PerformDumpAction</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">static bool PerformDumpAction(DefaultCompilerInstance&amp; instance, const FrontendOptions::DumpAction dumpAction)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/UpdateIncrRemovedDeclsForVarInitDep.html">UpdateIncrRemovedDeclsForVarInitDep</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateIncrRemovedDeclsForVarInitDep(CachedMangleMap&amp; cacheMangles, std::list&lt;std::string&gt;&amp; rawIncrRemovedDecls,
+   </div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend-tool/UpdateIncrRemovedDeclsForVirtualFuncDep.html">UpdateIncrRemovedDeclsForVirtualFuncDep</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateIncrRemovedDeclsForVirtualFuncDep(CachedMangleMap&amp; cacheMangles, std::list&lt;std::string&gt;&amp; rawIncrRemovedDecls,</div></div><h2>源文件 (6)</h2><div class="fl"><div class="fi">include/cangjie/FrontendTool/CjdCompilerInstance.h</div><div class="fi">include/cangjie/FrontendTool/DefaultCompilerInstance.h</div><div class="fi">include/cangjie/FrontendTool/IncrementalCompilerInstance.h</div><div class="fi">src/FrontendTool/DefaultCompilerInstance.cpp</div><div class="fi">src/FrontendTool/FrontendTool.cpp</div><div class="fi">src/FrontendTool/IncrementalCompilerInstance.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

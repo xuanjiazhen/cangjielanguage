@@ -1,0 +1,84 @@
+{
+  "moduleId": "chir",
+  "className": "GlobalVarBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "this class represent imported/non-imported global var and static member var in Cangjie's source code.",
+  "baseClasses": [
+    "virtual Value"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder",
+    "CustomTypeDef",
+    "ImportedVar",
+    "GlobalVar",
+    "A"
+  ],
+  "methods": [
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 293,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageName",
+      "signature": "const std::string& GetPackageName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRawMangledName",
+      "signature": "const std::string& GetRawMangledName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentCustomTypeDef",
+      "signature": "CustomTypeDef* GetParentCustomTypeDef() const",
+      "description": "only static member var has declaredParent, others return nullptr",
+      "visibility": "public",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DestroySelf",
+      "signature": "void DestroySelf()",
+      "description": "",
+      "visibility": "public",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GlobalVarBase",
+      "signature": "explicit GlobalVarBase(std::string srcCodeIdentifier, std::string rawMangledName, std::string packageName)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GlobalVarBase",
+      "signature": "~GlobalVarBase() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 283
+}

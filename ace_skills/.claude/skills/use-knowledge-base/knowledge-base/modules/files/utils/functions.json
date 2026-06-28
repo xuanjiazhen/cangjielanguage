@@ -1,0 +1,1119 @@
+{
+  "moduleId": "utils",
+  "functionCount": 159,
+  "functions": [
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_base_of_v<ToType, FromType>)",
+      "description": "",
+      "file": "include/cangjie/Utils/CastingTemplate.h",
+      "line": 59
+    },
+    {
+      "name": "IsVirtualBaseImpl",
+      "signature": "constexpr bool IsVirtualBaseImpl(...)",
+      "description": "",
+      "file": "include/cangjie/Utils/CastingTemplate.h",
+      "line": 108
+    },
+    {
+      "name": "to_cstring",
+      "signature": "inline const char* to_cstring(const char* s)",
+      "description": "",
+      "file": "include/cangjie/Utils/CheckUtils.h",
+      "line": 21
+    },
+    {
+      "name": "get",
+      "signature": "Ptr<T> get()",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 96
+    },
+    {
+      "name": "reset",
+      "signature": "void reset(std::nullptr_t = nullptr)",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 101
+    },
+    {
+      "name": "release",
+      "signature": "T* release()",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 124
+    },
+    {
+      "name": "bool",
+      "signature": "operator bool()",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 167
+    },
+    {
+      "name": "Swap",
+      "signature": "friend void Swap(OwnedPtr& one, OwnedPtr& other)",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 200
+    },
+    {
+      "name": "StaticPointerCast",
+      "signature": "OwnedPtr<U> StaticPointerCast(OwnedPtr<T>&& o)",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 214
+    },
+    {
+      "name": "Ptr",
+      "signature": "public: Ptr()",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 220
+    },
+    {
+      "name": "StaticCast",
+      "signature": "template <typename U> Ptr<U> StaticCast()",
+      "description": "",
+      "file": "include/cangjie/Utils/SafePointer.h",
+      "line": 300
+    },
+    {
+      "name": "hash_combine",
+      "signature": "template <typename T> inline size_t hash_combine(size_t& seed, const T& v)",
+      "description": "hash_combine is a function used to create hash with fewer collisions.",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 70
+    },
+    {
+      "name": "FillZero",
+      "signature": "inline std::string FillZero(int num, int len)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 78
+    },
+    {
+      "name": "ltrim",
+      "signature": "static inline void ltrim(std::string& str)",
+      "description": "Trim from left.",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 97
+    },
+    {
+      "name": "rtrim",
+      "signature": "static inline void rtrim(std::string& str)",
+      "description": "Trim from right.",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 104
+    },
+    {
+      "name": "TrimString",
+      "signature": "inline void TrimString(std::string& str)",
+      "description": "Trim from both sides.",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 112
+    },
+    {
+      "name": "TrimStringVector",
+      "signature": "inline auto TrimStringVector(std::vector<std::string>& container)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 117
+    },
+    {
+      "name": "VecToSet",
+      "signature": "template <typename T> std::set<T> VecToSet(const std::vector<T>& v)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 128
+    },
+    {
+      "name": "In",
+      "signature": "template <typename T> static inline bool In(const T element, const std::initializer_list<T>& elements)",
+      "description": "Element is in container or not.",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 178
+    },
+    {
+      "name": "NotIn",
+      "signature": "template <typename T> static inline bool NotIn(T element, const std::vector<T>& container)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 225
+    },
+    {
+      "name": "RemoveFromVec",
+      "signature": "template <typename T> inline void RemoveFromVec(std::vector<T>& vec, const T& item)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 252
+    },
+    {
+      "name": "StrToLower",
+      "signature": "inline std::string StrToLower(std::string str)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 257
+    },
+    {
+      "name": "HashString64",
+      "signature": "inline std::string HashString64(const std::string& str)",
+      "description": "",
+      "file": "include/cangjie/Utils/Utils.h",
+      "line": 340
+    },
+    {
+      "name": "Mkdir",
+      "signature": "inline int Mkdir(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 62
+    },
+    {
+      "name": "FindLastOfDirSplit",
+      "signature": "inline std::optional<size_t> FindLastOfDirSplit(const std::string& str)",
+      "description": "Find last of dir split, if found return true and the pos.",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 76
+    },
+    {
+      "name": "IsLastCharDirSplit",
+      "signature": "inline bool IsLastCharDirSplit(const std::string& str)",
+      "description": "Whether the last char is '/\\\\'.",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 88
+    },
+    {
+      "name": "AppendPath",
+      "signature": "inline std::string AppendPath(const std::string& p1, const std::string& p2)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 95
+    },
+    {
+      "name": "FindLastOfDot",
+      "signature": "inline std::optional<size_t> FindLastOfDot(const std::string& str)",
+      "description": "Find last of '.', if found returns the pos, otherwise returns nullopt.",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 107
+    },
+    {
+      "name": "HasDirSplit",
+      "signature": "inline bool HasDirSplit(const std::string& str)",
+      "description": "Whether the",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 119
+    },
+    {
+      "name": "CanExecute",
+      "signature": "inline bool CanExecute(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 123
+    },
+    {
+      "name": "RemoveDirRecursivelyInternal",
+      "signature": "bool RemoveDirRecursivelyInternal(const std::wstring& dirPath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 133
+    },
+    {
+      "name": "RemoveDirRecursively",
+      "signature": "bool RemoveDirRecursively(const std::string& dirPath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 196
+    },
+    {
+      "name": "IsSlash",
+      "signature": "bool IsSlash(char c)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 245
+    },
+    {
+      "name": "CheckCommandLineInjection",
+      "signature": "bool CheckCommandLineInjection(const std::string& cmd)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 254
+    },
+    {
+      "name": "TransferEscapeBacktick",
+      "signature": "std::string TransferEscapeBacktick(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 275
+    },
+    {
+      "name": "GetFileName",
+      "signature": "std::string GetFileName(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 295
+    },
+    {
+      "name": "GetQuoted",
+      "signature": "std::string GetQuoted(const std::string& str)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 306
+    },
+    {
+      "name": "GetDirName",
+      "signature": "std::string GetDirName(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 313
+    },
+    {
+      "name": "GetDirPath",
+      "signature": "std::string GetDirPath(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 326
+    },
+    {
+      "name": "GetFileExtension",
+      "signature": "std::string GetFileExtension(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 335
+    },
+    {
+      "name": "HasExtension",
+      "signature": "bool HasExtension(const std::string& filePath, const std::string& extension)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 345
+    },
+    {
+      "name": "HasCJDExtension",
+      "signature": "bool HasCJDExtension(std::string_view path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 350
+    },
+    {
+      "name": "GetFileExtensionSeparatorPos",
+      "signature": "std::optional<size_t> GetFileExtensionSeparatorPos(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 367
+    },
+    {
+      "name": "GetFileNameWithoutExtension",
+      "signature": "std::string GetFileNameWithoutExtension(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 387
+    },
+    {
+      "name": "GetFileBase",
+      "signature": "std::string GetFileBase(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 402
+    },
+    {
+      "name": "Normalize",
+      "signature": "std::string Normalize(const std::string& input, const bool toUnix)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 408
+    },
+    {
+      "name": "IsDir",
+      "signature": "bool IsDir(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 437
+    },
+    {
+      "name": "IsAbsolutePath",
+      "signature": "bool IsAbsolutePath(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 467
+    },
+    {
+      "name": "Remove",
+      "signature": "bool Remove(const std::string& itemPath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 487
+    },
+    {
+      "name": "RemoveDirectoryRecursively",
+      "signature": "bool RemoveDirectoryRecursively(const std::string& dirPath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 511
+    },
+    {
+      "name": "ReadBinaryFileToBuffer",
+      "signature": "bool ReadBinaryFileToBuffer(const std::string& filePath, std::vector<uint8_t>& buffer, std::string& failedReason)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 554
+    },
+    {
+      "name": "WriteToFile",
+      "signature": "bool WriteToFile(const std::string& filePath, const std::string& data)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 590
+    },
+    {
+      "name": "WriteBufferToASTFile",
+      "signature": "bool WriteBufferToASTFile(const std::string& filePath, const std::vector<uint8_t>& buffer)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 621
+    },
+    {
+      "name": "ReadFileContent",
+      "signature": "std::optional<std::string> ReadFileContent(const std::string& filePath, std::string& failedReason)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 645
+    },
+    {
+      "name": "AppendExtension",
+      "signature": "std::string AppendExtension(const std::string& file, const std::string& backup, const std::string& extension)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 696
+    },
+    {
+      "name": "IsAbsolutePathAboveLengthLimit",
+      "signature": "bool IsAbsolutePathAboveLengthLimit(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 702
+    },
+    {
+      "name": "GetAbsPath",
+      "signature": "std::optional<std::string> GetAbsPath(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 718
+    },
+    {
+      "name": "GetRelativePath",
+      "signature": "std::optional<std::string> GetRelativePath(const std::string& basePath, const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 740
+    },
+    {
+      "name": "GetAllDirsUnderCurrentPath",
+      "signature": "std::vector<std::string> GetAllDirsUnderCurrentPath(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 787
+    },
+    {
+      "name": "GetFileSize",
+      "signature": "size_t GetFileSize(const std::string& filePath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 820
+    },
+    {
+      "name": "AddFileIfNeeded",
+      "signature": "inline bool AddFileIfNeeded(const std::string& fileName, std::vector<std::string>& allFiles, bool shouldSkipTestFiles,\n    bool shouldSkipRegularFiles)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 835
+    },
+    {
+      "name": "GetAllFilesUnderCurrentPath",
+      "signature": "std::vector<std::string> GetAllFilesUnderCurrentPath(const std::string& path, const std::string& extension, bool shouldSkipTestFiles, bool shouldSkipRegularFiles)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 868
+    },
+    {
+      "name": "GetDirectories",
+      "signature": "std::vector<Directory> GetDirectories(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 891
+    },
+    {
+      "name": "JoinPath",
+      "signature": "std::string JoinPath(const std::string& base, const std::string& append)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 963
+    },
+    {
+      "name": "GetShortHash",
+      "signature": "std::string GetShortHash(uint64_t fullHash)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 973
+    },
+    {
+      "name": "SplitStr",
+      "signature": "std::vector<std::string> SplitStr(const std::string& str, const char del)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 979
+    },
+    {
+      "name": "IdenticalFunc",
+      "signature": "std::string IdenticalFunc(const std::string& str)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1001
+    },
+    {
+      "name": "GetPkgNameFromRelativePath",
+      "signature": "std::string GetPkgNameFromRelativePath(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1006
+    },
+    {
+      "name": "IsKeyword",
+      "signature": "inline bool IsKeyword(const std::string& str)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1031
+    },
+    {
+      "name": "IsIdentifier",
+      "signature": "bool IsIdentifier(const std::string& str, bool useContextualKeyWords)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1046
+    },
+    {
+      "name": "NormalizePath",
+      "signature": "std::string NormalizePath(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1089
+    },
+    {
+      "name": "ConvertPackageNameToLibCangjieBaseFormat",
+      "signature": "std::string ConvertPackageNameToLibCangjieBaseFormat(const std::string& fullPackageName)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1100
+    },
+    {
+      "name": "ConvertFilenameToLibCangjieBaseFormat",
+      "signature": "std::string ConvertFilenameToLibCangjieBaseFormat(const std::string& objectFile)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1115
+    },
+    {
+      "name": "ConvertFilenameToLibCangjieFormat",
+      "signature": "std::string ConvertFilenameToLibCangjieFormat(const std::string& objectFile, const std::string& extension)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1120
+    },
+    {
+      "name": "ConvertFilenameToLtoLibCangjieFormat",
+      "signature": "std::string ConvertFilenameToLtoLibCangjieFormat(const std::string& objectFile)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1128
+    },
+    {
+      "name": "AccessWithResult",
+      "signature": "AccessResultType AccessWithResult(const std::string& path, FileMode mode)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1142
+    },
+    {
+      "name": "Access",
+      "signature": "bool Access(const std::string& path, FileMode mode)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1159
+    },
+    {
+      "name": "FileExist",
+      "signature": "bool FileExist(const std::string& path, [[maybe_unused]] bool caseSensitive)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1168
+    },
+    {
+      "name": "FindFileByName",
+      "signature": "std::optional<std::string> FindFileByName(const std::string& fileName, const std::vector<std::string>& searchPaths, bool caseSensitive)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1222
+    },
+    {
+      "name": "FindProgramByName",
+      "signature": "std::string FindProgramByName(const std::string& name, const std::vector<std::string>& paths)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1240
+    },
+    {
+      "name": "CreateDirs",
+      "signature": "int32_t CreateDirs(const std::string& directoryPath)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1265
+    },
+    {
+      "name": "FindSerializationFile",
+      "signature": "std::string FindSerializationFile(const std::string& fullPackageName, const std::string& suffix, const std::vector<std::string>& searchPaths)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1306
+    },
+    {
+      "name": "SplitEnvironmentPaths",
+      "signature": "std::vector<std::string> SplitEnvironmentPaths(const std::string& pathsString)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1320
+    },
+    {
+      "name": "CanWrite",
+      "signature": "bool CanWrite(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1342
+    },
+    {
+      "name": "RemovePathPrefix",
+      "signature": "std::string RemovePathPrefix(const std::string& absolutePath, const std::vector<std::string>& removedPathPrefix)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1361
+    },
+    {
+      "name": "HideFile",
+      "signature": "void HideFile(const std::string& path)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1395
+    },
+    {
+      "name": "ToCjoFileName",
+      "signature": "std::string ToCjoFileName(std::string_view fullPackageName)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1400
+    },
+    {
+      "name": "ToPackageName",
+      "signature": "std::string ToPackageName(std::string_view cjoName)",
+      "description": "",
+      "file": "src/Utils/FileUtil.cpp",
+      "line": 1412
+    },
+    {
+      "name": "Float32ToFloat16",
+      "signature": "uint16_t Float32ToFloat16(float value)",
+      "description": "",
+      "file": "src/Utils/FloatFormat.cpp",
+      "line": 33
+    },
+    {
+      "name": "IsUnderFlowFloat",
+      "signature": "bool IsUnderFlowFloat(const std::string& literal)",
+      "description": "",
+      "file": "src/Utils/FloatFormat.cpp",
+      "line": 54
+    },
+    {
+      "name": "GetTriggerPoint",
+      "signature": "int64_t GetTriggerPoint()",
+      "description": "",
+      "file": "src/Utils/ICEUtil.cpp",
+      "line": 55
+    },
+    {
+      "name": "CanWriteOnceICEMessage",
+      "signature": "bool CanWriteOnceICEMessage()",
+      "description": "",
+      "file": "src/Utils/ICEUtil.cpp",
+      "line": 60
+    },
+    {
+      "name": "PrintVersionFromError",
+      "signature": "void PrintVersionFromError()",
+      "description": "",
+      "file": "src/Utils/ICEUtil.cpp",
+      "line": 65
+    },
+    {
+      "name": "RemoveTempFile",
+      "signature": "void RemoveTempFile()",
+      "description": "",
+      "file": "src/Utils/ICEUtil.cpp",
+      "line": 70
+    },
+    {
+      "name": "SignalHandler",
+      "signature": "void SignalHandler(int signum, [[maybe_unused]] siginfo_t* si, [[maybe_unused]] void* arg)",
+      "description": "",
+      "file": "src/Utils/SignalUnix.cpp",
+      "line": 26
+    },
+    {
+      "name": "CreateAltSignalStack",
+      "signature": "void CreateAltSignalStack()",
+      "description": "",
+      "file": "src/Utils/SignalUnix.cpp",
+      "line": 39
+    },
+    {
+      "name": "RegisterCrashSignalHandler",
+      "signature": "void RegisterCrashSignalHandler()",
+      "description": "",
+      "file": "src/Utils/SignalUnix.cpp",
+      "line": 55
+    },
+    {
+      "name": "SigintHandler",
+      "signature": "void SigintHandler(int signum, [[maybe_unused]] siginfo_t* si, [[maybe_unused]] void* arg)",
+      "description": "",
+      "file": "src/Utils/SignalUnix.cpp",
+      "line": 76
+    },
+    {
+      "name": "RegisterCrtlCSignalHandler",
+      "signature": "void RegisterCrtlCSignalHandler()",
+      "description": "",
+      "file": "src/Utils/SignalUnix.cpp",
+      "line": 84
+    },
+    {
+      "name": "AsyncSigSafeReverse",
+      "signature": "void AsyncSigSafeReverse(char str[])",
+      "description": "",
+      "file": "src/Utils/SignalUtil.cpp",
+      "line": 37
+    },
+    {
+      "name": "AsyncSigSafeItoa",
+      "signature": "void AsyncSigSafeItoa(int64_t num, char str[])",
+      "description": "Convert int to base 10 string (from K&R)",
+      "file": "src/Utils/SignalUtil.cpp",
+      "line": 48
+    },
+    {
+      "name": "AsyncSigSafeWriteToError",
+      "signature": "ssize_t AsyncSigSafeWriteToError(const char str[])",
+      "description": "",
+      "file": "src/Utils/SignalUtil.cpp",
+      "line": 68
+    },
+    {
+      "name": "CloseTempFileHandle",
+      "signature": "void CloseTempFileHandle()",
+      "description": "",
+      "file": "src/Utils/SignalUtil.cpp",
+      "line": 82
+    },
+    {
+      "name": "WindowsExceptionHandler",
+      "signature": "LONG WINAPI WindowsExceptionHandler(LPEXCEPTION_POINTERS ep)",
+      "description": "",
+      "file": "src/Utils/SignalWin.cpp",
+      "line": 19
+    },
+    {
+      "name": "RegisterCrashExceptionHandler",
+      "signature": "void RegisterCrashExceptionHandler()",
+      "description": "",
+      "file": "src/Utils/SignalWin.cpp",
+      "line": 40
+    },
+    {
+      "name": "LLVMConsoleCtrlHandler",
+      "signature": "BOOL WINAPI LLVMConsoleCtrlHandler(DWORD dwCtrlType)",
+      "description": "",
+      "file": "src/Utils/SignalWin.cpp",
+      "line": 62
+    },
+    {
+      "name": "Stoui",
+      "signature": "std::optional<unsigned int> Stoui(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 11
+    },
+    {
+      "name": "Stoi",
+      "signature": "std::optional<int> Stoi(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 23
+    },
+    {
+      "name": "Stol",
+      "signature": "std::optional<long> Stol(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 31
+    },
+    {
+      "name": "Stoul",
+      "signature": "std::optional<unsigned long> Stoul(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 39
+    },
+    {
+      "name": "Stoll",
+      "signature": "std::optional<long long> Stoll(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 47
+    },
+    {
+      "name": "Stoull",
+      "signature": "std::optional<unsigned long long> Stoull(const std::string& s, int base)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 55
+    },
+    {
+      "name": "Stod",
+      "signature": "std::optional<double> Stod(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 63
+    },
+    {
+      "name": "Stold",
+      "signature": "std::optional<long double> Stold(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/StdUtils/StdUtils.cpp",
+      "line": 72
+    },
+    {
+      "name": "IsASCII",
+      "signature": "bool IsASCII(UTF32 v)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 31
+    },
+    {
+      "name": "IsAlnum",
+      "signature": "bool IsAlnum(int v)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 37
+    },
+    {
+      "name": "IsDigit",
+      "signature": "bool IsDigit(int v)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 43
+    },
+    {
+      "name": "IsXDigit",
+      "signature": "bool IsXDigit(int v)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 49
+    },
+    {
+      "name": "IsASCIIIdStart",
+      "signature": "bool IsASCIIIdStart(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 55
+    },
+    {
+      "name": "IsASCIIIdContinue",
+      "signature": "bool IsASCIIIdContinue(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 61
+    },
+    {
+      "name": "ConvertUTF8toUTF32",
+      "signature": "ConversionResult ConvertUTF8toUTF32(const UTF8** sourceStart, const UTF8* sourceEnd, UTF32** targetStart, UTF32* targetEnd)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 66
+    },
+    {
+      "name": "ReadOneUnicodeChar",
+      "signature": "UTF32 ReadOneUnicodeChar(const UTF8** sourceStart, const UTF8* sourceEnd)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 84
+    },
+    {
+      "name": "ConvertUTF32toUTF8",
+      "signature": "ConversionResult ConvertUTF32toUTF8(const UTF32** sourceStart, const UTF32* sourceEnd, UTF8** targetStart, UTF8* targetEnd)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 94
+    },
+    {
+      "name": "ConvertUTF32ToUTF8String",
+      "signature": "bool ConvertUTF32ToUTF8String(ArrayRef<char> srcBytes, std::string& res)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 112
+    },
+    {
+      "name": "ConvertCodepointToUTF8",
+      "signature": "bool ConvertCodepointToUTF8(UTF32 codepoint, char*& resultPtr)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 162
+    },
+    {
+      "name": "IsXIDStart",
+      "signature": "bool IsXIDStart(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 306
+    },
+    {
+      "name": "IsCJXIDStart",
+      "signature": "bool IsCJXIDStart(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 312
+    },
+    {
+      "name": "IsXIDContinue",
+      "signature": "bool IsXIDContinue(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 392
+    },
+    {
+      "name": "IsAllowed",
+      "signature": "static NfcQcResult IsAllowed(UTF32 c)",
+      "description": "Get quick check kind according to normalisation form C quick check tables. If the input code point \\p c is an invalid unicode character, the behaviour is undefined.",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 432
+    },
+    {
+      "name": "GetCanonicalCombiningClass",
+      "signature": "uint_fast8_t GetCanonicalCombiningClass(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 535
+    },
+    {
+      "name": "NfcQuickCheck",
+      "signature": "NfcQcResult NfcQuickCheck(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 542
+    },
+    {
+      "name": "IsNFC",
+      "signature": "bool IsNFC(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 571
+    },
+    {
+      "name": "NFC",
+      "signature": "void NFC(std::string& s)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 583
+    },
+    {
+      "name": "IsLegalUnicode",
+      "signature": "bool IsLegalUnicode(UTF32 c)",
+      "description": "",
+      "file": "src/Utils/Unicode.cpp",
+      "line": 612
+    },
+    {
+      "name": "MyHash",
+      "signature": "uint64_t MyHash(UTF32 key, UTF32 salt, uint64_t n)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 24
+    },
+    {
+      "name": "PairLookupFk",
+      "signature": "template <class T>\ninline UTF32 PairLookupFk(const std::pair<UTF32, T>& kv)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 48
+    },
+    {
+      "name": "PairLookupFvOpt",
+      "signature": "template <class V>\ninline std::optional<V> PairLookupFvOpt(const std::pair<UTF32, V>& kv)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 54
+    },
+    {
+      "name": "CompositionTable",
+      "signature": "std::optional<UTF32> CompositionTable(UTF32 c1, UTF32 c2)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 61
+    },
+    {
+      "name": "IsHangulSyllable",
+      "signature": "bool IsHangulSyllable(UTF32 c)",
+      "description": "@}",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 94
+    },
+    {
+      "name": "ComposeHangul",
+      "signature": "std::optional<UTF32> ComposeHangul(UTF32 a, UTF32 b)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 119
+    },
+    {
+      "name": "DecomposeCanonical",
+      "signature": "template <class F>\nvoid DecomposeCanonical(UTF32 c, F&& emitChar)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 169
+    },
+    {
+      "name": "Compose",
+      "signature": "std::optional<UTF32> Compose(UTF32 a, UTF32 b)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 296
+    },
+    {
+      "name": "CanonicalDecompose",
+      "signature": "std::string CanonicalDecompose(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 437
+    },
+    {
+      "name": "CanonicalRecompose",
+      "signature": "std::string CanonicalRecompose(const std::string& s)",
+      "description": "",
+      "file": "src/Utils/UnicodeNFC.cpp",
+      "line": 446
+    },
+    {
+      "name": "LookupWidth",
+      "signature": "int LookupWidth(UTF32 cp, bool isCJK)",
+      "description": "For maintenance: The tables themselves are autogenerated but this function is hardcoded. You should have nothing to worry about if you re-run `WidthData.py` (for example, when updating Unicode.) However, if you change the *actual structure* of the lookup tables (perhaps by editing the `TABLE_CFGS` global in `WidthData.py`) you must ensure that this code reflects those changes.",
+      "file": "src/Utils/UnicodeWidth.cpp",
+      "line": 18
+    },
+    {
+      "name": "StrWidth",
+      "signature": "int StrWidth(StringRef s, bool isCJK)",
+      "description": "",
+      "file": "src/Utils/UnicodeWidth.cpp",
+      "line": 79
+    },
+    {
+      "name": "SingleCharWidth",
+      "signature": "int SingleCharWidth(UTF32 codepoint, bool isCJK)",
+      "description": "",
+      "file": "src/Utils/UnicodeWidth.cpp",
+      "line": 93
+    },
+    {
+      "name": "DisplayWidth",
+      "signature": "int DisplayWidth(StringRef s, bool isCJK)",
+      "description": "",
+      "file": "src/Utils/UnicodeWidth.cpp",
+      "line": 114
+    },
+    {
+      "name": "StringToOverflowStrategy",
+      "signature": "OverflowStrategy StringToOverflowStrategy(const std::string& name)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 56
+    },
+    {
+      "name": "ValidOverflowStrategy",
+      "signature": "bool ValidOverflowStrategy(const std::string& name)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 65
+    },
+    {
+      "name": "OverflowStrategyName",
+      "signature": "std::string OverflowStrategyName(const OverflowStrategy& overflowStrategy)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 70
+    },
+    {
+      "name": "GenerateRandomHexString",
+      "signature": "std::string GenerateRandomHexString()",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 77
+    },
+    {
+      "name": "TryParseInt",
+      "signature": "std::optional<int> TryParseInt(const std::string& str)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 98
+    },
+    {
+      "name": "GetMacroFuncName",
+      "signature": "std::string GetMacroFuncName(const std::string& fullPackageName, bool isAttr, const std::string& ident)",
+      "description": "Get Mangled name for wrapper function of macro.",
+      "file": "src/Utils/Utils.cpp",
+      "line": 120
+    },
+    {
+      "name": "StringifyArgumentVector",
+      "signature": "std::vector<std::string> StringifyArgumentVector(int argc, const char** argv)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 132
+    },
+    {
+      "name": "GetPathsFromEnvironmentVars",
+      "signature": "static std::vector<std::string> GetPathsFromEnvironmentVars(const std::unordered_map<std::string, std::string>& environmentVars)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 169
+    },
+    {
+      "name": "GetRootPackageName",
+      "signature": "std::string GetRootPackageName(const std::string& fullPackageName)",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 180
+    },
+    {
+      "name": "GetApplicationPath",
+      "signature": "std::optional<std::string> GetApplicationPath()",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 200
+    },
+    {
+      "name": "FreeIdleMemoryToOS",
+      "signature": "void FreeIdleMemoryToOS()",
+      "description": "",
+      "file": "src/Utils/Utils.cpp",
+      "line": 234
+    }
+  ]
+}

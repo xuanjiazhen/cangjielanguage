@@ -1,0 +1,252 @@
+{
+  "moduleId": "sema",
+  "className": "LookUpImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/LookUpImpl.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~LookUpImpl",
+      "signature": "~LookUpImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FieldLookup",
+      "signature": "std::vector<Ptr<Decl>> FieldLookup(Ptr<Decl> decl, const std::string& fieldName, const LookupInfo& info = {})",
+      "description": "Search target by namespace(like class, interface, struct, enum) and field name. NOTE: decl which has 'IN_REFERENCE_CYCLE' should only be intercepted during checking 'inheritedTypes'.",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsTyCorrect"
+      ]
+    },
+    {
+      "name": "AddMemberIfValidForLookup",
+      "signature": "void AddMemberIfValidForLookup(std::vector<Ptr<Decl>>& results, Ty& baseTy, bool isSetter, Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IsOverrideOrShadow",
+        "TestAttr",
+        "UpdatePropOverriddenCache",
+        "begin",
+        "empty",
+        "end",
+        "erase",
+        "push_back"
+      ]
+    },
+    {
+      "name": "ResolveOverrideOrShadow",
+      "signature": "void ResolveOverrideOrShadow(std::vector<Ptr<Decl>>& results, Decl& decl, Ptr<InterfaceTy> parentTy)",
+      "description": "Determine whether",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EraseIf",
+        "GenerateTypeMappingByTy",
+        "GetDeclPtrOfTy",
+        "GetInstantiatedTy",
+        "InsertResultsWithInstTy",
+        "IsSubtype",
+        "PairIsOverrideOrImpl",
+        "SwapResultsWithInstTy",
+        "TestAttr",
+        "begin",
+        "emplace_back",
+        "erase",
+        "size"
+      ]
+    },
+    {
+      "name": "FieldLookup",
+      "signature": "std::vector<Ptr<Decl>> FieldLookup(const EnumDecl& ed, const std::string& fieldName, const LookupInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FieldLookup",
+      "signature": "std::vector<Ptr<Decl>> FieldLookup(const StructDecl& sd, const std::string& fieldName, const LookupInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FieldLookup",
+      "signature": "std::vector<Ptr<Decl>> FieldLookup(const PackageDecl& pd, const std::string& fieldName)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StdLibFieldLookup",
+      "signature": "std::vector<Ptr<Decl>> StdLibFieldLookup(const Node& node, const std::string& fieldName)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetAstDecl",
+        "GetCoreDecl",
+        "TestAttr",
+        "emplace_back"
+      ]
+    },
+    {
+      "name": "InsertResultsWithInstTy",
+      "signature": "InsertResultsWithInstTy(newIdx, d, interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTargetMemberVisibleToNode",
+      "signature": "bool IsTargetMemberVisibleToNode(const Decl& target, const Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetCurSymbolByKind",
+        "IsLegalAccess"
+      ]
+    },
+    {
+      "name": "FieldLookupExtend",
+      "signature": "void LookUpImpl::FieldLookupExtend(Ty& ty, const std::string& fieldName, std::vector<Ptr<Decl>>& results, const LookupInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "FieldLookup",
+        "GenerateTypeMappingByTy",
+        "GetAllExtendsByTy",
+        "GetDeclPtrOfTy",
+        "GetInstantiatedTy",
+        "IsExtendAccessible",
+        "TestAttr",
+        "begin",
+        "emplace",
+        "end",
+        "get",
+        "insert",
+        "orderExtends"
+      ]
+    },
+    {
+      "name": "FindRealResult",
+      "signature": "bool LookUpImpl::FindRealResult(const Node& node, bool isSetter, std::vector<Ptr<Decl>>& results,\n    std::multimap<Position, Ptr<Decl>>& resultsMap, bool isInDeclBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 538,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "IgnoredMember",
+        "IsAllFuncDecl",
+        "IsDefinedAfter",
+        "IsFunc",
+        "IsNodeInDestructed",
+        "IsNodeInTypeAliasDecl",
+        "IsNodeInVarDecl",
+        "as_const",
+        "emplace_back",
+        "empty"
+      ]
+    },
+    {
+      "name": "ProcessStructDeclBody",
+      "signature": "void LookUpImpl::ProcessStructDeclBody(const std::string& name, const std::string& scopeName, const Node& node, std::vector<Ptr<Decl>>& results)",
+      "description": "",
+      "visibility": "private",
+      "line": 601,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "FieldLookup",
+        "FieldLookupExtend",
+        "GetDeclPtrOfTy",
+        "GetParentScopeName",
+        "GetScopeGate",
+        "GetScopeGateName",
+        "IsNodeInVarDecl",
+        "IsTargetMemberVisibleToNode",
+        "emplace_back"
+      ]
+    },
+    {
+      "name": "LookupImpl",
+      "signature": "bool LookUpImpl::LookupImpl(const std::string& name, std::string scopeName, const Node& node, bool onlyLookUpTopLevel,\n    bool isSetter, std::vector<Ptr<Decl>>& results)",
+      "description": "",
+      "visibility": "private",
+      "line": 634,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "FindRealResult",
+        "GetDeclsByName",
+        "GetParentScopeName",
+        "GetScopeGate",
+        "GetScopeGateName",
+        "IsNominalDeclBody",
+        "IsTargetVisibleToNode",
+        "ProcessStructDeclBody",
+        "TestAttr",
+        "emplace",
+        "empty"
+      ]
+    },
+    {
+      "name": "Lookup",
+      "signature": "std::vector<Ptr<Decl>> LookUpImpl::Lookup(const std::string& name, const std::string& scopeName, const Node& node, bool onlyLookUpTopLevel, bool isSetter)",
+      "description": "",
+      "visibility": "private",
+      "line": 668,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "Diagnose",
+        "GetImportedDeclsByName",
+        "IsAllFuncDecl",
+        "LookupImpl",
+        "StdLibFieldLookup",
+        "begin",
+        "empty",
+        "end",
+        "erase",
+        "insert",
+        "symbols"
+      ]
+    }
+  ],
+  "line": 25
+}

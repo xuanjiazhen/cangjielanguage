@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontend (前端协调) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html" class="active">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Frontend (前端协调)</div>
+
+<h1>Frontend (前端协调)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">9</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">13</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">107</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">29</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="option.html">Option (编译选项)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="codegen.html">CodeGen (代码生成)</a>, <a href="conditional-compilation.html">ConditionalCompilation (条件编译)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (12)</h2><div class="card">
+<h3><a href="../class/frontend/CompilerInstance.html">CompilerInstance</a></h3>
+<div class="desc">The base compiler instance, holds the data which has full compile lifetime.</div>
+<div class="meta">50 方法 (38 public) · include/cangjie/Frontend/CompilerInstance.h</div></div><div class="card">
+<h3><a href="../class/frontend/CHIRData.html">CHIRData</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 (12 public) · include/cangjie/Frontend/CompilerInstance.h</div></div><div class="card">
+<h3><a href="../class/frontend/CompileStrategy.html">CompileStrategy</a></h3>
+<div class="desc">Compile Strategy use different compilation unit to compile.</div>
+<div class="meta">11 方法 (7 public) · include/cangjie/Frontend/CompileStrategy.h</div></div><div class="card">
+<h3><a href="../class/frontend/FullCompileStrategyImpl.html">FullCompileStrategyImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">11 方法 (11 public) · src/Frontend/CompileStrategy.cpp</div></div><div class="card">
+<h3><a href="../class/frontend/SrcCodeCacheInfo.html">SrcCodeCacheInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (0 public) · include/cangjie/Frontend/CompilerInstance.h</div></div><div class="card">
+<h3><a href="../class/frontend/FullCompileStrategy.html">FullCompileStrategy</a></h3>
+<div class="desc">Full Compile Strategy will compile the whole module.</div>
+<div class="meta">4 方法 (4 public) · include/cangjie/Frontend/CompileStrategy.h</div></div><div class="card">
+<h3><a href="../class/frontend/MetaTransformPlugin.html">MetaTransformPlugin</a></h3>
+<div class="desc">变换</div>
+<div class="meta">4 方法 (2 public) · src/Frontend/CompilerInstance.cpp</div></div><div class="card">
+<h3><a href="../class/frontend/CompilerInvocation.html">CompilerInvocation</a></h3>
+<div class="desc">All configuration for the compiler, options of all stages of translation.</div>
+<div class="meta">3 方法 (3 public) · include/cangjie/Frontend/CompilerInvocation.h</div></div><div class="card">
+<h3><a href="../class/frontend/FrontendObserver.html">FrontendObserver</a></h3>
+<div class="desc">A simple observer of frontend actions.</div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Frontend/FrontendObserver.h</div></div><div class="card">
+<h3><a href="../class/frontend/FrontendOptions.html">FrontendOptions</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (1 public) · include/cangjie/Frontend/FrontendOptions.h</div></div><div class="card">
+<h3><a href="../class/frontend/MultiFrontendObserver.html">MultiFrontendObserver</a></h3>
+<div class="desc">List of FrontendObserver.</div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Frontend/FrontendObserver.h</div></div><div class="card">
+<h3><a href="../class/frontend/CHIRInfo.html">CHIRInfo</a></h3>
+<div class="desc">Infomation generated in CHIR stage</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Frontend/CompilerInstance.h</div></div><h2>自由函数 (29)</h2><div class="mi pub">
+<span class="nm"><a href="../function/frontend/AddSymbolToInfo.html">AddSymbolToInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void AddSymbolToInfo(std::vector&lt;std::reference_wrapper&lt;const Symbol&gt;&gt;&amp; packages,
+    std::unordered_map&lt;Ptr&lt;const File&gt;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/ColllectPattern.html">ColllectPattern</a></span>
+<div class="desc"></div>
+<div class="sig">void ColllectPattern(Ptr&lt;Pattern&gt; pattern, std::unordered_map&lt;Ptr&lt;Decl&gt;, Ptr&lt;Decl&gt;&gt;&amp; topDeclMapping,
+    std::vector&lt;Own</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/DoMangling.html">DoMangling</a></span>
+<div class="desc"></div>
+<div class="sig">void DoMangling(const BaseMangler&amp; baseMangler, size_t parallelNum, const std::vector&lt;DeclAndPackageName&gt;&amp; topDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/DoNewMangling.html">DoNewMangling</a></span>
+<div class="desc"></div>
+<div class="sig">void DoNewMangling(const BaseMangler&amp; baseMangler, const std::vector&lt;DeclAndPackageName&gt;&amp; decls, size_t start, size_t en</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/DumpAST.html">DumpAST</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpAST(const std::vector&lt;Ptr&lt;Package&gt;&gt;&amp; srcPkgs, const std::string&amp; outputOfProduct = &quot;&quot;,
+    const std::string&amp; p</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/DumpASTToScreen.html">DumpASTToScreen</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpASTToScreen(const std::vector&lt;Ptr&lt;Package&gt;&gt;&amp; srcPkgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/ExpandToAPILevel.html">ExpandToAPILevel</a></span>
+<div class="desc"></div>
+<div class="sig">void ExpandToAPILevel(MacroInvocation&amp; invocation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/HandleFileNode.html">HandleFileNode</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleFileNode(std::unordered_map&lt;Ptr&lt;const File&gt;, std::vector&lt;std::reference_wrapper&lt;const Node&gt;&gt;&gt;&amp; file2nodesMap,</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsNeedSaveIncrCompilationLogFile.html">IsNeedSaveIncrCompilationLogFile</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsNeedSaveIncrCompilationLogFile(const GlobalOptions&amp; globalOpts, const FrontendOptions&amp; frontOpts)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsSameDeclByIdentifier.html">IsSameDeclByIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSameDeclByIdentifier(Ptr&lt;Decl&gt; l, Ptr&lt;Decl&gt; r)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsSameFuncByIdentifier.html">IsSameFuncByIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSameFuncByIdentifier(Ptr&lt;FuncBody&gt; lb, Ptr&lt;FuncBody&gt; rb)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsSameGeneric.html">IsSameGeneric</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSameGeneric(Ptr&lt;Generic&gt; lg, Ptr&lt;Generic&gt; rg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsSameType.html">IsSameType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSameType(Ptr&lt;Type&gt; lt, Ptr&lt;Type&gt; rt)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/IsSameType.html">IsSameType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSameType(Ptr&lt;Type&gt; lt, Ptr&lt;Ty&gt; rty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/MergeMemberDecl.html">MergeMemberDecl</a></span>
+<div class="desc">1) Constructor declarations 2) Member function declarations 3) Member variable declarations 4) Member property declarations 5) Enum constructor declarations</div>
+<div class="sig">void MergeMemberDecl(std::pair&lt;const Ptr&lt;Decl&gt;, Ptr&lt;Decl&gt;&gt;&amp; declPair)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/MergeTopLevelDecl.html">MergeTopLevelDecl</a></span>
+<div class="desc">1) Type declarations (class, struct, enum, interface) 2) Extension declarations 3) Top-level function declarations 4) Top-level variable declarations</div>
+<div class="sig">void MergeTopLevelDecl(Ptr&lt;Package&gt; target, Ptr&lt;Package&gt; source, std::unordered_map&lt;Ptr&lt;Decl&gt;, Ptr&lt;Decl&gt;&gt;&amp; topDeclMappin</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/ParseAndMergeCjd.html">ParseAndMergeCjd</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseAndMergeCjd(Ptr&lt;CompilerInstance&gt; ci, std::pair&lt;const std::string, std::string&gt; cjdInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintDeclPart.html">PrintDeclPart</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintDeclPart(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintFile.html">PrintFile</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFile(const File&amp; file, const std::vector&lt;std::reference_wrapper&lt;const Node&gt;&gt;&amp; nodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintFiles.html">PrintFiles</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFiles(const std::unordered_map&lt;Ptr&lt;const File&gt;, std::vector&lt;std::reference_wrapper&lt;const Node&gt;&gt;&gt;&amp; file2nodesMa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintImportSpecPart.html">PrintImportSpecPart</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintImportSpecPart(const ImportSpec&amp; importSpec)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintNode.html">PrintNode</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintNode(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintPackage.html">PrintPackage</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintPackage(const Symbol&amp; symbol)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintPackageSpecPart.html">PrintPackageSpecPart</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintPackageSpecPart(const PackageSpec&amp; packageSpec)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintPackages.html">PrintPackages</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintPackages(const std::vector&lt;std::reference_wrapper&lt;const Symbol&gt;&gt;&amp; packages)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/PrintPosition.html">PrintPosition</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintPosition(unsigned int indent, const Position&amp; pos, const std::string&amp; name, bool hasComma)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/UpdateMemberDeclMangleNameForCachedInfo.html">UpdateMemberDeclMangleNameForCachedInfo</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void UpdateMemberDeclMangleNameForCachedInfo(const RawMangled2DeclMap&amp; rawMangleName2DeclMap, MemberDeclCache&amp; memCache)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/UpdateTopLevelDeclMangleNameForCachedInfo.html">UpdateTopLevelDeclMangleNameForCachedInfo</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void UpdateTopLevelDeclMangleNameForCachedInfo(const RawMangled2DeclMap&amp; rawMangleName2DeclMap, const std::string&amp; rawMa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/frontend/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(package, [&amp;fullPackageName](Ptr&lt;Node&gt; node)</div></div><h2>源文件 (9)</h2><div class="fl"><div class="fi">include/cangjie/Frontend/CompileStrategy.h</div><div class="fi">include/cangjie/Frontend/CompilerInstance.h</div><div class="fi">include/cangjie/Frontend/CompilerInvocation.h</div><div class="fi">include/cangjie/Frontend/FrontendObserver.h</div><div class="fi">include/cangjie/Frontend/FrontendOptions.h</div><div class="fi">src/Frontend/CompileStrategy.cpp</div><div class="fi">src/Frontend/CompilerInstance.cpp</div><div class="fi">src/Frontend/MergeAnnoFromCjd.cpp</div><div class="fi">src/Frontend/PrintSymbolTable.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

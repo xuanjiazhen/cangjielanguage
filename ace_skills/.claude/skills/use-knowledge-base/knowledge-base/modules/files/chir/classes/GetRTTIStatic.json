@@ -1,0 +1,64 @@
+{
+  "moduleId": "chir",
+  "className": "GetRTTIStatic",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Get a type's runtime type info  Cangjie Code: interface I { static func goo() {} } class A <: I { static func goo() {} } func foo<T>() where T <: I { T.goo()  // Get `T`'s runtime type info }",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetRTTIType",
+      "signature": "Type* GetRTTIType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRTTIStatic",
+      "signature": "GetRTTIStatic(Type* type, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GetRTTIStatic",
+      "signature": "~GetRTTIStatic() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "GetRTTIStatic* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1118,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1100
+}

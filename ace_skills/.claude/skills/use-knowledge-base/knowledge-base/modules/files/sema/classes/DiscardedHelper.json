@@ -1,0 +1,132 @@
+{
+  "moduleId": "sema",
+  "className": "DiscardedHelper",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/Desugar/DesugarBeforeTypeCheck.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*StaticAs<ASTKind::BLOCK>(ie.thenBody.get() ))",
+      "description": "",
+      "visibility": "private",
+      "line": 603,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*StaticAs<ASTKind::BLOCK>(ie.elseBody.get() ))",
+      "description": "",
+      "visibility": "private",
+      "line": 605,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*(te.tryLambda->funcBody->body) )",
+      "description": "",
+      "visibility": "private",
+      "line": 612,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*(te.tryBlock) )",
+      "description": "",
+      "visibility": "private",
+      "line": 614,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*cb)",
+      "description": "",
+      "visibility": "private",
+      "line": 617,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*h.desugaredLambda->funcBody->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 622,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(h.block)",
+      "description": "",
+      "visibility": "private",
+      "line": 624,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*h.block)",
+      "description": "",
+      "visibility": "private",
+      "line": 625,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*(mc->exprOrDecls) )",
+      "description": "",
+      "visibility": "private",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyBlock",
+      "signature": "unitifyBlock(*(mc->exprOrDecls) )",
+      "description": "",
+      "visibility": "private",
+      "line": 634,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyIf",
+      "signature": "unitifyIf(*StaticAs<ASTKind::IF_EXPR>(&node) )",
+      "description": "",
+      "visibility": "private",
+      "line": 639,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyTry",
+      "signature": "unitifyTry(*StaticAs<ASTKind::TRY_EXPR>(&node) )",
+      "description": "",
+      "visibility": "private",
+      "line": 641,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "unitifyMatch",
+      "signature": "unitifyMatch(*StaticAs<ASTKind::MATCH_EXPR>(&node) )",
+      "description": "",
+      "visibility": "private",
+      "line": 643,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 541
+}

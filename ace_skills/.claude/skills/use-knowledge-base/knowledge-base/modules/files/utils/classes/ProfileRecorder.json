@@ -1,0 +1,78 @@
+{
+  "moduleId": "utils",
+  "className": "ProfileRecorder",
+  "type": "class",
+  "headerFile": "include/cangjie/Utils/ProfileRecorder.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Type"
+  ],
+  "methods": [
+    {
+      "name": "~ProfileRecorder",
+      "signature": "~ProfileRecorder()",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPackageName",
+      "signature": "static void SetPackageName(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOutputDir",
+      "signature": "static void SetOutputDir(const std::string& path)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Enable",
+      "signature": "static void Enable(bool en, const Type& type = Type::ALL)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordCodeInfo",
+      "signature": "static void RecordCodeInfo(const std::string& item, const std::function<int64_t(void) >& getData)",
+      "description": "Record some code info. Avoid introducing other module-specific content by custom function",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RecordCodeInfo",
+      "signature": "static void RecordCodeInfo(const std::string& item, int64_t value)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetResult",
+      "signature": "static std::string GetResult(const Type& type = Type::ALL)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

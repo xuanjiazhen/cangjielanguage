@@ -1,0 +1,71 @@
+{
+  "moduleId": "codegen",
+  "className": "CGStructType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGStructType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGCustomType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGStructType",
+      "signature": "CGStructType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

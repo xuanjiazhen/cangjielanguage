@@ -1,0 +1,75 @@
+{
+  "moduleId": "chir",
+  "className": "ApplyWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Apply` expression wroten in `try` block",
+  "baseClasses": [
+    "FuncCallWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "TypeConverterForCC",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetCallee",
+      "signature": "Value* GetCallee() const",
+      "description": "Retrieves the callee of this ApplyWithException operation",
+      "visibility": "public",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves a list of the ApplyWithException operation argument nodes",
+      "visibility": "public",
+      "line": 365,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstParentCustomTyOfCallee",
+      "signature": "Type* GetInstParentCustomTyOfCallee(CHIRBuilder& builder) const",
+      "description": "Retrieves the instantiated parent custom type of the callee",
+      "visibility": "public",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 380,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ApplyWithException",
+      "signature": "~ApplyWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 385,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "ApplyWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 387,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 343
+}

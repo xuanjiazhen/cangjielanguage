@@ -1,0 +1,422 @@
+{
+  "moduleId": "sema",
+  "className": "JavaSourceCodeGenerator",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "AbstractSourceCodeGenerator"
+  ],
+  "nestedTypes": [
+    "CJMappingInterface_fwd"
+  ],
+  "methods": [
+    {
+      "name": "IsDeclAppropriateForGeneration",
+      "signature": "static bool IsDeclAppropriateForGeneration(const Decl& declArg)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImport",
+      "signature": "static std::string AddImport(Ptr<Ty> ty, std::set<std::string>* javaImports, const std::string* curPackageName)",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFuncParams",
+      "signature": "std::string GenerateFuncParams(const std::vector<OwnedPtr<FuncParam>>& params, bool isNativeMethod = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFuncParamClasses",
+      "signature": "std::string GenerateFuncParamClasses(const std::vector<OwnedPtr<FuncParamList>>& paramLists)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructResult",
+      "signature": "void ConstructResult() override",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddClassDeclaration",
+      "signature": "void AddClassDeclaration()",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInterfaceDeclaration",
+      "signature": "void AddInterfaceDeclaration()",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddLoadLibrary",
+      "signature": "void AddLoadLibrary()",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSelfIdField",
+      "signature": "void AddSelfIdField()",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddProperties",
+      "signature": "void AddProperties()",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateConstructorDecl",
+      "signature": "std::string GenerateConstructorDecl(const FuncDecl& func, bool isForCangjie)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateConstructorForEnumDecl",
+      "signature": "std::string GenerateConstructorForEnumDecl(const OwnedPtr<Decl>& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateConstructorSuperCall",
+      "signature": "std::string GenerateConstructorSuperCall(const FuncBody& body, std::vector<std::string>& nativeArgs)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructor",
+      "signature": "void AddConstructor(const FuncDecl& ctor, const std::string& superCall, bool isForCangjie)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructor",
+      "signature": "void AddConstructor(const FuncDecl& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddConstructors",
+      "signature": "void AddConstructors()",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAllCtorsForCJMappingEnum",
+      "signature": "void AddAllCtorsForCJMappingEnum(const EnumDecl& enumDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInstanceMethod",
+      "signature": "void AddInstanceMethod(const FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddStaticMethod",
+      "signature": "void AddStaticMethod(const FuncDecl& funcDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddMethods",
+      "signature": "void AddMethods()",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInterfaceMethods",
+      "signature": "void AddInterfaceMethods()",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddTupleItemMethod",
+      "signature": "void AddTupleItemMethod()",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInterfaceFwdClass",
+      "signature": "void AddInterfaceFwdClass()",
+      "description": "This Class is used to forward default call to CJ side. final class CJMappingInterface_fwd { private CJMappingInterface_fwd() {} static { loadLibrary(\"UNNAMED\"); }  public static native void foo_default_impl(CJMappingInterface selfobj); }",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddInterfaceFwdClassNativeMethod",
+      "signature": "void AddInterfaceFwdClassNativeMethod()",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddEndClassParenthesis",
+      "signature": "void AddEndClassParenthesis()",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNativeInitCJObject",
+      "signature": "void AddNativeInitCJObject(const std::vector<OwnedPtr<Cangjie::AST::FuncParam>>& params, const FuncDecl& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNativeDeleteCJObject",
+      "signature": "void AddNativeDeleteCJObject()",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddFinalize",
+      "signature": "void AddFinalize()",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHeader",
+      "signature": "void AddHeader()",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddPrivateCtorForCJMappring",
+      "signature": "void AddPrivateCtorForCJMappring()",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddPrivateCtorForCJMappringEnum",
+      "signature": "void AddPrivateCtorForCJMappringEnum()",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddEqualOrIdentityMethod",
+      "signature": "void AddEqualOrIdentityMethod(bool hasHascodeMethod, bool hasEqualsMethod, bool hasToStringMethod)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGuardClass",
+      "signature": "void AddGuardClass()",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddClassAnalyser",
+      "signature": "void AddClassAnalyser()",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddClassAnalyserCtorParams",
+      "signature": "void AddClassAnalyserCtorParams()",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCJLockField",
+      "signature": "void AddCJLockField()",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGuardField",
+      "signature": "void AddGuardField()",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOverrideMaskField",
+      "signature": "void AddOverrideMaskField()",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddAttachCJObject",
+      "signature": "void AddAttachCJObject()",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDetachCJObject",
+      "signature": "void AddDetachCJObject()",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNativeDetachCJObject",
+      "signature": "void AddNativeDetachCJObject()",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddHeaderWithPackageName",
+      "signature": "void AddHeaderWithPackageName(std::string& curPackageName)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLambdaJavaSourceCode",
+      "signature": "void GenerateLambdaJavaSourceCode()",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLambdaRetType",
+      "signature": "std::string GenerateLambdaRetType()",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLambdaParamType",
+      "signature": "std::string GenerateLambdaParamType(bool isVar = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

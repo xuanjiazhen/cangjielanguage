@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LegalityOfUsage - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / LegalityOfUsage</div>
+<h1>LegalityOfUsage</h1><div class="desc-badge">使用合法性检查，验证符号的可见性、可访问性等约束</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">5</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">7</div><div class="l">类</div></div>
+<div class="stat"><div class="n">43</div><div class="l">函数</div></div>
+</div><h2>类 (7)</h2><div class="card">
+<h3><a href="../../class/sema/DefNode.html">DefNode</a></h3>
+<div class="desc">A `DefNode` is a wrapper of `VarDecl` with `UseEdge`s. The `visitOrder` field ensures that: if two variable `a` and `b` are defined in the same file and `a` is defined first; then, `a.visitOrder` &lt; `b.visitOrder`.</div>
+<div class="meta">0 方法 · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/DefUseGraph.html">DefUseGraph</a></h3>
+<div class="desc">The def-use graph</div>
+<div class="meta">1 方法 · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/GetPatternVarsImpl.html">GetPatternVarsImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 · src/Sema/LegalityOfUsage/InitializationChecker.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/GlobalVarChecker.html">GlobalVarChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">17 方法 · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/InitializationChecker.html">InitializationChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">31 方法 · src/Sema/LegalityOfUsage/InitializationChecker.h</div></div><div class="card">
+<h3><a href="../../class/sema/UseEdge.html">UseEdge</a></h3>
+<div class="desc">A wrapper of `DefNode` with `RefExpr`. The `RefExpr` records the position where the `DefNode` is used and it&#x27;s used for a better error reporting.</div>
+<div class="meta">1 方法 · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><div class="card">
+<h3><a href="../../class/sema/VarWithPatternDeclMap.html">VarWithPatternDeclMap</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div></div><h2>函数 (43)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CanBeIgnored.html">CanBeIgnored</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanBeIgnored(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CanSkipInitCheck.html">CanSkipInitCheck</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanSkipInitCheck(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectDeclsFromPropDecl.html">CollectDeclsFromPropDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectDeclsFromPropDecl(const OwnedPtr&lt;Decl&gt;&amp; decl, const PropDecl&amp; pd, std::vector&lt;Ptr&lt;FuncDecl&gt;&gt;&amp; funcDecls,
+   </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectGenericTyAccessibility.html">CollectGenericTyAccessibility</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectGenericTyAccessibility(const AST::Decl&amp; decl, std::vector&lt;std::pair&lt;AST::Node&amp;, AST::Decl&amp;&gt;&gt;&amp; limitedDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ConstWalker.html">ConstWalker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> ConstWalker(&amp;b, [&amp;decls](auto n)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FromCommonPart.html">FromCommonPart</a></span>
+<div class="desc"></div>
+<div class="sig">bool FromCommonPart(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetInitsInExpr.html">GetInitsInExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void GetInitsInExpr(Ptr&lt;Node&gt; node, std::unordered_set&lt;Ptr&lt;Decl&gt;&gt;&amp; initedNodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetLocalUnInitsInExpr.html">GetLocalUnInitsInExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void GetLocalUnInitsInExpr(const Ptr&lt;Node&gt;&amp; node, std::unordered_set&lt;Ptr&lt;Decl&gt;&gt;&amp; localUnInits)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetReferencedDeclsBeforeJumpExpr.html">GetReferencedDeclsBeforeJumpExpr</a></span>
+<div class="desc"></div>
+<div class="sig">std::unordered_set&lt;Ptr&lt;Decl&gt;&gt; GetReferencedDeclsBeforeJumpExpr(const Block&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTargetIfShouldCollect.html">GetTargetIfShouldCollect</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Decl&gt; GetTargetIfShouldCollect(const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetUnInitsInExpr.html">GetUnInitsInExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void GetUnInitsInExpr(Ptr&lt;Node&gt; node, std::unordered_set&lt;Ptr&lt;Decl&gt;&gt;&amp; unInitedNodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsAllInitialized.html">IsAllInitialized</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAllInitialized(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsAssignLetDefinedOuterLoop.html">IsAssignLetDefinedOuterLoop</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAssignLetDefinedOuterLoop(const ASTContext&amp; ctx, const VarDecl&amp; vd, const Expr&amp; curExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsDeclaredInSameFile.html">IsDeclaredInSameFile</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsDeclaredInSameFile(const Decl&amp; d1, const Decl&amp; d2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsFuncOrProp.html">IsFuncOrProp</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsFuncOrProp(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsGlobalOrStaticOrConstVar.html">IsGlobalOrStaticOrConstVar</a></span>
+<div class="desc">Auxiliary functions</div>
+<div class="sig">bool IsGlobalOrStaticOrConstVar(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsImutFieldInCtorOfCommonClassStruct.html">IsImutFieldInCtorOfCommonClassStruct</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsImutFieldInCtorOfCommonClassStruct(const VarDecl&amp; vd, bool inInitFunction)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInDifferentFunction.html">IsInDifferentFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInDifferentFunction(const ASTContext&amp; ctx, const Expr&amp; usage, const Decl&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInSameFile.html">IsInSameFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInSameFile(const Node&amp; n1, const Node&amp; n2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInStructDecl.html">IsInStructDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInStructDecl(const VarDecl&amp; vd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInitialized.html">IsInitialized</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInitialized(MemberAccess&amp; ma)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsInitializedButUnReachable.html">IsInitializedButUnReachable</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInitializedButUnReachable(const VarDecl&amp; vd)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsMemberUseOutsideCtor.html">IsMemberUseOutsideCtor</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMemberUseOutsideCtor(const ASTContext&amp; ctx, const Expr&amp; expr, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsRefGlobalOrStaticVar.html">IsRefGlobalOrStaticVar</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsRefGlobalOrStaticVar(const RefExpr&amp; re)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsRelatedTypeDecl.html">IsRelatedTypeDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsRelatedTypeDecl(const Decl&amp; curComposite, const Decl&amp; outerDeclOfTarget)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsUsedInInitFunction.html">IsUsedInInitFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUsedInInitFunction(const ASTContext&amp; ctx, const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IterateToplevelDecls.html">IterateToplevelDecls</a></span>
+<div class="desc"></div>
+<div class="sig"> IterateToplevelDecls(pkg, [this](auto&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IterateToplevelDecls.html">IterateToplevelDecls</a></span>
+<div class="desc"></div>
+<div class="sig"> IterateToplevelDecls(pkg, [this](auto&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MayBeStructTy.html">MayBeStructTy</a></span>
+<div class="desc"></div>
+<div class="sig">bool MayBeStructTy(const VarDecl&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MetControlTransferExpr.html">MetControlTransferExpr</a></span>
+<div class="desc">Check whether there is a control-transfer expression (throw, return, break and continue) in the</div>
+<div class="sig">bool MetControlTransferExpr(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/NotAssignableVariable.html">NotAssignableVariable</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool NotAssignableVariable(const VarDecl&amp; vd, bool inInitFunction)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/SetFuncBodyCaptureKind.html">SetFuncBodyCaptureKind</a></span>
+<div class="desc"></div>
+<div class="sig">void SetFuncBodyCaptureKind(FuncBody&amp; fb)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateContextVariables.html">UpdateContextVariables</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateContextVariables(std::unordered_set&lt;Ptr&lt;const AST::VarDecl&gt;&gt;&amp; contextVariables, const Decl&amp; d)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateInitCondition.html">UpdateInitCondition</a></span>
+<div class="desc"></div>
+<div class="sig">inline void UpdateInitCondition(const std::unordered_set&lt;Ptr&lt;Decl&gt;&gt;&amp; commonInitedDecls, const std::unordered_set&lt;Ptr&lt;Dec</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(node, [&amp;localUnInits](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(vpd.irrefutablePattern, [&amp;vpd](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;node, [&amp;ctx, this](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;node, nullptr, [](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;node, [&amp;ctx, this](Ptr&lt;Node&gt; n)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/bar.html">bar</a></span>
+<div class="desc"></div>
+<div class="sig">* func bar()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/bar.html">bar</a></span>
+<div class="desc"></div>
+<div class="sig">* func bar()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">* func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">* func foo()</div></div><h2>源文件 (5)</h2><div class="fl"><div class="fi">src/Sema/LegalityOfUsage/CheckInternalTypeUse.cpp</div><div class="fi">src/Sema/LegalityOfUsage/GlobalVarChecker.cpp</div><div class="fi">src/Sema/LegalityOfUsage/InitializationChecker.cpp</div><div class="fi">src/Sema/LegalityOfUsage/InitializationChecker.h</div><div class="fi">src/Sema/LegalityOfUsage/LegalityOfUsage.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

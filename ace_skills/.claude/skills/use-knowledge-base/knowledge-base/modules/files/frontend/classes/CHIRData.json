@@ -1,0 +1,121 @@
+{
+  "moduleId": "frontend",
+  "className": "CHIRData",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/CompilerInstance.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InitData",
+      "signature": "void InitData(std::unordered_map<unsigned int, std::string>* fileNameMap, size_t threadNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCHIRContext",
+      "signature": "CHIR::CHIRContext& GetCHIRContext()",
+      "description": "",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendNewPackage",
+      "signature": "void AppendNewPackage(CHIR::Package* package)",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCHIRPackages",
+      "signature": "std::vector<CHIR::Package*> GetAllCHIRPackages() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentCHIRPackage",
+      "signature": "CHIR::Package* GetCurrentCHIRPackage() const",
+      "description": "",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetImplicitFuncs",
+      "signature": "void SetImplicitFuncs(const std::unordered_map<std::string, CHIR::FuncBase*>& funcs)",
+      "description": "",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplicitFuncs",
+      "signature": "std::unordered_map<std::string, CHIR::FuncBase*> GetImplicitFuncs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetConstVarInitFuncs",
+      "signature": "void SetConstVarInitFuncs(const std::vector<CHIR::FuncBase*>& funcs)",
+      "description": "",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstVarInitFuncs",
+      "signature": "std::vector<CHIR::FuncBase*> GetConstVarInitFuncs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstAnalysisResultRef",
+      "signature": "CHIR::ConstAnalysisWrapper& GetConstAnalysisResultRef()",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstAnalysisResult",
+      "signature": "const CHIR::ConstAnalysisWrapper& GetConstAnalysisResult() const",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreeConstAnalysisWrapper",
+      "signature": "void FreeConstAnalysisWrapper()",
+      "description": "Manually destruct constAnalysisWrapper",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 68
+}

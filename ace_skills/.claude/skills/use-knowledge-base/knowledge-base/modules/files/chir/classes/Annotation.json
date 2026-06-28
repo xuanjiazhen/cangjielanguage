@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "Annotation",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/IR/Annotation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Annotation",
+      "signature": "Annotation() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Annotation",
+      "signature": "Annotation(const Annotation&) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "virtual std::unique_ptr<Annotation> Clone() = 0",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() = 0",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 25
+}

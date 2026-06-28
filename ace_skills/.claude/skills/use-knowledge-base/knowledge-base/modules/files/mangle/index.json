@@ -1,0 +1,269 @@
+{
+  "moduleId": "mangle",
+  "generatedAt": "2026-03-21T12:58:18.801671+00:00",
+  "fileCount": 10,
+  "totalClasses": 13,
+  "totalFreeFunctions": 111,
+  "files": [
+    {
+      "path": "include/cangjie/Mangle/ASTMangler.h",
+      "description": "",
+      "classes": [
+        "ASTMangler"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Mangle/BaseMangler.h",
+      "description": "",
+      "classes": [
+        "ManglerContext",
+        "BaseMangler"
+      ],
+      "freeFunctions": [
+        "MangleName",
+        "ReplaceSubstring",
+        "IsAutoBoxedBaseDecl",
+        "MangleEnumElement",
+        "GetMangledNameOfCompilerAddedClass",
+        "ComputeMangledNameWithCustomIdentifier",
+        "GetOptPkgName"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Driver/StdlibMap.h",
+        "cangjie/Mangle/MangleUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Mangle/StdPkg.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/Mangle/CHIRMangler.h",
+      "description": "",
+      "classes": [
+        "CHIRMangler"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Mangle/CHIRTypeManglingUtils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "StripCangjiePrefix"
+      ],
+      "includes": [
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/Mangle/MangleUtils.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/ASTMangler.cpp",
+      "description": "",
+      "classes": [
+        "Cangjie"
+      ],
+      "freeFunctions": [
+        "MangleRefTypeAnnotation",
+        "MangleParenTypeAnnotation",
+        "MangleOptionTypeAnnotation",
+        "MangleFuncTypeAnnotation",
+        "MangleConstantTypeAnnotation",
+        "MangleVArrayTypeAnnotation",
+        "MangleTupleTypeAnnotation",
+        "MangleQualifiedTypeAnnotation",
+        "MangleBuiltinTypeImpl",
+        "MangleType",
+        "MangleAccessibility",
+        "MangleDeclAstKind"
+      ],
+      "includes": [
+        "cangjie/Mangle/ASTMangler.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Mangle/MangleUtils.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/BaseMangler.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetParentDecl",
+        "GetSpecialFuncName",
+        "ToHex",
+        "IsMangledToExportForTestBefore",
+        "Fnv1aHash",
+        "ToBase62",
+        "MangleFilePrivate",
+        "DecimalToManglingNumber",
+        "Walker",
+        "Walker",
+        "GetDeclKey",
+        "Walker",
+        "Walker",
+        "Walker",
+        "Walker"
+      ],
+      "includes": [
+        "cangjie/Mangle/BaseMangler.h",
+        "Compression.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/CHIRManglingUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ReplaceManglePrefixWith",
+        "GenerateVirtualFuncMangleName",
+        "GenerateInstantiateFuncMangleName",
+        "GenerateLambdaFuncMangleName",
+        "OverflowStrategyToString",
+        "GenerateOverflowOperatorFuncMangleName",
+        "GenerateAnnotationFuncMangleName",
+        "GenerateGenericBaseClassMangleName",
+        "GenerateInstantiatedBaseClassMangleName",
+        "GenerateGlobalImplClassMangleName",
+        "GenerateLambdaImplClassMangleName",
+        "GenerateWrapperClassMangleName",
+        "GenerateGenericAbstractFuncMangleName",
+        "GenerateInstantiatedAbstractFuncMangleName",
+        "GenerateGenericOverrideFuncMangleName",
+        "GenerateInstOverrideFuncMangleName",
+        "GenerateWrapperClassGenericOverrideFuncMangleName",
+        "GenerateWrapperClassInstOverrideFuncMangleName"
+      ],
+      "includes": [
+        "cangjie/Mangle/CHIRManglingUtils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Mangle/CHIRTypeManglingUtils.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "ManglePrimitive",
+        "MangleArraySliceType",
+        "MangleType",
+        "MangleType",
+        "MangleType",
+        "GetTypeArgsQualifiedName",
+        "GetTypeQualifiedNameOfCustomType",
+        "GetTypeQualifiedName",
+        "GetCustomTypeIdentifier",
+        "GetCustomTypeDefIdentifier"
+      ],
+      "includes": [
+        "cangjie/Mangle/CHIRTypeManglingUtils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/Compression.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DecimalToManglingNumber",
+        "RecursionTypes",
+        "StripCangjieAt",
+        "StripCangjiePrefix",
+        "IsGeneralEntity",
+        "IsGeneralType",
+        "IsPrimitiveType",
+        "IsPropName",
+        "NeedCompressed",
+        "IsGlobalEncode",
+        "IsVarDeclEncode",
+        "IsDefaultParamFuncEncode",
+        "IsSpecialName",
+        "ForwardCompressed",
+        "ForwardName",
+        "ForwardNumber",
+        "ForwardFileNameNumber",
+        "ForwardUnitPackageName",
+        "ForwardPackageName",
+        "ForwardPrimitiveType",
+        "ForwardGenericTypes",
+        "ForwardGenericType",
+        "ForwardClassType",
+        "ForwardFunctionType",
+        "ForwardTupleType",
+        "ForwardCPointer",
+        "ForwardArrayType",
+        "ForwardType",
+        "ForwardTypes",
+        "CJMangledCompression",
+        "TryParsePath",
+        "SpanningVarDeclTree",
+        "SpanningFuncDeclTree",
+        "SpanningDefaultParamFuncDeclTree",
+        "RecursionHelper",
+        "RecursionFuncEntity",
+        "RecursionEntity",
+        "RecursionType"
+      ],
+      "includes": [
+        "Compression.h",
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "src/Mangle/Compression.h",
+      "description": "",
+      "classes": [
+        "Entity",
+        "CJType",
+        "FunctionEntity",
+        "DataEntity",
+        "ExtendEntity",
+        "CompositeType",
+        "FunctionType",
+        "TupleType"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    }
+  ]
+}

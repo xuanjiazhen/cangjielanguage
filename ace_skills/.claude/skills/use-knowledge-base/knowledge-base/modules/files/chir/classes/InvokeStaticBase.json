@@ -1,0 +1,51 @@
+{
+  "moduleId": "chir",
+  "className": "InvokeStaticBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "DynamicDispatchBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InvokeStaticBase",
+      "signature": "explicit InvokeStaticBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeStaticBase",
+      "signature": "explicit InvokeStaticBase(const InvokeStatic* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeStaticBase",
+      "signature": "explicit InvokeStaticBase(const InvokeStaticWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRTTIValue",
+      "signature": "Value* GetRTTIValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 92
+}

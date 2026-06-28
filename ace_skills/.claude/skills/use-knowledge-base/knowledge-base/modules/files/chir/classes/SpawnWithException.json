@@ -1,0 +1,99 @@
+{
+  "moduleId": "chir",
+  "className": "SpawnWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Spawn` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSpawnArg",
+      "signature": "Value* GetSpawnArg() const",
+      "description": "Get the spawn argument",
+      "visibility": "public",
+      "line": 774,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExecuteClosure",
+      "signature": "bool IsExecuteClosure() const",
+      "description": "",
+      "visibility": "public",
+      "line": 776,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExecuteClosure",
+      "signature": "void SetExecuteClosure(FuncBase& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 777,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuture",
+      "signature": "Value* GetFuture() const",
+      "description": "Get the future argument for execute",
+      "visibility": "public",
+      "line": 783,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClosure",
+      "signature": "Value* GetClosure() const",
+      "description": "Get the closure argument for execute closure",
+      "visibility": "public",
+      "line": 789,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExecuteClosure",
+      "signature": "FuncBase* GetExecuteClosure() const",
+      "description": "Get the FuncBase of execute closure",
+      "visibility": "public",
+      "line": 796,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 801,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~SpawnWithException",
+      "signature": "~SpawnWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 808,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "SpawnWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 810,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 762
+}

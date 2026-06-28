@@ -1,0 +1,67 @@
+{
+  "moduleId": "codegen",
+  "className": "MetadataInfo",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeMetadata.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Gen",
+      "signature": "virtual void Gen() = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateInstanceFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateInstanceFieldMetadata(const CHIR::MemberVarInfo& field, size_t idx)",
+      "description": "",
+      "visibility": "protected",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStaticFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateStaticFieldMetadata(const CHIR::GlobalVarBase& staticField)",
+      "description": "",
+      "visibility": "protected",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMethodMetadata",
+      "signature": "llvm::MDTuple* GenerateMethodMetadata(const CHIR::FuncBase& method, bool isFromInterface = false)",
+      "description": "",
+      "visibility": "protected",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateParametersMetadata",
+      "signature": "llvm::MDTuple* GenerateParametersMetadata(const std::vector<CHIR::GenericType*>& genericParamInfos) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTiName",
+      "signature": "std::string GetTiName(const CHIR::Type& ty) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 143
+}

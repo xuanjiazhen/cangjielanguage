@@ -1,0 +1,67 @@
+{
+  "moduleId": "ast",
+  "className": "PosSearchApi",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/Searcher.h",
+  "implFiles": [],
+  "description": "Simplified range query realization.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PosToStr",
+      "signature": "static std::string PosToStr(const Position& pos)",
+      "description": "Cast position to a string monotonously.",
+      "visibility": "public",
+      "line": 120,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCommonRootInPosTrie",
+      "signature": "static TrieNode* FindCommonRootInPosTrie(const Trie& posTrie, const Position& pos)",
+      "description": "Find the common root TrieNode of the given position in PosTrie.",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FindCommonRootInPosTrie",
+      "signature": "static TrieNode* FindCommonRootInPosTrie(const Trie& posTrie, const std::string& pos)",
+      "description": "Find the common root TrieNode of the given position string in PosTrie.",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsGreaterThanPos",
+      "signature": "static std::set<AST::Symbol*> GetIDsGreaterThanPos(const Trie& posTrie, const Position& pos, bool isClose = true)",
+      "description": "Get IDs of symbols which is greater than the",
+      "visibility": "public",
+      "line": 144,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIDsLessThanPos",
+      "signature": "static std::set<AST::Symbol*> GetIDsLessThanPos(const Trie& posTrie, const Position& pos, bool isClose = true)",
+      "description": "Get IDs of symbols which is less than the",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdatePosLimit",
+      "signature": "static void UpdatePosLimit(unsigned int fileId, int line, int column)",
+      "description": "",
+      "visibility": "public",
+      "line": 156,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 115
+}

@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "IntersectionTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Intersection type. Note: not used as normal 'Node' 's type, so does not need to set 'invalid' and 'generic' value.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 790,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IntersectionTy",
+      "signature": "IntersectionTy(const IntersectionTy&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 791,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 793,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 773
+}

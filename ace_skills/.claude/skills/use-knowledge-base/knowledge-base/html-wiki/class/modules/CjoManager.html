@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CjoManager - Modules (模块系统) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html" class="active">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/modules.html">Modules (模块系统)</a> / CjoManager</div>
+<h1>CjoManager</h1><p>管理器</p><div class="meta">模块: <a href="../../module/modules.html">Modules (模块系统)</a> · 文件: include/cangjie/Modules/CjoManager.h</div><h2>嵌套类型</h2><p>Config, CjoChangeState</p><h2>Public 方法 (37)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AddImportedPackageFromASTNode">
+<span class="nm">AddImportedPackageFromASTNode</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddImportedPackageFromASTNode(OwnedPtr&lt;AST::Package&gt;&amp;&amp; pkg) const</div>
+
+</div><div class="mi pub" id="AddPackageDeclMap">
+<span class="nm">AddPackageDeclMap</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Collect visible package of current &#x27;fullPackageName&#x27;</div>
+<div class="sig">void AddPackageDeclMap(const std::string&amp; fullPackageName, const std::string&amp; importedPackage = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="AddSourcePackage">
+<span class="nm">AddSourcePackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddSourcePackage(AST::Package&amp; pkg) const</div>
+
+</div><div class="mi pub" id="CjoManager">
+<span class="nm">CjoManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit CjoManager(const Config&amp; config)</div>
+
+</div><div class="mi pub" id="ClearCjoCache">
+<span class="nm">ClearCjoCache</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearCjoCache() const</div>
+
+</div><div class="mi pub" id="ClearForReBuildIndex">
+<span class="nm">ClearForReBuildIndex</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearForReBuildIndex() const</div>
+
+</div><div class="mi pub" id="ClearVisitedPkgs">
+<span class="nm">ClearVisitedPkgs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearVisitedPkgs() const</div>
+
+</div><div class="mi pub" id="DeleteASTLoaders">
+<span class="nm">DeleteASTLoaders</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DeleteASTLoaders() const noexcept</div>
+
+</div><div class="mi pub" id="GetAllPackageDecls">
+<span class="nm">GetAllPackageDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;AST::PackageDecl&gt;&gt; GetAllPackageDecls(bool includeMacroPkg = false) const</div>
+
+</div><div class="mi pub" id="GetCanInline">
+<span class="nm">GetCanInline</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool GetCanInline() const</div>
+
+</div><div class="mi pub" id="GetCommonPartCjos">
+<span class="nm">GetCommonPartCjos</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;OwnedPtr&lt;ASTLoader&gt;&gt;&amp; GetCommonPartCjos(std::string expectedName) const</div>
+
+</div><div class="mi pub" id="GetDiag">
+<span class="nm">GetDiag</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagnosticEngine&amp; GetDiag() const</div>
+
+</div><div class="mi pub" id="GetExportIdDeclMap">
+<span class="nm">GetExportIdDeclMap</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;std::unordered_map&lt;std::string, Ptr&lt;AST::Decl&gt;&gt;&gt; GetExportIdDeclMap(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetFullPackageNames">
+<span class="nm">GetFullPackageNames</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;std::string&gt; GetFullPackageNames(const AST::ImportSpec&amp; import) const</div>
+
+</div><div class="mi pub" id="GetImplicitPackageMembersByName">
+<span class="nm">GetImplicitPackageMembersByName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetImplicitPackageMembersByName(const std::string&amp; fullPackageName, const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="GetPackage">
+<span class="nm">GetPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Package&gt; GetPackage(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetPackageCjo">
+<span class="nm">GetPackageCjo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>return {fullPackageName, cjoPath}</div>
+<div class="sig">std::pair&lt;std::string, std::string&gt; GetPackageCjo(const AST::ImportSpec&amp; importSpec) const</div>
+
+</div><div class="mi pub" id="GetPackageCjoPath">
+<span class="nm">GetPackageCjoPath</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetPackageCjoPath(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetPackageDecl">
+<span class="nm">GetPackageDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::PackageDecl&gt; GetPackageDecl(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetPackageDepInfo">
+<span class="nm">GetPackageDepInfo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For --scan-dependency of cjo.</div>
+<div class="sig">std::string GetPackageDepInfo(const std::string&amp; cjoPath) const</div>
+
+</div><div class="mi pub" id="GetPackageNameByImport">
+<span class="nm">GetPackageNameByImport</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetPackageNameByImport(const AST::ImportSpec&amp; importSpec) const</div>
+
+</div><div class="mi pub" id="GetPossibleCjoNames">
+<span class="nm">GetPossibleCjoNames</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;std::string&gt; GetPossibleCjoNames(const AST::ImportSpec&amp; import) const</div>
+
+</div><div class="mi pub" id="GetSearchPath">
+<span class="nm">GetSearchPath</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;std::string&gt;&amp; GetSearchPath() const</div>
+
+</div><div class="mi pub" id="HasBuildIndex">
+<span class="nm">HasBuildIndex</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasBuildIndex() const</div>
+
+</div><div class="mi pub" id="IsImportPackage">
+<span class="nm">IsImportPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsImportPackage(const AST::ImportSpec&amp; importSpec) const</div>
+
+</div><div class="mi pub" id="IsMacroRelatedPackageName">
+<span class="nm">IsMacroRelatedPackageName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsMacroRelatedPackageName(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="IsOnlyUsedByMacro">
+<span class="nm">IsOnlyUsedByMacro</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsOnlyUsedByMacro(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="LoadAllDeclsAndRefs">
+<span class="nm">LoadAllDeclsAndRefs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void LoadAllDeclsAndRefs() const</div>
+
+</div><div class="mi pub" id="LoadFilesOfCommonPart">
+<span class="nm">LoadFilesOfCommonPart</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Load files from common part to current package. This is required to correctly handle imports from common part.</div>
+<div class="sig">bool LoadFilesOfCommonPart(Ptr&lt;AST::Package&gt; pkg)</div>
+
+</div><div class="mi pub" id="LoadPackageDeclsOnDemand">
+<span class="nm">LoadPackageDeclsOnDemand</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Loads the declaration of each package in packages on demand. If</div>
+<div class="sig">void LoadPackageDeclsOnDemand(const std::vector&lt;Ptr&lt;AST::Package&gt;&gt;&amp; packages, bool fromLsp = false) const</div>
+
+</div><div class="mi pub" id="LoadPackageHeader">
+<span class="nm">LoadPackageHeader</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool LoadPackageHeader(const std::string&amp; fullPackageName, const std::string&amp; cjoPath) const</div>
+
+</div><div class="mi pub" id="NeedCollectDependency">
+<span class="nm">NeedCollectDependency</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool NeedCollectDependency(const std::string&amp; curName, bool isCurMacro, const std::string&amp; depName) const</div>
+
+</div><div class="mi pub" id="RemovePackage">
+<span class="nm">RemovePackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemovePackage(const std::string&amp; fullPkgName, const Ptr&lt;AST::Package&gt; package) const</div>
+
+</div><div class="mi pub" id="SetHasBuildIndex">
+<span class="nm">SetHasBuildIndex</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetHasBuildIndex(bool value) const</div>
+
+</div><div class="mi pub" id="SetOnlyUsedByMacro">
+<span class="nm">SetOnlyUsedByMacro</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetOnlyUsedByMacro(const std::string&amp; fullPackageName, bool onlyUsedByMacro) const</div>
+
+</div><div class="mi pub" id="UpdateSearchPath">
+<span class="nm">UpdateSearchPath</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void UpdateSearchPath(const std::string&amp; cangjieModules) const</div>
+
+</div><div class="mi pub" id="~CjoManager">
+<span class="nm">~CjoManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~CjoManager()</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

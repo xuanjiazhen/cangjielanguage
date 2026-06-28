@@ -1,0 +1,60 @@
+{
+  "moduleId": "ast",
+  "className": "ImportContent",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "single import: a.b.c or a::b.c multi import: a.b.{c, d} or a::b.{c, d} or a::{c, d} alias import: a.b as ab or a::b as orgaB import all: a.b. or a::b. . a:: is invalid.",
+  "baseClasses": [
+    "Node"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2831,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPrefixPath",
+      "signature": "std::string GetPrefixPath() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2832,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedPackageName",
+      "signature": "std::string GetImportedPackageName() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2833,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedPackageNameWithIsDecl",
+      "signature": "std::string GetImportedPackageNameWithIsDecl() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2834,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPossiblePackageNames",
+      "signature": "std::vector<std::string> GetPossiblePackageNames() const",
+      "description": "",
+      "visibility": "private",
+      "line": 2835,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2810
+}

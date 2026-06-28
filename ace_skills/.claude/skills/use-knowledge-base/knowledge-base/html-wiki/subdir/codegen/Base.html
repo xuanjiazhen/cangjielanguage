@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / Base</div>
+<h1>Base</h1><div class="desc-badge">代码生成基础设施，包括类型映射、表达式分发等核心组件</div><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a></div><div class="stats">
+<div class="stat"><div class="n">12</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">14</div><div class="l">类</div></div>
+<div class="stat"><div class="n">114</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="Base_CGTypes.html">CGTypes</a></h3>
+<div class="desc">代码生成类型映射，将仓颉类型转换为 LLVM IR 类型</div>
+<div class="meta"><span>22 文件</span><span>21 类</span></div></div><div class="subdir-card">
+<h3><a href="Base_ExprDispatcher.html">ExprDispatcher</a></h3>
+<div class="desc">表达式分发器，将不同类型的表达式路由到对应的代码生成逻辑</div>
+<div class="meta"><span>6 文件</span><span>0 类</span></div></div></div><h2>类 (14)</h2><div class="card">
+<h3><a href="../../class/codegen/ArrayPosition.html">ArrayPosition</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/Base/IntrinsicsDispatcher.cpp</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRAllocateWrapper.html">CHIRAllocateWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRApplyWrapper.html">CHIRApplyWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRBinaryExprWrapper.html">CHIRBinaryExprWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRCallExpr.html">CHIRCallExpr</a></h3>
+<div class="desc">词法分析</div>
+<div class="meta">7 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRExprWrapper.html">CHIRExprWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRIntrinsicWrapper.html">CHIRIntrinsicWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRInvokeExpr.html">CHIRInvokeExpr</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRInvokeStaticWrapper.html">CHIRInvokeStaticWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRInvokeWrapper.html">CHIRInvokeWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRRawArrayAllocateWrapper.html">CHIRRawArrayAllocateWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRSpawnWrapper.html">CHIRSpawnWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRTypeCastWrapper.html">CHIRTypeCastWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><div class="card">
+<h3><a href="../../class/codegen/CHIRUnaryExprWrapper.html">CHIRUnaryExprWrapper</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CodeGen/Base/CHIRExprWrapper.h</div></div><h2>函数 (114)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/AddAttrForIntTypeArgOnMacMx.html">AddAttrForIntTypeArgOnMacMx</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddAttrForIntTypeArgOnMacMx(llvm::CallBase&amp; callRet, llvm::Function&amp; callee, unsigned argIdx)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/AddAttributeForWrapper.html">AddAttributeForWrapper</a></span>
+<div class="desc"></div>
+<div class="sig">void AddAttributeForWrapper(const IRBuilder2&amp; builder, const CHIR::FuncType&amp; funcTy,
+    const llvm::FunctionType* varFu</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/ArrayMemCpyOrCopyTo.html">ArrayMemCpyOrCopyTo</a></span>
+<div class="desc">Create a memcpy or copyto by the specified ArrayCopyToInfo. Since the restriction of `memcpy` and `copyto`, we have to split the array as small chunks if the array size &gt;= 2G, and `memcpy` or `copyto` each chunk. var iterator = 0 while (iterator + 2G ) &lt; copylen) { copyTo(src,                 // address of the source array (i8Ptr) dst,                 // address of the destination array (i8Ptr) srcArrPtr,           // address of the source array (arrayTypePtr) dstArrPtr,           // address of the destination array (arrayTypePtr) 2G,                  // size to memcpy or copyto elemType,            // array element type srcIndex + iterator, // start index of source array dstIndex + iterator) // start index of destination array iterator += 2G } copyTo(src, dst, srcArrPtr, dstArrPtr, elemType, copylen - iterator, srcIndex + iterator ,dstIndex + iterator)</div>
+<div class="sig">void ArrayMemCpyOrCopyTo(IRBuilder2&amp; irBuilder, const ArrayCopyToInfo&amp; arrayCopyToInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/BitCast.html">BitCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* BitCast(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CPointerAdd.html">CPointerAdd</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* CPointerAdd(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CPointerGetAddress.html">CPointerGetAddress</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* CPointerGetAddress(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CPointerRead.html">CPointerRead</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* CPointerRead(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CPointerWrite.html">CPointerWrite</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* CPointerWrite(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CallArrayIntrinsicCopy.html">CallArrayIntrinsicCopy</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* CallArrayIntrinsicCopy(IRBuilder2&amp; irBuilder, const CGValue&amp; srcArr, const CGType&amp; elemType, const CHIR::Ra</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CallArrayIntrinsicCopyTo.html">CallArrayIntrinsicCopyTo</a></span>
+<div class="desc"></div>
+<div class="sig">void CallArrayIntrinsicCopyTo(IRBuilder2&amp; irBuilder, const ArrayPosition&amp; dst, const ArrayPosition&amp; src,
+    llvm::Value</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/ConvertCStringToCPointer.html">ConvertCStringToCPointer</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* ConvertCStringToCPointer(const IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateCFuncCallOrInvoke.html">CreateCFuncCallOrInvoke</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Value* CreateCFuncCallOrInvoke(IRBuilder2&amp; irBuilder, llvm::Function&amp; callee,
+    const std::vector&lt;CGValue*&gt;&amp; arg</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateFastPowerCallForFloat64PowerFloat64.html">CreateFastPowerCallForFloat64PowerFloat64</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Value* CreateFastPowerCallForFloat64PowerFloat64(IRBuilder2&amp; irBuilder, const CGValue* leftVal, const CGValue* rig</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateFastPowerCallForFloat64PowerInt64.html">CreateFastPowerCallForFloat64PowerInt64</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Value* CreateFastPowerCallForFloat64PowerInt64(IRBuilder2&amp; irBuilder, CGValue* leftVal, CGValue* rightVal)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/CreateFastPowerCallForInt64PowerUInt64.html">CreateFastPowerCallForInt64PowerUInt64</a></span>
+<div class="desc">创建</div>
+<div class="sig">llvm::Value* CreateFastPowerCallForInt64PowerUInt64(IRBuilder2&amp; irBuilder, const CGValue* leftVal, const CGValue* rightV</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenIRToUnboxResult.html">GenIRToUnboxResult</a></span>
+<div class="desc"></div>
+<div class="sig">void GenIRToUnboxResult(IRBuilder2&amp; irBuilder, const CHIRInvokeWrapper&amp; invoke)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenObjTyMetaForVirtualCall.html">GenObjTyMetaForVirtualCall</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::MDTuple* GenObjTyMetaForVirtualCall(IRBuilder2&amp; irBuilder, const CHIR::Type&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArithmeticOperation.html">GenerateArithmeticOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateArithmeticOperation(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArithmeticOperation.html">GenerateArithmeticOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateArithmeticOperation(IRBuilder2&amp; irBuilder, CHIR::ExprKind exprKind, const CHIR::Type* ty,
+    const</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArrayCopyTo.html">GenerateArrayCopyTo</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateArrayCopyTo(IRBuilder2&amp; irBuilder, const std::vector&lt;CHIR::Value*&gt;&amp; nodeArgs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArrayGetElemRef.html">GenerateArrayGetElemRef</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateArrayGetElemRef(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic, bool isChecked)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArrayIndex.html">GenerateArrayIndex</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateArrayIndex(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic, bool isChecked)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateArraySyscall.html">GenerateArraySyscall</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateArraySyscall(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateAssociatedNonRefEnum.html">GenerateAssociatedNonRefEnum</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateAssociatedNonRefEnum(IRBuilder2&amp; irBuilder, const CHIR::Tuple&amp; tuple)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBinaryExpOperation.html">GenerateBinaryExpOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateBinaryExpOperation(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBinaryExpOperation.html">GenerateBinaryExpOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateBinaryExpOperation(IRBuilder2&amp; irBuilder, CGValue* valLeft, CGValue* valRight)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBitwiseOperation.html">GenerateBitwiseOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateBitwiseOperation(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBooleanOperation.html">GenerateBooleanOperation</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateBooleanOperation(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binOp)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateBuiltinCall.html">GenerateBuiltinCall</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateBuiltinCall(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCPointerInit.html">GenerateCPointerInit</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateCPointerInit(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCStringInit.html">GenerateCStringInit</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateCStringInit(const IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCheckSpawnResult.html">GenerateCheckSpawnResult</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateCheckSpawnResult(IRBuilder2&amp; irBuilder, llvm::Value* result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCommonEnum.html">GenerateCommonEnum</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateCommonEnum(IRBuilder2&amp; irBuilder, const CHIR::Tuple&amp; tuple)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCondCheckInfiniteOrNaN.html">GenerateCondCheckInfiniteOrNaN</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateCondCheckInfiniteOrNaN(IRBuilder2&amp; irBuilder, llvm::Value&amp; srcValue, const CHIR::NumericType&amp; srcTy</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCondCheckLowerBound.html">GenerateCondCheckLowerBound</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename SrcT&gt;
+llvm::Value* GenerateCondCheckLowerBound(IRBuilder2&amp; irBuilder, const CGType&amp; targetType, llvm:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateCondCheckUpperBound.html">GenerateCondCheckUpperBound</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename SrcT&gt;
+llvm::Value* GenerateCondCheckUpperBound(IRBuilder2&amp; irBuilder, const CGType&amp; targetType, llvm:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateConstantVArray.html">GenerateConstantVArray</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateConstantVArray(const IRBuilder2&amp; irBuilder, const CHIR::VArray&amp; varray, const std::string&amp; serializ</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateExceptionCatchIntrinsics.html">GenerateExceptionCatchIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateExceptionCatchIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateExclusiveScope.html">GenerateExclusiveScope</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateExclusiveScope(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateFloatConvExpr.html">GenerateFloatConvExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateFloatConvExpr(IRBuilder2&amp; irBuilder, llvm::Value* srcValue, llvm::Type* targetType,
+    const CHIR:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateFloatToIntegerConvExpr.html">GenerateFloatToIntegerConvExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateFloatToIntegerConvExpr(IRBuilder2&amp; irBuilder, const OverflowStrategy&amp; strategy,
+    llvm::Value&amp; or</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateFuncPtrForAutoEnv.html">GenerateFuncPtrForAutoEnv</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateFuncPtrForAutoEnv(IRBuilder2&amp; irBuilder, CHIRInvokeWrapper&amp; invoke)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateFuncPtrForNonAutoEnv.html">GenerateFuncPtrForNonAutoEnv</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateFuncPtrForNonAutoEnv(IRBuilder2&amp; irBuilder, llvm::Value* thisTI, CHIRInvokeExpr&amp; invokeExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateFutureIntrinsics.html">GenerateFutureIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateFutureIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateGenericTypeCast.html">GenerateGenericTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateGenericTypeCast(IRBuilder2&amp; irBuilder, const CGValue&amp; cgSrcValue,
+    const CHIR::Type&amp; srcTy, cons</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateInout.html">GenerateInout</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateInout(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntegerConvExpr.html">GenerateIntegerConvExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateIntegerConvExpr(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binOp, llvm::Value* srcValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntegerConversionExpr.html">GenerateIntegerConversionExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateIntegerConversionExpr(IRBuilder2&amp; irBuilder, const OverflowStrategy&amp; strategy,
+    llvm::Value&amp; src</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntegerToFloatConvExpr.html">GenerateIntegerToFloatConvExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateIntegerToFloatConvExpr(IRBuilder2&amp; irBuilder, llvm::Value* srcValue, llvm::Type* targetType, const </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntegerToRuneTypeCast.html">GenerateIntegerToRuneTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateIntegerToRuneTypeCast(IRBuilder2&amp; irBuilder, llvm::Value* srcValue, const CHIR::Type&amp; srcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateInteropIntrinsics.html">GenerateInteropIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateInteropIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateIntrinsic.html">GenerateIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateIntrinsic(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateMathIntrinsics.html">GenerateMathIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateMathIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOptionLikeNonRef.html">GenerateOptionLikeNonRef</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOptionLikeNonRef(IRBuilder2&amp; irBuilder, const CHIR::Tuple&amp; tuple)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOptionLikeRef.html">GenerateOptionLikeRef</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOptionLikeRef(IRBuilder2&amp; irBuilder, const CHIR::Tuple&amp; tuple)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOptionLikeT.html">GenerateOptionLikeT</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOptionLikeT(IRBuilder2&amp; irBuilder, const CHIR::Tuple&amp; tuple)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOverShiftCheck.html">GenerateOverShiftCheck</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOverShiftCheck(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; binOp, const CGValue* lValue, co</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOverflowApply.html">GenerateOverflowApply</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOverflowApply(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateOverflowWrappingArithmeticOp.html">GenerateOverflowWrappingArithmeticOp</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateOverflowWrappingArithmeticOp(IRBuilder2&amp; irBuilder, const CHIR::ExprKind&amp; kind, const CHIR::Type* t</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GeneratePreInitializeIntrinsics.html">GeneratePreInitializeIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GeneratePreInitializeIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateReflectIntrinsic.html">GenerateReflectIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateReflectIntrinsic(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateRuntimeIntrinsics.html">GenerateRuntimeIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateRuntimeIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateSpawnWithExecuteClosure.html">GenerateSpawnWithExecuteClosure</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateSpawnWithExecuteClosure(IRBuilder2&amp; irBuilder, const CHIRSpawnWrapper&amp; spawn)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateSpawnWithExecuteFuture.html">GenerateSpawnWithExecuteFuture</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateSpawnWithExecuteFuture(IRBuilder2&amp; irBuilder, const CHIRSpawnWrapper&amp; spawn)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateStackTraceIntrinsics.html">GenerateStackTraceIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateStackTraceIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateSyncIntrinsics.html">GenerateSyncIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateSyncIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateThreadInfoIntrinsics.html">GenerateThreadInfoIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateThreadInfoIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateTypeCast.html">GenerateTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateTypeCast(IRBuilder2&amp; irBuilder, const CHIRTypeCastWrapper&amp; typeCast)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateUnicodeScalarValueCheck.html">GenerateUnicodeScalarValueCheck</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateUnicodeScalarValueCheck(IRBuilder2&amp; irBuilder, llvm::Value* srcValue, const CHIR::Type&amp; srcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateVarrayIntrinsics.html">GenerateVarrayIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateVarrayIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateVectorIntrinsics.html">GenerateVectorIntrinsics</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GenerateVectorIntrinsics(IRBuilder2&amp; irBuilder, const CHIRIntrinsicWrapper&amp; intrinsic)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GenerateWrapperFuncBody.html">GenerateWrapperFuncBody</a></span>
+<div class="desc"></div>
+<div class="sig">void GenerateWrapperFuncBody(IRBuilder2&amp; builder, const CHIR::FuncType&amp; funcTy, llvm::FunctionType* varFuncTy,
+    llvm:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetCGIntrinsicKind.html">GetCGIntrinsicKind</a></span>
+<div class="desc"></div>
+<div class="sig">CGIntrinsicKind GetCGIntrinsicKind(CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetIndirectCFuncCallWrapper.html">GetIndirectCFuncCallWrapper</a></span>
+<div class="desc">On cjnative backend, invoking CFunc requires a stub, but indirect invocations cannot be detected. Therefore, in this scenario, we add a wrapper function for the CFunc variable to ensure that the stub function is still used.</div>
+<div class="sig">llvm::Function* GetIndirectCFuncCallWrapper(IRBuilder2&amp; builder, const CHIR::FuncType&amp; funcTy, llvm::Type* funcPtrType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetPointerToWithSpecificAddrspace.html">GetPointerToWithSpecificAddrspace</a></span>
+<div class="desc"></div>
+<div class="sig">inline llvm::Type* GetPointerToWithSpecificAddrspace(llvm::Type* srcType, unsigned dstAddrspace)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleApplyCFunc.html">HandleApplyCFunc</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleApplyCFunc(IRBuilder2&amp; irBuilder, const CHIRApplyWrapper&amp; apply, const CHIR::FuncType&amp; chirFuncTy, co</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleBaseIsOne.html">HandleBaseIsOne</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleBaseIsOne(IRBuilder2&amp; irBuilder, llvm::Argument* base)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleExponentIsPositive.html">HandleExponentIsPositive</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleExponentIsPositive(IRBuilder2&amp; irBuilder, llvm::Argument* base, llvm::Argument* exponent, llvm::Function* fas</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleExponentIsZero.html">HandleExponentIsZero</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleExponentIsZero(IRBuilder2&amp; irBuilder, const llvm::Argument* base, llvm::Argument* exponent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleForeignFuncCall.html">HandleForeignFuncCall</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleForeignFuncCall(IRBuilder2&amp; irBuilder, const CHIR::FuncType&amp; chirFuncTy, std::vector&lt;CGValue*&gt;&amp; argsVal)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleSyscallIntrinsicArguments.html">HandleSyscallIntrinsicArguments</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;CGValue*&gt; HandleSyscallIntrinsicArguments(const IRBuilder2&amp; irBuilder, const std::vector&lt;CHIR::Value*&gt;&amp; node</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleValuePtr.html">HandleValuePtr</a></span>
+<div class="desc"></div>
+<div class="sig">inline llvm::Value* HandleValuePtr(IRBuilder2&amp; irBuilder, llvm::Value* valPtr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleVarargTypePromotion.html">HandleVarargTypePromotion</a></span>
+<div class="desc"></div>
+<div class="sig">CGValue* HandleVarargTypePromotion(IRBuilder2&amp; irBuilder, CGValue* argVal)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HasAddrSpace.html">HasAddrSpace</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool HasAddrSpace(const CGValue* cgVal, unsigned int addrSpace)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InsertAsanInstrument.html">InsertAsanInstrument</a></span>
+<div class="desc"></div>
+<div class="sig">inline void InsertAsanInstrument([[maybe_unused]] const CGModule&amp; cgMod, [[maybe_unused]] IRBuilder2&amp; irBuilder,
+    [[m</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/InstrumentPointerOps.html">InstrumentPointerOps</a></span>
+<div class="desc"></div>
+<div class="sig">inline void InstrumentPointerOps(IRBuilder2&amp; irBuilder, const std::string&amp; instFunc, llvm::Value* ptr, llvm::Value* type</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsArrayIntrinsic.html">IsArrayIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsArrayIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsBuiltinIntrinsic.html">IsBuiltinIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsBuiltinIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsExceptionCatchIntrinsic.html">IsExceptionCatchIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsExceptionCatchIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsFutureIntrinsic.html">IsFutureIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsFutureIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsIncOrDec.html">IsIncOrDec</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsIncOrDec(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsInt2Int.html">IsInt2Int</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInt2Int(const CHIR::IntType&amp; srcTy, const CHIR::IntType&amp; targetTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsInt2UInt.html">IsInt2UInt</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInt2UInt(const CHIR::IntType&amp; srcTy, const CHIR::IntType&amp; targetTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsMathIntrinsic.html">IsMathIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsMathIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsOverflowIntrinsic.html">IsOverflowIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsOverflowIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsPreInitializeIntrinsic.html">IsPreInitializeIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsPreInitializeIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsReflectIntrinsic.html">IsReflectIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsReflectIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsRuntimeIntrinsic.html">IsRuntimeIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsRuntimeIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsSourceIntrinsic.html">IsSourceIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsSourceIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsStackTraceIntrinsic.html">IsStackTraceIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsStackTraceIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsSyncIntrinsic.html">IsSyncIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsSyncIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsThreadInfoIntrinsic.html">IsThreadInfoIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsThreadInfoIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsUInt2Int.html">IsUInt2Int</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsUInt2Int(const CHIR::IntType&amp; srcTy, const CHIR::IntType&amp; targetTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsUInt2UInt.html">IsUInt2UInt</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsUInt2UInt(const CHIR::IntType&amp; srcTy, const CHIR::IntType&amp; targetTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsVArrayIntrinsic.html">IsVArrayIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsVArrayIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsVArrayPtrType.html">IsVArrayPtrType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsVArrayPtrType(llvm::Type* type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/IsVectorIntrinsic.html">IsVectorIntrinsic</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsVectorIntrinsic(const CHIR::IntrinsicKind intrinsicKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/NeedsIntToUIntConversion.html">NeedsIntToUIntConversion</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedsIntToUIntConversion(IRBuilder2&amp; irBuilder, const CHIR::IntType&amp; srcTy, const CHIR::Type::TypeKind typeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/NeedsUIntToIntConversion.html">NeedsUIntToIntConversion</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedsUIntToIntConversion(IRBuilder2&amp; irBuilder, const CHIR::Type&amp; srcTy, const CHIR::Type::TypeKind typeKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/StringIntX.html">StringIntX</a></span>
+<div class="desc"></div>
+<div class="sig">std::string StringIntX(Triple::ArchType archType, const CHIR::IntType&amp; intTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/UpdateCFuncCalleeAndArgs.html">UpdateCFuncCalleeAndArgs</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Function* UpdateCFuncCalleeAndArgs(IRBuilder2&amp; builder, const CHIR::FuncType&amp; funcTy, llvm::Value* callee, std::ve</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/VirtualCallCanBeHoisted.html">VirtualCallCanBeHoisted</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool VirtualCallCanBeHoisted(IRBuilder2&amp; irBuilder, const CHIRCallExpr&amp; callExprWrapper)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;SrcT, CHIR::IntType&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;SrcT, CHIR::IntType&gt;)</div></div><h2>源文件 (12)</h2><div class="fl"><div class="fi">src/CodeGen/Base/ApplyImpl.cpp</div><div class="fi">src/CodeGen/Base/ArithmeticOpImpl.cpp</div><div class="fi">src/CodeGen/Base/CHIRExprWrapper.h</div><div class="fi">src/CodeGen/Base/IntrinsicsDispatcher.cpp</div><div class="fi">src/CodeGen/Base/IntrinsicsDispatcher.h</div><div class="fi">src/CodeGen/Base/InvokeImpl.cpp</div><div class="fi">src/CodeGen/Base/LogicalOpImpl.cpp</div><div class="fi">src/CodeGen/Base/OverflowDispatcher.cpp</div><div class="fi">src/CodeGen/Base/SpawnExprImpl.cpp</div><div class="fi">src/CodeGen/Base/TupleExprImpl.cpp</div><div class="fi">src/CodeGen/Base/TypeCastImpl.cpp</div><div class="fi">src/CodeGen/Base/VArrayExprImpl.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

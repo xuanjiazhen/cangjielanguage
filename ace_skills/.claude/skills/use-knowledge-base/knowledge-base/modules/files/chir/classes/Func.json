@@ -1,0 +1,264 @@
+{
+  "moduleId": "chir",
+  "className": "Func",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "Func class in CHIR.  Func is an expression with a block group",
+  "baseClasses": [
+    "FuncBase"
+  ],
+  "nestedTypes": [
+    "BlockGroup",
+    "CHIRBuilder",
+    "ValueTypeConverter",
+    "CHIRSerializer",
+    "CHIRDeserializer"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 826,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateBlockId",
+      "signature": "uint64_t GenerateBlockId()",
+      "description": "",
+      "visibility": "public",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateBlockGroupId",
+      "signature": "uint64_t GenerateBlockGroupId()",
+      "description": "",
+      "visibility": "public",
+      "line": 829,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLocalId",
+      "signature": "uint64_t GenerateLocalId()",
+      "description": "",
+      "visibility": "public",
+      "line": 830,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InheritIDFromFunc",
+      "signature": "void InheritIDFromFunc(const Func& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 831,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPropLocation",
+      "signature": "const DebugLocation& GetPropLocation() const",
+      "description": "",
+      "visibility": "public",
+      "line": 833,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPropLocation",
+      "signature": "void SetPropLocation(const DebugLocation& loc)",
+      "description": "",
+      "visibility": "public",
+      "line": 834,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBody",
+      "signature": "BlockGroup* GetBody() const",
+      "description": "",
+      "visibility": "public",
+      "line": 839,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitBody",
+      "signature": "void InitBody(BlockGroup& newBody)",
+      "description": "",
+      "visibility": "public",
+      "line": 840,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceBody",
+      "signature": "void ReplaceBody(BlockGroup& newBody)",
+      "description": "",
+      "visibility": "public",
+      "line": 841,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEntryBlock",
+      "signature": "Block* GetEntryBlock() const",
+      "description": "",
+      "visibility": "public",
+      "line": 843,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddParam",
+      "signature": "void AddParam(Parameter& param)",
+      "description": "",
+      "visibility": "public",
+      "line": 845,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParam",
+      "signature": "Parameter* GetParam(size_t index) const",
+      "description": "",
+      "visibility": "public",
+      "line": 846,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParams",
+      "signature": "const std::vector<Parameter*>& GetParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 847,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnValue",
+      "signature": "LocalVar* GetReturnValue() const",
+      "description": "get a `LocalVar` represent the returned value of this Func",
+      "visibility": "public",
+      "line": 852,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasReturnValue",
+      "signature": "bool HasReturnValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 853,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetReturnValue",
+      "signature": "void SetReturnValue(LocalVar& ret)",
+      "description": "",
+      "visibility": "public",
+      "line": 854,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExpressionsNum",
+      "signature": "size_t GetExpressionsNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 856,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DestroySelf",
+      "signature": "void DestroySelf() override",
+      "description": "",
+      "visibility": "public",
+      "line": 861,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceReturnValue",
+      "signature": "void ReplaceReturnValue(LocalVar* newRet, CHIRBuilder& builder) override",
+      "description": "Replace the return value of this function and update both the function type and body.  This method performs a complete replacement of the function's return value: 1. Updates the function type's return type (via base class implementation). 2. Clears the old return value's ret flag if it exists. 3. Updates the function body's return value: - If `newRet` is nullptr, clears the return value (function returns Void). - Otherwise, sets `newRet` as the new return value.  This is typically used during optimization passes, such as when converting Unit return types to Void (see OptFuncRetType::Unit2Void)",
+      "visibility": "public",
+      "line": 880,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DestroyFuncBody",
+      "signature": "void DestroyFuncBody()",
+      "description": "",
+      "visibility": "private",
+      "line": 883,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveBody",
+      "signature": "void RemoveBody()",
+      "description": "",
+      "visibility": "private",
+      "line": 884,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveParams",
+      "signature": "void RemoveParams()",
+      "description": "",
+      "visibility": "private",
+      "line": 885,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetLocalId",
+      "signature": "void SetLocalId(uint64_t id)",
+      "description": "",
+      "visibility": "private",
+      "line": 887,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBlockId",
+      "signature": "void SetBlockId(uint64_t id)",
+      "description": "",
+      "visibility": "private",
+      "line": 888,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBlockGroupId",
+      "signature": "void SetBlockGroupId(uint64_t id)",
+      "description": "",
+      "visibility": "private",
+      "line": 889,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Func",
+      "signature": "~Func() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 896,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 815
+}

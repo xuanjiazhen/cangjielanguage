@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utils (工具库) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html" class="active">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Utils (工具库)</div>
+
+<h1>Utils (工具库)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">28</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">28</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">121</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">182</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a></p><h2>被依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="codegen.html">CodeGen (代码生成)</a>, <a href="conditional-compilation.html">ConditionalCompilation (条件编译)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="option.html">Option (编译选项)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a></p><h2>子目录 (1)</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="../subdir/utils/StdUtils.html">StdUtils</a></h3>
+<div class="desc">标准库工具函数</div>
+<div class="meta"><span>1 文件</span><span>0 类</span><span>8 函数</span></div>
+</div></div><h2>类 (22)</h2><div class="card">
+<h3><a href="../class/utils/PSet.html">PSet</a></h3>
+<div class="desc"></div>
+<div class="meta">17 方法 (17 public) · include/cangjie/Utils/PartiallyPersistent.h</div></div><div class="card">
+<h3><a href="../class/utils/SipHash.html">SipHash</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 (4 public) · include/cangjie/Utils/SipHash.h</div></div><div class="card">
+<h3><a href="../class/utils/ArrayRef.html">ArrayRef</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 (0 public) · include/cangjie/Utils/Unicode.h</div></div><div class="card">
+<h3><a href="../class/utils/Semaphore.html">Semaphore</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 (5 public) · include/cangjie/Utils/Semaphore.h</div></div><div class="card">
+<h3><a href="../class/utils/UserBase.html">UserBase</a></h3>
+<div class="desc"></div>
+<div class="meta">9 方法 (7 public) · src/Utils/UserBase.h</div></div><div class="card">
+<h3><a href="../class/utils/Decompositions.html">Decompositions</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (0 public) · src/Utils/UnicodeNFC.cpp</div></div><div class="card">
+<h3><a href="../class/utils/ProfileRecorder.html">ProfileRecorder</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Utils/ProfileRecorder.h</div></div><div class="card">
+<h3><a href="../class/utils/StringRef.html">StringRef</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (0 public) · include/cangjie/Utils/Unicode.h</div></div><div class="card">
+<h3><a href="../class/utils/UserTimer.html">UserTimer</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (4 public) · src/Utils/UserTimer.h</div></div><div class="card">
+<h3><a href="../class/utils/TaskQueue.html">TaskQueue</a></h3>
+<div class="desc">A heuristic parallel task queue. Each task needs to be created with a specified weight. Each available thread selects the task at the head of the queue from the task queue to execute. This means tasks with higher weights can always be executed with higher priority.  Note that  adding tasks  and  executing tasks  are phased and it is not allowed to add tasks again after TaskQueue starts to execute. Therefore, make sure all tasks have been added before TaskQueue is executed. Otherwise, unintended behavior may occur.</div>
+<div class="meta">6 方法 (4 public) · include/cangjie/Utils/TaskQueue.h</div></div><div class="card">
+<h3><a href="../class/utils/UserMemoryUsage.html">UserMemoryUsage</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 (4 public) · src/Utils/UserMemoryUsage.h</div></div><div class="card">
+<h3><a href="../class/utils/TriggerPointSetter.html">TriggerPointSetter</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (3 public) · include/cangjie/Utils/ICEUtil.h</div></div><div class="card">
+<h3><a href="../class/utils/PData.html">PData</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 (4 public) · include/cangjie/Utils/PartiallyPersistent.h</div></div><div class="card">
+<h3><a href="../class/utils/ParallelUtil.html">ParallelUtil</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 (3 public) · include/cangjie/Utils/ParallelUtil.h</div></div><div class="card">
+<h3><a href="../class/utils/UserCodeInfo.html">UserCodeInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">4 方法 (3 public) · src/Utils/UserCodeInfo.h</div></div><div class="card">
+<h3><a href="../class/utils/Recompositions.html">Recompositions</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (0 public) · src/Utils/UnicodeNFC.cpp</div></div><div class="card">
+<h3><a href="../class/utils/UnicodeCharSet.html">UnicodeCharSet</a></h3>
+<div class="desc">Helper class that checks whether a give unicode codepoint is in the specific range.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/Utils/Unicode.h</div></div><div class="card">
+<h3><a href="../class/utils/Info.html">Info</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · src/Utils/UserTimer.h</div></div><div class="card">
+<h3><a href="../class/utils/NullPointerException.html">NullPointerException</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Utils/SafePointer.h</div></div><div class="card">
+<h3><a href="../class/utils/Out64.html">Out64</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Utils/Utils.h</div></div><div class="card">
+<h3><a href="../class/utils/Task.html">Task</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Utils/TaskQueue.h</div></div><div class="card">
+<h3><a href="../class/utils/UnicodeCharRange.html">UnicodeCharRange</a></h3>
+<div class="desc">@}</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Utils/Unicode.h</div></div><h2>自由函数 (182)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/utils/Access.html">Access</a></span>
+<div class="desc"></div>
+<div class="sig">bool Access(const std::string&amp; path, FileMode mode)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AccessWithResult.html">AccessWithResult</a></span>
+<div class="desc"></div>
+<div class="sig">AccessResultType AccessWithResult(const std::string&amp; path, FileMode mode)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AddFileIfNeeded.html">AddFileIfNeeded</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool AddFileIfNeeded(const std::string&amp; fileName, std::vector&lt;std::string&gt;&amp; allFiles, bool shouldSkipTestFiles,
+ </div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AppendExtension.html">AppendExtension</a></span>
+<div class="desc"></div>
+<div class="sig">std::string AppendExtension(const std::string&amp; file, const std::string&amp; backup, const std::string&amp; extension)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AppendPath.html">AppendPath</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string AppendPath(const std::string&amp; p1, const std::string&amp; p2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AsyncSigSafeItoa.html">AsyncSigSafeItoa</a></span>
+<div class="desc">Convert int to base 10 string (from K&amp;R)</div>
+<div class="sig">void AsyncSigSafeItoa(int64_t num, char str[])</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AsyncSigSafeReverse.html">AsyncSigSafeReverse</a></span>
+<div class="desc"></div>
+<div class="sig">void AsyncSigSafeReverse(char str[])</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/AsyncSigSafeWriteToError.html">AsyncSigSafeWriteToError</a></span>
+<div class="desc"></div>
+<div class="sig">ssize_t AsyncSigSafeWriteToError(const char str[])</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanExecute.html">CanExecute</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanExecute(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanWrite.html">CanWrite</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanWrite(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanWriteOnceICEMessage.html">CanWriteOnceICEMessage</a></span>
+<div class="desc"></div>
+<div class="sig">bool CanWriteOnceICEMessage()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanonicalDecompose.html">CanonicalDecompose</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CanonicalDecompose(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanonicalRecompose.html">CanonicalRecompose</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CanonicalRecompose(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CanonicalRecompose.html">CanonicalRecompose</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CanonicalRecompose(const UTF8* begin, const UTF8* end)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CheckCommandLineInjection.html">CheckCommandLineInjection</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckCommandLineInjection(const std::string&amp; cmd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CloseTempFileHandle.html">CloseTempFileHandle</a></span>
+<div class="desc"></div>
+<div class="sig">void CloseTempFileHandle()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Compose.html">Compose</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;UTF32&gt; Compose(UTF32 a, UTF32 b)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ComposeHangul.html">ComposeHangul</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;UTF32&gt; ComposeHangul(UTF32 a, UTF32 b)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CompositionTable.html">CompositionTable</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;UTF32&gt; CompositionTable(UTF32 c1, UTF32 c2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertCodepointToUTF8.html">ConvertCodepointToUTF8</a></span>
+<div class="desc"></div>
+<div class="sig">bool ConvertCodepointToUTF8(UTF32 codepoint, char*&amp; resultPtr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertFilenameToLibCangjieBaseFormat.html">ConvertFilenameToLibCangjieBaseFormat</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertFilenameToLibCangjieBaseFormat(const std::string&amp; objectFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertFilenameToLibCangjieFormat.html">ConvertFilenameToLibCangjieFormat</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertFilenameToLibCangjieFormat(const std::string&amp; objectFile, const std::string&amp; extension)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertFilenameToLtoLibCangjieFormat.html">ConvertFilenameToLtoLibCangjieFormat</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertFilenameToLtoLibCangjieFormat(const std::string&amp; objectFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertPackageNameToLibCangjieBaseFormat.html">ConvertPackageNameToLibCangjieBaseFormat</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertPackageNameToLibCangjieBaseFormat(const std::string&amp; fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertUTF32ToUTF8String.html">ConvertUTF32ToUTF8String</a></span>
+<div class="desc"></div>
+<div class="sig">bool ConvertUTF32ToUTF8String(ArrayRef&lt;char&gt; srcBytes, std::string&amp; res)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertUTF32ToUTF8String.html">ConvertUTF32ToUTF8String</a></span>
+<div class="desc"></div>
+<div class="sig">bool ConvertUTF32ToUTF8String(ArrayRef&lt;UTF32&gt; src, std::string&amp; res)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertUTF32toUTF8.html">ConvertUTF32toUTF8</a></span>
+<div class="desc"></div>
+<div class="sig">ConversionResult ConvertUTF32toUTF8(const UTF32** sourceStart, const UTF32* sourceEnd, UTF8** targetStart, UTF8* targetE</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ConvertUTF8toUTF32.html">ConvertUTF8toUTF32</a></span>
+<div class="desc"></div>
+<div class="sig">ConversionResult ConvertUTF8toUTF32(const UTF8** sourceStart, const UTF8* sourceEnd, UTF32** targetStart, UTF32* targetE</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CreateAltSignalStack.html">CreateAltSignalStack</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateAltSignalStack()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/CreateDirs.html">CreateDirs</a></span>
+<div class="desc">创建</div>
+<div class="sig">int32_t CreateDirs(const std::string&amp; directoryPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/DecomposeCanonical.html">DecomposeCanonical</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;class F&gt;
+void DecomposeCanonical(UTF32 c, F&amp;&amp; emitChar)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/DisplayWidth.html">DisplayWidth</a></span>
+<div class="desc"></div>
+<div class="sig">int DisplayWidth(StringRef s, bool isCJK)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/DisplayWidth.html">DisplayWidth</a></span>
+<div class="desc"></div>
+<div class="sig">int DisplayWidth(UTF32 cp, bool isCJK)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FileExist.html">FileExist</a></span>
+<div class="desc"></div>
+<div class="sig">bool FileExist(const std::string&amp; path, [[maybe_unused]] bool caseSensitive)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FillZero.html">FillZero</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string FillZero(int num, int len)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FillZero.html">FillZero</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string FillZero(unsigned int num, int len)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FindFileByName.html">FindFileByName</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; FindFileByName(const std::string&amp; fileName, const std::vector&lt;std::string&gt;&amp; searchPaths, bool</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FindLastOfDirSplit.html">FindLastOfDirSplit</a></span>
+<div class="desc">Find last of dir split, if found return true and the pos.</div>
+<div class="sig">inline std::optional&lt;size_t&gt; FindLastOfDirSplit(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FindLastOfDot.html">FindLastOfDot</a></span>
+<div class="desc">Find last of &#x27;.&#x27;, if found returns the pos, otherwise returns nullopt.</div>
+<div class="sig">inline std::optional&lt;size_t&gt; FindLastOfDot(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FindProgramByName.html">FindProgramByName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string FindProgramByName(const std::string&amp; name, const std::vector&lt;std::string&gt;&amp; paths)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FindSerializationFile.html">FindSerializationFile</a></span>
+<div class="desc">序列化</div>
+<div class="sig">std::string FindSerializationFile(const std::string&amp; fullPackageName, const std::string&amp; suffix, const std::vector&lt;std::</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Float32ToFloat16.html">Float32ToFloat16</a></span>
+<div class="desc"></div>
+<div class="sig">uint16_t Float32ToFloat16(float value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/FreeIdleMemoryToOS.html">FreeIdleMemoryToOS</a></span>
+<div class="desc"></div>
+<div class="sig">void FreeIdleMemoryToOS()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GenerateRandomHexString.html">GenerateRandomHexString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GenerateRandomHexString()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetAbsPath.html">GetAbsPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetAbsPath(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetAllDirsUnderCurrentPath.html">GetAllDirsUnderCurrentPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; GetAllDirsUnderCurrentPath(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetAllDirsUnderCurrentPath.html">GetAllDirsUnderCurrentPath</a></span>
+<div class="desc"></div>
+<div class="sig">void GetAllDirsUnderCurrentPath(const std::string&amp; dir, std::vector&lt;std::string&gt;&amp; allFiles)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetAllFilesUnderCurrentPath.html">GetAllFilesUnderCurrentPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; GetAllFilesUnderCurrentPath(const std::string&amp; path, const std::string&amp; extension, bool shouldS</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetAllFilesUnderCurrentPath.html">GetAllFilesUnderCurrentPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; GetAllFilesUnderCurrentPath(const std::string&amp; path, const std::string&amp; extension, bool shouldS</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetApplicationPath.html">GetApplicationPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetApplicationPath()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetApplicationPath.html">GetApplicationPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetApplicationPath(const std::string&amp; argv0, const std::unordered_map&lt;std::string, std::strin</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetCanonicalCombiningClass.html">GetCanonicalCombiningClass</a></span>
+<div class="desc"></div>
+<div class="sig">uint_fast8_t GetCanonicalCombiningClass(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetDirName.html">GetDirName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetDirName(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetDirPath.html">GetDirPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetDirPath(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetDirectories.html">GetDirectories</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Directory&gt; GetDirectories(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetDirectories.html">GetDirectories</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Directory&gt; GetDirectories(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileBase.html">GetFileBase</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFileBase(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileExtension.html">GetFileExtension</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFileExtension(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileExtensionSeparatorPos.html">GetFileExtensionSeparatorPos</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;size_t&gt; GetFileExtensionSeparatorPos(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileName.html">GetFileName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFileName(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileNameWithoutExtension.html">GetFileNameWithoutExtension</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFileNameWithoutExtension(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetFileSize.html">GetFileSize</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetFileSize(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetMacroFuncName.html">GetMacroFuncName</a></span>
+<div class="desc">Get Mangled name for wrapper function of macro.</div>
+<div class="sig">std::string GetMacroFuncName(const std::string&amp; fullPackageName, bool isAttr, const std::string&amp; ident)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetPathsFromEnvironmentVars.html">GetPathsFromEnvironmentVars</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;std::string&gt; GetPathsFromEnvironmentVars(const std::unordered_map&lt;std::string, std::string&gt;&amp; environm</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetPkgNameFromRelativePath.html">GetPkgNameFromRelativePath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetPkgNameFromRelativePath(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetQuoted.html">GetQuoted</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetQuoted(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetRelativePath.html">GetRelativePath</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetRelativePath(const std::string&amp; basePath, const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetRootPackageName.html">GetRootPackageName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetRootPackageName(const std::string&amp; fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetShortHash.html">GetShortHash</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetShortHash(uint64_t fullHash)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/GetTriggerPoint.html">GetTriggerPoint</a></span>
+<div class="desc"></div>
+<div class="sig">int64_t GetTriggerPoint()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/HasCJDExtension.html">HasCJDExtension</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasCJDExtension(std::string_view path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/HasDirSplit.html">HasDirSplit</a></span>
+<div class="desc">Whether the</div>
+<div class="sig">inline bool HasDirSplit(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/HasExtension.html">HasExtension</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasExtension(const std::string&amp; filePath, const std::string&amp; extension)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/HashString64.html">HashString64</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string HashString64(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/HideFile.html">HideFile</a></span>
+<div class="desc"></div>
+<div class="sig">void HideFile(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IdenticalFunc.html">IdenticalFunc</a></span>
+<div class="desc"></div>
+<div class="sig">std::string IdenticalFunc(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/In.html">In</a></span>
+<div class="desc">Element is in container or not.</div>
+<div class="sig">template &lt;typename T&gt; static inline bool In(const T element, const std::initializer_list&lt;T&gt;&amp; elements)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/In.html">In</a></span>
+<div class="desc">Element is in container or not.</div>
+<div class="sig">template &lt;typename T&gt; static inline bool In(const T element, const std::vector&lt;T&gt;&amp; container)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/In.html">In</a></span>
+<div class="desc">Element is in container or not.</div>
+<div class="sig">template &lt;typename T&gt; static inline bool In(const T element, const std::set&lt;T&gt;&amp; set)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/In.html">In</a></span>
+<div class="desc">Element is in container or not.</div>
+<div class="sig">template &lt;typename T&gt; static inline bool In(const T element, const PSet&lt;T&gt;&amp; set)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/In.html">In</a></span>
+<div class="desc">Element is in container or not.</div>
+<div class="sig">template &lt;typename T&gt; static inline bool In(const T element, const std::unordered_set&lt;T&gt;&amp; set)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsASCII.html">IsASCII</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsASCII(UTF32 v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsASCIIIdContinue.html">IsASCIIIdContinue</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsASCIIIdContinue(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsASCIIIdStart.html">IsASCIIIdStart</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsASCIIIdStart(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsAbsolutePath.html">IsAbsolutePath</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAbsolutePath(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsAbsolutePathAboveLengthLimit.html">IsAbsolutePathAboveLengthLimit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAbsolutePathAboveLengthLimit(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsAllowed.html">IsAllowed</a></span>
+<div class="desc">Get quick check kind according to normalisation form C quick check tables. If the input code point \p c is an invalid unicode character, the behaviour is undefined.</div>
+<div class="sig">static NfcQcResult IsAllowed(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsAlnum.html">IsAlnum</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAlnum(int v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsCJXIDStart.html">IsCJXIDStart</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJXIDStart(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsDigit.html">IsDigit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsDigit(int v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsDir.html">IsDir</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsDir(const std::string&amp; filePath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsHangulSyllable.html">IsHangulSyllable</a></span>
+<div class="desc">@}</div>
+<div class="sig">bool IsHangulSyllable(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsIdentifier.html">IsIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsIdentifier(const std::string&amp; str, bool useContextualKeyWords)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsKeyword.html">IsKeyword</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsKeyword(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsLastCharDirSplit.html">IsLastCharDirSplit</a></span>
+<div class="desc">Whether the last char is &#x27;/\\&#x27;.</div>
+<div class="sig">inline bool IsLastCharDirSplit(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsLegalUnicode.html">IsLegalUnicode</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsLegalUnicode(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsNFC.html">IsNFC</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsNFC(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsSlash.html">IsSlash</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSlash(char c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsUnderFlowFloat.html">IsUnderFlowFloat</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUnderFlowFloat(const std::string&amp; literal)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsVirtualBaseImpl.html">IsVirtualBaseImpl</a></span>
+<div class="desc"></div>
+<div class="sig">constexpr bool IsVirtualBaseImpl(...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsVirtualBaseImpl.html">IsVirtualBaseImpl</a></span>
+<div class="desc"></div>
+<div class="sig">constexpr bool IsVirtualBaseImpl(int)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsXDigit.html">IsXDigit</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsXDigit(int v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsXIDContinue.html">IsXIDContinue</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsXIDContinue(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/IsXIDStart.html">IsXIDStart</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsXIDStart(UTF32 c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/JoinPath.html">JoinPath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string JoinPath(const std::string&amp; base, const std::string&amp; append)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/LLVMConsoleCtrlHandler.html">LLVMConsoleCtrlHandler</a></span>
+<div class="desc"></div>
+<div class="sig">BOOL WINAPI LLVMConsoleCtrlHandler(DWORD dwCtrlType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/LookupWidth.html">LookupWidth</a></span>
+<div class="desc">For maintenance: The tables themselves are autogenerated but this function is hardcoded. You should have nothing to worry about if you re-run `WidthData.py` (for example, when updating Unicode.) However, if you change the *actual structure* of the lookup tables (perhaps by editing the `TABLE_CFGS` global in `WidthData.py`) you must ensure that this code reflects those changes.</div>
+<div class="sig">int LookupWidth(UTF32 cp, bool isCJK)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Mkdir.html">Mkdir</a></span>
+<div class="desc"></div>
+<div class="sig">inline int Mkdir(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Mkdir.html">Mkdir</a></span>
+<div class="desc"></div>
+<div class="sig">inline int Mkdir(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/MyHash.html">MyHash</a></span>
+<div class="desc"></div>
+<div class="sig">uint64_t MyHash(UTF32 key, UTF32 salt, uint64_t n)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/NFC.html">NFC</a></span>
+<div class="desc"></div>
+<div class="sig">void NFC(std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/NfcQuickCheck.html">NfcQuickCheck</a></span>
+<div class="desc"></div>
+<div class="sig">NfcQcResult NfcQuickCheck(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Normalize.html">Normalize</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Normalize(const std::string&amp; input, const bool toUnix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/NormalizePath.html">NormalizePath</a></span>
+<div class="desc"></div>
+<div class="sig">std::string NormalizePath(const std::string&amp; path)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/NotIn.html">NotIn</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; static inline bool NotIn(T element, const std::vector&lt;T&gt;&amp; container)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/OverflowStrategyName.html">OverflowStrategyName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string OverflowStrategyName(const OverflowStrategy&amp; overflowStrategy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/PairLookupFk.html">PairLookupFk</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;class T&gt;
+inline UTF32 PairLookupFk(const std::pair&lt;UTF32, T&gt;&amp; kv)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/PairLookupFvOpt.html">PairLookupFvOpt</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;class V&gt;
+inline std::optional&lt;V&gt; PairLookupFvOpt(const std::pair&lt;UTF32, V&gt;&amp; kv)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/PrintVersionFromError.html">PrintVersionFromError</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintVersionFromError()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Ptr.html">Ptr</a></span>
+<div class="desc"></div>
+<div class="sig">public: Ptr()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ReadBinaryFileToBuffer.html">ReadBinaryFileToBuffer</a></span>
+<div class="desc"></div>
+<div class="sig">bool ReadBinaryFileToBuffer(const std::string&amp; filePath, std::vector&lt;uint8_t&gt;&amp; buffer, std::string&amp; failedReason)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ReadFileContent.html">ReadFileContent</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; ReadFileContent(const std::string&amp; filePath, std::string&amp; failedReason)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ReadOneUnicodeChar.html">ReadOneUnicodeChar</a></span>
+<div class="desc"></div>
+<div class="sig">UTF32 ReadOneUnicodeChar(const UTF8** sourceStart, const UTF8* sourceEnd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RegisterCrashExceptionHandler.html">RegisterCrashExceptionHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterCrashExceptionHandler()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RegisterCrashSignalHandler.html">RegisterCrashSignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterCrashSignalHandler()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RegisterCrashSignalHandler.html">RegisterCrashSignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterCrashSignalHandler()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RegisterCrtlCSignalHandler.html">RegisterCrtlCSignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterCrtlCSignalHandler()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RegisterCrtlCSignalHandler.html">RegisterCrtlCSignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void RegisterCrtlCSignalHandler()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Remove.html">Remove</a></span>
+<div class="desc"></div>
+<div class="sig">bool Remove(const std::string&amp; itemPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveDirRecursively.html">RemoveDirRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">bool RemoveDirRecursively(const std::string&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveDirRecursively.html">RemoveDirRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">bool RemoveDirRecursively(const std::string&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveDirRecursivelyInternal.html">RemoveDirRecursivelyInternal</a></span>
+<div class="desc"></div>
+<div class="sig">bool RemoveDirRecursivelyInternal(const std::wstring&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveDirectoryRecursively.html">RemoveDirectoryRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">bool RemoveDirectoryRecursively(const std::string&amp; dirPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveFromVec.html">RemoveFromVec</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; inline void RemoveFromVec(std::vector&lt;T&gt;&amp; vec, const T&amp; item)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemovePathPrefix.html">RemovePathPrefix</a></span>
+<div class="desc"></div>
+<div class="sig">std::string RemovePathPrefix(const std::string&amp; absolutePath, const std::vector&lt;std::string&gt;&amp; removedPathPrefix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/RemoveTempFile.html">RemoveTempFile</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveTempFile()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SigintHandler.html">SigintHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void SigintHandler(int signum, [[maybe_unused]] siginfo_t* si, [[maybe_unused]] void* arg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SignalHandler.html">SignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void SignalHandler(int signum, [[maybe_unused]] siginfo_t* si, [[maybe_unused]] void* arg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SignalHandler.html">SignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void SignalHandler(int signum)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SingleCharWidth.html">SingleCharWidth</a></span>
+<div class="desc"></div>
+<div class="sig">int SingleCharWidth(UTF32 codepoint, bool isCJK)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SplitEnvironmentPaths.html">SplitEnvironmentPaths</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; SplitEnvironmentPaths(const std::string&amp; pathsString)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/SplitStr.html">SplitStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; SplitStr(const std::string&amp; str, const char del)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StaticCast.html">StaticCast</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename U&gt; Ptr&lt;U&gt; StaticCast()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StaticPointerCast.html">StaticPointerCast</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;U&gt; StaticPointerCast(OwnedPtr&lt;T&gt;&amp;&amp; o)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stod.html">Stod</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;double&gt; Stod(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stoi.html">Stoi</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;int&gt; Stoi(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stol.html">Stol</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;long&gt; Stol(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stold.html">Stold</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;long double&gt; Stold(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stoll.html">Stoll</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;long long&gt; Stoll(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stoui.html">Stoui</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;unsigned int&gt; Stoui(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stoul.html">Stoul</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;unsigned long&gt; Stoul(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Stoull.html">Stoull</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;unsigned long long&gt; Stoull(const std::string&amp; s, int base)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StrToLower.html">StrToLower</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string StrToLower(std::string str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StrWidth.html">StrWidth</a></span>
+<div class="desc"></div>
+<div class="sig">int StrWidth(StringRef s, bool isCJK)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StringToOverflowStrategy.html">StringToOverflowStrategy</a></span>
+<div class="desc"></div>
+<div class="sig">OverflowStrategy StringToOverflowStrategy(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/StringifyArgumentVector.html">StringifyArgumentVector</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; StringifyArgumentVector(int argc, const char** argv)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/Swap.html">Swap</a></span>
+<div class="desc"></div>
+<div class="sig">friend void Swap(OwnedPtr&amp; one, OwnedPtr&amp; other)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ToCjoFileName.html">ToCjoFileName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ToCjoFileName(std::string_view fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ToPackageName.html">ToPackageName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ToPackageName(std::string_view cjoName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/TransferEscapeBacktick.html">TransferEscapeBacktick</a></span>
+<div class="desc"></div>
+<div class="sig">std::string TransferEscapeBacktick(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/TrimString.html">TrimString</a></span>
+<div class="desc">Trim from both sides.</div>
+<div class="sig">inline void TrimString(std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/TrimStringVector.html">TrimStringVector</a></span>
+<div class="desc"></div>
+<div class="sig">inline auto TrimStringVector(std::vector&lt;std::string&gt;&amp; container)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/TryParseInt.html">TryParseInt</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">std::optional&lt;int&gt; TryParseInt(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ValidOverflowStrategy.html">ValidOverflowStrategy</a></span>
+<div class="desc"></div>
+<div class="sig">bool ValidOverflowStrategy(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/VecToSet.html">VecToSet</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; std::set&lt;T&gt; VecToSet(const std::vector&lt;T&gt;&amp; v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/WindowsExceptionHandler.html">WindowsExceptionHandler</a></span>
+<div class="desc"></div>
+<div class="sig">LONG WINAPI WindowsExceptionHandler(LPEXCEPTION_POINTERS ep)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/WriteBufferToASTFile.html">WriteBufferToASTFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool WriteBufferToASTFile(const std::string&amp; filePath, const std::vector&lt;uint8_t&gt;&amp; buffer)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/WriteToFile.html">WriteToFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool WriteToFile(const std::string&amp; filePath, const std::string&amp; data)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/bool.html">bool</a></span>
+<div class="desc"></div>
+<div class="sig">operator bool()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/bool.html">bool</a></span>
+<div class="desc"></div>
+<div class="sig">operator bool()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_base_of_v&lt;ToType, FromType&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(IsVirtualBaseOfV&lt;std::remove_pointer_t&lt;std::remove_cv_t&lt;From&gt;&gt;, std::remove_pointer_t&lt;To&gt;&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(IsVirtualBaseOfV&lt;std::remove_pointer_t&lt;std::remove_cv_t&lt;From&gt;&gt;, std::remove_pointer_t&lt;To&gt;&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/get.html">get</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;T&gt; get()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/get.html">get</a></span>
+<div class="desc"></div>
+<div class="sig">T* get()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/hash_combine.html">hash_combine</a></span>
+<div class="desc">hash_combine is a function used to create hash with fewer collisions.</div>
+<div class="sig">template &lt;typename T&gt; inline size_t hash_combine(size_t&amp; seed, const T&amp; v)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/ltrim.html">ltrim</a></span>
+<div class="desc">Trim from left.</div>
+<div class="sig">static inline void ltrim(std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/release.html">release</a></span>
+<div class="desc"></div>
+<div class="sig">T* release()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/reset.html">reset</a></span>
+<div class="desc"></div>
+<div class="sig">void reset(std::nullptr_t = nullptr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/rtrim.html">rtrim</a></span>
+<div class="desc">Trim from right.</div>
+<div class="sig">static inline void rtrim(std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/to_cstring.html">to_cstring</a></span>
+<div class="desc"></div>
+<div class="sig">inline const char* to_cstring(const char* s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/utils/to_cstring.html">to_cstring</a></span>
+<div class="desc"></div>
+<div class="sig">inline const char* to_cstring(const std::string&amp; s)</div></div></div><h2>源文件 (28)</h2><div class="fl"><div class="fi">include/cangjie/Utils/CastingTemplate.h</div><div class="fi">include/cangjie/Utils/CheckUtils.h</div><div class="fi">include/cangjie/Utils/FileUtil.h</div><div class="fi">include/cangjie/Utils/ICEUtil.h</div><div class="fi">include/cangjie/Utils/ParallelUtil.h</div><div class="fi">include/cangjie/Utils/PartiallyPersistent.h</div><div class="fi">include/cangjie/Utils/ProfileRecorder.h</div><div class="fi">include/cangjie/Utils/SafePointer.h</div><div class="fi">include/cangjie/Utils/Semaphore.h</div><div class="fi">include/cangjie/Utils/SipHash.h</div><div class="fi">include/cangjie/Utils/TaskQueue.h</div><div class="fi">include/cangjie/Utils/Unicode.h</div><div class="fi">include/cangjie/Utils/Utils.h</div><div class="fi">src/Utils/FileUtil.cpp</div><div class="fi">src/Utils/FloatFormat.cpp</div><div class="fi">src/Utils/ICEUtil.cpp</div><div class="fi">src/Utils/SignalUnix.cpp</div><div class="fi">src/Utils/SignalUtil.cpp</div><div class="fi">src/Utils/SignalWin.cpp</div><div class="fi">src/Utils/StdUtils/StdUtils.cpp</div><div class="fi">src/Utils/Unicode.cpp</div><div class="fi">src/Utils/UnicodeNFC.cpp</div><div class="fi">src/Utils/UnicodeWidth.cpp</div><div class="fi">src/Utils/UserBase.h</div><div class="fi">src/Utils/UserCodeInfo.h</div><div class="fi">src/Utils/UserMemoryUsage.h</div><div class="fi">src/Utils/UserTimer.h</div><div class="fi">src/Utils/Utils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

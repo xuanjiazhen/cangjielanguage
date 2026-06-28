@@ -1,0 +1,51 @@
+{
+  "moduleId": "conditional-compilation",
+  "className": "ConditionalCompilation",
+  "type": "class",
+  "headerFile": "include/cangjie/ConditionalCompilation/ConditionalCompilation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CompilerInstance"
+  ],
+  "methods": [
+    {
+      "name": "ConditionalCompilation",
+      "signature": "explicit ConditionalCompilation(CompilerInstance* ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ConditionalCompilation",
+      "signature": "~ConditionalCompilation()",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleConditionalCompilation",
+      "signature": "void HandleConditionalCompilation(const Package& root) const",
+      "description": "entrance of conditional compilation stage",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleFileConditionalCompilation",
+      "signature": "void HandleFileConditionalCompilation(File& file) const",
+      "description": "file entrance of conditional compilation stage. Used by \\ref HandleConditionalCompilation and macro expansion",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

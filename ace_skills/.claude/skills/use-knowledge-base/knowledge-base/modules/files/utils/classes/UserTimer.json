@@ -1,0 +1,80 @@
+{
+  "moduleId": "utils",
+  "className": "UserTimer",
+  "type": "class",
+  "headerFile": "src/Utils/UserTimer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "UserBase"
+  ],
+  "nestedTypes": [
+    "Info"
+  ],
+  "methods": [
+    {
+      "name": "UserTimer",
+      "signature": "UserTimer() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OutputResult",
+      "signature": "OutputResult()",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Start",
+      "signature": "void Start(const std::string& title, const std::string& subtitle, const std::string& desc)",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Stop",
+      "signature": "void Stop(const std::string& title, const std::string& subtitle, const std::string& desc)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Info",
+      "signature": "explicit Info() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDataAndOrder",
+      "signature": "std::pair<ResultDataType, std::vector<std::string>> GetDataAndOrder() const",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetJson",
+      "signature": "std::string GetJson() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

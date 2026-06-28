@@ -1,0 +1,154 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRDeserializer",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Serializer/CHIRDeserializer.h",
+  "implFiles": [
+    "src/CHIR/Serializer/CHIRDeserializerImpl.h"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":CHIRDeserializerImpl"
+  ],
+  "nestedTypes": [
+    "CHIRDeserializerImpl"
+  ],
+  "methods": [
+    {
+      "name": "ConfigBase",
+      "signature": "void ConfigBase(const PackageFormat::Base* buffer, Base& obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConfigValue",
+      "signature": "void ConfigValue(const PackageFormat::Value* buffer, Value& obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConfigCustomTypeDef",
+      "signature": "void ConfigCustomTypeDef(const PackageFormat::CustomTypeDef* buffer, CustomTypeDef& obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConfigExpression",
+      "signature": "void ConfigExpression(const PackageFormat::Expression* buffer, Expression& obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Create",
+      "signature": "template <typename T, typename FBT> T Create(const FBT* obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Deserialize",
+      "signature": "template <typename T, typename FBT> T* Deserialize(const FBT* obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValue",
+      "signature": "template <typename T> std::vector<T*> GetValue(const flatbuffers::Vector<uint32_t>* vec)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetType",
+      "signature": "template <typename T> std::vector<T*> GetType(const flatbuffers::Vector<uint32_t>* vec)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExpression",
+      "signature": "template <typename T> std::vector<T*> GetExpression(const flatbuffers::Vector<uint32_t>* vec)",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCustomTypeDef",
+      "signature": "template <typename T> std::vector<T*> GetCustomTypeDef(const flatbuffers::Vector<uint32_t>* vec)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Config",
+      "signature": "template <typename T, typename FBT> void Config(const FBT* buffer, T& obj)",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "void Run(const PackageFormat::CHIRPackage* package)",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "builder",
+      "signature": ": builder(chirBuilder) , compilePlatform(compilePlatform)",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetImportedValuesUnderPackage",
+      "signature": "void ResetImportedValuesUnderPackage()",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetImportedDefsUnderPackage",
+      "signature": "void ResetImportedDefsUnderPackage()",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

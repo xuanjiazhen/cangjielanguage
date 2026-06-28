@@ -1,0 +1,78 @@
+{
+  "moduleId": "codegen",
+  "className": "CHIRCallExpr",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CHIRExprWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CHIRExprWrapper"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetThisType",
+      "signature": "virtual CHIR::Type* GetThisType(bool fromObj = true) const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "virtual std::vector<CHIR::Type*> GetInstantiatedTypeArgs() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsCalleeMethod",
+      "signature": "virtual bool IsCalleeMethod() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsCalleeStructInstanceMethod",
+      "signature": "virtual bool IsCalleeStructInstanceMethod() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsCalleeStatic",
+      "signature": "virtual bool IsCalleeStatic() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetOuterType",
+      "signature": "virtual const CHIR::Type* GetOuterType([[maybe_unused]] CHIR::CHIRBuilder& builder) const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetThisParam",
+      "signature": "virtual const CHIR::Value* GetThisParam() const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 131
+}

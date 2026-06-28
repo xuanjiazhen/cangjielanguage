@@ -1,0 +1,82 @@
+{
+  "moduleId": "chir",
+  "className": "Intrinsic",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Generate intrinsic function calling. All intrinsic kinds are listd in cangjie/CHIR/IR/IntrinsicKind.h",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetIntrinsicKind",
+      "signature": "CHIR::IntrinsicKind GetIntrinsicKind() const",
+      "description": "Retrieves the intrinsic kind",
+      "visibility": "public",
+      "line": 1741,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "const std::vector<Type*>& GetInstantiatedTypeArgs() const",
+      "description": "Retrieves the generic type information",
+      "visibility": "public",
+      "line": 1748,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "const std::vector<Value*>& GetArgs() const",
+      "description": "Retrieves the arguments of the intrinsic operation",
+      "visibility": "public",
+      "line": 1755,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1760,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Intrinsic",
+      "signature": "explicit Intrinsic(const IntrisicCallContext& callContext, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1763,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Intrinsic",
+      "signature": "~Intrinsic() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1764,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Intrinsic* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1766,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1730
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIR2BCHIR - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Interpreter.html">Interpreter</a> / CHIR2BCHIR</div>
+<h1>CHIR2BCHIR</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h</div><h2>嵌套类型</h2><p>Context</p><h2>Public 方法 (1)</h2><div class="mi pub" id="chir2bchir">
+<span class="nm">chir2bchir</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CHIR2BCHIR chir2bchir(destBchir, sm, incremental)</div>
+
+</div><h2>Private 方法 (48)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AddAnnotations">
+<span class="nm">AddAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddAnnotations(Context&amp; ctx, const Expression&amp; expr, Bchir::ByteCodeIndex opCodeIndex)</div>
+
+</div><div class="mi priv" id="AddAnnotations">
+<span class="nm">AddAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddAnnotations(Context&amp; ctx, const Value&amp; value, Bchir::ByteCodeContent opCodeIndex)</div>
+
+</div><div class="mi priv" id="BlockIndex">
+<span class="nm">BlockIndex</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns the index for block `bb`. If the block hasn&#x27;t been encoded yet it returns a dummy index and adds `indexPlaceHolder` to `bb2IndexPlaceHolder`</div>
+<div class="sig">Bchir::ByteCodeContent BlockIndex(Context&amp; ctx, const Block&amp; bb, Bchir::ByteCodeIndex indexPlaceHolder)</div>
+
+</div><div class="mi priv" id="CHIRPos2BCHIRPos">
+<span class="nm">CHIRPos2BCHIRPos</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Translate a CHIR location into a BCHIR location</div>
+<div class="sig">Bchir::CodePosition CHIRPos2BCHIRPos(const DebugLocation&amp; loc)</div>
+
+</div><div class="mi priv" id="GetStringIdx">
+<span class="nm">GetStringIdx</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Add a new string to the string section of bchir using stringsMem for memoization</div>
+<div class="sig">Bchir::ByteCodeContent GetStringIdx(std::string str)</div>
+
+</div><div class="mi priv" id="GetTypeIdx">
+<span class="nm">GetTypeIdx</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Adds a new type to the types section of bchir and returns its index. Uses typesMemoization</div>
+<div class="sig">Bchir::ByteCodeContent GetTypeIdx(CHIR::Type&amp; chirType)</div>
+
+</div><div class="mi priv" id="IsConstClass">
+<span class="nm">IsConstClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsConstClass(const CustomTypeDef&amp; def) const</div>
+
+</div><div class="mi priv" id="LVarId">
+<span class="nm">LVarId</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns the id of a local variable</div>
+<div class="sig">Bchir::ByteCodeContent LVarId(Context&amp; ctx, const Value&amp; value)</div>
+
+</div><div class="mi priv" id="PushArgs">
+<span class="nm">PushArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PushArgs(ctx, args...)</div>
+
+</div><div class="mi priv" id="PushArgs">
+<span class="nm">PushArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PushArgs(ctx, args...)</div>
+
+</div><div class="mi priv" id="PushArgs">
+<span class="nm">PushArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PushArgs(ctx, args...)</div>
+
+</div><div class="mi priv" id="ResolveBB2IndexPlaceHolder">
+<span class="nm">ResolveBB2IndexPlaceHolder</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Resolves all the placeholders for block `bb` with `idx`</div>
+<div class="sig">void ResolveBB2IndexPlaceHolder(Context&amp; ctx, const Block&amp; bb, Bchir::ByteCodeIndex idx)</div>
+
+</div><div class="mi priv" id="SetDefaultFunction">
+<span class="nm">SetDefaultFunction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetDefaultFunction(const Package&amp; chirPkg, const Func&amp; f)</div>
+
+</div><div class="mi priv" id="TranslateAllocate">
+<span class="nm">TranslateAllocate</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateAllocate(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateApplyExpression">
+<span class="nm">TranslateApplyExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateApplyExpression(Context&amp; ctx, const Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="TranslateApplyWithExceptionExpression">
+<span class="nm">TranslateApplyWithExceptionExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateApplyWithExceptionExpression(Context&amp; ctx, const ApplyWithException&amp; apply)</div>
+
+</div><div class="mi priv" id="TranslateBinaryExpression">
+<span class="nm">TranslateBinaryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateBinaryExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateBlock">
+<span class="nm">TranslateBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateBlock(Context&amp; ctx, const Block&amp; bb)</div>
+
+</div><div class="mi priv" id="TranslateBox">
+<span class="nm">TranslateBox</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateBox(Context&amp; ctx, const Box&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateCApplyExpression">
+<span class="nm">TranslateCApplyExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateCApplyExpression(Context&amp; ctx, const Apply&amp; apply, const Cangjie::CHIR::FuncType&amp; funcTy)</div>
+
+</div><div class="mi priv" id="TranslateClasses">
+<span class="nm">TranslateClasses</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateClasses(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateClassesLike">
+<span class="nm">TranslateClassesLike</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateClassesLike(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateEnums">
+<span class="nm">TranslateEnums</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateEnums(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateExpression">
+<span class="nm">TranslateExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateExtends">
+<span class="nm">TranslateExtends</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateExtends(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateField">
+<span class="nm">TranslateField</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateField(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateFloatValue">
+<span class="nm">TranslateFloatValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateFloatValue(Context&amp; ctx, const FloatLiteral&amp; value)</div>
+
+</div><div class="mi priv" id="TranslateFuncDef">
+<span class="nm">TranslateFuncDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateFuncDef(Context&amp; ctx, const Func&amp; func)</div>
+
+</div><div class="mi priv" id="TranslateFunctions">
+<span class="nm">TranslateFunctions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateFunctions(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateGlobalVar">
+<span class="nm">TranslateGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; Context TranslateGlobalVar(const GlobalVar&amp; gv)</div>
+
+</div><div class="mi priv" id="TranslateGlobalVars">
+<span class="nm">TranslateGlobalVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateGlobalVars(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateInstanceOf">
+<span class="nm">TranslateInstanceOf</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateInstanceOf(Context&amp; ctx, const InstanceOf&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateIntOpWithException">
+<span class="nm">TranslateIntOpWithException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateIntOpWithException(Context&amp; ctx, const IntOpWithException&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateIntValue">
+<span class="nm">TranslateIntValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateIntValue(Context&amp; ctx, const IntLiteral&amp; value)</div>
+
+</div><div class="mi priv" id="TranslateIntrinsicExpression">
+<span class="nm">TranslateIntrinsicExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename T&gt; void TranslateIntrinsicExpression(Context&amp; ctx, const T&amp; intrinsic)</div>
+
+</div><div class="mi priv" id="TranslateInvoke">
+<span class="nm">TranslateInvoke</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateInvoke(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateLiteralValue">
+<span class="nm">TranslateLiteralValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateLiteralValue(Context&amp; ctx, const LiteralValue&amp; value)</div>
+
+</div><div class="mi priv" id="TranslateMemoryExpression">
+<span class="nm">TranslateMemoryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateMemoryExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateMultiBranch">
+<span class="nm">TranslateMultiBranch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateMultiBranch(Context&amp; ctx, const MultiBranch&amp; branch)</div>
+
+</div><div class="mi priv" id="TranslateOthersExpression">
+<span class="nm">TranslateOthersExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateOthersExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateStucts">
+<span class="nm">TranslateStucts</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool ForConstEval&gt; void TranslateStucts(const Package&amp; chirPkg)</div>
+
+</div><div class="mi priv" id="TranslateTerminatorExpression">
+<span class="nm">TranslateTerminatorExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateTerminatorExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateTryTerminatorJumps">
+<span class="nm">TranslateTryTerminatorJumps</span> <span class="tag tag-priv">private</span>
+<div class='desc'>generate bytecode for setting the result variable and jump indexes for x_WITH_EXCEPTION operations</div>
+<div class="sig">void TranslateTryTerminatorJumps(Context&amp; ctx, const Terminator&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateTypecast">
+<span class="nm">TranslateTypecast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateTypecast(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateUnaryExpression">
+<span class="nm">TranslateUnaryExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateUnaryExpression(Context&amp; ctx, const Expression&amp; expr)</div>
+
+</div><div class="mi priv" id="TranslateValue">
+<span class="nm">TranslateValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void TranslateValue(Context&amp; ctx, const Value&amp; value)</div>
+
+</div><div class="mi priv" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">if constexpr(StoreMangledName || StoreCodePos)</div>
+
+</div><div class="mi priv" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">if constexpr(StoreMangledName || StoreCodePos)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

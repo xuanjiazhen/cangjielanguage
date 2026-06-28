@@ -1,0 +1,49 @@
+{
+  "moduleId": "utils",
+  "className": "ParallelUtil",
+  "type": "class",
+  "headerFile": "include/cangjie/Utils/ParallelUtil.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "taskQueue",
+      "signature": "Utils::TaskQueue taskQueue(threadsNum)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "chirTypeCache",
+      "signature": "CHIR::CHIRTypeCache chirTypeCache(chirType.GetTypeMap() , chirType.GetGlobalNominalCache())",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "funcForTranlateASTNode",
+      "signature": "return funcForTranlateASTNode(*decl, *translator)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "contextTaskQueue",
+      "signature": "Utils::TaskQueue contextTaskQueue(threadsNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

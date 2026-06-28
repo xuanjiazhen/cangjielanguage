@@ -1,0 +1,720 @@
+{
+  "moduleId": "chir",
+  "className": "ConstAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/ConstAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ValueAnalysis<ConstValueDomain",
+    "ValueStatePool>"
+  ],
+  "nestedTypes": [
+    "ExceptionKind"
+  ],
+  "methods": [
+    {
+      "name": "ConstAnalysis",
+      "signature": "ConstAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToPosInfo",
+      "signature": "ToPosInfo(expr->GetDebugLocation() ) + \" has been set to \" + absVal->ToString() + \"\\n\"",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleUnaryExpr",
+      "signature": "HandleUnaryExpr(state, StaticCast<const UnaryExpression*>(expression) , exceptionKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBinaryExpr",
+      "signature": "HandleBinaryExpr(state, StaticCast<const BinaryExpression*>(expression) , exceptionKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleOthersExpr",
+      "signature": "HandleOthersExpr(state, expression, exceptionKind)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkExpressionAsMustNotOverflow",
+      "signature": "MarkExpressionAsMustNotOverflow(*const_cast<Expression*>(expression) )",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintDebugMessage",
+      "signature": "PrintDebugMessage(expression, absVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleRelationalOp",
+      "signature": "return HandleRelationalOp(state, binaryExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 366,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleLogicalOp",
+      "signature": "return HandleLogicalOp(state, binaryExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 369,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBranchTerminator",
+      "signature": "return HandleBranchTerminator(state, StaticCast<const Branch*>(terminator) )",
+      "description": "",
+      "visibility": "private",
+      "line": 412,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMultiBranchTerminator",
+      "signature": "return HandleMultiBranchTerminator(state, StaticCast<const MultiBranch*>(terminator) )",
+      "description": "",
+      "visibility": "private",
+      "line": 414,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkExpressionAsMustNotOverflow",
+      "signature": "MarkExpressionAsMustNotOverflow(*const_cast<Terminator*>(terminator) )",
+      "description": "",
+      "visibility": "private",
+      "line": 433,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArithmeticOp",
+      "signature": "return HandleArithmeticOp(state, intOp, kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 485,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleExpOp",
+      "signature": "return HandleExpOp(state, intOp)",
+      "description": "",
+      "visibility": "private",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBitwiseOp",
+      "signature": "return HandleBitwiseOp(state, intOp, kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InternalError",
+      "signature": "InternalError(\"Unsupported IntOpWithException terminator\")",
+      "description": "",
+      "visibility": "private",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<ValType, int64_t>)",
+      "description": "",
+      "visibility": "private",
+      "line": 509,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 516,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToRange",
+      "signature": "DiagKindRefactor::chir_arithmetic_operator_overflow, ToRange(expr->GetDebugLocation() ), \"-\")",
+      "description": "",
+      "visibility": "private",
+      "line": 522,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(lhs->GetType() == rhs->GetType())",
+      "description": "",
+      "visibility": "private",
+      "line": 541,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArithmeticOpOfFloat",
+      "signature": "HandleArithmeticOpOfFloat(state, binary, lhsAbsVal, rhsAbsVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 558,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<ValType, int64_t>)",
+      "description": "",
+      "visibility": "private",
+      "line": 611,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseArithmeticOverflowError",
+      "signature": "RaiseArithmeticOverflowError(expr, kind, left, right)",
+      "description": "",
+      "visibility": "private",
+      "line": 620,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseDivByZeroError",
+      "signature": "RaiseDivByZeroError(expr, kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 655,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseArithmeticOverflowError",
+      "signature": "RaiseArithmeticOverflowError(binary, ExprKind::EXP, lhsAbsVal, rhsAbsVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 716,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 764,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<int64_t, decltype(rightVal) >)",
+      "description": "",
+      "visibility": "private",
+      "line": 826,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseNegativeShiftError",
+      "signature": "RaiseNegativeShiftError(binaryExpr, rightVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseOvershiftError",
+      "signature": "RaiseOvershiftError(binaryExpr, rightVal, lhsValBit)",
+      "description": "",
+      "visibility": "private",
+      "line": 837,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(op != ops.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 859,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(lhsTy == rhs->GetType() )",
+      "description": "",
+      "visibility": "private",
+      "line": 874,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 901,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(op != ops.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 933,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(token != ops.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 989,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToRange",
+      "signature": "DiagKindRefactor::chir_arithmetic_operator_overflow, ToRange(loc) , token->second)",
+      "description": "",
+      "visibility": "private",
+      "line": 991,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfInt",
+      "signature": "return HandleTypecastOfInt(state, cast, srcAbsVal)",
+      "description": "",
+      "visibility": "private",
+      "line": 1050,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<int8_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1068,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<int16_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1072,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<int32_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1076,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<int64_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1080,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<ssize_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1084,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<uint8_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1088,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<uint16_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1092,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<uint32_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1096,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<uint64_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleTypecastOfIntDispatcher",
+      "signature": "return HandleTypecastOfIntDispatcher(state, cast, static_cast<size_t>(constVal) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseTypeCastOverflowError",
+      "signature": "RaiseTypeCastOverflowError(cast, val)",
+      "description": "",
+      "visibility": "private",
+      "line": 1152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleApply",
+      "signature": "HandleApply(state, apply, refObj)",
+      "description": "",
+      "visibility": "private",
+      "line": 1187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArrayInit",
+      "signature": "HandleArrayInit(state, apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 1211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArraySlice",
+      "signature": "HandleArraySlice(state, apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 1213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArraySizeGet",
+      "signature": "HandleArraySizeGet(state, apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 1215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExpectedFunction",
+      "signature": "IsExpectedFunction(*calleeFunc, arrayGetFunc) )",
+      "description": "",
+      "visibility": "private",
+      "line": 1217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArrayAccess",
+      "signature": "return HandleArrayAccess(state, apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 1218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleRangeInit",
+      "signature": "return HandleRangeInit(state, apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 1220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(args.size() > 0)",
+      "description": "",
+      "visibility": "private",
+      "line": 1237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InternalError",
+      "signature": "InternalError(\"Unsupported array init func\")",
+      "description": "",
+      "visibility": "private",
+      "line": 1284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(args.size() == 3U)",
+      "description": "",
+      "visibility": "private",
+      "line": 1295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(lenChild)",
+      "description": "",
+      "visibility": "private",
+      "line": 1297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(args.size() == 1)",
+      "description": "",
+      "visibility": "private",
+      "line": 1308,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(args.size() >= 2U)",
+      "description": "",
+      "visibility": "private",
+      "line": 1326,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(lenVal->GetConstKind() == ConstValue::ConstKind::INT)",
+      "description": "",
+      "visibility": "private",
+      "line": 1335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseOutOfBoundError",
+      "signature": "return RaiseOutOfBoundError(apply, static_cast<uint64_t>(len) , index)",
+      "description": "",
+      "visibility": "private",
+      "line": 1343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(args.size() == 7U)",
+      "description": "",
+      "visibility": "private",
+      "line": 1355,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(stepVal->GetConstKind() == ConstValue::ConstKind::INT)",
+      "description": "",
+      "visibility": "private",
+      "line": 1362,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleVArrayGet",
+      "signature": "return HandleVArrayGet(state, intrinsic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1382,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleVArraySet",
+      "signature": "return HandleVArraySet(state, intrinsic)",
+      "description": "",
+      "visibility": "private",
+      "line": 1386,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(indexVal->GetConstKind() == ConstValue::ConstKind::INT)",
+      "description": "",
+      "visibility": "private",
+      "line": 1406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(arrNode->GetType() ->IsVArray())",
+      "description": "",
+      "visibility": "private",
+      "line": 1408,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseOutOfBoundError",
+      "signature": "return RaiseOutOfBoundError(intrinsic, len, index)",
+      "description": "",
+      "visibility": "private",
+      "line": 1410,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(intrinsic->GetNumOfOperands() == 3U)",
+      "description": "",
+      "visibility": "private",
+      "line": 1417,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(indexVal->GetConstKind() == ConstValue::ConstKind::INT)",
+      "description": "",
+      "visibility": "private",
+      "line": 1425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(arrRefNode->GetType() ->IsRef())",
+      "description": "",
+      "visibility": "private",
+      "line": 1427,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(arrType->IsVArray() )",
+      "description": "",
+      "visibility": "private",
+      "line": 1429,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 213
+}

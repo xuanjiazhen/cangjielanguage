@@ -1,0 +1,52 @@
+{
+  "moduleId": "codegen",
+  "className": "FunctionGeneratorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CodeGen/EmitFunctionIR.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "IRGeneratorImpl"
+  ],
+  "nestedTypes": [
+    "CGModule"
+  ],
+  "methods": [
+    {
+      "name": "EmitIR",
+      "signature": "void EmitIR() override",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "BuildCFunc",
+        "BuildCJFunc",
+        "EmitBasicBlockIR",
+        "FinalizeSubProgram",
+        "GetBody",
+        "GetCGContext",
+        "GetCompileOptions",
+        "GetEntryBlock",
+        "GetFuncType",
+        "GetGenericDecl",
+        "GetOrInsertCGFunction",
+        "GetRawFunction",
+        "IsCFunc",
+        "IsFuncWithBody",
+        "IsLambda",
+        "SetSRetAttrForStructReturnType",
+        "SetSubprogram",
+        "ShouldReturnVoid",
+        "TestAttr",
+        "addFnAttr",
+        "builder",
+        "getSubprogram"
+      ]
+    }
+  ],
+  "line": 162
+}

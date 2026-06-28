@@ -1,0 +1,73 @@
+{
+  "moduleId": "chir",
+  "className": "Debug",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Generate debug information for cjdb",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const",
+      "description": "obtains the identifier of the corresponding Cangjie source code",
+      "visibility": "public",
+      "line": 2178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetValue",
+      "signature": "Value* GetValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 2180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 2185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Debug",
+      "signature": "explicit Debug(Value* local, std::string srcCodeIdentifier, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 2188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Debug",
+      "signature": "~Debug() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 2189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Debug* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2191,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2167
+}

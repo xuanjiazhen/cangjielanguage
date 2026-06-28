@@ -1,0 +1,90 @@
+{
+  "moduleId": "chir",
+  "className": "TypeCastWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`TypeCast` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "Retrieves the overflow strategy",
+      "visibility": "public",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Retrieves the source value of this cast operation",
+      "visibility": "public",
+      "line": 623,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Retrieves the source type of this cast operation",
+      "visibility": "public",
+      "line": 630,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Retrieves the target type of this cast operation",
+      "visibility": "public",
+      "line": 637,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 642,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCastWithException",
+      "signature": "explicit TypeCastWithException(Value* operand, Block* normal, Block* exception, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 645,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypeCastWithException",
+      "signature": "~TypeCastWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 646,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "TypeCastWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 648,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 604
+}

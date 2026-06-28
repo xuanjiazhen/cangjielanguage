@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIRBuilder - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / CHIRBuilder</div>
+<h1>CHIRBuilder</h1><p>CHIR 构建器，提供创建 CHIR 指令和基本块的便捷接口</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/CHIRBuilder.h</div><h2>嵌套类型</h2><p>CHIRContext</p><h2>Public 方法 (25)</h2><div class="mi pub" id="CHIRBuilder">
+<span class="nm">CHIRBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit CHIRBuilder(CHIRContext&amp; context, size_t threadIdx = 0)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(resultTy)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(parentBlock)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(resultTy)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(parentBlock)</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(importDecl)</div>
+
+</div><div class="mi pub" id="CreateBlock">
+<span class="nm">CreateBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Block* CreateBlock(BlockGroup* parentGroup)</div>
+
+</div><div class="mi pub" id="CreateBlockGroup">
+<span class="nm">CreateBlockGroup</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">BlockGroup* CreateBlockGroup(Func&amp; func)</div>
+
+</div><div class="mi pub" id="CreatePackage">
+<span class="nm">CreatePackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Package* CreatePackage(const std::string&amp; name)</div>
+
+</div><div class="mi pub" id="CreateParameter">
+<span class="nm">CreateParameter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parameter* CreateParameter(Type* ty, const DebugLocation&amp; loc, Func&amp; parentFunc)</div>
+
+</div><div class="mi pub" id="CreateParameter">
+<span class="nm">CreateParameter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parameter* CreateParameter(Type* ty, const DebugLocation&amp; loc, Lambda&amp; parentLambda)</div>
+
+</div><div class="mi pub" id="DisableIRCheckerAfterPlugin">
+<span class="nm">DisableIRCheckerAfterPlugin</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DisableIRCheckerAfterPlugin()</div>
+
+</div><div class="mi pub" id="EnableIRCheckerAfterPlugin">
+<span class="nm">EnableIRCheckerAfterPlugin</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EnableIRCheckerAfterPlugin()</div>
+
+</div><div class="mi pub" id="GetAllCustomTypes">
+<span class="nm">GetAllCustomTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_set&lt;CustomType*&gt; GetAllCustomTypes() const</div>
+
+</div><div class="mi pub" id="GetAllGenericTypes">
+<span class="nm">GetAllGenericTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::unordered_set&lt;GenericType*&gt; GetAllGenericTypes() const</div>
+
+</div><div class="mi pub" id="GetCurPackage">
+<span class="nm">GetCurPackage</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Package* GetCurPackage() const</div>
+
+</div><div class="mi pub" id="IsEnableIRCheckerAfterPlugin">
+<span class="nm">IsEnableIRCheckerAfterPlugin</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsEnableIRCheckerAfterPlugin() const</div>
+
+</div><div class="mi pub" id="SplitBlock">
+<span class="nm">SplitBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::pair&lt;Block*, Block*&gt; SplitBlock(const Expression&amp; separator)</div>
+
+</div><div class="mi pub" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StoreAllocatedPtrInFuncOrLambda(*bg, expr)</div>
+
+</div><div class="mi pub" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StoreAllocatedPtrInFuncOrLambda(*bg, res)</div>
+
+</div><div class="mi pub" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StoreAllocatedPtrInFuncOrLambda(*bg, expr)</div>
+
+</div><div class="mi pub" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StoreAllocatedPtrInFuncOrLambda(*bg, expr)</div>
+
+</div><div class="mi pub" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">StoreAllocatedPtrInFuncOrLambda(*bg, res)</div>
+
+</div><div class="mi pub" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">if constexpr(std::is_same_v&lt;T, ImportedFunc&gt;)</div>
+
+</div><div class="mi pub" id="~CHIRBuilder">
+<span class="nm">~CHIRBuilder</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~CHIRBuilder()</div>
+
+</div><h2>Private 方法 (2)</h2><div class="mi priv" id="CHIRBuilder">
+<span class="nm">CHIRBuilder</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CHIRBuilder() = delete</div>
+
+</div><div class="mi priv" id="StoreAllocatedPtrInFuncOrLambda">
+<span class="nm">StoreAllocatedPtrInFuncOrLambda</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void StoreAllocatedPtrInFuncOrLambda(BlockGroup&amp; bg, Base* ptr = nullptr)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

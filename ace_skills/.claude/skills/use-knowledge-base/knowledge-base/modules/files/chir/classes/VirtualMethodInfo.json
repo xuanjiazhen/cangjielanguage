@@ -1,0 +1,166 @@
+{
+  "moduleId": "chir",
+  "className": "VirtualMethodInfo",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/UserDefinedType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VirtualMethodInfo",
+      "signature": "VirtualMethodInfo(FuncSigInfo&& c, FuncBase* func, const AttributeInfo& a, FuncType& o, Type& p, Type& r)",
+      "description": "Constructor to initialize virtual method information",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAttributeInfo",
+      "signature": "AttributeInfo GetAttributeInfo() const",
+      "description": "Get attribute information",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCondition",
+      "signature": "const FuncSigInfo& GetCondition() const",
+      "description": "Get function signature condition information (including function name, function type, and generic type parameters)",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "std::vector<GenericType*> GetGenericTypeParams() const",
+      "description": "Get generic type parameters list",
+      "visibility": "public",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstParentType",
+      "signature": "Type* GetInstParentType() const",
+      "description": "Get instantiated parent type",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodInstRetType",
+      "signature": "Type* GetMethodInstRetType() const",
+      "description": "Get method instantiated return type",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodName",
+      "signature": "std::string GetMethodName() const",
+      "description": "Get method name",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodSigType",
+      "signature": "FuncType* GetMethodSigType() const",
+      "description": "Get method signature type",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOriginalFuncType",
+      "signature": "FuncType* GetOriginalFuncType() const",
+      "description": "Get original function type (from parent definition, including generic parameters)",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethod",
+      "signature": "FuncBase* GetVirtualMethod() const",
+      "description": "Get virtual method function instance",
+      "visibility": "public",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFuncName",
+      "signature": "void SetFuncName(const std::string& newName)",
+      "description": "Set function name",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetInstParentType",
+      "signature": "void SetInstParentType(Type& newParentTy)",
+      "description": "Set instantiated parent type",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOriginalFuncType",
+      "signature": "void SetOriginalFuncType(FuncType& newFuncType)",
+      "description": "Set original function type",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetVirtualMethod",
+      "signature": "void SetVirtualMethod(FuncBase* newFunc)",
+      "description": "Set virtual method function instance",
+      "visibility": "public",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateMethodInfo",
+      "signature": "void UpdateMethodInfo(const VirtualMethodInfo& newInfo)",
+      "description": "Update method information (copy information from another VirtualMethodInfo)",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FuncSigIsMatched",
+      "signature": "bool FuncSigIsMatched(const FuncSigInfo& other, CHIRBuilder& builder) const",
+      "description": "Check if function signature matches (compare with FuncSigInfo)",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TestAttr",
+      "signature": "bool TestAttr(Attribute a) const",
+      "description": "Test if the method has the specified attribute",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 45
+}

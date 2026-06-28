@@ -1,0 +1,643 @@
+{
+  "moduleId": "mangle",
+  "functionCount": 91,
+  "functions": [
+    {
+      "name": "MangleName",
+      "signature": "inline std::string MangleName(const std::string& str)",
+      "description": "Mangle name",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 487
+    },
+    {
+      "name": "ReplaceSubstring",
+      "signature": "inline std::string ReplaceSubstring(std::string str, const std::string& from, const std::string& to)",
+      "description": "Replace \"from\" in the string with \"to\"",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 547
+    },
+    {
+      "name": "IsAutoBoxedBaseDecl",
+      "signature": "inline bool IsAutoBoxedBaseDecl(const AST::Decl& decl)",
+      "description": "Check if a declaration is an auto-boxed base declaration",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 563
+    },
+    {
+      "name": "MangleEnumElement",
+      "signature": "inline std::string MangleEnumElement(const std::string& enumDeclMangledName, const AST::Decl& decl)",
+      "description": "Generate a mangled name for an enumeration element",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 575
+    },
+    {
+      "name": "GetMangledNameOfCompilerAddedClass",
+      "signature": "inline std::string GetMangledNameOfCompilerAddedClass(const std::string& className)",
+      "description": "Get the mangled name of a compiler-added class",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 592
+    },
+    {
+      "name": "ComputeMangledNameWithCustomIdentifier",
+      "signature": "inline std::string ComputeMangledNameWithCustomIdentifier(AST::Decl& decl, const std::string& customIdentifier)",
+      "description": "Compute the mangled name of a declaration with a custom identifier",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 607
+    },
+    {
+      "name": "GetOptPkgName",
+      "signature": "inline std::string GetOptPkgName(const std::string& pkgName)",
+      "description": "Get the optimized std package name",
+      "file": "include/cangjie/Mangle/BaseMangler.h",
+      "line": 626
+    },
+    {
+      "name": "StripCangjiePrefix",
+      "signature": "inline std::string StripCangjiePrefix(std::string identifier)",
+      "description": "Get identifier without prefix '_C'",
+      "file": "include/cangjie/Mangle/CHIRTypeManglingUtils.h",
+      "line": 39
+    },
+    {
+      "name": "MangleRefTypeAnnotation",
+      "signature": "static std::string MangleRefTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 24
+    },
+    {
+      "name": "MangleParenTypeAnnotation",
+      "signature": "static std::string MangleParenTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 39
+    },
+    {
+      "name": "MangleOptionTypeAnnotation",
+      "signature": "static std::string MangleOptionTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 48
+    },
+    {
+      "name": "MangleFuncTypeAnnotation",
+      "signature": "static std::string MangleFuncTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 57
+    },
+    {
+      "name": "MangleConstantTypeAnnotation",
+      "signature": "static std::string MangleConstantTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 69
+    },
+    {
+      "name": "MangleVArrayTypeAnnotation",
+      "signature": "static std::string MangleVArrayTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 80
+    },
+    {
+      "name": "MangleTupleTypeAnnotation",
+      "signature": "static std::string MangleTupleTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 90
+    },
+    {
+      "name": "MangleQualifiedTypeAnnotation",
+      "signature": "static std::string MangleQualifiedTypeAnnotation(const AST::Type& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 102
+    },
+    {
+      "name": "MangleBuiltinTypeImpl",
+      "signature": "static std::optional<std::string> MangleBuiltinTypeImpl(const std::string& type)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 119
+    },
+    {
+      "name": "MangleType",
+      "signature": "static std::string MangleType(const AST::Type& typeAnnotation)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 184
+    },
+    {
+      "name": "MangleAccessibility",
+      "signature": "static std::string MangleAccessibility(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 210
+    },
+    {
+      "name": "MangleDeclAstKind",
+      "signature": "static std::string MangleDeclAstKind(ASTKind k)",
+      "description": "",
+      "file": "src/Mangle/ASTMangler.cpp",
+      "line": 230
+    },
+    {
+      "name": "GetParentDecl",
+      "signature": "Ptr<const Decl> GetParentDecl(const FuncDecl& funcDecl)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 30
+    },
+    {
+      "name": "GetSpecialFuncName",
+      "signature": "std::optional<std::string> GetSpecialFuncName(const FuncDecl& fd)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 67
+    },
+    {
+      "name": "ToHex",
+      "signature": "inline std::string ToHex(uint64_t val)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 80
+    },
+    {
+      "name": "IsMangledToExportForTestBefore",
+      "signature": "bool IsMangledToExportForTestBefore(const Decl& decl, const std::vector<Ptr<Node>>& prefix)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 88
+    },
+    {
+      "name": "Fnv1aHash",
+      "signature": "uint32_t Fnv1aHash(const std::string& str)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 101
+    },
+    {
+      "name": "ToBase62",
+      "signature": "std::string ToBase62(uint64_t value)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 114
+    },
+    {
+      "name": "MangleFilePrivate",
+      "signature": "std::string MangleFilePrivate(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 136
+    },
+    {
+      "name": "DecimalToManglingNumber",
+      "signature": "std::string DecimalToManglingNumber(const std::string& decimal)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 147
+    },
+    {
+      "name": "Walker",
+      "signature": " Walker(&pkg, [&ctx](const Ptr<Node> node)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 936
+    },
+    {
+      "name": "GetDeclKey",
+      "signature": "Ptr<Node> GetDeclKey(const Ptr<Node> node)",
+      "description": "",
+      "file": "src/Mangle/BaseMangler.cpp",
+      "line": 1277
+    },
+    {
+      "name": "ReplaceManglePrefixWith",
+      "signature": "std::string ReplaceManglePrefixWith(const std::string& mangledName, const std::string newPrefix)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 29
+    },
+    {
+      "name": "GenerateVirtualFuncMangleName",
+      "signature": "std::string GenerateVirtualFuncMangleName(const FuncBase* rawFunc, const CustomTypeDef& customTypeDef, const ClassType* parentTy, bool isVirtual)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 41
+    },
+    {
+      "name": "GenerateInstantiateFuncMangleName",
+      "signature": "std::string GenerateInstantiateFuncMangleName(const std::string& baseName, const std::vector<Type*>& instTysInFunc)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 71
+    },
+    {
+      "name": "GenerateLambdaFuncMangleName",
+      "signature": "std::string GenerateLambdaFuncMangleName(const Func& baseFunc, size_t counter)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 86
+    },
+    {
+      "name": "OverflowStrategyToString",
+      "signature": "std::string OverflowStrategyToString(OverflowStrategy ovf)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 95
+    },
+    {
+      "name": "GenerateOverflowOperatorFuncMangleName",
+      "signature": "std::string GenerateOverflowOperatorFuncMangleName(const std::string& name, OverflowStrategy ovf, bool isBinary,\n    const BuiltinType& type)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 107
+    },
+    {
+      "name": "GenerateAnnotationFuncMangleName",
+      "signature": "std::string GenerateAnnotationFuncMangleName(const std::string& name)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 123
+    },
+    {
+      "name": "GenerateGenericBaseClassMangleName",
+      "signature": "std::string GenerateGenericBaseClassMangleName(size_t paramNum)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 131
+    },
+    {
+      "name": "GenerateInstantiatedBaseClassMangleName",
+      "signature": "std::string GenerateInstantiatedBaseClassMangleName(const FuncType& funcType)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 139
+    },
+    {
+      "name": "GenerateGlobalImplClassMangleName",
+      "signature": "std::string GenerateGlobalImplClassMangleName(const FuncBase& func)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 148
+    },
+    {
+      "name": "GenerateLambdaImplClassMangleName",
+      "signature": "std::string GenerateLambdaImplClassMangleName(const Lambda& func, size_t count)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 155
+    },
+    {
+      "name": "GenerateWrapperClassMangleName",
+      "signature": "std::string GenerateWrapperClassMangleName(const ClassDef &def)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 163
+    },
+    {
+      "name": "GenerateGenericAbstractFuncMangleName",
+      "signature": "std::string GenerateGenericAbstractFuncMangleName(const ClassDef &def)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 172
+    },
+    {
+      "name": "GenerateInstantiatedAbstractFuncMangleName",
+      "signature": "std::string GenerateInstantiatedAbstractFuncMangleName(const ClassDef &def)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 177
+    },
+    {
+      "name": "GenerateGenericOverrideFuncMangleName",
+      "signature": "std::string GenerateGenericOverrideFuncMangleName(const FuncBase &func)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 182
+    },
+    {
+      "name": "GenerateInstOverrideFuncMangleName",
+      "signature": "std::string GenerateInstOverrideFuncMangleName(const FuncBase &func)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 187
+    },
+    {
+      "name": "GenerateWrapperClassGenericOverrideFuncMangleName",
+      "signature": "std::string GenerateWrapperClassGenericOverrideFuncMangleName(const ClassDef &def)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 193
+    },
+    {
+      "name": "GenerateWrapperClassInstOverrideFuncMangleName",
+      "signature": "std::string GenerateWrapperClassInstOverrideFuncMangleName(const ClassDef &def)",
+      "description": "",
+      "file": "src/Mangle/CHIRManglingUtils.cpp",
+      "line": 198
+    },
+    {
+      "name": "ManglePrimitive",
+      "signature": "std::string ManglePrimitive(const ChirTypeKind& kind)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 196
+    },
+    {
+      "name": "MangleArraySliceType",
+      "signature": "std::string MangleArraySliceType(const CHIR::Type& t, const std::vector<std::string>& genericsTypeStack,\n    bool useGenericName)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 204
+    },
+    {
+      "name": "GetTypeArgsQualifiedName",
+      "signature": "std::string GetTypeArgsQualifiedName(const std::vector<Type*>& typeArgs, bool forNameFieldOfTi)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 262
+    },
+    {
+      "name": "GetTypeQualifiedNameOfCustomType",
+      "signature": "std::string GetTypeQualifiedNameOfCustomType(const CHIR::CustomType& type, bool forNameFieldOfTi)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 274
+    },
+    {
+      "name": "GetTypeQualifiedName",
+      "signature": "std::string GetTypeQualifiedName(const CHIR::Type& t, bool forNameFieldOfTi)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 302
+    },
+    {
+      "name": "GetCustomTypeIdentifier",
+      "signature": "std::string GetCustomTypeIdentifier(const CHIR::CustomType& type)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 359
+    },
+    {
+      "name": "GetCustomTypeDefIdentifier",
+      "signature": "std::string GetCustomTypeDefIdentifier(const CHIR::CustomTypeDef& def)",
+      "description": "",
+      "file": "src/Mangle/CHIRTypeManglingUtils.cpp",
+      "line": 364
+    },
+    {
+      "name": "RecursionTypes",
+      "signature": "inline void RecursionTypes(size_t& idx, char pre, std::string& compressed,\n    std::tuple<size_t, std::vector<std::unique_ptr<CJType>>&, std::unordered_map<std::string, size_t>&, size_t&> tuple)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 43
+    },
+    {
+      "name": "StripCangjieAt",
+      "signature": "inline std::string StripCangjieAt(std::string& identifier, size_t &pid)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 61
+    },
+    {
+      "name": "IsGeneralEntity",
+      "signature": "inline bool IsGeneralEntity(EntityType entityTy)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 79
+    },
+    {
+      "name": "IsGeneralType",
+      "signature": "inline bool IsGeneralType(BaseType bt)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 88
+    },
+    {
+      "name": "IsPrimitiveType",
+      "signature": "inline bool IsPrimitiveType(char ch)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 97
+    },
+    {
+      "name": "IsPropName",
+      "signature": "inline bool IsPropName(std::string& mangled, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 105
+    },
+    {
+      "name": "NeedCompressed",
+      "signature": "inline bool NeedCompressed(std::string& identifier)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 117
+    },
+    {
+      "name": "IsGlobalEncode",
+      "signature": "inline bool IsGlobalEncode(std::string& mangled)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 131
+    },
+    {
+      "name": "IsVarDeclEncode",
+      "signature": "bool IsVarDeclEncode(std::string& mangled)",
+      "description": "Determine whether the code is a var decl code. _CN<path><name>E _CN<path><name>K<number>E",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 148
+    },
+    {
+      "name": "IsDefaultParamFuncEncode",
+      "signature": "bool IsDefaultParamFuncEncode(std::string& mangled)",
+      "description": "Determine whether the code is a default param function code. _CPI<path><function-name>H<type>+E<name>H<type>+",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 183
+    },
+    {
+      "name": "IsSpecialName",
+      "signature": "inline bool IsSpecialName(std::string& mangled, size_t idx, const std::unordered_map<std::string, std::string>& map)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 192
+    },
+    {
+      "name": "ForwardCompressed",
+      "signature": "inline size_t ForwardCompressed(std::string& mangled, size_t idx, bool& isCompressed)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 206
+    },
+    {
+      "name": "ForwardName",
+      "signature": "size_t ForwardName(std::string& mangled, bool& isCompressed, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 220
+    },
+    {
+      "name": "ForwardNumber",
+      "signature": "size_t ForwardNumber(std::string& mangled, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 245
+    },
+    {
+      "name": "ForwardFileNameNumber",
+      "signature": "size_t ForwardFileNameNumber(std::string& mangled, size_t idx)",
+      "description": "Forward filename number. if filename length < 12, then <filename>$ else then <hashcode>, the length of <hashcode> is 13",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 262
+    },
+    {
+      "name": "ForwardUnitPackageName",
+      "signature": "inline size_t ForwardUnitPackageName(std::string& mangled, size_t idx, bool& isCompressed)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 291
+    },
+    {
+      "name": "ForwardPackageName",
+      "signature": "inline size_t ForwardPackageName(std::string& mangled, size_t idx, bool& isCompressed)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 308
+    },
+    {
+      "name": "ForwardPrimitiveType",
+      "signature": "inline size_t ForwardPrimitiveType(std::string& mangled, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 316
+    },
+    {
+      "name": "ForwardGenericTypes",
+      "signature": "inline size_t ForwardGenericTypes(std::string& mangled, std::vector<std::unique_ptr<CJType>>& tys, bool& isCompressed,\n    size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 330
+    },
+    {
+      "name": "ForwardGenericType",
+      "signature": "inline size_t ForwardGenericType(std::string& mangled, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 344
+    },
+    {
+      "name": "ForwardClassType",
+      "signature": "inline size_t ForwardClassType(std::string& mangled, BaseType bt, std::vector<std::unique_ptr<CJType>>& tys,\n    size_t idx, bool& isCompressed)",
+      "description": "Forward class type, CN<package><name>E. CN<package><name>I<type>+E",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 353
+    },
+    {
+      "name": "ForwardFunctionType",
+      "signature": "inline size_t ForwardFunctionType(std::string& mangled, std::vector<std::unique_ptr<CJType>>& tys, size_t idx,\n    bool& isCompressed)",
+      "description": "Forward function type, include general function and C function. F0<return-type><param-types>E FC<return-type><param-types>E",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 416
+    },
+    {
+      "name": "ForwardTupleType",
+      "signature": "inline size_t ForwardTupleType(std::string& mangled, std::vector<std::unique_ptr<CJType>>& tys, size_t idx,\n    bool& isCompressed)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 446
+    },
+    {
+      "name": "ForwardCPointer",
+      "signature": "inline size_t ForwardCPointer(std::string& mangled, size_t idx, bool& isCompressed)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 475
+    },
+    {
+      "name": "ForwardArrayType",
+      "signature": "inline size_t ForwardArrayType(std::string& mangled, size_t idx, bool& isCompressed)",
+      "description": "Forward RawArray type or VArray type. A<number><type> V<number><type>",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 494
+    },
+    {
+      "name": "ForwardType",
+      "signature": "size_t ForwardType(std::string& mangled, std::vector<std::unique_ptr<CJType>>& tys, bool& isCompressed, size_t idx)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 518
+    },
+    {
+      "name": "ForwardTypes",
+      "signature": "size_t ForwardTypes(std::string& mangled, std::vector<std::unique_ptr<CJType>>& tys, bool& isCompressed,\n    size_t startId)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 595
+    },
+    {
+      "name": "CJMangledCompression",
+      "signature": "std::string CJMangledCompression(const std::string& mangled, bool isType)",
+      "description": "",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 613
+    },
+    {
+      "name": "TryParsePath",
+      "signature": "std::vector<std::unique_ptr<Entity>> TryParsePath(std::string& mangled, std::string& rest, bool& isCompressed)",
+      "description": "Get Entities of path. Complying with the mangle rule of the entity.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 823
+    },
+    {
+      "name": "SpanningVarDeclTree",
+      "signature": "bool SpanningVarDeclTree(std::vector<std::unique_ptr<Entity>>& entities, std::string& mangled,\n    std::string& compressed)",
+      "description": "Generate a tree for var decl. Iterates through the generated index mapping, and compresses mangled name.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 878
+    },
+    {
+      "name": "SpanningFuncDeclTree",
+      "signature": "bool SpanningFuncDeclTree(std::vector<std::unique_ptr<Entity>>& entities, std::string& mangled,\n    std::string& compressed)",
+      "description": "Generate a tree for func decl. Iterates through the generated index mapping, and compresses mangled name.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 938
+    },
+    {
+      "name": "SpanningDefaultParamFuncDeclTree",
+      "signature": "bool SpanningDefaultParamFuncDeclTree(std::vector<std::unique_ptr<Entity>>& entities, std::string& mangled,\n    std::string& compressed)",
+      "description": "Generate a tree for default param func decl. Iterates through the generated index mapping, and compresses mangled name.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 977
+    },
+    {
+      "name": "RecursionHelper",
+      "signature": "bool RecursionHelper(std::string& name, std::unordered_map<std::string, size_t>& treeIdMap, size_t& mid,\n    std::string& compressed, bool isReplaced, bool isLeaf)",
+      "description": "Help RecursionEntity achieve compressed generation. The meaning of the isReplaced is whether it is added to the suffix of the compressed.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 1015
+    },
+    {
+      "name": "RecursionFuncEntity",
+      "signature": "std::string RecursionFuncEntity(const std::unique_ptr<Entity>& entity,\n    std::unordered_map<std::string, size_t>& treeIdMap, size_t& mid, std::string compressed,\n    std::tuple<bool, bool>& exInfo)",
+      "description": "Generate the treeIdMap and obtain the compressed name. Compression of a generic func entity.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 1044
+    },
+    {
+      "name": "RecursionEntity",
+      "signature": "void RecursionEntity(const std::unique_ptr<Entity>& entity, std::unordered_map<std::string, size_t>& treeIdMap,\n    size_t& mid, std::string& compressed)",
+      "description": "Generate the treeIdMap and obtain the compressed name. Compression of an entity.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 1081
+    },
+    {
+      "name": "RecursionType",
+      "signature": "void RecursionType(const std::unique_ptr<CJType>& ty, std::unordered_map<std::string, size_t>& treeIdMap, size_t& mid,\n    std::string& compressed, bool isReplaced)",
+      "description": "Generate the treeIdMap and obtain the compressed name. Compression of type.",
+      "file": "src/Mangle/Compression.cpp",
+      "line": 1152
+    }
+  ]
+}

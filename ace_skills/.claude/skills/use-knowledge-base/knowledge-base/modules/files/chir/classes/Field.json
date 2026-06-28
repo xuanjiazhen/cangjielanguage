@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "Field",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Compute child element value from specific `Base` and `Indices`. `Field` is different from `GetElementRef`, `Base` in `Field` is value type, but `Location` in `GetElementRef` is reference type  Cangjie Code: var x = (1, 2, 3) println(x[0])  // use `Field` to get first element value, `Base` is `x`, `Indices` is {0}",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetBase",
+      "signature": "Value* GetBase() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPath",
+      "signature": "std::vector<uint64_t> GetPath() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1449,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Field",
+      "signature": "explicit Field(Value* val, const std::vector<uint64_t>& path, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1457,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Field",
+      "signature": "~Field() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1458,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Field* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1460,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1440
+}

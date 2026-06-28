@@ -1,0 +1,292 @@
+{
+  "moduleId": "chir",
+  "className": "SanitizerCoverage",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/SanitizerCoverage.h",
+  "implFiles": [],
+  "description": "CHIR Normal Pass: add sanitizer coverage code to certain code, such as compare, switch, etc.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SanitizerCoverage",
+      "signature": "explicit SanitizerCoverage(const GlobalOptions& option, CHIRBuilder& builder)",
+      "description": "constructor to insert sanitizer coverage code",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "bool RunOnPackage(const Ptr<const Package>& package, DiagAdapter& diag, bool isDebug)",
+      "description": "Main process to insert sanitizer coverage code",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<Func>& func, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSancovOption",
+      "signature": "bool CheckSancovOption(DiagAdapter& diag) const",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InjectTraceForCmp",
+      "signature": "void InjectTraceForCmp(BinaryExpression& binary, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InjectTraceForSwitch",
+      "signature": "void InjectTraceForSwitch(MultiBranch& mb, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertCoverageAheadBlock",
+      "signature": "void InsertCoverageAheadBlock(Block& block, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InjectTraceMemCmp",
+      "signature": "void InjectTraceMemCmp(Expression& expr, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateArrayForSwitchCaseList",
+      "signature": "RawArrayAllocate* CreateArrayForSwitchCaseList(MultiBranch& multiBranch)",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRawDataAcquire",
+      "signature": "Intrinsic* CreateRawDataAcquire(const Expression& dataList, Type& elementType) const",
+      "description": "",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCStringMemCmp",
+      "signature": "std::vector<Value*> GenerateCStringMemCmp(const std::string& fuzzName, Value& oper1, Value& oper2, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStringMemCmp",
+      "signature": "std::vector<Value*> GenerateStringMemCmp(const std::string& fuzzName, Value& oper1, Value& oper2, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateArrayCmp",
+      "signature": "std::vector<Value*> GenerateArrayCmp(const std::string& fuzzName, Value& oper1, Value& oper2, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CastArrayListToArray",
+      "signature": "std::pair<Value*, Value*> CastArrayListToArray(Value& oper1, Value& oper2, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOneCPointFromList",
+      "signature": "Expression* CreateOneCPointFromList(Value& array, Apply& apply, Type& elementType, Type& startType)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMemFuncSymbols",
+      "signature": "std::pair<std::string, std::vector<Value*>> GetMemFuncSymbols(Value& oper1, Value& oper2, Apply& apply)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCoverageCallByOption",
+      "signature": "std::vector<Expression*> GenerateCoverageCallByOption(const DebugLocation& loc, bool isDebug, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePCGuardExpr",
+      "signature": "std::vector<Expression*> GeneratePCGuardExpr(const DebugLocation& loc, bool isDebug, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInline8bitExpr",
+      "signature": "std::vector<Expression*> GenerateInline8bitExpr(const DebugLocation& loc, bool isDebug, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInlineBoolExpr",
+      "signature": "std::vector<Expression*> GenerateInlineBoolExpr(const DebugLocation& loc, bool isDebug, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStackDepthExpr",
+      "signature": "std::vector<Expression*> GenerateStackDepthExpr(const DebugLocation& loc, bool isDebug, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGlobalVar",
+      "signature": "GlobalVar* GenerateGlobalVar(const std::string& globalVarName, const DebugLocation& loc, Type& globalType)",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalVar",
+      "signature": "GlobalVar* GetGlobalVar(const std::string& globalVarName)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportedFunc",
+      "signature": "ImportedValue* GetImportedFunc(const std::string& mangledName)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInitFunc",
+      "signature": "Func* CreateInitFunc(const std::string& name, FuncType& funcType, const DebugLocation& loc)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInitFunc",
+      "signature": "void GenerateInitFunc(const Func& globalInitFunc, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTopLevelInitFunc",
+      "signature": "void CreateTopLevelInitFunc(const std::vector<Func*>& initFuncs, const Func& globalInitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateArrayInitFunc",
+      "signature": "Func* CreateArrayInitFunc(const std::string& initItemName, Type& initType)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePCTableInitFunc",
+      "signature": "Func* CreatePCTableInitFunc()",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRawDataAcquire",
+      "signature": "Intrinsic* CreateRawDataAcquire(Type& type, const std::vector<Value*>& list, Value& size, Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitFuncBag",
+      "signature": "void InitFuncBag(const Package& package)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

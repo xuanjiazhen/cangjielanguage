@@ -1,0 +1,412 @@
+{
+  "moduleId": "parse",
+  "generatedAt": "2026-03-21T12:58:18.833262+00:00",
+  "fileCount": 23,
+  "totalClasses": 19,
+  "totalFreeFunctions": 87,
+  "files": [
+    {
+      "path": "include/cangjie/Parse/ASTChecker.h",
+      "description": "",
+      "classes": [
+        "ASTChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Lex/Lexer.h",
+        "cangjie/AST/ASTKind.inc",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/Parse/ASTHasher.h",
+      "description": "",
+      "classes": [
+        "ASTHasher"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Lex/Lexer.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Parse/ParseModifiersRules.h",
+      "description": "",
+      "classes": [
+        "ConflictArray"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Parser.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Parse/Parser.h",
+      "description": "",
+      "classes": [
+        "Parser"
+      ],
+      "freeFunctions": [
+        "IsIdentifierOrContextualKeyword"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/NodeX.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Lex/Lexer.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ASTHasher.cpp",
+      "description": "",
+      "classes": [
+        "ASTHasherImpl"
+      ],
+      "freeFunctions": [
+        "TrimPackagePath",
+        "GetTrimmedPath",
+        "constexpr",
+        "constexpr",
+        "SortParentTypes",
+        "IsVisibleAPI",
+        "GetVisibleAPIs",
+        "GetFuncBody"
+      ],
+      "includes": [
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/SipHash.h",
+        "cangjie/AST/ASTKind.inc",
+        "cangjie/AST/ASTKind.inc",
+        "cangjie/AST/ASTKind.inc",
+        "cangjie/AST/ASTKind.inc"
+      ]
+    },
+    {
+      "path": "src/Parse/AttachComment.cpp",
+      "description": "",
+      "classes": [
+        "CNodeWalker",
+        "CommentGroupsLocInfo"
+      ],
+      "freeFunctions": [
+        "Begin",
+        "End",
+        "CNodeToString",
+        "DumpPos",
+        "CollectPtrsOfASTNodes",
+        "SortNodesByRange",
+        "AppendCommentGroup",
+        "AddCommentToBackGroup",
+        "UpdateFollowInfoAndAppendCommentGroup",
+        "GetCommentKind",
+        "UpdateCommentGroups",
+        "IsTrailCommentsInRuleOne",
+        "AddComment",
+        "AddTrailingComment",
+        "AddLeadingComment",
+        "AddInnerComment",
+        "AttachCommentToOuterNode",
+        "AttachCommentToNode",
+        "CollectCommentGroups",
+        "AttachCommentToSortedNodes",
+        "CollectFileCG"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Parse/MPParserImpl.h",
+      "description": "",
+      "classes": [
+        "MPParserImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Parse/Parser.h"
+      ]
+    },
+    {
+      "path": "src/Parse/NativeFFI/FFIParserImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsLitString",
+        "DiagConflictingAnnos"
+      ],
+      "includes": [
+        "../ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "FFIParserImpl.h",
+        "cangjie/Lex/Token.h"
+      ]
+    },
+    {
+      "path": "src/Parse/NativeFFI/FFIParserImpl.h",
+      "description": "",
+      "classes": [
+        "FFIParserImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Parse/Parser.h",
+        "Java/JFFIParserImpl.h",
+        "ObjC/OCFFIParserImpl.h"
+      ]
+    },
+    {
+      "path": "src/Parse/NativeFFI/Java/JFFIParserImpl.h",
+      "description": "",
+      "classes": [
+        "JFFIParserImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Parse/Parser.h"
+      ]
+    },
+    {
+      "path": "src/Parse/NativeFFI/ObjC/OCFFIParserImpl.h",
+      "description": "",
+      "classes": [
+        "OCFFIParserImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Parse/Parser.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseAnnotations.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsBuiltinAnnotation",
+        "AnnotationKindToString"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/Print.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseAtom.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ParseZeroOrMoreSepTrailing",
+        "IsCondition",
+        "CreateLambdaFromBlock",
+        "DesugarTry",
+        "ParseOneOrMoreWithSeparator",
+        "ParseZeroOrMoreSepTrailing",
+        "ConsumeUntilAny",
+        "ParseZeroOrMoreSepTrailing",
+        "ConsumeUntilAny"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseCJMPDecl.cpp",
+      "description": "This file implements parse and check CJMP Decl. /",
+      "classes": [],
+      "freeFunctions": [
+        "HasDefault",
+        "SetCJMPAttrs",
+        "GetDiagKind",
+        "CheckGenericDeclFrozen"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseDecl.cpp",
+      "description": "This file implements pattern decl parse apis. /",
+      "classes": [],
+      "freeFunctions": [
+        "ParseOneOrMoreWithSeparator",
+        "ParseOneOrMoreSepTrailing",
+        "ParseZeroOrMoreSepTrailing"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Parse/ParseModifiersRules.h",
+        "cangjie/Utils/Macros.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsCompoundAssign",
+        "RemoveParsingIfCondExpr",
+        "GetMemberAccessEndPos",
+        "ParseZeroOrMoreSepTrailing"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseMacro.cpp",
+      "description": "This file implements macro parse apis. /",
+      "classes": [],
+      "freeFunctions": [
+        "LookupMatchingCloseBracket",
+        "IsBuiltinMacro",
+        "ParseInterplationString2OriginPosMap",
+        "constexpr"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseQuote.cpp",
+      "description": "This file implements quote parse apis. /",
+      "classes": [],
+      "freeFunctions": [
+        "GetEscapeTokenKinds",
+        "GenerateTokenPart"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/AST/Create.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParseType.cpp",
+      "description": "This file implements type parse apis. /",
+      "classes": [],
+      "freeFunctions": [
+        "ParseZeroOrMoreSepTrailing",
+        "ParseOneOrMoreSepTrailing"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParserDiag.cpp",
+      "description": "",
+      "classes": [
+        "NoneAssoOpEntry"
+      ],
+      "freeFunctions": [
+        "IsKeyWord",
+        "ConvertToken",
+        "TraceBackNode",
+        "PrepareExpectNoModifierArg"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParserImpl.h",
+      "description": "",
+      "classes": [
+        "ParserImpl",
+        "CombinatorInfo",
+        "ChainScope",
+        "ParserScope"
+      ],
+      "freeFunctions": [
+        "CheckIfSeeingDecl",
+        "SkipSemi",
+        "RevertPrimaryDecl",
+        "ParseDiagnoseRefactor",
+        "ParseDiagnoseRefactor",
+        "ParseDiagnoseRefactor",
+        "ParseDiagnoseRefactor",
+        "LookupPrimitiveTypeKind"
+      ],
+      "includes": [
+        "cangjie/Parse/Parser.h",
+        "MPParserImpl.h",
+        "NativeFFI/FFIParserImpl.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParserModifierRules.cpp",
+      "description": "",
+      "classes": [
+        "ConflictRule",
+        "ScopeRuleEntry",
+        "DefRuleEntry"
+      ],
+      "freeFunctions": [
+        "FindScopeInDef",
+        "FindScopeEntry",
+        "FindConflictRule",
+        "GetAttributeByModifier",
+        "HasScopeRules",
+        "IsScopeRulesEmpty",
+        "IsModifierAllowed",
+        "GetConflictingModifiers",
+        "HasWarningRules",
+        "GetWarningConflicts"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/Parse/ParseModifiersRules.h"
+      ]
+    },
+    {
+      "path": "src/Parse/ParserUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LookupMatchingOpenBracket",
+        "GetTypeFirst",
+        "LevenshteinDistance"
+      ],
+      "includes": [
+        "ParserImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Utils/Unicode.h"
+      ]
+    }
+  ]
+}

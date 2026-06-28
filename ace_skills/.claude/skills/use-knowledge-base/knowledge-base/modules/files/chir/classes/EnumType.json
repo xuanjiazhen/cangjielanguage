@@ -1,0 +1,81 @@
+{
+  "moduleId": "chir",
+  "className": "EnumType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomType"
+  ],
+  "nestedTypes": [
+    "S",
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "GetEnumDef",
+      "signature": "EnumDef* GetEnumDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 824,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOption",
+      "signature": "bool IsOption() const",
+      "description": "Is Option enum from std/core",
+      "visibility": "public",
+      "line": 829,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstructorInfos",
+      "signature": "std::vector<EnumCtorInfo> GetConstructorInfos(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 831,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 833,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBoxed",
+      "signature": "bool IsBoxed(CHIRBuilder& builder)",
+      "description": "whether this EnumType is boxed, boxed Enum Type is used to break the ring of types.  e.g.  struct S { let x:Option<S> = None }  the type of S's member x above is boxed EnumType, otherwise as struct and enum are both value type, S will contain Option<S>, Option<S> contains S, S contains Option<S> again, and infinite recursion of inclusion continues",
+      "visibility": "public",
+      "line": 847,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnumType",
+      "signature": "explicit EnumType(EnumDef* enumDef, const std::vector<Type*>& genericArgs = {})",
+      "description": "",
+      "visibility": "private",
+      "line": 850,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~EnumType",
+      "signature": "~EnumType() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 851,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 821
+}

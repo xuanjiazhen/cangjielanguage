@@ -1,0 +1,337 @@
+{
+  "moduleId": "chir",
+  "className": "Block",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "Expression",
+    "Terminator",
+    "BlockGroup",
+    "CHIRDeserializer"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 463,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuccessors",
+      "signature": "std::vector<Block*> GetSuccessors() const",
+      "description": "",
+      "visibility": "public",
+      "line": 465,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPredecessors",
+      "signature": "std::vector<Block*> GetPredecessors() const",
+      "description": "",
+      "visibility": "public",
+      "line": 466,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExceptions",
+      "signature": "std::vector<ClassType*> GetExceptions() const",
+      "description": "",
+      "visibility": "public",
+      "line": 468,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExceptions",
+      "signature": "void SetExceptions(const std::vector<ClassType*>& ep)",
+      "description": "",
+      "visibility": "public",
+      "line": 469,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLandingPadBlock",
+      "signature": "bool IsLandingPadBlock() const",
+      "description": "",
+      "visibility": "public",
+      "line": 470,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEntry",
+      "signature": "bool IsEntry() const",
+      "description": "",
+      "visibility": "public",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendExpressions",
+      "signature": "void AppendExpressions(const std::vector<Expression*>& expressions)",
+      "description": "",
+      "visibility": "public",
+      "line": 477,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendExpression",
+      "signature": "void AppendExpression(Expression* expression)",
+      "description": "",
+      "visibility": "public",
+      "line": 478,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExpressionByIdx",
+      "signature": "Expression* GetExpressionByIdx(size_t idx) const",
+      "description": "",
+      "visibility": "public",
+      "line": 479,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExpressions",
+      "signature": "std::vector<Expression*> GetExpressions() const",
+      "description": "",
+      "visibility": "public",
+      "line": 480,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExpressionsNum",
+      "signature": "size_t GetExpressionsNum() const",
+      "description": "",
+      "visibility": "public",
+      "line": 481,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNonTerminatorExpressions",
+      "signature": "std::vector<Expression*> GetNonTerminatorExpressions() const",
+      "description": "",
+      "visibility": "public",
+      "line": 482,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTerminator",
+      "signature": "Terminator* GetTerminator() const",
+      "description": "",
+      "visibility": "public",
+      "line": 483,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertExprIntoHead",
+      "signature": "void InsertExprIntoHead(Expression& expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 485,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentBlockGroup",
+      "signature": "BlockGroup* GetParentBlockGroup() const",
+      "description": "",
+      "visibility": "public",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetParentBlockGroup",
+      "signature": "void SetParentBlockGroup(BlockGroup* parent)",
+      "description": "",
+      "visibility": "public",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 493,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncOrLambdaBody",
+      "signature": "BlockGroup* GetFuncOrLambdaBody() const",
+      "description": "Retrieves the function or lambda body which this block belongs to",
+      "visibility": "public",
+      "line": 500,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MoveTo",
+      "signature": "void MoveTo(BlockGroup& newBlockGroup)",
+      "description": "",
+      "visibility": "public",
+      "line": 505,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveSelfFromBlockGroup",
+      "signature": "void RemoveSelfFromBlockGroup()",
+      "description": "",
+      "visibility": "public",
+      "line": 506,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Block* Clone(CHIRBuilder& builder, BlockGroup& newGroup) const",
+      "description": "",
+      "visibility": "public",
+      "line": 508,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Block",
+      "signature": "explicit Block(std::string identifier, BlockGroup* parentGroup)",
+      "description": "",
+      "visibility": "private",
+      "line": 511,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Block",
+      "signature": "~Block() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 512,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Block",
+      "signature": "Block(const Block&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 513,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveExprOnly",
+      "signature": "void RemoveExprOnly(Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 516,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddPredecessor",
+      "signature": "void AddPredecessor(Block* block)",
+      "description": "",
+      "visibility": "private",
+      "line": 517,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendNonTerminatorExpression",
+      "signature": "void AppendNonTerminatorExpression(Expression* expression)",
+      "description": "",
+      "visibility": "private",
+      "line": 519,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendTerminator",
+      "signature": "void AppendTerminator(Terminator* term)",
+      "description": "",
+      "visibility": "private",
+      "line": 520,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemovePredecessor",
+      "signature": "void RemovePredecessor(Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 522,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendExprOnly",
+      "signature": "void AppendExprOnly(Expression& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 524,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearExprsOnly",
+      "signature": "void ClearExprsOnly()",
+      "description": "",
+      "visibility": "private",
+      "line": 526,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendPredecessorOnly",
+      "signature": "void AppendPredecessorOnly(Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 528,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemovePredecessorOnly",
+      "signature": "void RemovePredecessorOnly(Block& block)",
+      "description": "",
+      "visibility": "private",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearPredecessorsOnly",
+      "signature": "void ClearPredecessorsOnly()",
+      "description": "",
+      "visibility": "private",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 450
+}

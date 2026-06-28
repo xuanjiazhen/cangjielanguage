@@ -1,0 +1,103 @@
+{
+  "moduleId": "chir",
+  "className": "GlobalDeclAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SkipDependencyTo",
+      "signature": "bool SkipDependencyTo(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUseBeforeInit",
+      "signature": "void CheckUseBeforeInit(const std::vector<Ptr<const AST::Decl>>& vars)",
+      "description": "",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalysisFileDependency",
+      "signature": "void AnalysisFileDependency()",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalysisGlobalVarsAndLocalConstVarsDependency",
+      "signature": "void AnalysisGlobalVarsAndLocalConstVarsDependency(const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalysisDependency",
+      "signature": "void AnalysisDependency(const ElementList<Ptr<const AST::Decl>>& nodesWithDeps)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseVarWithPatternDecl",
+      "signature": "void ParseVarWithPatternDecl(const AST::VarWithPatternDecl& root)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParsePattern",
+      "signature": "void ParsePattern(const AST::VarWithPatternDecl& rootDecl, AST::Pattern& pattern)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependencyImpl",
+      "signature": "void AddDependencyImpl(const AST::Decl& depDecl, std::vector<Ptr<const AST::Decl>>& dependencies) const",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDependency",
+      "signature": "void AddDependency(const AST::Decl& depDecl, std::vector<Ptr<const AST::Decl>>& dependencies)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SortLocalConstVarDep",
+      "signature": "InitOrder SortLocalConstVarDep(const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

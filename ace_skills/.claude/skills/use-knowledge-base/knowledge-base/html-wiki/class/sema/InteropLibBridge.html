@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InteropLibBridge - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_Java.html">Java</a> / <a href="../../subdir/sema/NativeFFI_Java_AfterTypeCheck.html">AfterTypeCheck</a> / InteropLibBridge</div>
+<h1>InteropLibBridge</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h</div><h2>Public 方法 (104)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="CheckInteropLibVersion">
+<span class="nm">CheckInteropLibVersion</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CheckInteropLibVersion()</div>
+
+</div><div class="mi pub" id="CreateCFFIArrayLengthGetCall">
+<span class="nm">CreateCFFIArrayLengthGetCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_arrayGetLength(env)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCFFIArrayLengthGetCall(OwnedPtr&lt;Expr&gt; javarefExpr, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateDeleteGlobalRefCall">
+<span class="nm">CreateDeleteGlobalRefCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_deleteGlobalReference(env, obj)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateDeleteGlobalRefCall(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;Expr&gt; obj)</div>
+
+</div><div class="mi pub" id="CreateEnsureNotNullCall">
+<span class="nm">CreateEnsureNotNullCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_ensure_not_null(entity)</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateEnsureNotNullCall(OwnedPtr&lt;Expr&gt; entity)</div>
+
+</div><div class="mi pub" id="CreateEnvFuncParam">
+<span class="nm">CreateEnvFuncParam</span> <span class="tag tag-pub">public</span>
+<div class='desc'>env: JNIEnv_Ptr</div>
+<div class="sig">OwnedPtr&lt;FuncParam&gt; CreateEnvFuncParam()</div>
+
+</div><div class="mi pub" id="CreateGetFromRegistryCall">
+<span class="nm">CreateGetFromRegistryCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistry&lt;ty&gt;(env, self)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetFromRegistryCall(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;Expr&gt; self, Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="CreateGetFromRegistryOptionCall">
+<span class="nm">CreateGetFromRegistryOptionCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistryOption&lt;ty&gt;(self)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetFromRegistryOptionCall(OwnedPtr&lt;Expr&gt; self, Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="CreateGetJavaEntityOrNullCall">
+<span class="nm">CreateGetJavaEntityOrNullCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getJavaEntityOrNull(entity)</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateGetJavaEntityOrNullCall(OwnedPtr&lt;Expr&gt; entity)</div>
+
+</div><div class="mi pub" id="CreateGetJavaLambdaCall">
+<span class="nm">CreateGetJavaLambdaCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetJavaLambdaCall(Ptr&lt;FuncDecl&gt; fd, OwnedPtr&lt;RefExpr&gt; refExpr, std::string classSign, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetJavaLambdaEntityCall">
+<span class="nm">CreateGetJavaLambdaEntityCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetJavaLambdaEntityCall(OwnedPtr&lt;RefExpr&gt; refExpr, std::string classSign, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetJavaLambdaObjectCall">
+<span class="nm">CreateGetJavaLambdaObjectCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetJavaLambdaObjectCall(OwnedPtr&lt;RefExpr&gt; refExpr, std::string classSign, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetJniEnvCall">
+<span class="nm">CreateGetJniEnvCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_get_env()</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateGetJniEnvCall(Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetTypeForTypeParameterCall">
+<span class="nm">CreateGetTypeForTypeParameterCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateGetTypeForTypeParameterCall(const Ptr&lt;GenericParamDecl&gt; genericParam) const</div>
+
+</div><div class="mi pub" id="CreateJClassOrJObjectFuncParam">
+<span class="nm">CreateJClassOrJObjectFuncParam</span> <span class="tag tag-pub">public</span>
+<div class='desc'>_: jobject or jclass, default name is &#x27;_&#x27;</div>
+<div class="sig">OwnedPtr&lt;FuncParam&gt; CreateJClassOrJObjectFuncParam(const std::string&amp; name = &quot;_&quot;)</div>
+
+</div><div class="mi pub" id="CreateJavaEntityCall">
+<span class="nm">CreateJavaEntityCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntity() // Unit</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateJavaEntityCall(Ptr&lt;File&gt; file)</div>
+
+</div><div class="mi pub" id="CreateJavaEntityCall">
+<span class="nm">CreateJavaEntityCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntity(arg)</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaEntityCall(OwnedPtr&lt;Expr&gt; arg)</div>
+
+</div><div class="mi pub" id="CreateJavaEntityFromOptionMirror">
+<span class="nm">CreateJavaEntityFromOptionMirror</span> <span class="tag tag-pub">public</span>
+<div class='desc'>match (arg) { case Some(argv) =&gt; argv.javaref case None =&gt; Java_CFFI_JavaEntityJobjectNull() }</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaEntityFromOptionMirror(OwnedPtr&lt;Expr&gt; option, ClassLikeDecl&amp; mirror)</div>
+
+</div><div class="mi pub" id="CreateJavaEntityJobjectCall">
+<span class="nm">CreateJavaEntityJobjectCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>interoplib.interop.Java_CFFI_JavaEntityJobject(jobject: CPointer&lt;Unit&gt;)</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaEntityJobjectCall(OwnedPtr&lt;Expr&gt; arg)</div>
+
+</div><div class="mi pub" id="CreateJavaEntityNullCall">
+<span class="nm">CreateJavaEntityNullCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntityJobjectNull()</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateJavaEntityNullCall(Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateJavaObjectControllerCall">
+<span class="nm">CreateJavaObjectControllerCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JavaObjectController&lt;T&gt;(javaEntity, className)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateJavaObjectControllerCall(OwnedPtr&lt;Expr&gt; javaEntity, OwnedPtr&lt;Expr&gt; className, ClassDecl&amp; classDecl)</div>
+
+</div><div class="mi pub" id="CreateJavaStringToCangjieCall">
+<span class="nm">CreateJavaStringToCangjieCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaStringToCangjie(env, jstring)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateJavaStringToCangjieCall(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;Expr&gt; jstring)</div>
+
+</div><div class="mi pub" id="CreateJlongType">
+<span class="nm">CreateJlongType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>jlong</div>
+<div class="sig">OwnedPtr&lt;Type&gt; CreateJlongType()</div>
+
+</div><div class="mi pub" id="CreateJobjectNull">
+<span class="nm">CreateJobjectNull</span> <span class="tag tag-pub">public</span>
+<div class='desc'>CPointer&lt;Unit&gt;()</div>
+<div class="sig">OwnedPtr&lt;PointerExpr&gt; CreateJobjectNull()</div>
+
+</div><div class="mi pub" id="CreateJobjectType">
+<span class="nm">CreateJobjectType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>jobject type</div>
+<div class="sig">OwnedPtr&lt;Type&gt; CreateJobjectType()</div>
+
+</div><div class="mi pub" id="CreateMatchWithTypeCast">
+<span class="nm">CreateMatchWithTypeCast</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::MatchExpr&gt; CreateMatchWithTypeCast(OwnedPtr&lt;Expr&gt; exprToCast, Ptr&lt;Ty&gt; castTy)</div>
+
+</div><div class="mi pub" id="CreateNewGlobalRefCall">
+<span class="nm">CreateNewGlobalRefCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_newGlobalReference(env, obj, isWeak)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateNewGlobalRefCall(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;Expr&gt; obj, bool isWeak)</div>
+
+</div><div class="mi pub" id="CreatePutToRegistryCall">
+<span class="nm">CreatePutToRegistryCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_put_to_registry_1(obj)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreatePutToRegistryCall(OwnedPtr&lt;Expr&gt; obj)</div>
+
+</div><div class="mi pub" id="CreatePutToRegistrySelfInitCall">
+<span class="nm">CreatePutToRegistrySelfInitCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreatePutToRegistrySelfInitCall(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;Expr&gt; entity, OwnedPtr&lt;Expr&gt; obj)</div>
+
+</div><div class="mi pub" id="CreateRemoveFromRegistryCall">
+<span class="nm">CreateRemoveFromRegistryCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_removeFromRegistry(self)</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateRemoveFromRegistryCall(OwnedPtr&lt;Expr&gt; self)</div>
+
+</div><div class="mi pub" id="CreateSelfFuncParam">
+<span class="nm">CreateSelfFuncParam</span> <span class="tag tag-pub">public</span>
+<div class='desc'>self: jlong</div>
+<div class="sig">OwnedPtr&lt;FuncParam&gt; CreateSelfFuncParam()</div>
+
+</div><div class="mi pub" id="FindArrayJavaEntityGetDecl">
+<span class="nm">FindArrayJavaEntityGetDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindArrayJavaEntityGetDecl(ClassDecl&amp; jArrayDecl) const</div>
+
+</div><div class="mi pub" id="FindArrayJavaEntitySetDecl">
+<span class="nm">FindArrayJavaEntitySetDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindArrayJavaEntitySetDecl(ClassDecl&amp; jArrayDecl) const</div>
+
+</div><div class="mi pub" id="FindCStringToStringDecl">
+<span class="nm">FindCStringToStringDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindCStringToStringDecl()</div>
+
+</div><div class="mi pub" id="FindGetTypeForTypeParamDecl">
+<span class="nm">FindGetTypeForTypeParamDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindGetTypeForTypeParamDecl(File&amp; file) const</div>
+
+</div><div class="mi pub" id="FindStringEqualsDecl">
+<span class="nm">FindStringEqualsDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindStringEqualsDecl()</div>
+
+</div><div class="mi pub" id="FindStringStartsWithDecl">
+<span class="nm">FindStringStartsWithDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; FindStringStartsWithDecl()</div>
+
+</div><div class="mi pub" id="GetAttachCJObjectDecl">
+<span class="nm">GetAttachCJObjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JavaObjectController attachCJObject() decl</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetAttachCJObjectDecl()</div>
+
+</div><div class="mi pub" id="GetCallMethodDecl">
+<span class="nm">GetCallMethodDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_callVirtualMethod_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCallMethodDecl()</div>
+
+</div><div class="mi pub" id="GetCallNestDecl">
+<span class="nm">GetCallNestDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCallNestDecl()</div>
+
+</div><div class="mi pub" id="GetCallStaticMethodDecl">
+<span class="nm">GetCallStaticMethodDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_callStaticMethod_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCallStaticMethodDecl()</div>
+
+</div><div class="mi pub" id="GetCangjieStringToJava">
+<span class="nm">GetCangjieStringToJava</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_CangjieStringToJava</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCangjieStringToJava()</div>
+
+</div><div class="mi pub" id="GetCreateJavaEntityJobjectDecl">
+<span class="nm">GetCreateJavaEntityJobjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntityJobject</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCreateJavaEntityJobjectDecl()</div>
+
+</div><div class="mi pub" id="GetCreateJavaEntityNullDecl">
+<span class="nm">GetCreateJavaEntityNullDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntityJobjectNull</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetCreateJavaEntityNullDecl()</div>
+
+</div><div class="mi pub" id="GetDeleteCJObjectDecl">
+<span class="nm">GetDeleteCJObjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_deleteCJObject</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetDeleteCJObjectDecl()</div>
+
+</div><div class="mi pub" id="GetDeleteGlobalRefDecl">
+<span class="nm">GetDeleteGlobalRefDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_deleteGlobalReference</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetDeleteGlobalRefDecl()</div>
+
+</div><div class="mi pub" id="GetDeleteLocalRefDecl">
+<span class="nm">GetDeleteLocalRefDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>deleteLocalRef()</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetDeleteLocalRefDecl()</div>
+
+</div><div class="mi pub" id="GetDetachCJObjectDecl">
+<span class="nm">GetDetachCJObjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JavaObjectController detachCJObject() decl</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetDetachCJObjectDecl()</div>
+
+</div><div class="mi pub" id="GetEnsureNotNullDecl">
+<span class="nm">GetEnsureNotNullDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_ensure_not_null</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetEnsureNotNullDecl()</div>
+
+</div><div class="mi pub" id="GetFieldIdConstr">
+<span class="nm">GetFieldIdConstr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetFieldIdConstr()</div>
+
+</div><div class="mi pub" id="GetFieldIdConstrStatic">
+<span class="nm">GetFieldIdConstrStatic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetFieldIdConstrStatic()</div>
+
+</div><div class="mi pub" id="GetGetFieldDecl">
+<span class="nm">GetGetFieldDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getField_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetFieldDecl()</div>
+
+</div><div class="mi pub" id="GetGetFromRegistryByEntityDecl">
+<span class="nm">GetGetFromRegistryByEntityDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistryByEntity&lt;T&gt;</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetFromRegistryByEntityDecl()</div>
+
+</div><div class="mi pub" id="GetGetFromRegistryByEntityOptionDecl">
+<span class="nm">GetGetFromRegistryByEntityOptionDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistryByEntityOption&lt;T&gt;</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetFromRegistryByEntityOptionDecl()</div>
+
+</div><div class="mi pub" id="GetGetFromRegistryDecl">
+<span class="nm">GetGetFromRegistryDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistry&lt;T&gt;</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetFromRegistryDecl()</div>
+
+</div><div class="mi pub" id="GetGetFromRegistryOptionDecl">
+<span class="nm">GetGetFromRegistryOptionDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getFromRegistryOption&lt;T&gt;</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetFromRegistryOptionDecl()</div>
+
+</div><div class="mi pub" id="GetGetJavaEntityOrNullDecl">
+<span class="nm">GetGetJavaEntityOrNullDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getOrNull</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetJavaEntityOrNullDecl()</div>
+
+</div><div class="mi pub" id="GetGetJniEnvDecl">
+<span class="nm">GetGetJniEnvDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_get_env</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetJniEnvDecl()</div>
+
+</div><div class="mi pub" id="GetGetStaticFieldDecl">
+<span class="nm">GetGetStaticFieldDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_getStaticField_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetGetStaticFieldDecl()</div>
+
+</div><div class="mi pub" id="GetInteropLibVersionVarDecl">
+<span class="nm">GetInteropLibVersionVarDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>INTEROPLIB_VERSION</div>
+<div class="sig">Ptr&lt;VarDecl&gt; GetInteropLibVersionVarDecl()</div>
+
+</div><div class="mi pub" id="GetIsInstanceOf">
+<span class="nm">GetIsInstanceOf</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_isInstanceOf</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetIsInstanceOf()</div>
+
+</div><div class="mi pub" id="GetJClassDecl">
+<span class="nm">GetJClassDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJClassDecl()</div>
+
+</div><div class="mi pub" id="GetJNIEnvPtrTy">
+<span class="nm">GetJNIEnvPtrTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JNIEnv_ptr ty</div>
+<div class="sig">Ptr&lt;Ty&gt; GetJNIEnvPtrTy()</div>
+
+</div><div class="mi pub" id="GetJavaArrayGetDecl">
+<span class="nm">GetJavaArrayGetDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_arrayGet</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaArrayGetDecl()</div>
+
+</div><div class="mi pub" id="GetJavaArrayGetLengthDecl">
+<span class="nm">GetJavaArrayGetLengthDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_arrayGetLength</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaArrayGetLengthDecl()</div>
+
+</div><div class="mi pub" id="GetJavaArraySetDecl">
+<span class="nm">GetJavaArraySetDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_arraySet</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaArraySetDecl()</div>
+
+</div><div class="mi pub" id="GetJavaEntityDecl">
+<span class="nm">GetJavaEntityDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntity</div>
+<div class="sig">Ptr&lt;StructDecl&gt; GetJavaEntityDecl()</div>
+
+</div><div class="mi pub" id="GetJavaEntityKindDecl">
+<span class="nm">GetJavaEntityKindDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntityKind</div>
+<div class="sig">Ptr&lt;EnumDecl&gt; GetJavaEntityKindDecl()</div>
+
+</div><div class="mi pub" id="GetJavaEntityKindJObject">
+<span class="nm">GetJavaEntityKindJObject</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntityKind.JOBJECT</div>
+<div class="sig">Decl&amp; GetJavaEntityKindJObject()</div>
+
+</div><div class="mi pub" id="GetJavaEntityTy">
+<span class="nm">GetJavaEntityTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaEntity ty</div>
+<div class="sig">Ptr&lt;Ty&gt; GetJavaEntityTy()</div>
+
+</div><div class="mi pub" id="GetJavaLambdaEntityDecl">
+<span class="nm">GetJavaLambdaEntityDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>getJavaLambdaEntity(fun : Any, className: String) decl</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaLambdaEntityDecl()</div>
+
+</div><div class="mi pub" id="GetJavaLambdaObjectDecl">
+<span class="nm">GetJavaLambdaObjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>getJavaLambdaObject(fun : Any, className: String) decl</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaLambdaObjectDecl()</div>
+
+</div><div class="mi pub" id="GetJavaObjectControllerDecl">
+<span class="nm">GetJavaObjectControllerDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JavaObjectController&lt;T&gt;</div>
+<div class="sig">Ptr&lt;ClassDecl&gt; GetJavaObjectControllerDecl()</div>
+
+</div><div class="mi pub" id="GetJavaObjectControllerInitDecl">
+<span class="nm">GetJavaObjectControllerInitDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JavaObjectController init() decl</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaObjectControllerInitDecl()</div>
+
+</div><div class="mi pub" id="GetJavaStringToCangjie">
+<span class="nm">GetJavaStringToCangjie</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_JavaStringToCangjie</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaStringToCangjie()</div>
+
+</div><div class="mi pub" id="GetJlongTy">
+<span class="nm">GetJlongTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>jlong</div>
+<div class="sig">Ptr&lt;Ty&gt; GetJlongTy()</div>
+
+</div><div class="mi pub" id="GetJniEnvPtrDecl">
+<span class="nm">GetJniEnvPtrDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>JNIEnv_ptr</div>
+<div class="sig">Ptr&lt;TypeAliasDecl&gt; GetJniEnvPtrDecl()</div>
+
+</div><div class="mi pub" id="GetJobjectDecl">
+<span class="nm">GetJobjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>jobject</div>
+<div class="sig">Ptr&lt;TypeAliasDecl&gt; GetJobjectDecl()</div>
+
+</div><div class="mi pub" id="GetJobjectTy">
+<span class="nm">GetJobjectTy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>jobject ty</div>
+<div class="sig">Ptr&lt;Ty&gt; GetJobjectTy()</div>
+
+</div><div class="mi pub" id="GetMethodIdConstr">
+<span class="nm">GetMethodIdConstr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetMethodIdConstr()</div>
+
+</div><div class="mi pub" id="GetMethodIdConstrStatic">
+<span class="nm">GetMethodIdConstrStatic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetMethodIdConstrStatic()</div>
+
+</div><div class="mi pub" id="GetNewGlobalRefDecl">
+<span class="nm">GetNewGlobalRefDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_newGlobalReference</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetNewGlobalRefDecl()</div>
+
+</div><div class="mi pub" id="GetNewJavaArrayDecl">
+<span class="nm">GetNewJavaArrayDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_newJavaArray</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetNewJavaArrayDecl()</div>
+
+</div><div class="mi pub" id="GetNewJavaObjectDecl">
+<span class="nm">GetNewJavaObjectDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_newJavaObject</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetNewJavaObjectDecl()</div>
+
+</div><div class="mi pub" id="GetNewJavaProxyObjectForCJMappingDecl">
+<span class="nm">GetNewJavaProxyObjectForCJMappingDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_newJavaProxyObjectForCJMapping</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetNewJavaProxyObjectForCJMappingDecl()</div>
+
+</div><div class="mi pub" id="GetNonVirtualCallMethodDecl">
+<span class="nm">GetNonVirtualCallMethodDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_callNonVirtualMethod_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetNonVirtualCallMethodDecl()</div>
+
+</div><div class="mi pub" id="GetParseComponentSignatureDecl">
+<span class="nm">GetParseComponentSignatureDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetParseComponentSignatureDecl()</div>
+
+</div><div class="mi pub" id="GetParseMethodSignatureDecl">
+<span class="nm">GetParseMethodSignatureDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetParseMethodSignatureDecl()</div>
+
+</div><div class="mi pub" id="GetPutToRegistryDecl">
+<span class="nm">GetPutToRegistryDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_put_to_registry_1</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetPutToRegistryDecl()</div>
+
+</div><div class="mi pub" id="GetPutToRegistrySelfInitDecl">
+<span class="nm">GetPutToRegistrySelfInitDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_put_to_registry</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetPutToRegistrySelfInitDecl()</div>
+
+</div><div class="mi pub" id="GetRemoveFromRegistryDecl">
+<span class="nm">GetRemoveFromRegistryDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_removeFromRegistry</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetRemoveFromRegistryDecl()</div>
+
+</div><div class="mi pub" id="GetSetFieldDecl">
+<span class="nm">GetSetFieldDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_setField_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetSetFieldDecl()</div>
+
+</div><div class="mi pub" id="GetSetStaticFieldDecl">
+<span class="nm">GetSetStaticFieldDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_setStaticField_raw</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetSetStaticFieldDecl()</div>
+
+</div><div class="mi pub" id="GetUnwrapJavaEntityDecl">
+<span class="nm">GetUnwrapJavaEntityDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_unwrapJavaEntityAsValue</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetUnwrapJavaEntityDecl()</div>
+
+</div><div class="mi pub" id="GetUnwrapJavaMirrorDecl">
+<span class="nm">GetUnwrapJavaMirrorDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Java_CFFI_unwrapJavaMirror</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetUnwrapJavaMirrorDecl()</div>
+
+</div><div class="mi pub" id="GetWithExceptionHandlingDecl">
+<span class="nm">GetWithExceptionHandlingDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>withExceptionHandling</div>
+<div class="sig">Ptr&lt;FuncDecl&gt; GetWithExceptionHandlingDecl()</div>
+
+</div><div class="mi pub" id="IsInteropLibAccessible">
+<span class="nm">IsInteropLibAccessible</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInteropLibAccessible() const</div>
+
+</div><div class="mi pub" id="IsInteropLibAccessible">
+<span class="nm">IsInteropLibAccessible</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool IsInteropLibAccessible(ImportManager&amp; importManager)</div>
+
+</div><div class="mi pub" id="SelectEntityWrapperByTypeKind">
+<span class="nm">SelectEntityWrapperByTypeKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; SelectEntityWrapperByTypeKind(TypeKind kind, Ptr&lt;Ty&gt; ty, Ptr&lt;FuncParam&gt; param, Ptr&lt;File&gt; file)</div>
+
+</div><div class="mi pub" id="SelectJPrimitiveNameByTypeKind">
+<span class="nm">SelectJPrimitiveNameByTypeKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; SelectJPrimitiveNameByTypeKind(TypeKind kind, Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="SelectJSigByTypeKind">
+<span class="nm">SelectJSigByTypeKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; SelectJSigByTypeKind(TypeKind kind, Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="UnwrapJavaEntity">
+<span class="nm">UnwrapJavaEntity</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Creates unwrap call Java_CFFI_JavaEntity [entity] and returns the value it stores as [ty] if [toRaw] is `false`: Java_CFFI_unwrapJavaEntityAsValue&lt;ty&gt;(entity)  If ty of decl T is @JavaMirror: T(entity)  If ty of decl T is @JavaImpl: Java_CFFI_getFromRegistry&lt;T&gt;(entity). Else, if [toRaw] is `true` and T is</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; UnwrapJavaEntity(OwnedPtr&lt;Expr&gt; entity, Ptr&lt;Ty&gt; ty, const Decl&amp; outerDecl, bool toRaw = false)</div>
+
+</div><div class="mi pub" id="WrapExceptionHandling">
+<span class="nm">WrapExceptionHandling</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; WrapExceptionHandling(OwnedPtr&lt;Expr&gt; env, OwnedPtr&lt;LambdaExpr&gt; action)</div>
+
+</div><div class="mi pub" id="WrapJavaEntity">
+<span class="nm">WrapJavaEntity</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns cjExpr wrapped into java entity:  Java_CFFI_JavaEntity(cjExpr)</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; WrapJavaEntity(OwnedPtr&lt;Expr&gt; cjExpr)</div>
+
+</div><div class="mi pub" id="importManager">
+<span class="nm">importManager</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">: importManager(importManager) , typeManager(typeManager), diag(diag), utils(utils)</div>
+
+</div></div><h2>Private 方法 (7)</h2><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(decl &amp;&amp; decl-&gt;astKind == K)</div>
+
+</div><div class="mi priv" id="CreateParamExpr">
+<span class="nm">CreateParamExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateParamExpr(FuncParam&amp; param, Ptr&lt;File&gt; curFile)</div>
+
+</div><div class="mi priv" id="GetJavaObjectControllerMethodDecl">
+<span class="nm">GetJavaObjectControllerMethodDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;FuncDecl&gt; GetJavaObjectControllerMethodDecl(std::string methodName)</div>
+
+</div><div class="mi priv" id="Ptr">
+<span class="nm">Ptr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Ptr(As&lt;K&gt;(nullptr) )</div>
+
+</div><div class="mi priv" id="Ptr">
+<span class="nm">Ptr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Ptr(StaticAs&lt;K&gt;(decl) )</div>
+
+</div><div class="mi priv" id="UnwrapJavaArrayEntity">
+<span class="nm">UnwrapJavaArrayEntity</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; UnwrapJavaArrayEntity(OwnedPtr&lt;Expr&gt; entity, Ptr&lt;Ty&gt; ty, const ClassLikeDecl&amp; mirror)</div>
+
+</div><div class="mi priv" id="UnwrapJavaPrimitiveEntity">
+<span class="nm">UnwrapJavaPrimitiveEntity</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;Expr&gt; UnwrapJavaPrimitiveEntity(OwnedPtr&lt;Expr&gt; entity, Ptr&lt;Ty&gt; ty)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

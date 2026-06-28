@@ -1,0 +1,22 @@
+{
+  "moduleId": "ast",
+  "className": "CommentGroups",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Comment.h",
+  "implFiles": [],
+  "description": " Comments are classified into leadingComments, innerComments and trailingComments based on the location relationship among nodes and comments, For details, see the description in AttachComment.cpp. e.g. /** c0 lead classDecl of class A */ class A { // c1 lead var decl of a // c2 lead varDecl of a var a = 1 // c3 trail varDecl of a // c4 trail varDecl of a } // c5 trail classDecl of A // c6 lead funcDecl of foo func foo(/* c7 inner funcParamList of foo */) { } // c8 trail funcDecl of foo  main() { 0 } ",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 77
+}

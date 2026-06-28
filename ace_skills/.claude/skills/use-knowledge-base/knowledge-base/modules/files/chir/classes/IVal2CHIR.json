@@ -1,0 +1,76 @@
+{
+  "moduleId": "chir",
+  "className": "IVal2CHIR",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/ConstEval.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IVal2CHIR",
+      "signature": "IVal2CHIR(const IVal2CHIR&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryConvertToConstant",
+      "signature": "Constant* TryConvertToConstant(Type& ty, const IVal& val, Block& parent)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertToChir",
+      "signature": "Value* ConvertToChir(Type& ty, const IVal& val, std::function<void(Expression*) >& insertExpr, Block& parent)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertTupleToChir",
+      "signature": "Value* ConvertTupleToChir(Type& ty, const ITuple& val, std::function<void(Expression*) >& insertExpr, Block& parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertRefToChir",
+      "signature": "Value* ConvertRefToChir(RefType& ty, const IVal& val, std::function<void(Expression*) >& insertExpr, Block& parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertFuncToChir",
+      "signature": "Value* ConvertFuncToChir(const FuncType& ty, const IFunc& val)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindClassType",
+      "signature": "ClassType* FindClassType(const std::string& mangledName)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

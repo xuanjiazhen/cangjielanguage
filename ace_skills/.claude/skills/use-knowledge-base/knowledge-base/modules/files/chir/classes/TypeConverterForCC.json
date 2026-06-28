@@ -1,0 +1,62 @@
+{
+  "moduleId": "chir",
+  "className": "TypeConverterForCC",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExprTypeConverter",
+    "ValueTypeConverter",
+    "CustomDefTypeConverter"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VisitSubValue",
+      "signature": "void VisitSubValue(Func& o) override",
+      "description": "",
+      "visibility": "public",
+      "line": 327,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitValueDefaultImpl",
+      "signature": "void VisitValueDefaultImpl(Value& o) override",
+      "description": "",
+      "visibility": "public",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(RawArrayAllocate& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubExpression",
+      "signature": "void VisitSubExpression(RawArrayAllocateWithException& o) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertType",
+      "signature": "Type* ConvertType(Type& type) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 307
+}

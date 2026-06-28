@@ -1,0 +1,195 @@
+{
+  "moduleId": "codegen",
+  "className": "CGCustomType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGCustomType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GenOffsetsArray",
+      "signature": "static llvm::Constant* GenOffsetsArray(CGModule& cgMod, std::string name, llvm::StructType* layoutType)",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenOffsetsOfTypeInfo",
+      "signature": "llvm::Constant* GenOffsetsOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSourceGenericOfTypeInfo",
+      "signature": "llvm::Constant* GenSourceGenericOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenReflectionOfTypeInfo",
+      "signature": "llvm::Constant* GenReflectionOfTypeInfo() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenNameOfTypeTemplate",
+      "signature": "llvm::Constant* GenNameOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenKindOfTypeTemplate",
+      "signature": "llvm::Constant* GenKindOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeTemplate",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSized",
+      "signature": "bool IsSized() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreActionOfGenTypeTemplate",
+      "signature": "virtual void PreActionOfGenTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PostActionOfGenTypeTemplate",
+      "signature": "virtual void PostActionOfGenTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenFieldsNumOfTypeTemplate",
+      "signature": "virtual llvm::Constant* GenFieldsNumOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenFieldsFnsOfTypeTemplate",
+      "signature": "virtual llvm::Constant* GenFieldsFnsOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenSuperFnOfTypeTemplate",
+      "signature": "virtual llvm::Constant* GenSuperFnOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenFinalizerOfTypeTemplate",
+      "signature": "virtual llvm::Constant* GenFinalizerOfTypeTemplate()",
+      "description": "",
+      "visibility": "protected",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CGCustomType",
+      "signature": "CGCustomType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeTemplate",
+      "signature": "void GenTypeTemplate() override",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ValueAnalysis - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Analysis.html">Analysis</a> / ValueAnalysis</div>
+<h1>ValueAnalysis</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Analysis/ValueAnalysis.h</div><h2>继承</h2><p><span>Analysis&lt;State&lt;ValueDomain</span>, <span>ValueStatePool&gt;&gt;</span></p><h2>嵌套类型</h2><p>CA, CA, CA, SA, CA, SA, SA</p><h2>Public 方法 (15)</h2><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(this-&gt;currentLambda.has_value() )</div>
+
+</div><div class="mi pub" id="HandleAllocateWithExceptionTerminator">
+<span class="nm">HandleAllocateWithExceptionTerminator</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return HandleAllocateWithExceptionTerminator(state, allocate, refObj)</div>
+
+</div><div class="mi pub" id="HandleFuncParam">
+<span class="nm">HandleFuncParam</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">HandleFuncParam(state, param, refObj)</div>
+
+</div><div class="mi pub" id="HandleFuncParam">
+<span class="nm">HandleFuncParam</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">HandleFuncParam(state, param, refObj)</div>
+
+</div><div class="mi pub" id="HandleNormalExpressionEffect">
+<span class="nm">HandleNormalExpressionEffect</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">HandleNormalExpressionEffect(state, expression)</div>
+
+</div><div class="mi pub" id="HandleTerminatorEffect">
+<span class="nm">HandleTerminatorEffect</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return HandleTerminatorEffect(state, terminator)</div>
+
+</div><div class="mi pub" id="InternalError">
+<span class="nm">InternalError</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">InternalError(&quot;Unsupported major expr kind&quot;)</div>
+
+</div><div class="mi pub" id="PreHandleApplyExpr">
+<span class="nm">PreHandleApplyExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return PreHandleApplyExpr(state, StaticCast&lt;const ApplyWithException*&gt;(terminator) )</div>
+
+</div><div class="mi pub" id="PreHandleInoutIntrinsic">
+<span class="nm">PreHandleInoutIntrinsic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return PreHandleInoutIntrinsic(state, intrinsic)</div>
+
+</div><div class="mi pub" id="PreHandleInvokeExpr">
+<span class="nm">PreHandleInvokeExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return PreHandleInvokeExpr(state, StaticCast&lt;const InvokeWithException*&gt;(terminator) )</div>
+
+</div><div class="mi pub" id="PreHandleMemoryExpr">
+<span class="nm">PreHandleMemoryExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">PreHandleMemoryExpr(state, expression)</div>
+
+</div><div class="mi pub" id="PreHandleOthersExpr">
+<span class="nm">PreHandleOthersExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">PreHandleOthersExpr(state, expression)</div>
+
+</div><div class="mi pub" id="PreHandleRawArrayAllocate">
+<span class="nm">PreHandleRawArrayAllocate</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return PreHandleRawArrayAllocate(state, StaticCast&lt;const RawArrayAllocateWithException*&gt;(terminator) )</div>
+
+</div><div class="mi pub" id="SetObjChildrenStateToTop">
+<span class="nm">SetObjChildrenStateToTop</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SetObjChildrenStateToTop(globalState, obj, realTy, builder)</div>
+
+</div><div class="mi pub" id="ValueAnalysis">
+<span class="nm">ValueAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>delete default construtor.</div>
+<div class="sig">ValueAnalysis() = delete</div>
+
+</div><h2>Protected 方法 (2)</h2><div class="mi prot" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">CJC_ASSERT(destIt-&gt;second.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi prot" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">CJC_ASSERT(destRefIt != state.refMap.end() )</div>
+
+</div><h2>Private 方法 (47)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(refIt != state.refMap.end() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(std::holds_alternative&lt;AbstractObject*&gt;(refIt-&gt;second) )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(valIt != state.programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(locIt != state.programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(location-&gt;IsLocalVar() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(toBeStored.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(toBeStored.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(globalState.GetChildren(targetObj) .empty())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(locIt != state.programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(locVal.GetKind() == ValueDomain::ValueKind::REF)</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(dest-&gt;GetType() -&gt;IsRef())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(!initializer-&gt;IsNullLiteral() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(gRefIt != globalState.refMap.end() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(oRefIt != globalState.refMap.end() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(objIt != globalState.programState.End() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(structTy-&gt;IsClass() )</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(children.size() == childrenTypes.size())</div>
+
+</div><div class="mi priv" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_ASSERT(children.size() == operandNum)</div>
+
+</div><div class="mi priv" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(targetObj)</div>
+
+</div><div class="mi priv" id="HandleAllocateExpr">
+<span class="nm">HandleAllocateExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">HandleAllocateExpr(state, allocate, refObj)</div>
+
+</div><div class="mi priv" id="HandleApplyExpr">
+<span class="nm">HandleApplyExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">HandleApplyExpr(state, apply, refObj)</div>
+
+</div><div class="mi priv" id="HandleApplyWithExceptionTerminator">
+<span class="nm">HandleApplyWithExceptionTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return HandleApplyWithExceptionTerminator(state, apply, refObj)</div>
+
+</div><div class="mi priv" id="HandleInvokeExpr">
+<span class="nm">HandleInvokeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">HandleInvokeExpr(state, invoke, refObj)</div>
+
+</div><div class="mi priv" id="HandleInvokeWithExceptionTerminator">
+<span class="nm">HandleInvokeWithExceptionTerminator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return HandleInvokeWithExceptionTerminator(state, invoke, refObj)</div>
+
+</div><div class="mi priv" id="HandleLoadFromGlobal">
+<span class="nm">HandleLoadFromGlobal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return HandleLoadFromGlobal(state, load)</div>
+
+</div><div class="mi priv" id="HandleStoreToGlobal">
+<span class="nm">HandleStoreToGlobal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return HandleStoreToGlobal(state, location, value)</div>
+
+</div><div class="mi priv" id="InternalError">
+<span class="nm">InternalError</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">InternalError(&quot;Unexpected memory expr&quot;)</div>
+
+</div><div class="mi priv" id="PreHandleApplyExpr">
+<span class="nm">PreHandleApplyExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleApplyExpr(state, StaticCast&lt;const Apply*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleConstantExpr">
+<span class="nm">PreHandleConstantExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleConstantExpr(state, StaticCast&lt;const Constant*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleFieldExpr">
+<span class="nm">PreHandleFieldExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleFieldExpr(state, StaticCast&lt;const Field*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleGetElementRefExpr">
+<span class="nm">PreHandleGetElementRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleGetElementRefExpr(state, StaticCast&lt;const GetElementRef*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleInoutIntrinsic">
+<span class="nm">PreHandleInoutIntrinsic</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleInoutIntrinsic(state, intrinsic)</div>
+
+</div><div class="mi priv" id="PreHandleInvokeExpr">
+<span class="nm">PreHandleInvokeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleInvokeExpr(state, StaticCast&lt;const Invoke*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleLoadExpr">
+<span class="nm">PreHandleLoadExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleLoadExpr(state, StaticCast&lt;const Load*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleNonCheckedTypeCast">
+<span class="nm">PreHandleNonCheckedTypeCast</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return PreHandleNonCheckedTypeCast(state, cast)</div>
+
+</div><div class="mi priv" id="PreHandleRawArrayAllocate">
+<span class="nm">PreHandleRawArrayAllocate</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleRawArrayAllocate(state, StaticCast&lt;const RawArrayAllocate*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleStoreElementRefExpr">
+<span class="nm">PreHandleStoreElementRefExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleStoreElementRefExpr(state, StaticCast&lt;const StoreElementRef*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleStoreExpr">
+<span class="nm">PreHandleStoreExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleStoreExpr(state, StaticCast&lt;const Store*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="PreHandleTupleExpr">
+<span class="nm">PreHandleTupleExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">PreHandleTupleExpr(state, StaticCast&lt;const Tuple*&gt;(expression) )</div>
+
+</div><div class="mi priv" id="SetObjChildrenStateToTop">
+<span class="nm">SetObjChildrenStateToTop</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetObjChildrenStateToTop(state, obj, allocatedTy, builder)</div>
+
+</div><div class="mi priv" id="SetObjChildrenStateToTop">
+<span class="nm">SetObjChildrenStateToTop</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetObjChildrenStateToTop(state, obj, structTy, builder)</div>
+
+</div><div class="mi priv" id="SetObjChildrenStateToTop">
+<span class="nm">SetObjChildrenStateToTop</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetObjChildrenStateToTop(state, dest, ty, builder)</div>
+
+</div><div class="mi priv" id="SetObjChildrenStateToTop">
+<span class="nm">SetObjChildrenStateToTop</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetObjChildrenStateToTop(state, dest, ty, builder)</div>
+
+</div><div class="mi priv" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">if constexpr(std::is_same_v&lt;Apply, TApply&gt;)</div>
+
+</div><div class="mi priv" id="constexpr">
+<span class="nm">constexpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">if constexpr(std::is_same_v&lt;Invoke, TInvoke&gt;)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "FuncCall",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression for function call, including Apply, Invoke and InvokeStatic",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRSerializer"
+  ],
+  "methods": [
+    {
+      "name": "GetArgs",
+      "signature": "virtual std::vector<Value*> GetArgs() const = 0",
+      "description": "Retrieves a list of the application argument nodes",
+      "visibility": "public",
+      "line": 807,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetThisType",
+      "signature": "Type* GetThisType() const",
+      "description": "Retrieves the type of 'this'",
+      "visibility": "public",
+      "line": 814,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetThisType",
+      "signature": "void SetThisType(Type* type)",
+      "description": "Sets the type of 'this'",
+      "visibility": "public",
+      "line": 821,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTypeArgs",
+      "signature": "const std::vector<Type*>& GetInstantiatedTypeArgs() const",
+      "description": "Retrieves the instantiated argument types",
+      "visibility": "public",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FuncCall",
+      "signature": "explicit FuncCall(ExprKind kind, const FuncCallContext& funcCallCtx, Block* parent)",
+      "description": "",
+      "visibility": "protected",
+      "line": 831,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 795
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basic (基础设施) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html" class="active">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Basic (基础设施)</div>
+
+<h1>Basic (基础设施)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">20</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">39</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">390</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">66</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="option.html">Option (编译选项)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="codegen.html">CodeGen (代码生成)</a>, <a href="conditional-compilation.html">ConditionalCompilation (条件编译)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="option.html">Option (编译选项)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (26)</h2><div class="card">
+<h3><a href="../class/basic/Diagnostic.html">Diagnostic</a></h3>
+<div class="desc">Diagnostic contains all diagnostic information. regular variable name: diagnostic</div>
+<div class="meta">146 方法 (141 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticEngine.html">DiagnosticEngine</a></h3>
+<div class="desc">DiagnosticEngine is main diagnostic processing center. It is responsible for handle diagnostics and emit diagnostic information. regular variable name: diag</div>
+<div class="meta">97 方法 (93 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticEmitterImpl.html">DiagnosticEmitterImpl</a></h3>
+<div class="desc">诊断信息</div>
+<div class="meta">24 方法 (1 public) · src/Basic/DiagnosticEmitterImpl.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticEngineImpl.html">DiagnosticEngineImpl</a></h3>
+<div class="desc">诊断信息</div>
+<div class="meta">24 方法 (24 public) · src/Basic/DiagnosticEngineImpl.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticBuilder.html">DiagnosticBuilder</a></h3>
+<div class="desc">DiagnosticBuilder is a helper class which can add extra information (like highlight or fix) after Diagnose() and invoke DiagnosticEngine to notify diagnostic when it deconstructs.</div>
+<div class="meta">18 方法 (18 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticJsonFormatter.html">DiagnosticJsonFormatter</a></h3>
+<div class="desc">Print diagnostic as json. Used when --diagnostic-format=json enabled.</div>
+<div class="meta">15 方法 (4 public) · include/cangjie/Basic/DiagnosticJsonFormatter.h</div></div><div class="card">
+<h3><a href="../class/basic/CompilerDiagnosticHandler.html">CompilerDiagnosticHandler</a></h3>
+<div class="desc">CompilerDiagObserver is the default DiagObserver of the compiler, and the diagnostic message will output to stdout or stderr.</div>
+<div class="meta">12 方法 (11 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/StringConvertor.html">StringConvertor</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 (12 public) · include/cangjie/Basic/StringConvertor.h</div></div><div class="card">
+<h3><a href="../class/basic/SourceManager.html">SourceManager</a></h3>
+<div class="desc">SourceManager manage all source files.</div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Basic/SourceManager.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticCache.html">DiagnosticCache</a></h3>
+<div class="desc">DiagnosticCache is a helper class that caches the stored diags in DiagnosticEngine and restores them later.</div>
+<div class="meta">6 方法 (6 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/InteropCJPackageConfigReader.html">InteropCJPackageConfigReader</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (5 public) · include/cangjie/Basic/InteropCJPackageConfigReader.h</div></div><div class="card">
+<h3><a href="../class/basic/Position.html">Position</a></h3>
+<div class="desc">A position in a source file. Line and column start at 1 (byte count for column).</div>
+<div class="meta">5 方法 (0 public) · include/cangjie/Basic/Position.h</div></div><div class="card">
+<h3><a href="../class/basic/SubDiagnostic.html">SubDiagnostic</a></h3>
+<div class="desc">SubDiagnostic attach to diagnostic, like note attach to error or warning.</div>
+<div class="meta">4 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/ColorSingleton.html">ColorSingleton</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (0 public) · include/cangjie/Basic/Color.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagArgument.html">DiagArgument</a></h3>
+<div class="desc">DiagArgument is a struct packing the argument of Diagnose function.</div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticEmitter.html">DiagnosticEmitter</a></h3>
+<div class="desc">诊断信息</div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Basic/DiagnosticEmitter.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticHandler.html">DiagnosticHandler</a></h3>
+<div class="desc">DiagnosticHandler is a abstract base class.It is responsible for handling diagnostic.</div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/StashDisableDiagnoseStatus.html">StashDisableDiagnoseStatus</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (2 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/ClassMapping.html">ClassMapping</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Basic/InteropCJPackageConfigReader.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagHelp.html">DiagHelp</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/IntegratedString.html">IntegratedString</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/Range.html">Range</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/Source.html">Source</a></h3>
+<div class="desc">Source has all information of source code.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/Basic/SourceManager.h</div></div><div class="card">
+<h3><a href="../class/basic/CollectedInfo.html">CollectedInfo</a></h3>
+<div class="desc">This is class collecting information to analyse added line and hanging line.</div>
+<div class="meta">0 方法 (0 public) · src/Basic/DiagnosticEmitterImpl.h</div></div><div class="card">
+<h3><a href="../class/basic/DiagnosticInfo.html">DiagnosticInfo</a></h3>
+<div class="desc">诊断信息</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><div class="card">
+<h3><a href="../class/basic/ErrorData.html">ErrorData</a></h3>
+<div class="desc">This is class to keep diagnostic data for single error. Format of one diagnostic like: ``` error: `error message&#x27; ==&gt; file.cj:line:column |      source code 1 |      ^^^^^^^^^^^^^ &#x27;mainHint&#x27; |    source code 2            source code 3 |    ~~~~~~ `otherHint 1`       ~~~~~~ &#x27;otherHint 2` ``` note: the &#x27;error message&#x27; and &#x27;mainHint&#x27; share same source code position. the &#x27;otherHints&#x27; need register new position if it has.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Basic/DiagnosticEngine.h</div></div><h2>自由函数 (66)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/basic/Char32ToUTF8.html">Char32ToUTF8</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Char32ToUTF8(const char32_t&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Char32ToUTF8.html">Char32ToUTF8</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Char32ToUTF8(const std::basic_string&lt;char32_t&gt;&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/CharacterOfNum.html">CharacterOfNum</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string CharacterOfNum(size_t n, char c)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/CodePageToUTF16.html">CodePageToUTF16</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::wstring&gt; CodePageToUTF16(unsigned codepage, const std::string&amp; original)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/CollectTypeArguments.html">CollectTypeArguments</a></span>
+<div class="desc"></div>
+<div class="sig">bool CollectTypeArguments(toml::Array&amp; allowedGenerics,
+    std::unordered_map&lt;std::string, std::vector&lt;std::string&gt;&gt;&amp; t</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/CombineTypesToString.html">CombineTypesToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CombineTypesToString(const std::vector&lt;std::string&gt;&amp; types)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ConvertChar.html">ConvertChar</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertChar(const int32_t&amp; ch)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ConvertOldDiagToNew.html">ConvertOldDiagToNew</a></span>
+<div class="desc"></div>
+<div class="sig">static void ConvertOldDiagToNew(Diagnostic&amp; d)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ConvertUnicode.html">ConvertUnicode</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ConvertUnicode(const int32_t&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Debugf.html">Debugf</a></span>
+<div class="desc"></div>
+<div class="sig">inline void Debugf([[maybe_unused]] const char* fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/DisplayWidth.html">DisplayWidth</a></span>
+<div class="desc"></div>
+<div class="sig">size_t DisplayWidth(const std::basic_string&lt;char32_t&gt;&amp; pwcs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ErrorWithColor.html">ErrorWithColor</a></span>
+<div class="desc"></div>
+<div class="sig">inline void ErrorWithColor(const DiagColor&amp; color, const std::string&amp; content, bool isBright = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Errorf.html">Errorf</a></span>
+<div class="desc"></div>
+<div class="sig">inline void Errorf(const char* fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/EscapeString.html">EscapeString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string EscapeString(const std::string&amp; str, const std::unordered_map&lt;char, char&gt;&amp; escapeList)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetColoredString.html">GetColoredString</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetColoredString(DiagColor color, const std::string&amp; str, bool isBright = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetLineSymbol.html">GetLineSymbol</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetLineSymbol()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetLineTerminator.html">GetLineTerminator</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetLineTerminator()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetMaxLineColumn.html">GetMaxLineColumn</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t GetMaxLineColumn(std::vector&lt;CollectedInfo&gt;&amp; errorInfos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetNewLine.html">GetNewLine</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetNewLine()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/GetSpaceBeforeTarget.html">GetSpaceBeforeTarget</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSpaceBeforeTarget(const std::string&amp; content, int column)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/HandleSpecialCharacters.html">HandleSpecialCharacters</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleSpecialCharacters(std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/HashForPosition.html">HashForPosition</a></span>
+<div class="desc"></div>
+<div class="sig">size_t HashForPosition(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Infof.html">Infof</a></span>
+<div class="desc"></div>
+<div class="sig">inline void Infof(const char* fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/IsGBK.html">IsGBK</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsGBK(const std::string&amp; data)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/IsTextOnlyWarning.html">IsTextOnlyWarning</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsTextOnlyWarning(const WarnGroup&amp; warnGroup)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/IsUTF8.html">IsUTF8</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUTF8(const std::string&amp; data)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/MakeRange.html">MakeRange</a></span>
+<div class="desc"></div>
+<div class="sig">Range MakeRange(const Position&amp; begin, Position end)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/MakeRange.html">MakeRange</a></span>
+<div class="desc"></div>
+<div class="sig">Range MakeRange(const Position&amp; identifierPos, const std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/MakeRange.html">MakeRange</a></span>
+<div class="desc"></div>
+<div class="sig">Range MakeRange(const Identifier&amp; id)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseAPIStrategy.html">ParseAPIStrategy</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">InteropCJStrategy ParseAPIStrategy(toml::Table&amp; packageTable)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseDefaultConfig.html">ParseDefaultConfig</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseDefaultConfig(toml::Table&amp; tbl, InteropCJPackageConfigReader&amp; reader)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseExcludedAPIs.html">ParseExcludedAPIs</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseExcludedAPIs(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseGenericObjectConfiguration.html">ParseGenericObjectConfiguration</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">bool ParseGenericObjectConfiguration(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseGenericTypeStrategy.html">ParseGenericTypeStrategy</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">InteropCJGenericStrategyType ParseGenericTypeStrategy(toml::Table&amp; packageTable)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseIncludedAPIs.html">ParseIncludedAPIs</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseIncludedAPIs(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseLambdaSignature.html">ParseLambdaSignature</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">LambdaPattern ParseLambdaSignature(const std::string&amp; signature)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseLmabdaPatternsConfiguration.html">ParseLmabdaPatternsConfiguration</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseLmabdaPatternsConfiguration(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParsePackageConfigurations.html">ParsePackageConfigurations</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">bool ParsePackageConfigurations(toml::Table&amp; tbl, InteropCJPackageConfigReader&amp; reader)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseParameterList.html">ParseParameterList</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">std::vector&lt;std::string&gt; ParseParameterList(const std::string&amp; paramsStr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseSinglePackage.html">ParseSinglePackage</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">bool ParseSinglePackage(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ParseTupleConfiguration.html">ParseTupleConfiguration</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseTupleConfiguration(toml::Table&amp; packageTable, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/PreNum.html">PreNum</a></span>
+<div class="desc">Returns the number of bits before the first 0 bit in the first eight bits of the first byte. The number is also the number of bytes used by the character. 110X_XXXX 10XX_XXXX 1110_XXXX 10XX_XXXX 10XX_XXXX 1111_0XXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 1111_10XX 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 1111_110X 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX 10XX_XXXX</div>
+<div class="sig">size_t PreNum(unsigned char byte)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Print.html">Print</a></span>
+<div class="desc">@{ These functions are used in driver/backend tools error. They do not have code position info and therefore do not fit in DiagnosticEngine. These print functions can handle colored printing on Linux. Errors are printed red, warnings yellow, and info green.</div>
+<div class="sig">inline void Print()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/PrintCommandDesc.html">PrintCommandDesc</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void PrintCommandDesc(const Opt&amp; option, const Desc&amp; desc, int optionWidth)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/PrintIndentOnly.html">PrintIndentOnly</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void PrintIndentOnly(unsigned indent, unsigned numSpaces = 2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/PrintNoSplit.html">PrintNoSplit</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void PrintNoSplit()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/PrintVersion.html">PrintVersion</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintVersion()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Printf.html">Printf</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void Printf(const char* fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Println.html">Println</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void Println()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Println.html">Println</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">template &lt;typename Arg&gt; inline void Println(Arg&amp;&amp; arg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ProcessGenericTypeWithSymbols.html">ProcessGenericTypeWithSymbols</a></span>
+<div class="desc"></div>
+<div class="sig">void ProcessGenericTypeWithSymbols(toml::Table&amp; genTable, const std::string&amp; fullName, size_t angleBracketPos,
+    const</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ProcessNonGenericTypeWithSymbols.html">ProcessNonGenericTypeWithSymbols</a></span>
+<div class="desc"></div>
+<div class="sig">void ProcessNonGenericTypeWithSymbols(toml::Table&amp; genTable, const std::string&amp; name, PackageConfig&amp; pkgConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ProcessSymbolConfigurations.html">ProcessSymbolConfigurations</a></span>
+<div class="desc"></div>
+<div class="sig">void ProcessSymbolConfigurations(toml::Array&amp; allowedGenerics,
+    const std::unordered_map&lt;std::string, std::vector&lt;std</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ProcessTypeParameterArray.html">ProcessTypeParameterArray</a></span>
+<div class="desc"></div>
+<div class="sig">bool ProcessTypeParameterArray(const toml::Array&amp; typeArgs,
+                              const std::unordered_set&lt;std::</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/StoreInfoToMap.html">StoreInfoToMap</a></span>
+<div class="desc"></div>
+<div class="sig">static CollectedInfoMap StoreInfoToMap(std::vector&lt;CollectedInfo&gt;&amp; errorInfos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/StringToGenericStrategy.html">StringToGenericStrategy</a></span>
+<div class="desc"></div>
+<div class="sig">InteropCJGenericStrategyType StringToGenericStrategy(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/StringToStrategy.html">StringToStrategy</a></span>
+<div class="desc"></div>
+<div class="sig">InteropCJStrategy StringToStrategy(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ToBinaryString.html">ToBinaryString</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string ToBinaryString(uint8_t num)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Trim.html">Trim</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Trim(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/UTF16ToCodePage.html">UTF16ToCodePage</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; UTF16ToCodePage(unsigned codepage, std::wstring&amp; utf16)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/UTF8ToChar32.html">UTF8ToChar32</a></span>
+<div class="desc"></div>
+<div class="sig">std::basic_string&lt;char32_t&gt; UTF8ToChar32(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/ValidateAndProcessTypeString.html">ValidateAndProcessTypeString</a></span>
+<div class="desc"></div>
+<div class="sig">bool ValidateAndProcessTypeString(const std::string&amp; typeString,
+                                 const std::unordered_s</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/WErrorf.html">WErrorf</a></span>
+<div class="desc"></div>
+<div class="sig">inline void WErrorf(const wchar_t *fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/Warningf.html">Warningf</a></span>
+<div class="desc"></div>
+<div class="sig">inline void Warningf(const char* fmt, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/WideCharWidth.html">WideCharWidth</a></span>
+<div class="desc"></div>
+<div class="sig">static int WideCharWidth(char32_t ucs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/basic/hasTargetType.html">hasTargetType</a></span>
+<div class="desc"></div>
+<div class="sig"> hasTargetType(hasTargetType)</div></div></div><h2>源文件 (20)</h2><div class="fl"><div class="fi">include/cangjie/Basic/Color.h</div><div class="fi">include/cangjie/Basic/DiagnosticEmitter.h</div><div class="fi">include/cangjie/Basic/DiagnosticEngine.h</div><div class="fi">include/cangjie/Basic/DiagnosticJsonFormatter.h</div><div class="fi">include/cangjie/Basic/Display.h</div><div class="fi">include/cangjie/Basic/InteropCJPackageConfigReader.h</div><div class="fi">include/cangjie/Basic/Position.h</div><div class="fi">include/cangjie/Basic/Print.h</div><div class="fi">include/cangjie/Basic/SourceManager.h</div><div class="fi">include/cangjie/Basic/StringConvertor.h</div><div class="fi">include/cangjie/Basic/Utils.h</div><div class="fi">src/Basic/DiagnosticEmitter.cpp</div><div class="fi">src/Basic/DiagnosticEmitterImpl.h</div><div class="fi">src/Basic/DiagnosticEngine.cpp</div><div class="fi">src/Basic/DiagnosticEngineImpl.cpp</div><div class="fi">src/Basic/DiagnosticEngineImpl.h</div><div class="fi">src/Basic/Display.cpp</div><div class="fi">src/Basic/InteropCJPackageConfigReader.cpp</div><div class="fi">src/Basic/StringConvertor.cpp</div><div class="fi">src/Basic/Version.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

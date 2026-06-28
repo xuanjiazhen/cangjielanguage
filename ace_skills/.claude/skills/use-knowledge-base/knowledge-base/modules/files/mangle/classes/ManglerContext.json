@@ -1,0 +1,76 @@
+{
+  "moduleId": "mangle",
+  "className": "ManglerContext",
+  "type": "class",
+  "headerFile": "include/cangjie/Mangle/BaseMangler.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SaveGlobalWildcardVar",
+      "signature": "void SaveGlobalWildcardVar(const Ptr<const AST::File> file, const Ptr<AST::VarWithPatternDecl> vpd)",
+      "description": "Obtain global wildcard variable map which is used to calculate index",
+      "visibility": "public",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveLocalWildcardVar2Decl",
+      "signature": "void SaveLocalWildcardVar2Decl(const Ptr<AST::Node> node)",
+      "description": "Obtain local wildcard variable map which is used to calculate index",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveVar2CurDecl",
+      "signature": "void SaveVar2CurDecl(const Ptr<AST::Node> node)",
+      "description": "Obtain map contains global variable, local variable of function or lambda",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFunc2CurDecl",
+      "signature": "void SaveFunc2CurDecl(const Ptr<AST::Node> node)",
+      "description": "Obtain map contains local funcs under current declaration",
+      "visibility": "public",
+      "line": 118,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveLambda2CurDecl",
+      "signature": "void SaveLambda2CurDecl(const Ptr<AST::Node> node)",
+      "description": "Obtain map contains global lambda, local lambda of function or lambda",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveExtend2CurFile",
+      "signature": "void SaveExtend2CurFile(const Ptr<const AST::File> file, const Ptr<AST::ExtendDecl> node)",
+      "description": "Obtain global extend decl map",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllElementsWildcard",
+      "signature": "static bool CheckAllElementsWildcard(const Ptr<AST::Pattern>& root)",
+      "description": "Check if all the elements are wildcard",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

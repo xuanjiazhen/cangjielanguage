@@ -1,0 +1,78 @@
+{
+  "moduleId": "codegen",
+  "className": "ClassMetadataInfo",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeMetadata.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "MetadataInfo"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GenerateAllClassesMetadata",
+      "signature": "return GenerateAllClassesMetadata()",
+      "description": "",
+      "visibility": "public",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAllClassesMetadata",
+      "signature": "void GenerateAllClassesMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClassLikeMetadata",
+      "signature": "void GenerateClassLikeMetadata(const CHIR::ClassDef& cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClassLikeFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateClassLikeFieldMetadata(const CHIR::ClassDef& cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClassLikeStaticFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateClassLikeStaticFieldMetadata(const CHIR::ClassDef& cd)",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClassLikeTypeAttrsMetadata",
+      "signature": "llvm::MDTuple* GenerateClassLikeTypeAttrsMetadata(const CHIR::ClassDef& cd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClassAbsMethodMetadata",
+      "signature": "llvm::MDNode* GenerateClassAbsMethodMetadata(const CHIR::AbstractMethodInfo& absMethod)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 190
+}

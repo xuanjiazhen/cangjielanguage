@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "VTableInDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/UserDefinedType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetExpectedTypeVTable",
+      "signature": "const VTableInType& GetExpectedTypeVTable(const ClassType& srcParentType) const",
+      "description": "Get the corresponding virtual function table based on the source parent type",
+      "visibility": "public",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetModifiableTypeVTables",
+      "signature": "std::vector<VTableInType>& GetModifiableTypeVTables()",
+      "description": "Get modifiable type virtual function tables list (non-const reference)",
+      "visibility": "public",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeVTables",
+      "signature": "const std::vector<VTableInType>& GetTypeVTables() const",
+      "description": "Get type virtual function tables list (const reference)",
+      "visibility": "public",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNewItemToTypeVTable",
+      "signature": "void AddNewItemToTypeVTable(ClassType& srcParent, VirtualMethodInfo&& funcInfo)",
+      "description": "Add a new virtual method to the virtual function table of the specified type",
+      "visibility": "public",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddNewItemToTypeVTable",
+      "signature": "void AddNewItemToTypeVTable(ClassType& srcParent, std::vector<VirtualMethodInfo>&& funcInfos)",
+      "description": "Create a new virtual function table for the specified type and add virtual method list",
+      "visibility": "public",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 198
+}

@@ -1,0 +1,94 @@
+{
+  "moduleId": "sema",
+  "className": "TyGeneralizer",
+  "type": "class",
+  "headerFile": "src/Sema/GenericInstantiation/PartialInstantiation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~TyGeneralizer",
+      "signature": "~TyGeneralizer() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Generalize",
+      "signature": "Ptr<AST::Ty> Generalize(AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedStructTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedStructTy(AST::StructTy& structTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedClassTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedClassTy(AST::ClassTy& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedInterfaceTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedInterfaceTy(AST::InterfaceTy& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedEnumTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedEnumTy(AST::EnumTy& enumTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedArrayTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedArrayTy(AST::ArrayTy& arrayTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedPointerTy",
+      "signature": "Ptr<AST::Ty> GetGeneralizedPointerTy(AST::PointerTy& cptrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneralizedSetTy",
+      "signature": "template <typename SetTy> Ptr<AST::Ty> GetGeneralizedSetTy(SetTy& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 191
+}

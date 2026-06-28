@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClassDef - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Type.html">Type</a> / ClassDef</div>
+<h1>ClassDef</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Type/ClassDef.h</div><h2>继承</h2><p><a href="../../class/chir/CustomTypeDef.html">CustomTypeDef</a></p><h2>嵌套类型</h2><p>CustomDefTypeConverter, CHIRDeserializer, CHIRSerializer, CHIRContext, CHIRBuilder</p><h2>Public 方法 (19)</h2><div class="mi pub" id="AddAbstractMethod">
+<span class="nm">AddAbstractMethod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddAbstractMethod(AbstractMethodInfo methodInfo, bool recordOrder = true)</div>
+
+</div><div class="mi pub" id="AddMethod">
+<span class="nm">AddMethod</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddMethod(class FuncBase* method, bool recordOrder = true) override</div>
+
+</div><div class="mi pub" id="GetAbstractMethods">
+<span class="nm">GetAbstractMethods</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;AbstractMethodInfo&gt; GetAbstractMethods() const</div>
+
+</div><div class="mi pub" id="GetAllMethodMangledNames">
+<span class="nm">GetAllMethodMangledNames</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const std::vector&lt;std::string&gt;&amp; GetAllMethodMangledNames() const</div>
+
+</div><div class="mi pub" id="GetFinalizer">
+<span class="nm">GetFinalizer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">FuncBase* GetFinalizer() const</div>
+
+</div><div class="mi pub" id="GetSuperClassDef">
+<span class="nm">GetSuperClassDef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ClassDef* GetSuperClassDef() const</div>
+
+</div><div class="mi pub" id="GetSuperClassTy">
+<span class="nm">GetSuperClassTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ClassType* GetSuperClassTy() const</div>
+
+</div><div class="mi pub" id="GetType">
+<span class="nm">GetType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ClassType* GetType() const override</div>
+
+</div><div class="mi pub" id="HasSuperClass">
+<span class="nm">HasSuperClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasSuperClass() const</div>
+
+</div><div class="mi pub" id="IsAbstract">
+<span class="nm">IsAbstract</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsAbstract() const</div>
+
+</div><div class="mi pub" id="IsAnnotation">
+<span class="nm">IsAnnotation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Whether this class is user defined annotation</div>
+<div class="sig">bool IsAnnotation() const</div>
+
+</div><div class="mi pub" id="IsClass">
+<span class="nm">IsClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsClass() const</div>
+
+</div><div class="mi pub" id="IsInterface">
+<span class="nm">IsInterface</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsInterface() const</div>
+
+</div><div class="mi pub" id="SetAbstractMethods">
+<span class="nm">SetAbstractMethods</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetAbstractMethods(const std::vector&lt;AbstractMethodInfo&gt;&amp; methods)</div>
+
+</div><div class="mi pub" id="SetAllMethodMangledNames">
+<span class="nm">SetAllMethodMangledNames</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetAllMethodMangledNames(const std::vector&lt;std::string&gt;&amp; names)</div>
+
+</div><div class="mi pub" id="SetAnnotation">
+<span class="nm">SetAnnotation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetAnnotation(bool value)</div>
+
+</div><div class="mi pub" id="SetSuperClassTy">
+<span class="nm">SetSuperClassTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetSuperClassTy(ClassType&amp; ty)</div>
+
+</div><div class="mi pub" id="SetType">
+<span class="nm">SetType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetType(CustomType&amp; ty) override</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string ToString() const override</div>
+
+</div><h2>Protected 方法 (1)</h2><div class="mi prot" id="PrintComment">
+<span class="nm">PrintComment</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void PrintComment(std::stringstream&amp; ss) const override</div>
+
+</div><h2>Private 方法 (2)</h2><div class="mi priv" id="PrintAbstractMethod">
+<span class="nm">PrintAbstractMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PrintAbstractMethod(std::stringstream&amp; ss) const</div>
+
+</div><div class="mi priv" id="~ClassDef">
+<span class="nm">~ClassDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">~ClassDef() override = default</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

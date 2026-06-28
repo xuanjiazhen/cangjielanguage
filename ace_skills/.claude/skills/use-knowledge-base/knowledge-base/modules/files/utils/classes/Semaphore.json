@@ -1,0 +1,94 @@
+{
+  "moduleId": "utils",
+  "className": "Semaphore",
+  "type": "class",
+  "headerFile": "include/cangjie/Utils/Semaphore.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Get",
+      "signature": "static Semaphore& Get()",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Release",
+      "signature": "void Release()",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Acquire",
+      "signature": "void Acquire()",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCount",
+      "signature": "void SetCount(std::size_t newCount)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCount",
+      "signature": "std::size_t GetCount()",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Semaphore",
+      "signature": "Semaphore()",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Semaphore",
+      "signature": "~Semaphore() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Semaphore",
+      "signature": "Semaphore(Semaphore&&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Semaphore",
+      "signature": "Semaphore(const Semaphore&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

@@ -1,0 +1,31 @@
+{
+  "moduleId": "ast",
+  "className": "Query",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Query.h",
+  "implFiles": [],
+  "description": "Query is a query tree, Leaf Node represent the query, none leaf node is query condition.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Query",
+      "signature": "Query() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrettyPrint",
+      "signature": "void PrettyPrint(std::string& result) const",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 49
+}

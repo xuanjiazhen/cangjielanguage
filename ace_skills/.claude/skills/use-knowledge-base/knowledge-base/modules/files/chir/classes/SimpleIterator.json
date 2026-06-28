@@ -1,0 +1,40 @@
+{
+  "moduleId": "chir",
+  "className": "SimpleIterator",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/Visitor/SimpleIterator.h",
+  "implFiles": [],
+  "description": "Simple Iterator for CHIR node",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Iterate",
+      "signature": "static std::vector<BlockGroup*> Iterate(const Expression& expr)",
+      "description": "Iterates over an expression and returns a vector of block groups",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Iterate",
+      "signature": "static std::vector<Block*> Iterate(const BlockGroup& blockGroup)",
+      "description": "Iterates over a block group and returns a vector of blocks",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Iterate",
+      "signature": "static std::vector<Expression*> Iterate(const Block& block)",
+      "description": "Iterates over a block and returns a vector of expressions",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

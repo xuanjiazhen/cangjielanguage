@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mangle (名称修饰) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html" class="active">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Mangle (名称修饰)</div>
+
+<h1>Mangle (名称修饰)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">10</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">13</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">62</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">111</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="driver.html">Driver (编译驱动)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="chir.html">CHIR (高级IR)</a>, <a href="codegen.html">CodeGen (代码生成)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="sema.html">Sema (语义分析)</a></p><h2>类 (6)</h2><div class="card">
+<h3><a href="../class/mangle/BaseMangler.html">BaseMangler</a></h3>
+<div class="desc">名称修饰</div>
+<div class="meta">26 方法 (18 public) · include/cangjie/Mangle/BaseMangler.h</div></div><div class="card">
+<h3><a href="../class/mangle/Cangjie.html">Cangjie</a></h3>
+<div class="desc"></div>
+<div class="meta">19 方法 (0 public) · src/Mangle/ASTMangler.cpp</div></div><div class="card">
+<h3><a href="../class/mangle/ManglerContext.html">ManglerContext</a></h3>
+<div class="desc">名称修饰</div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Mangle/BaseMangler.h</div></div><div class="card">
+<h3><a href="../class/mangle/ASTMangler.html">ASTMangler</a></h3>
+<div class="desc">Name mangle class Class ASTMangler is designed to manage mangling rules during Parser</div>
+<div class="meta">6 方法 (6 public) · include/cangjie/Mangle/ASTMangler.h</div></div><div class="card">
+<h3><a href="../class/mangle/CHIRMangler.html">CHIRMangler</a></h3>
+<div class="desc">Name mangle class Class CHIRMangler is designed to manage mangling rules during CHIR compilation.</div>
+<div class="meta">4 方法 (2 public) · include/cangjie/Mangle/CHIRMangler.h</div></div><div class="card">
+<h3><a href="../class/mangle/TupleType.html">TupleType</a></h3>
+<div class="desc">A TupleType node represents a tuple type defined by type type type.</div>
+<div class="meta">0 方法 (0 public) · src/Mangle/Compression.h</div></div><h2>自由函数 (111)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/mangle/CJMangledCompression.html">CJMangledCompression</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string CJMangledCompression(const std::string&amp; mangled, bool isType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ComputeMangledNameWithCustomIdentifier.html">ComputeMangledNameWithCustomIdentifier</a></span>
+<div class="desc">Compute the mangled name of a declaration with a custom identifier</div>
+<div class="sig">inline std::string ComputeMangledNameWithCustomIdentifier(AST::Decl&amp; decl, const std::string&amp; customIdentifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/DecimalToManglingNumber.html">DecimalToManglingNumber</a></span>
+<div class="desc"></div>
+<div class="sig">std::string DecimalToManglingNumber(const std::string&amp; decimal)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/DecimalToManglingNumber.html">DecimalToManglingNumber</a></span>
+<div class="desc"></div>
+<div class="sig">std::string DecimalToManglingNumber(const std::string&amp; decimal)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Fnv1aHash.html">Fnv1aHash</a></span>
+<div class="desc"></div>
+<div class="sig">uint32_t Fnv1aHash(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardArrayType.html">ForwardArrayType</a></span>
+<div class="desc">Forward RawArray type or VArray type. A&lt;number&gt;&lt;type&gt; V&lt;number&gt;&lt;type&gt;</div>
+<div class="sig">inline size_t ForwardArrayType(std::string&amp; mangled, size_t idx, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardCPointer.html">ForwardCPointer</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardCPointer(std::string&amp; mangled, size_t idx, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardClassType.html">ForwardClassType</a></span>
+<div class="desc">Forward class type, CN&lt;package&gt;&lt;name&gt;E. CN&lt;package&gt;&lt;name&gt;I&lt;type&gt;+E</div>
+<div class="sig">inline size_t ForwardClassType(std::string&amp; mangled, BaseType bt, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys,
+    size_t </div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardCompressed.html">ForwardCompressed</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardCompressed(std::string&amp; mangled, size_t idx, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardFileNameNumber.html">ForwardFileNameNumber</a></span>
+<div class="desc">Forward filename number. if filename length &lt; 12, then &lt;filename&gt;$ else then &lt;hashcode&gt;, the length of &lt;hashcode&gt; is 13</div>
+<div class="sig">size_t ForwardFileNameNumber(std::string&amp; mangled, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardFunctionType.html">ForwardFunctionType</a></span>
+<div class="desc">Forward function type, include general function and C function. F0&lt;return-type&gt;&lt;param-types&gt;E FC&lt;return-type&gt;&lt;param-types&gt;E</div>
+<div class="sig">inline size_t ForwardFunctionType(std::string&amp; mangled, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys, size_t idx,
+    bool&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardGenericType.html">ForwardGenericType</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardGenericType(std::string&amp; mangled, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardGenericTypes.html">ForwardGenericTypes</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardGenericTypes(std::string&amp; mangled, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys, bool&amp; isCompressed,
+ </div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardName.html">ForwardName</a></span>
+<div class="desc"></div>
+<div class="sig">size_t ForwardName(std::string&amp; mangled, bool&amp; isCompressed, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardNumber.html">ForwardNumber</a></span>
+<div class="desc"></div>
+<div class="sig">size_t ForwardNumber(std::string&amp; mangled, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardPackageName.html">ForwardPackageName</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardPackageName(std::string&amp; mangled, size_t idx, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardPrimitiveType.html">ForwardPrimitiveType</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardPrimitiveType(std::string&amp; mangled, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardTupleType.html">ForwardTupleType</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardTupleType(std::string&amp; mangled, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys, size_t idx,
+    bool&amp; is</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardType.html">ForwardType</a></span>
+<div class="desc"></div>
+<div class="sig">size_t ForwardType(std::string&amp; mangled, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys, bool&amp; isCompressed, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardTypes.html">ForwardTypes</a></span>
+<div class="desc"></div>
+<div class="sig">size_t ForwardTypes(std::string&amp; mangled, std::vector&lt;std::unique_ptr&lt;CJType&gt;&gt;&amp; tys, bool&amp; isCompressed,
+    size_t star</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ForwardUnitPackageName.html">ForwardUnitPackageName</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t ForwardUnitPackageName(std::string&amp; mangled, size_t idx, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateAnnotationFuncMangleName.html">GenerateAnnotationFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateAnnotationFuncMangleName(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateGenericAbstractFuncMangleName.html">GenerateGenericAbstractFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateGenericAbstractFuncMangleName(const ClassDef &amp;def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateGenericBaseClassMangleName.html">GenerateGenericBaseClassMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateGenericBaseClassMangleName(size_t paramNum)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateGenericOverrideFuncMangleName.html">GenerateGenericOverrideFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateGenericOverrideFuncMangleName(const FuncBase &amp;func)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateGlobalImplClassMangleName.html">GenerateGlobalImplClassMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateGlobalImplClassMangleName(const FuncBase&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateInstOverrideFuncMangleName.html">GenerateInstOverrideFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateInstOverrideFuncMangleName(const FuncBase &amp;func)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateInstantiateFuncMangleName.html">GenerateInstantiateFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateInstantiateFuncMangleName(const std::string&amp; baseName, const std::vector&lt;Type*&gt;&amp; instTysInFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateInstantiatedAbstractFuncMangleName.html">GenerateInstantiatedAbstractFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateInstantiatedAbstractFuncMangleName(const ClassDef &amp;def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateInstantiatedBaseClassMangleName.html">GenerateInstantiatedBaseClassMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateInstantiatedBaseClassMangleName(const FuncType&amp; funcType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateLambdaFuncMangleName.html">GenerateLambdaFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateLambdaFuncMangleName(const Func&amp; baseFunc, size_t counter)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateLambdaImplClassMangleName.html">GenerateLambdaImplClassMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateLambdaImplClassMangleName(const Lambda&amp; func, size_t count)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateOverflowOperatorFuncMangleName.html">GenerateOverflowOperatorFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateOverflowOperatorFuncMangleName(const std::string&amp; name, OverflowStrategy ovf, bool isBinary,
+    con</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateVirtualFuncMangleName.html">GenerateVirtualFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateVirtualFuncMangleName(const FuncBase* rawFunc, const CustomTypeDef&amp; customTypeDef, const ClassType* </div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateWrapperClassGenericOverrideFuncMangleName.html">GenerateWrapperClassGenericOverrideFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateWrapperClassGenericOverrideFuncMangleName(const ClassDef &amp;def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateWrapperClassInstOverrideFuncMangleName.html">GenerateWrapperClassInstOverrideFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateWrapperClassInstOverrideFuncMangleName(const ClassDef &amp;def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GenerateWrapperClassMangleName.html">GenerateWrapperClassMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GenerateWrapperClassMangleName(const ClassDef &amp;def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetCustomTypeDefIdentifier.html">GetCustomTypeDefIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetCustomTypeDefIdentifier(const CHIR::CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetCustomTypeIdentifier.html">GetCustomTypeIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetCustomTypeIdentifier(const CHIR::CustomType&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetDeclKey.html">GetDeclKey</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Node&gt; GetDeclKey(const Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetMangledNameOfCompilerAddedClass.html">GetMangledNameOfCompilerAddedClass</a></span>
+<div class="desc">Get the mangled name of a compiler-added class</div>
+<div class="sig">inline std::string GetMangledNameOfCompilerAddedClass(const std::string&amp; className)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetOptPkgName.html">GetOptPkgName</a></span>
+<div class="desc">Get the optimized std package name</div>
+<div class="sig">inline std::string GetOptPkgName(const std::string&amp; pkgName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetParentDecl.html">GetParentDecl</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;const Decl&gt; GetParentDecl(const FuncDecl&amp; funcDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetSpecialFuncName.html">GetSpecialFuncName</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetSpecialFuncName(const FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetTypeArgsQualifiedName.html">GetTypeArgsQualifiedName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTypeArgsQualifiedName(const std::vector&lt;Type*&gt;&amp; typeArgs, bool forNameFieldOfTi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetTypeQualifiedName.html">GetTypeQualifiedName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTypeQualifiedName(const CHIR::Type&amp; t, bool forNameFieldOfTi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/GetTypeQualifiedNameOfCustomType.html">GetTypeQualifiedNameOfCustomType</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTypeQualifiedNameOfCustomType(const CHIR::CustomType&amp; type, bool forNameFieldOfTi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsAutoBoxedBaseDecl.html">IsAutoBoxedBaseDecl</a></span>
+<div class="desc">Check if a declaration is an auto-boxed base declaration</div>
+<div class="sig">inline bool IsAutoBoxedBaseDecl(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsDefaultParamFuncEncode.html">IsDefaultParamFuncEncode</a></span>
+<div class="desc">Determine whether the code is a default param function code. _CPI&lt;path&gt;&lt;function-name&gt;H&lt;type&gt;+E&lt;name&gt;H&lt;type&gt;+</div>
+<div class="sig">bool IsDefaultParamFuncEncode(std::string&amp; mangled)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsGeneralEntity.html">IsGeneralEntity</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsGeneralEntity(EntityType entityTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsGeneralType.html">IsGeneralType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsGeneralType(BaseType bt)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsGlobalEncode.html">IsGlobalEncode</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsGlobalEncode(std::string&amp; mangled)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsMangledToExportForTestBefore.html">IsMangledToExportForTestBefore</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">bool IsMangledToExportForTestBefore(const Decl&amp; decl, const std::vector&lt;Ptr&lt;Node&gt;&gt;&amp; prefix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsPrimitiveType.html">IsPrimitiveType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsPrimitiveType(char ch)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsPropName.html">IsPropName</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsPropName(std::string&amp; mangled, size_t idx)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsSpecialName.html">IsSpecialName</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsSpecialName(std::string&amp; mangled, size_t idx, const std::unordered_map&lt;std::string, std::string&gt;&amp; map)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/IsVarDeclEncode.html">IsVarDeclEncode</a></span>
+<div class="desc">Determine whether the code is a var decl code. _CN&lt;path&gt;&lt;name&gt;E _CN&lt;path&gt;&lt;name&gt;K&lt;number&gt;E</div>
+<div class="sig">bool IsVarDeclEncode(std::string&amp; mangled)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleAccessibility.html">MangleAccessibility</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleAccessibility(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleArraySliceType.html">MangleArraySliceType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleArraySliceType(const CHIR::Type&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGen</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleBuiltinTypeImpl.html">MangleBuiltinTypeImpl</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::optional&lt;std::string&gt; MangleBuiltinTypeImpl(const std::string&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleConstantTypeAnnotation.html">MangleConstantTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleConstantTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleDeclAstKind.html">MangleDeclAstKind</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleDeclAstKind(ASTKind k)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleEnumElement.html">MangleEnumElement</a></span>
+<div class="desc">Generate a mangled name for an enumeration element</div>
+<div class="sig">inline std::string MangleEnumElement(const std::string&amp; enumDeclMangledName, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleFilePrivate.html">MangleFilePrivate</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleFilePrivate(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleFuncTypeAnnotation.html">MangleFuncTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleFuncTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleName.html">MangleName</a></span>
+<div class="desc">Mangle name</div>
+<div class="sig">inline std::string MangleName(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleOptionTypeAnnotation.html">MangleOptionTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleOptionTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleParenTypeAnnotation.html">MangleParenTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleParenTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ManglePrimitive.html">ManglePrimitive</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string ManglePrimitive(const ChirTypeKind&amp; kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleQualifiedTypeAnnotation.html">MangleQualifiedTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleQualifiedTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleRefTypeAnnotation.html">MangleRefTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleRefTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleTupleTypeAnnotation.html">MangleTupleTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleTupleTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleType(const AST::Type&amp; typeAnnotation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::TupleType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGenericN</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::StructType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGeneric</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::EnumType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGenericNa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::FuncType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGenericNa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::ClassType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGenericN</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::RawArrayType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGener</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::RefType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGenericNam</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::VArrayType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGeneric</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::CPointerType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGener</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::GenericType&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack,
+    bool useGeneri</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::Type&amp; t)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::Type&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack, bool useGenericName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleType.html">MangleType</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleType(const CHIR::Type&amp; t, const std::vector&lt;std::string&gt;&amp; genericsTypeStack)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/MangleVArrayTypeAnnotation.html">MangleVArrayTypeAnnotation</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string MangleVArrayTypeAnnotation(const AST::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/NeedCompressed.html">NeedCompressed</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool NeedCompressed(std::string&amp; identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/OverflowStrategyToString.html">OverflowStrategyToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string OverflowStrategyToString(OverflowStrategy ovf)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/RecursionEntity.html">RecursionEntity</a></span>
+<div class="desc">Generate the treeIdMap and obtain the compressed name. Compression of an entity.</div>
+<div class="sig">void RecursionEntity(const std::unique_ptr&lt;Entity&gt;&amp; entity, std::unordered_map&lt;std::string, size_t&gt;&amp; treeIdMap,
+    size</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/RecursionFuncEntity.html">RecursionFuncEntity</a></span>
+<div class="desc">Generate the treeIdMap and obtain the compressed name. Compression of a generic func entity.</div>
+<div class="sig">std::string RecursionFuncEntity(const std::unique_ptr&lt;Entity&gt;&amp; entity,
+    std::unordered_map&lt;std::string, size_t&gt;&amp; tree</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/RecursionHelper.html">RecursionHelper</a></span>
+<div class="desc">Help RecursionEntity achieve compressed generation. The meaning of the isReplaced is whether it is added to the suffix of the compressed.</div>
+<div class="sig">bool RecursionHelper(std::string&amp; name, std::unordered_map&lt;std::string, size_t&gt;&amp; treeIdMap, size_t&amp; mid,
+    std::string</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/RecursionType.html">RecursionType</a></span>
+<div class="desc">Generate the treeIdMap and obtain the compressed name. Compression of type.</div>
+<div class="sig">void RecursionType(const std::unique_ptr&lt;CJType&gt;&amp; ty, std::unordered_map&lt;std::string, size_t&gt;&amp; treeIdMap, size_t&amp; mid,
+ </div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/RecursionTypes.html">RecursionTypes</a></span>
+<div class="desc"></div>
+<div class="sig">inline void RecursionTypes(size_t&amp; idx, char pre, std::string&amp; compressed,
+    std::tuple&lt;size_t, std::vector&lt;std::uniqu</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ReplaceManglePrefixWith.html">ReplaceManglePrefixWith</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string ReplaceManglePrefixWith(const std::string&amp; mangledName, const std::string newPrefix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ReplaceSubstring.html">ReplaceSubstring</a></span>
+<div class="desc">Replace &quot;from&quot; in the string with &quot;to&quot;</div>
+<div class="sig">inline std::string ReplaceSubstring(std::string str, const std::string&amp; from, const std::string&amp; to)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/SpanningDefaultParamFuncDeclTree.html">SpanningDefaultParamFuncDeclTree</a></span>
+<div class="desc">Generate a tree for default param func decl. Iterates through the generated index mapping, and compresses mangled name.</div>
+<div class="sig">bool SpanningDefaultParamFuncDeclTree(std::vector&lt;std::unique_ptr&lt;Entity&gt;&gt;&amp; entities, std::string&amp; mangled,
+    std::str</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/SpanningFuncDeclTree.html">SpanningFuncDeclTree</a></span>
+<div class="desc">Generate a tree for func decl. Iterates through the generated index mapping, and compresses mangled name.</div>
+<div class="sig">bool SpanningFuncDeclTree(std::vector&lt;std::unique_ptr&lt;Entity&gt;&gt;&amp; entities, std::string&amp; mangled,
+    std::string&amp; compres</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/SpanningVarDeclTree.html">SpanningVarDeclTree</a></span>
+<div class="desc">Generate a tree for var decl. Iterates through the generated index mapping, and compresses mangled name.</div>
+<div class="sig">bool SpanningVarDeclTree(std::vector&lt;std::unique_ptr&lt;Entity&gt;&gt;&amp; entities, std::string&amp; mangled,
+    std::string&amp; compress</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/StripCangjieAt.html">StripCangjieAt</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string StripCangjieAt(std::string&amp; identifier, size_t &amp;pid)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/StripCangjiePrefix.html">StripCangjiePrefix</a></span>
+<div class="desc">Get identifier without prefix &#x27;_C&#x27;</div>
+<div class="sig">inline std::string StripCangjiePrefix(std::string identifier)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/StripCangjiePrefix.html">StripCangjiePrefix</a></span>
+<div class="desc">Get identifier without prefix &#x27;_C&#x27;</div>
+<div class="sig">inline std::string StripCangjiePrefix(std::string&amp; identifier, size_t &amp;pid)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ToBase62.html">ToBase62</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ToBase62(uint64_t value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/ToHex.html">ToHex</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string ToHex(uint64_t val)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/TryParsePath.html">TryParsePath</a></span>
+<div class="desc">Get Entities of path. Complying with the mangle rule of the entity.</div>
+<div class="sig">std::vector&lt;std::unique_ptr&lt;Entity&gt;&gt; TryParsePath(std::string&amp; mangled, std::string&amp; rest, bool&amp; isCompressed)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [&amp;ctx](const Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(&amp;pkg, [this](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(key, [this, &amp;key](const Ptr&lt;Node&gt;&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(key, [this, &amp;key](const Ptr&lt;Node&gt;&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(key, [this, &amp;key](const Ptr&lt;Node&gt;&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/mangle/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(key, [this, &amp;key](const Ptr&lt;Node&gt;&amp; node)</div></div></div><h2>源文件 (10)</h2><div class="fl"><div class="fi">include/cangjie/Mangle/ASTMangler.h</div><div class="fi">include/cangjie/Mangle/BaseMangler.h</div><div class="fi">include/cangjie/Mangle/CHIRMangler.h</div><div class="fi">include/cangjie/Mangle/CHIRTypeManglingUtils.h</div><div class="fi">src/Mangle/ASTMangler.cpp</div><div class="fi">src/Mangle/BaseMangler.cpp</div><div class="fi">src/Mangle/CHIRManglingUtils.cpp</div><div class="fi">src/Mangle/CHIRTypeManglingUtils.cpp</div><div class="fi">src/Mangle/Compression.cpp</div><div class="fi">src/Mangle/Compression.h</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

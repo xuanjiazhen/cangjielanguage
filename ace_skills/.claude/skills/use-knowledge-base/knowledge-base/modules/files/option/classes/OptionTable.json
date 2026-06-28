@@ -1,0 +1,97 @@
+{
+  "moduleId": "option",
+  "className": "OptionTable",
+  "type": "class",
+  "headerFile": "include/cangjie/Option/OptionTable.h",
+  "implFiles": [],
+  "description": "Option table to handle raw options information, parse arguments.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "OptionInfo",
+    "ArgType"
+  ],
+  "methods": [
+    {
+      "name": "frontendMode",
+      "signature": "frontendMode(frontendMode)",
+      "description": "",
+      "visibility": "public",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseArgs",
+      "signature": "bool ParseArgs(const std::vector<std::string>& argsStrs, ArgList& argList)",
+      "description": "Parse all arguments from raw arguments string. Including parsing files and separated options",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Usage",
+      "signature": "void Usage(Options::Backend backend, std::set<Options::Group> groups, bool showExperimental = false)",
+      "description": "Print help text",
+      "visibility": "public",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseArgumentName",
+      "signature": "std::pair<std::string, std::optional<std::string>> ParseArgumentName(const std::string& argStr) const",
+      "description": "A help function for parsing joined arguments. The first element of return is argument name and the second element of return is argument value. Joined argument '-joined-arg=value' has argument name '-joined-arg' and argument value 'value'. For other type of arguments, argument name is itself, argument value is nullopt",
+      "visibility": "private",
+      "line": 239,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseOptionArg",
+      "signature": "std::optional<OptionArgInstance> ParseOptionArg(const std::string& argStr)",
+      "description": "A help method for ParseArgs. This argument parser only process an argument string without any spaces in it. As a result, ParseOneArg accepts Flag kind and Joined kind Arguments, for example: -xxx and -yyy=111. In the case of Separated kind arguments, the argument is parsed partically. We have to get the next argument to finish parsing a separated argument option",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseShortTermArgs",
+      "signature": "bool ParseShortTermArgs(const std::vector<std::string>& argsStrs, size_t& idx, ArgList& argList)",
+      "description": "Consume one or more arguments to get a complete Arg object and insert into given ArgList",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseSeparatedArgValue",
+      "signature": "bool ParseSeparatedArgValue(OptionArgInstance& arg, const std::vector<std::string>& argsStrs, size_t& idx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ShouldArgumentBeRecognized",
+      "signature": "bool ShouldArgumentBeRecognized(const std::string& argName, bool hasValue, const OptionTable::OptionInfo& i)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintInfo",
+      "signature": "void PrintInfo(const OptionInfo& info, Options::Backend backend, bool showExperimental) const",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 77
+}

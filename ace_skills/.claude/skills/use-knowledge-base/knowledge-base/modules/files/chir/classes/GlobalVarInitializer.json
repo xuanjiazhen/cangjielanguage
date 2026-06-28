@@ -1,0 +1,265 @@
+{
+  "moduleId": "chir",
+  "className": "GlobalVarInitializer",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Run",
+      "signature": "void Run(const AST::Package& pkg, const InitOrder& initOrder)",
+      "description": "generate global var init function",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePackageInit",
+      "signature": "void CreatePackageInit(const AST::Package& curPackage, const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePackageLiteralInit",
+      "signature": "void CreatePackageLiteralInit(const AST::Package& curPackage, const InitOrder& initOrder)",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreparePackageInit",
+      "signature": "inline std::pair<Func*, Block*> PreparePackageInit(const AST::Package& curPackage)",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreparePackageLiteralInit",
+      "signature": "inline std::pair<Func*, Block*> PreparePackageLiteralInit(const AST::Package& curPackage)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertInitializerIntoPackageInitializer",
+      "signature": "void InsertInitializerIntoPackageInitializer(FuncBase& init, Func& packageInit)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateSingleInitializer",
+      "signature": "FuncBase* TranslateSingleInitializer(const AST::VarDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIncrementalNoChange",
+      "signature": "bool IsIncrementalNoChange(const AST::VarDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateInitializerToFunction",
+      "signature": "Func* TranslateInitializerToFunction(const AST::VarDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateIncrementalNoChangeVar",
+      "signature": "ImportedFunc* TranslateIncrementalNoChangeVar(const AST::VarDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGlobalVariable",
+      "signature": "Ptr<Value> GetGlobalVariable(const AST::VarDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveInitializerForVarDecl",
+      "signature": "void RemoveInitializerForVarDecl(const AST::VarDecl& varDecl, Func& fileInit) const",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryGetFileInitialializer",
+      "signature": "Ptr<Func> TryGetFileInitialializer(const AST::File& file, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFileInitializer",
+      "signature": "Ptr<Func> TranslateFileInitializer(const AST::File& file, const std::vector<Ptr<const AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateFileLiteralInitializer",
+      "signature": "Ptr<Func> TranslateFileLiteralInitializer(const AST::File& file, const std::vector<Ptr<const AST::Decl>>& decls)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateVarWithPatternInitializer",
+      "signature": "Func* TranslateVarWithPatternInitializer(const AST::VarWithPatternDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateWildcardPatternInitializer",
+      "signature": "Func* TranslateWildcardPatternInitializer(const AST::VarWithPatternDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateTupleOrEnumPatternInitializer",
+      "signature": "Func* TranslateTupleOrEnumPatternInitializer(const AST::VarWithPatternDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FillGVInitFuncWithApplyAndExit",
+      "signature": "void FillGVInitFuncWithApplyAndExit(const std::vector<Ptr<Value>>& varInitFuncs)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddImportedPackageInit",
+      "signature": "void AddImportedPackageInit(const AST::Package& curPackage, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImportsInitFunc",
+      "signature": "Ptr<Func> GetImportsInitFunc(const AST::Package& curPackage, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateImportsInitFunc",
+      "signature": "Ptr<Func> CreateImportsInitFunc(const AST::Package& curPackage, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateImportsInit",
+      "signature": "void UpdateImportsInit(const AST::Package& curPackage, Func& importsInitFunc, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGenericInstantiatedInit",
+      "signature": "void AddGenericInstantiatedInit()",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GeneratePackageInitBase",
+      "signature": "Ptr<Func> GeneratePackageInitBase(const AST::Package& curPackage, const std::string& suffix = \"\")",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertAnnotationVarInitInto",
+      "signature": "void InsertAnnotationVarInitInto(Func& packageInit)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedVarLiteralInitFunc",
+      "signature": "bool NeedVarLiteralInitFunc(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateVarInit",
+      "signature": "FuncBase* TranslateVarInit(const AST::Decl& var)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "ArrayListConstStartOpt",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/ArrayListConstStartOpt.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: optimization for cangjie array list loop and start point. 1. inline special func with array loop function. 2. replace start point call with const zero.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Ptr<const Package>& package)",
+      "description": "run array list start optimization on a certain package CHIR IR",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEffectMap",
+      "signature": "const OptEffectCHIRMap& GetEffectMap() const",
+      "description": "Get effect map after this pass",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNeedRewrite",
+      "signature": "bool CheckNeedRewrite(const Apply& apply) const",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStartAddIndexExpression",
+      "signature": "bool IsStartAddIndexExpression(const Field& field, bool isIteratorFunc) const",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteStartWithConstZero",
+      "signature": "void RewriteStartWithConstZero(Expression& oldExpr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

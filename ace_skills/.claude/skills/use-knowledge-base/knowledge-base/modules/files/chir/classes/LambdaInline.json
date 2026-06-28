@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "LambdaInline",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/LambdaInline.h",
+  "implFiles": [],
+  "description": "inline lambda expression if meet condition as blow: 1. only have one consumer as a callee to apply expression. 2. only have one consumer as a parameter to apply expression, which will not escape in new function",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "LambdaInline",
+      "signature": "LambdaInline(CHIRBuilder& builder, const GlobalOptions& opts)",
+      "description": "lambda inline constructor",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InlineLambda",
+      "signature": "void InlineLambda(const std::vector<Lambda*>& funcs)",
+      "description": "interface to do lambda inline",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnLambda",
+      "signature": "void RunOnLambda(Lambda& lambda)",
+      "description": "run on single lambda",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLambdaPassToEasyFunc",
+      "signature": "bool IsLambdaPassToEasyFunc(const Lambda& lambda) const",
+      "description": "judge whether you can do optimization ob a lambda if it is passed to a new easy function.",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

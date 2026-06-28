@@ -1,0 +1,79 @@
+{
+  "moduleId": "sema",
+  "className": "DesugarMirrors",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Desugars all members of every @ObjCMirror/@ObjCMirror/",
+  "baseClasses": [
+    "Handler<DesugarMirrors",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarTopLevelFunc",
+      "signature": "void DesugarTopLevelFunc(InteropContext& ctx, AST::FuncDecl& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarMethod",
+      "signature": "void DesugarMethod(InteropContext& ctx, AST::ClassLikeDecl& mirror, AST::FuncDecl& method)",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarCtor",
+      "signature": "void DesugarCtor(InteropContext& ctx, AST::ClassLikeDecl& mirror, AST::FuncDecl& ctor)",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarStaticMethodInitializer",
+      "signature": "void DesugarStaticMethodInitializer(InteropContext& ctx, AST::FuncDecl& initializer)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarProp",
+      "signature": "void DesugarProp(InteropContext& ctx, AST::ClassLikeDecl& mirror, AST::PropDecl& prop)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DesugarField",
+      "signature": "void DesugarField(InteropContext& ctx, AST::ClassLikeDecl& mirror, AST::PropDecl& field)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 237
+}

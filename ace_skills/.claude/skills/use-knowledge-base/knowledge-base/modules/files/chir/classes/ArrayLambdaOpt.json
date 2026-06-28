@@ -1,0 +1,85 @@
+{
+  "moduleId": "chir",
+  "className": "ArrayLambdaOpt",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/ArrayLambdaOpt.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: optimize CHIR IR from lambda function init to value init.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ArrayLambdaOpt",
+      "signature": "explicit ArrayLambdaOpt(CHIRBuilder& builder)",
+      "description": "constructor of array lambda optimization pass",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Ptr<const Package>& package, bool isDebug)",
+      "description": "run array lambda optimization on a certain package CHIR IR",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<Func>& func, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCanRewriteLambda",
+      "signature": "Ptr<Constant> CheckCanRewriteLambda(const Ptr<Expression>& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIfLambdaReturnConst",
+      "signature": "Ptr<Constant> CheckIfLambdaReturnConst(const Lambda& lambda) const",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteArrayInitFunc",
+      "signature": "void RewriteArrayInitFunc(Apply& apply, const Ptr<const Constant>& constant)",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCanRewriteZeroValue",
+      "signature": "Ptr<Intrinsic> CheckCanRewriteZeroValue(const Ptr<Expression>& expr) const",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteZeroValue",
+      "signature": "void RewriteZeroValue(const Ptr<RawArrayInitByValue>& init, const Ptr<Intrinsic>& zeroVal) const",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

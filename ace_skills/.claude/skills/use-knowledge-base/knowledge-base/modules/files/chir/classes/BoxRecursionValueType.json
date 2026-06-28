@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "BoxRecursionValueType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/BoxRecursionValueType.h",
+  "implFiles": [],
+  "description": "CHIR Normal Pass: add box and unbox between of several certain expressions, such as GetElementRef, tuple.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BoxRecursionValueType",
+      "signature": "BoxRecursionValueType(Package& pkg, CHIRBuilder& builder)",
+      "description": "constructor for pass to add box and unbox expressions",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "void Run()",
+      "description": "main process to add box and unbox expressions",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxTypeForRecursionEnum",
+      "signature": "void CreateBoxTypeForRecursionEnum()",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxTypeForRecursionStruct",
+      "signature": "void CreateBoxTypeForRecursionStruct()",
+      "description": "",
+      "visibility": "private",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertBoxAndUnboxExprForRecursionValueType",
+      "signature": "void InsertBoxAndUnboxExprForRecursionValueType()",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

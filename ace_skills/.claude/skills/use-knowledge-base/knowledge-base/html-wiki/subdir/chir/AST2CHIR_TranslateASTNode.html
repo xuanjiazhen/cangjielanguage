@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AST2CHIR/TranslateASTNode - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="AST2CHIR.html">AST2CHIR</a> / TranslateASTNode</div>
+<h1>AST2CHIR/TranslateASTNode</h1><div class="desc-badge">AST 节点翻译，将各类 AST 节点转换为对应的 CHIR 指令</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">15</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">15</div><div class="l">类</div></div>
+<div class="stat"><div class="n">60</div><div class="l">函数</div></div>
+</div><h2>类 (15)</h2><div class="card">
+<h3><a href="../../class/chir/A.html">A</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/BindingConfig.html">BindingConfig</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/DanglingBlock.html">DanglingBlock</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/EnumMatchInfo.html">EnumMatchInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/FinallyControlVal.html">FinallyControlVal</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/ForinBGs.html">ForinBGs</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/InstCalleeInfo.html">InstCalleeInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/LeftValueInfo.html">LeftValueInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/ScopeContext.html">ScopeContext</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/SecondSwitchInfo.html">SecondSwitchInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><div class="card">
+<h3><a href="../../class/chir/TranslateCondCtrlExpr.html">TranslateCondCtrlExpr</a></h3>
+<div class="desc">词法分析</div>
+<div class="meta">22 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/TranslateForInExpr.html">TranslateForInExpr</a></h3>
+<div class="desc">for (i in a..=b:1 where guard) { body }  translates into:  if a &lt;= b { var iter = a var cond = true ForInClosedRange(iter, cond) { #body: let i = Load(iter) if guard { body } GoTo(#cond) #cond: // cond is true here cond = i != b // != instead of &lt;= is where the optimisation goes GoTo(#latch) #latch: iter = i + 1 GoTo(#body) } } ()</div>
+<div class="meta">14 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/TranslateIfExpr.html">TranslateIfExpr</a></h3>
+<div class="desc"></div>
+<div class="meta">13 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/TranslateWhileExpr.html">TranslateWhileExpr</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/Translator.html">Translator</a></h3>
+<div class="desc"></div>
+<div class="meta">35 方法 · include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div></div><h2>函数 (60)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CanActualFuncBeMovedInSpecific.html">CanActualFuncBeMovedInSpecific</a></span>
+<div class="desc">public common interface I { common func foo6(): Unit { println(&quot;I::foo6 common&quot;) } }  public common interface I2 &lt;: I {}  public struct A &lt;: I2 {}  public func runInCommon() { let a = A() // NOTE: foo6 call MUST NOT be devirtualized // `Invoke` should be generated instead of `Apply` // Because of implementation can be moved to more close parent(I2) a.foo6() }  // NOTE: More precise check: there is common class parent that is child of those providing current implementation.</div>
+<div class="sig">inline bool CanActualFuncBeMovedInSpecific(const Type&amp; thisType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectBlockBodyNodes.html">CollectBlockBodyNodes</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Ptr&lt;AST::Node&gt;&gt; CollectBlockBodyNodes(const AST::Block&amp; block, const GenericInstantiationManager* gim</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectInstantiatedFuncNodes.html">CollectInstantiatedFuncNodes</a></span>
+<div class="desc"></div>
+<div class="sig">static void CollectInstantiatedFuncNodes(std::vector&lt;Ptr&lt;AST::Node&gt;&gt;&amp; nodes, const AST::FuncDecl&amp; genericFunc, const Gen</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateBlock.html">CreateBlock</a></span>
+<div class="desc">创建</div>
+<div class="sig">Block* CreateBlock()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateWrappedTypeCast.html">CreateWrappedTypeCast</a></span>
+<div class="desc">Create a typecast or some equivalent expressions that represent a typecast.</div>
+<div class="sig">TypeCast* CreateWrappedTypeCast(Type* ty, Value* operand, Block* parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateWrappedTypeCast.html">CreateWrappedTypeCast</a></span>
+<div class="desc">Create a typecast or some equivalent expressions that represent a typecast.</div>
+<div class="sig">TypeCast* CreateWrappedTypeCast(const DebugLocation&amp; loc, Type* ty, Value* operand, Block* parent)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DeclaredInDifferentFiles.html">DeclaredInDifferentFiles</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool DeclaredInDifferentFiles(const AST::Decl&amp; d1, const AST::Decl&amp; d2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ForInClosedRange.html">ForInClosedRange</a></span>
+<div class="desc"></div>
+<div class="sig"> ForInClosedRange(iter, cond)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncDeclIsOpen.html">FuncDeclIsOpen</a></span>
+<div class="desc"></div>
+<div class="sig">bool FuncDeclIsOpen(const AST::FuncDecl&amp; funcDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBlockByAST.html">GetBlockByAST</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Block&gt; GetBlockByAST(const AST::Block&amp; block)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetConstPatternVal.html">GetConstPatternVal</a></span>
+<div class="desc"></div>
+<div class="sig">uint64_t GetConstPatternVal(const AST::ConstPattern&amp; constPattern)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetCurrentFunc.html">GetCurrentFunc</a></span>
+<div class="desc"></div>
+<div class="sig">Func* GetCurrentFunc()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetGenericDecl.html">GetGenericDecl</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;AST::Decl&gt; GetGenericDecl(const AST::Decl* instantiation)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetIdentifierToPrint.html">GetIdentifierToPrint</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">static const std::string&amp; GetIdentifierToPrint(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetRealEnumPattern.html">GetRealEnumPattern</a></span>
+<div class="desc"></div>
+<div class="sig">const AST::EnumPattern&amp; GetRealEnumPattern(const AST::Pattern&amp; pattern)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetSourceExprByMatchExpr.html">GetSourceExprByMatchExpr</a></span>
+<div class="desc"></div>
+<div class="sig">inline SourceExpr GetSourceExprByMatchExpr(const AST::MatchExpr&amp; matchExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetSuperInstanceVarSize.html">GetSuperInstanceVarSize</a></span>
+<div class="desc"></div>
+<div class="sig">uint64_t GetSuperInstanceVarSize(const Type&amp; thisType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasDelegatedThisCall.html">HasDelegatedThisCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasDelegatedThisCall(const AST::FuncBody&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasTypeOfNothing.html">HasTypeOfNothing</a></span>
+<div class="desc">Type of match expression may be type of expected target, we need to check all branch for real nothing typed control flow.</div>
+<div class="sig">inline bool HasTypeOfNothing(const AST::MatchExpr&amp; matchExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HasTypeOfNothing.html">HasTypeOfNothing</a></span>
+<div class="desc">Type of try expression may be type of expected target, we need to check try body and all catch blocks for real nothing typed control flow.</div>
+<div class="sig">static inline bool HasTypeOfNothing(const AST::TryExpr&amp; tryExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InheritedChainHasCommon.html">InheritedChainHasCommon</a></span>
+<div class="desc"></div>
+<div class="sig">bool InheritedChainHasCommon(const CustomTypeDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsArrayEleTypePrimitive.html">IsArrayEleTypePrimitive</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsArrayEleTypePrimitive(const CHIR::Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCallRegularInit.html">IsCallRegularInit</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCallRegularInit(const AST::CallExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCallingConstructor.html">IsCallingConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCallingConstructor(const AST::CallExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCopiedSrcFuncFromInterface.html">IsCopiedSrcFuncFromInterface</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCopiedSrcFuncFromInterface(const AST::Decl* decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCtorCall.html">IsCtorCall</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCtorCall(const AST::CallExpr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsInsideCFuncLambda.html">IsInsideCFuncLambda</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInsideCFuncLambda(const CHIR::Block&amp; bl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsMemberFuncOfBox.html">IsMemberFuncOfBox</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsMemberFuncOfBox(const AST::Decl* decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsMemberFuncOfExtend.html">IsMemberFuncOfExtend</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsMemberFuncOfExtend(const AST::Decl* decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsNonConstructorMemberFunc.html">IsNonConstructorMemberFunc</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsNonConstructorMemberFunc(const AST::FuncDecl* func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOptimizableEnumPatterns.html">IsOptimizableEnumPatterns</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsOptimizableEnumPatterns(const std::vector&lt;OwnedPtr&lt;AST::Pattern&gt;&gt;&amp; patterns)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsUnnecessarySuperCall.html">IsUnnecessarySuperCall</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsUnnecessarySuperCall(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NeedCreateDebugForFirstParam.html">NeedCreateDebugForFirstParam</a></span>
+<div class="desc">创建</div>
+<div class="sig">bool NeedCreateDebugForFirstParam(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintDebugMessage.html">PrintDebugMessage</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintDebugMessage(bool isDebug, const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ShouldCreateAlloc.html">ShouldCreateAlloc</a></span>
+<div class="desc">创建</div>
+<div class="sig">bool ShouldCreateAlloc(const AST::VarDecl&amp; decl, const Cangjie::GlobalOptions&amp; opts, bool rValueIsEmpty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ShouldInGlobalTable.html">ShouldInGlobalTable</a></span>
+<div class="desc"></div>
+<div class="sig">static bool ShouldInGlobalTable(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SkipConstructorInSpecificMerging.html">SkipConstructorInSpecificMerging</a></span>
+<div class="desc"></div>
+<div class="sig">bool SkipConstructorInSpecificMerging(EnumDef&amp; enumDef, const AST::Decl&amp; newCtor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TranslateForInClosedRangeOne.html">TranslateForInClosedRangeOne</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Value&gt; TranslateForInClosedRangeOne(Translator&amp; tr, const ForInExpr&amp; forInExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryCreateCastWithOV.html">TryCreateCastWithOV</a></span>
+<div class="desc">创建</div>
+<div class="sig">Expression* TryCreateCastWithOV(Block* parent, bool mayThrowE, OverflowStrategy ofs, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryCreateExceptionTerminator.html">TryCreateExceptionTerminator</a></span>
+<div class="desc">创建</div>
+<div class="sig">TEx* TryCreateExceptionTerminator(Block&amp; parent, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TryCreateWithOV.html">TryCreateWithOV</a></span>
+<div class="desc">创建</div>
+<div class="sig">Expression* TryCreateWithOV(Block* parent, bool mayThrowE, OverflowStrategy ofs, Args&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/Visit.html">Visit</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Value&gt; Visit(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/WithoutEnumSubPattern.html">WithoutEnumSubPattern</a></span>
+<div class="desc"></div>
+<div class="sig">bool WithoutEnumSubPattern(const AST::MatchExpr&amp; match)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/f.html">f</a></span>
+<div class="desc"></div>
+<div class="sig">func f()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      static func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      static func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      public func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">mut func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*      static func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">static func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">public func goo(x: C)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">mut func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">mut func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">static public func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">static public func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig"> init()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/match.html">match</a></span>
+<div class="desc"></div>
+<div class="sig">* match(sel)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/runInCommon.html">runInCommon</a></span>
+<div class="desc"></div>
+<div class="sig">public func runInCommon()</div></div><h2>源文件 (15)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateAnnotation.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateArrayLit.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateBlock.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateClassDecl.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateEnumDecl.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateTryExpr.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/TranslateVarDecl.cpp</div><div class="fi">src/CHIR/AST2CHIR/TranslateASTNode/Translator.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

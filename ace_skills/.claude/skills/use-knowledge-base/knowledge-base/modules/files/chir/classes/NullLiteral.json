@@ -1,0 +1,44 @@
+{
+  "moduleId": "chir",
+  "className": "NullLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "NullLiteral in CHIR",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NullLiteral",
+      "signature": "explicit NullLiteral(Type* ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~NullLiteral",
+      "signature": "~NullLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 186
+}

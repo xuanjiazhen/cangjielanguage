@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "StoreElementRef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Store a value to the corresponding child element  Cangjie Code: struct S { var a = 1 } var x = S() x.a = 2  // `2` is the source value, `x` is the location, the path is { 0 }",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetValue",
+      "signature": "Value* GetValue() const",
+      "description": "Retrieves the source value",
+      "visibility": "public",
+      "line": 682,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLocation",
+      "signature": "Value* GetLocation() const",
+      "description": "Retrieves the location",
+      "visibility": "public",
+      "line": 689,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPath",
+      "signature": "const std::vector<uint64_t>& GetPath() const",
+      "description": "Retrieves the path",
+      "visibility": "public",
+      "line": 696,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StoreElementRef",
+      "signature": "~StoreElementRef() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 704,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "StoreElementRef* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 712,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 670
+}

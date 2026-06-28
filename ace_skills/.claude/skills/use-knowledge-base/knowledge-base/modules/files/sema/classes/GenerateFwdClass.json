@@ -1,0 +1,250 @@
+{
+  "moduleId": "sema",
+  "className": "GenerateFwdClass",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Generates forward class for `public open class A` in Cangjie:",
+  "baseClasses": [
+    "Handler<GenerateFwdClass",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 460,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFwdClassDecl",
+      "signature": "OwnedPtr<AST::ClassDecl> GenerateFwdClassDecl(AST::ClassDecl& decl)",
+      "description": "Generate forward class for open class. includes: // helper fields, objc object handle, mutex etc. // constructors // member override implementations for open methods of A // member implementations directly call open methods in A",
+      "visibility": "private",
+      "line": 471,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateInitCJObject",
+      "signature": "void GenerateInitCJObject(AST::FuncDecl& ctor, AST::FuncDecl& fwdCtor)",
+      "description": "Generate",
+      "visibility": "private",
+      "line": 476,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateDeleteCJObject",
+      "signature": "void GenerateDeleteCJObject()",
+      "description": "Generate",
+      "visibility": "private",
+      "line": 481,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateLockOrUnlockCJObject",
+      "signature": "void GenerateLockOrUnlockCJObject(bool isLock)",
+      "description": "Generate",
+      "visibility": "private",
+      "line": 486,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFwdMemberFuncWrapper",
+      "signature": "void GenerateFwdMemberFuncWrapper(AST::FuncDecl& decl, AST::FuncDecl& impl)",
+      "description": "Generate",
+      "visibility": "private",
+      "line": 492,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCtors",
+      "signature": "void GenerateCtors(AST::ClassDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 494,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMemberFuncsAndWrappers",
+      "signature": "void GenerateMemberFuncsAndWrappers(AST::ClassDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 495,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateObjVar",
+      "signature": "void GenerateObjVar()",
+      "description": "Generate member variable for objc object. `let obj: NativeObjCId`",
+      "visibility": "private",
+      "line": 501,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateOverrideMaskVar",
+      "signature": "void GenerateOverrideMaskVar()",
+      "description": "Generate member variable for objc overrideMask. `let overrideMask: UInt64`",
+      "visibility": "private",
+      "line": 507,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCjFinalizableVar",
+      "signature": "void GenerateCjFinalizableVar()",
+      "description": "Generate member variable for cj finalizable. `let cjFinalizable: Bool = false`",
+      "visibility": "private",
+      "line": 513,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateMtxVar",
+      "signature": "void GenerateMtxVar()",
+      "description": "Generate member variable for mutex (std.sync.Mutex). `let mtx: ForwarderMutex = ForwarderMutex()`",
+      "visibility": "private",
+      "line": 519,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateObjcObjForPureCJ",
+      "signature": "void GenerateObjcObjForPureCJ(AST::ClassDecl& decl)",
+      "description": "Generate global func for pure cangjie object create objective-c object. `static func objcObjForPureCJ(cjA: A): NativeObjCId`",
+      "visibility": "private",
+      "line": 524,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateConstructor4FwdClass",
+      "signature": "void GenerateConstructor4FwdClass(AST::FuncDecl& decl)",
+      "description": "Generate forward class constructor `init(obj: NativeObjCId, overrideMask: UInt64, ...)`",
+      "visibility": "private",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateObjcObj4FwdClass",
+      "signature": "void GenerateObjcObj4FwdClass()",
+      "description": "Generate forward class objcObj `func objcObj(): NativeObjCId`",
+      "visibility": "private",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAutoreleased4FwdClass",
+      "signature": "void GenerateAutoreleased4FwdClass()",
+      "description": "Generate forward class objcObj `func objcObjAutoreleased(): NativeObjCId`",
+      "visibility": "private",
+      "line": 540,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateImplMethod4FwdClass",
+      "signature": "Ptr<AST::FuncDecl> GenerateImplMethod4FwdClass(AST::FuncDecl& decl)",
+      "description": "Generate forward class implementation method `func fooImpl()`",
+      "visibility": "private",
+      "line": 545,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateOverrideMethod4FwdClass",
+      "signature": "void GenerateOverrideMethod4FwdClass(AST::FuncDecl& decl, Ptr<AST::FuncDecl> impl, size_t mid)",
+      "description": "Generate forward class override method `public/protected override func foo()`",
+      "visibility": "private",
+      "line": 550,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFinalizer4FwdClass",
+      "signature": "void GenerateFinalizer4FwdClass()",
+      "description": "Generate forward class finalizer `~init()`",
+      "visibility": "private",
+      "line": 555,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutIntoFwdClass",
+      "signature": "void PutIntoFwdClass(OwnedPtr<AST::Decl> decl)",
+      "description": "Put declaration into forward class",
+      "visibility": "private",
+      "line": 559,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThisOfFwdClass",
+      "signature": "OwnedPtr<AST::RefExpr> CreateThisOfFwdClass()",
+      "description": "Create `this` reference of forward class.",
+      "visibility": "private",
+      "line": 563,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMemberAccessOfFwdClass",
+      "signature": "OwnedPtr<AST::MemberAccess> CreateMemberAccessOfFwdClass(AST::Decl& decl)",
+      "description": "Create `this.${decl}` of forward class.",
+      "visibility": "private",
+      "line": 567,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAutoReleaseCall",
+      "signature": "OwnedPtr<AST::Expr> CreateAutoReleaseCall(AST::FuncDecl& decl, const std::vector<OwnedPtr<AST::FuncParam>>& params)",
+      "description": "Create `withAutoreleasePool({ => ... })`",
+      "visibility": "private",
+      "line": 576,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMaskCond",
+      "signature": "OwnedPtr<AST::Expr> CreateMaskCond(size_t mid)",
+      "description": "Create `this.overrideMask & (1 << ${mid})) != 0`",
+      "visibility": "private",
+      "line": 580,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clear",
+      "signature": "void Clear()",
+      "description": "Clear temporary data.",
+      "visibility": "private",
+      "line": 584,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PutIntoContext",
+      "signature": "void PutIntoContext(OwnedPtr<AST::Decl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 586,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 458
+}

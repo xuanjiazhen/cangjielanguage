@@ -1,0 +1,45 @@
+{
+  "moduleId": "chir",
+  "className": "Exit",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "Exit current function",
+  "baseClasses": [
+    "Terminator"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "Exit",
+      "signature": "explicit Exit(Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Exit",
+      "signature": "~Exit() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Exit* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 213
+}

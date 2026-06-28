@@ -1,0 +1,211 @@
+{
+  "moduleId": "ast",
+  "className": "ASTContext",
+  "type": "class",
+  "headerFile": "include/cangjie/AST/ASTContext.h",
+  "implFiles": [],
+  "description": "AST Context for sema and codegen.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ASTContext",
+      "signature": "ASTContext(DiagnosticEngine& diag, AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ASTContext",
+      "signature": "~ASTContext() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteDesugarExpr",
+      "signature": "void DeleteDesugarExpr(OwnedPtr<AST::Expr>& desugar)",
+      "description": "Delete desugar expr do two things: 1. Recursively delete inverted indexes of the sub symbols of the symbol. 2. Reset the desugar expr.",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteInvertedIndexes",
+      "signature": "void DeleteInvertedIndexes(Ptr<AST::Node> root)",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteCurrentInvertedIndexes",
+      "signature": "void DeleteCurrentInvertedIndexes(Ptr<const AST::Node> node)",
+      "description": "",
+      "visibility": "public",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearTypeCheckCache",
+      "signature": "void ClearTypeCheckCache(const AST::Node& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveTypeCheckCache",
+      "signature": "void RemoveTypeCheckCache(const AST::Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipSynForCorrectTy",
+      "signature": "void SkipSynForCorrectTy(const AST::Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SkipSynForCorrectTyRec",
+      "signature": "void SkipSynForCorrectTyRec(const AST::Node& root)",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Reset",
+      "signature": "void Reset()",
+      "description": "Reset a AST context.",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageName",
+      "signature": "static std::string GetPackageName(Ptr<AST::Node> node)",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "HasTargetTy",
+      "signature": "bool HasTargetTy(Ptr<const AST::Node> node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddDeclName",
+      "signature": "void AddDeclName(const Names& names, AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveDeclByName",
+      "signature": "void RemoveDeclByName(const Names& names, const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclsByName",
+      "signature": "std::vector<Ptr<AST::Decl>> GetDeclsByName(const Names& names) const",
+      "description": "",
+      "visibility": "public",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreOuterVarWithPatternDecl",
+      "signature": "void StoreOuterVarWithPatternDecl(const AST::VarDecl& vd, AST::VarWithPatternDecl& vpd)",
+      "description": "Store outer variable with pattern declaration. @details This function stores a variable declaration from the outer scope that includes a pattern",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOuterVarDeclAbstract",
+      "signature": "AST::VarDeclAbstract& GetOuterVarDeclAbstract(AST::VarDecl& vd) const",
+      "description": "Get the outer variable declaration abstract. @details This function retrieves the abstract of a variable declaration from the outer scope",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InsertEnumConstructor",
+      "signature": "void InsertEnumConstructor(const std::string& name, size_t argSize, AST::Decl& decl, bool enableMacroInLsp)",
+      "description": "Insert an enum constructor. @details This function inserts a constructor for an enum type with the specified name, argument size, and declaration",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnumConstructor",
+      "signature": "bool IsEnumConstructor(const std::string& name) const",
+      "description": "",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindEnumConstructor",
+      "signature": "const std::vector<Ptr<AST::Decl>>& FindEnumConstructor(const std::string& name, size_t argSize) const",
+      "description": "Find an enum constructor. @details This function finds a constructor for an enum type with the specified name and argument size",
+      "visibility": "public",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Mem2Decls",
+      "signature": "std::set<Ptr<AST::Decl>> Mem2Decls(const AST::MemSig& memSig)",
+      "description": "",
+      "visibility": "public",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNodeInOriginalMacroCallNodes",
+      "signature": "bool IsNodeInOriginalMacroCallNodes(AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 74
+}

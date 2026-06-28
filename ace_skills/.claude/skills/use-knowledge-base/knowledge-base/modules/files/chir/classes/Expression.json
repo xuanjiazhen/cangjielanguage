@@ -1,0 +1,464 @@
+{
+  "moduleId": "chir",
+  "className": "Expression",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "class `Expression` is a base class for all expression in CHIR",
+  "baseClasses": [
+    "Base"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "Value",
+    "LocalVar",
+    "Block",
+    "BlockGroup",
+    "ExprTypeConverter"
+  ],
+  "methods": [
+    {
+      "name": "GetExprKind",
+      "signature": "ExprKind GetExprKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExprKindName",
+      "signature": "std::string GetExprKindName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExprMajorKind",
+      "signature": "ExprMajorKind GetExprMajorKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsApply",
+      "signature": "bool IsApply() const",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsApplyWithException",
+      "signature": "bool IsApplyWithException() const",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBinaryExpr",
+      "signature": "bool IsBinaryExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstant",
+      "signature": "bool IsConstant() const",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstantNull",
+      "signature": "bool IsConstantNull() const",
+      "description": "",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstantBool",
+      "signature": "bool IsConstantBool() const",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstantInt",
+      "signature": "bool IsConstantInt() const",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstantFloat",
+      "signature": "bool IsConstantFloat() const",
+      "description": "",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstantString",
+      "signature": "bool IsConstantString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDebug",
+      "signature": "bool IsDebug() const",
+      "description": "",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDynamicDispatch",
+      "signature": "bool IsDynamicDispatch() const",
+      "description": "",
+      "visibility": "public",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsField",
+      "signature": "bool IsField() const",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFuncCall",
+      "signature": "bool IsFuncCall() const",
+      "description": "",
+      "visibility": "public",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIntOpWithException",
+      "signature": "bool IsIntOpWithException() const",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInvoke",
+      "signature": "bool IsInvoke() const",
+      "description": "",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInvokeStaticBase",
+      "signature": "bool IsInvokeStaticBase() const",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLambda",
+      "signature": "bool IsLambda() const",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLoad",
+      "signature": "bool IsLoad() const",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTerminator",
+      "signature": "bool IsTerminator() const",
+      "description": "",
+      "visibility": "public",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTypeCast",
+      "signature": "bool IsTypeCast() const",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnaryExpr",
+      "signature": "bool IsUnaryExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBlockGroups",
+      "signature": "const std::vector<BlockGroup*>& GetBlockGroups() const",
+      "description": "Retrieves all block groups",
+      "visibility": "public",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetResult",
+      "signature": "LocalVar* GetResult() const",
+      "description": "Retrieves the result of the expression",
+      "visibility": "public",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetResultType",
+      "signature": "Type* GetResultType() const",
+      "description": "Retrieves the result type of the expression, if this expression is a terminator and not have result, then return nullptr",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentBlock",
+      "signature": "Block* GetParentBlock() const",
+      "description": "Retrieves the parent block of the expression",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParentBlockGroup",
+      "signature": "BlockGroup* GetParentBlockGroup() const",
+      "description": "Retrieves the parent block group of the expression",
+      "visibility": "public",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncOrLambdaBody",
+      "signature": "BlockGroup* GetFuncOrLambdaBody() const",
+      "description": "Retrieves the function or lambda body which this expression belongs to",
+      "visibility": "public",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc() const",
+      "description": "Retrieves the top-level function which this expression belongs to",
+      "visibility": "public",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumOfOperands",
+      "signature": "virtual size_t GetNumOfOperands() const",
+      "description": "Retrieves the number of operands",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetOperand",
+      "signature": "virtual Value* GetOperand(size_t idx) const",
+      "description": "Retrieves an operand by index",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetOperands",
+      "signature": "virtual std::vector<Value*> GetOperands() const",
+      "description": "Retrieves all operands",
+      "visibility": "public",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ReplaceOperand",
+      "signature": "virtual void ReplaceOperand(size_t idx, Value* newOperand)",
+      "description": "Replace old operand in specified position",
+      "visibility": "public",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ReplaceOperand",
+      "signature": "virtual void ReplaceOperand(Value* oldOperand, Value* newOperand)",
+      "description": "Replace old operand with the new one, if there are many old operands in same expression, then replace them all",
+      "visibility": "public",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "MoveAfter",
+      "signature": "void MoveAfter(Expression* expr)",
+      "description": "Remove this expression from its parent block, and insert it into after the @expr expression",
+      "visibility": "public",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MoveBefore",
+      "signature": "void MoveBefore(Expression* expr)",
+      "description": "Remove this expression from its parent block, and insert it into before the `expr` expression",
+      "visibility": "public",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MoveTo",
+      "signature": "void MoveTo(Block& block)",
+      "description": "Move this expression from current parent block to the end of another one",
+      "visibility": "public",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveSelfFromBlock",
+      "signature": "virtual void RemoveSelfFromBlock()",
+      "description": "Break all connection with its parent block and operands  that means you can not get its parent block and operands by this expression any more, and you can not get this expression by its parent block and its operands, too. But we don't free this expression's memory",
+      "visibility": "public",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ReplaceWith",
+      "signature": "virtual void ReplaceWith(Expression& newExpr)",
+      "description": "Replaces the current expression with a new expression",
+      "visibility": "public",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString(size_t indent = 0) const",
+      "description": "Converts the expression to a string representation",
+      "visibility": "public",
+      "line": 292,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "Converts the expression to a string representation and print out",
+      "visibility": "public",
+      "line": 297,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "virtual Expression* Clone(CHIRBuilder& builder, Block& parent) const = 0",
+      "description": "",
+      "visibility": "public",
+      "line": 299,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AppendOperand",
+      "signature": "void AppendOperand(Value& op)",
+      "description": "",
+      "visibility": "protected",
+      "line": 314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetParent",
+      "signature": "void SetParent(Block* newParent)",
+      "description": "",
+      "visibility": "protected",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseOperands",
+      "signature": "void EraseOperands()",
+      "description": "",
+      "visibility": "protected",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CommentToString",
+      "signature": "std::string CommentToString() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddExtraComment",
+      "signature": "std::string AddExtraComment(const std::string& comment) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 109
+}

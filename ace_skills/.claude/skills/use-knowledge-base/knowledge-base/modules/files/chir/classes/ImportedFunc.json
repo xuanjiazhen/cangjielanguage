@@ -1,0 +1,64 @@
+{
+  "moduleId": "chir",
+  "className": "ImportedFunc",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ImportedValue",
+    "FuncBase"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder",
+    "ValueTypeConverter"
+  ],
+  "methods": [
+    {
+      "name": "GetParamInfo",
+      "signature": "const std::vector<AbstractMethodParam>& GetParamInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 911,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetParamInfo",
+      "signature": "void SetParamInfo(std::vector<AbstractMethodParam>&& params)",
+      "description": "",
+      "visibility": "public",
+      "line": 912,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourcePackageName",
+      "signature": "const std::string& GetSourcePackageName() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 914,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ImportedFunc",
+      "signature": "~ImportedFunc() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 916,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 918,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 905
+}

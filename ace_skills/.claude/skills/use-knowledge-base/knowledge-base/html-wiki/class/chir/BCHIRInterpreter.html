@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BCHIRInterpreter - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Interpreter.html">Interpreter</a> / BCHIRInterpreter</div>
+<h1>BCHIRInterpreter</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Interpreter/BCHIRInterpreter.h</div><h2>Public 方法 (10)</h2><div class="mi pub" id="DebugGetMangledName">
+<span class="nm">DebugGetMangledName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Debug utility. Return a string with the mangled for a bytecode operation index</div>
+<div class="sig">std::string DebugGetMangledName(Bchir::ByteCodeIndex index) const</div>
+
+</div><div class="mi pub" id="DebugGetPosition">
+<span class="nm">DebugGetPosition</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Debug utility. Return a string with the code position for a bytecode operation index</div>
+<div class="sig">std::string DebugGetPosition(Bchir::ByteCodeIndex index)</div>
+
+</div><div class="mi pub" id="GetBchir">
+<span class="nm">GetBchir</span> <span class="tag tag-pub">public</span>
+<div class='desc'>access the Bchir being evaluated</div>
+<div class="sig">const Bchir&amp; GetBchir() const</div>
+
+</div><div class="mi pub" id="GetLastResult">
+<span class="nm">GetLastResult</span> <span class="tag tag-pub">public</span>
+<div class='desc'>returns the result of the previous run, or INotRun if interpreter never ran</div>
+<div class="sig">const IResult&amp; GetLastResult() const</div>
+
+</div><div class="mi pub" id="PeekValueOfGlobal">
+<span class="nm">PeekValueOfGlobal</span> <span class="tag tag-pub">public</span>
+<div class='desc'>get the value of a global variable</div>
+<div class="sig">const IVal&amp; PeekValueOfGlobal(Bchir::VarIdx id) const</div>
+
+</div><div class="mi pub" id="PrepareRuntimeDebug">
+<span class="nm">PrepareRuntimeDebug</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if writing debug data to a file is enabled. If so, create output file for PrintDebugInfo</div>
+<div class="sig">void PrepareRuntimeDebug(const GlobalOptions&amp; options)</div>
+
+</div><div class="mi pub" id="PrintDebugInfo">
+<span class="nm">PrintDebugInfo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Debug utility. Write information about current pc to file (if enabled)</div>
+<div class="sig">void PrintDebugInfo(Bchir::ByteCodeIndex currentPc)</div>
+
+</div><div class="mi pub" id="Run">
+<span class="nm">Run</span> <span class="tag tag-pub">public</span>
+<div class='desc'>runt the interpreter</div>
+<div class="sig">IResult Run(size_t baseIdx, bool expectsReturn = true)</div>
+
+</div><div class="mi pub" id="SetGlobalVars">
+<span class="nm">SetGlobalVars</span> <span class="tag tag-pub">public</span>
+<div class='desc'>set the global vars in the environment according to `gVarInitVals`</div>
+<div class="sig">void SetGlobalVars(std::unordered_map&lt;Bchir::ByteCodeIndex, IVal&gt;&amp;&amp; gVarInitIVals)</div>
+
+</div><div class="mi pub" id="ToArena">
+<span class="nm">ToArena</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Moves a value to the arena, and returns the pointer</div>
+<div class="sig">IPointer ToArena(IVal&amp;&amp; value)</div>
+
+</div><h2>Private 方法 (55)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AlignOfFFIType">
+<span class="nm">AlignOfFFIType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Calculates the alignment of the C type corresponding to `ty`</div>
+<div class="sig">unsigned long AlignOfFFIType(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi priv" id="AllocateValue">
+<span class="nm">AllocateValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">IVal* AllocateValue(IVal&amp;&amp; value)</div>
+
+</div><div class="mi priv" id="BinExpOpInt">
+<span class="nm">BinExpOpInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Binary exponential. Returns true if excetion is raised</div>
+<div class="sig">bool BinExpOpInt(Cangjie::OverflowStrategy strat)</div>
+
+</div><div class="mi priv" id="BinOp">
+<span class="nm">BinOp</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation</div>
+<div class="sig">template &lt;OpCode op&gt; void BinOp()</div>
+
+</div><div class="mi priv" id="BinOpBool">
+<span class="nm">BinOpBool</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation for bools. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op&gt; bool BinOpBool()</div>
+
+</div><div class="mi priv" id="BinOpCompare">
+<span class="nm">BinOpCompare</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary compare operation. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op, typename T&gt; bool BinOpCompare(T x, T y)</div>
+
+</div><div class="mi priv" id="BinOpFixedBool">
+<span class="nm">BinOpFixedBool</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation with a fixed boolean type</div>
+<div class="sig">template &lt;OpCode op&gt; void BinOpFixedBool()</div>
+
+</div><div class="mi priv" id="BinOpFloat">
+<span class="nm">BinOpFloat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation auxiliar for floating point types. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op, typename T, typename S&gt; bool BinOpFloat()</div>
+
+</div><div class="mi priv" id="BinOpInt">
+<span class="nm">BinOpInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation auxiliar for integral types. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op, typename T, typename S&gt; bool BinOpInt(Cangjie::OverflowStrategy strat)</div>
+
+</div><div class="mi priv" id="BinOpRune">
+<span class="nm">BinOpRune</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation for Rune. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op&gt; bool BinOpRune()</div>
+
+</div><div class="mi priv" id="BinOpTyKindAndOverflowStrat">
+<span class="nm">BinOpTyKindAndOverflowStrat</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Binary operation for TypeKind and Overflow strategy. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op&gt; bool BinOpTyKindAndOverflowStrat(CHIR::Type::TypeKind kind, Cangjie::OverflowStrategy strat)</div>
+
+</div><div class="mi priv" id="BinOpUnit">
+<span class="nm">BinOpUnit</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform binary operation for Unit. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op&gt; bool BinOpUnit()</div>
+
+</div><div class="mi priv" id="BinRegOpInt">
+<span class="nm">BinRegOpInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform regular arithmetic operations: ADD, SUB, MUL, DIV, MOD, BITAND, BITOR, BITXOR, LT, LE, GT, GE, EQ, NEQ. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op, typename T, typename S&gt; bool BinRegOpInt(Cangjie::OverflowStrategy strat)</div>
+
+</div><div class="mi priv" id="BinShiftOpInt">
+<span class="nm">BinShiftOpInt</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform shift operation. Returns true if excetion is raised</div>
+<div class="sig">template &lt;OpCode op, typename T, typename S&gt; bool BinShiftOpInt()</div>
+
+</div><div class="mi priv" id="BinShiftOpIntCase">
+<span class="nm">BinShiftOpIntCase</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Perform shift operation. Returns true if excetion is raised</div>
+<div class="sig">template &lt;typename Type, typename T, typename S, OpCode op&gt; bool BinShiftOpIntCase()</div>
+
+</div><div class="mi priv" id="CastOrRaiseExceptionForFloat">
+<span class="nm">CastOrRaiseExceptionForFloat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CastOrRaiseExceptionForFloat(SourceTyRaw floatVal, Bchir::ByteCodeIndex opIdx)</div>
+
+</div><div class="mi priv" id="CastOrRaiseExceptionForInt">
+<span class="nm">CastOrRaiseExceptionForInt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CastOrRaiseExceptionForInt(SourceTyRaw v, OverflowStrategy strategy, Bchir::ByteCodeIndex opIdx)</div>
+
+</div><div class="mi priv" id="ExecuteSyscall">
+<span class="nm">ExecuteSyscall</span> <span class="tag tag-priv">private</span>
+<div class='desc'>we just pass the resultSize to make the code quality check happy</div>
+<div class="sig">bool ExecuteSyscall(void (*func) (void), size_t numberOfArgs, void* execResult)</div>
+
+</div><div class="mi priv" id="FindMethod">
+<span class="nm">FindMethod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Bchir::ByteCodeIndex FindMethod(Bchir::ByteCodeContent classId, Bchir::ByteCodeContent nameId)</div>
+
+</div><div class="mi priv" id="Interpret">
+<span class="nm">Interpret</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Interpret()</div>
+
+</div><div class="mi priv" id="InterpretAllocateRawArray">
+<span class="nm">InterpretAllocateRawArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;bool isLiteral, bool isExc&gt; void InterpretAllocateRawArray()</div>
+
+</div><div class="mi priv" id="InterpretArrayBuilder">
+<span class="nm">InterpretArrayBuilder</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretArrayBuilder()</div>
+
+</div><div class="mi priv" id="InterpretArrayGet">
+<span class="nm">InterpretArrayGet</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool InterpretArrayGet(Bchir::ByteCodeIndex idx, bool indexCheck, IPointer&amp; arrayPtr, int64_t argIndex)</div>
+
+</div><div class="mi priv" id="InterpretArrayGetIntrinsic">
+<span class="nm">InterpretArrayGetIntrinsic</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns true if exception is raised</div>
+<div class="sig">bool InterpretArrayGetIntrinsic(Bchir::ByteCodeIndex idx, bool indexCheck)</div>
+
+</div><div class="mi priv" id="InterpretCJCodeCanUseSIMD">
+<span class="nm">InterpretCJCodeCanUseSIMD</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretCJCodeCanUseSIMD()</div>
+
+</div><div class="mi priv" id="InterpretDeref">
+<span class="nm">InterpretDeref</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretDeref()</div>
+
+</div><div class="mi priv" id="InterpretFieldTpl">
+<span class="nm">InterpretFieldTpl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretFieldTpl()</div>
+
+</div><div class="mi priv" id="InterpretGetRef">
+<span class="nm">InterpretGetRef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretGetRef()</div>
+
+</div><div class="mi priv" id="InterpretIntrinsic">
+<span class="nm">InterpretIntrinsic</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Intrinsic functions</div>
+<div class="sig">template &lt;OpCode op&gt; void InterpretIntrinsic()</div>
+
+</div><div class="mi priv" id="InterpretIntrinsic0">
+<span class="nm">InterpretIntrinsic0</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns true if exception is raised</div>
+<div class="sig">bool InterpretIntrinsic0()</div>
+
+</div><div class="mi priv" id="InterpretIntrinsic1">
+<span class="nm">InterpretIntrinsic1</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns true if exception is raised</div>
+<div class="sig">bool InterpretIntrinsic1()</div>
+
+</div><div class="mi priv" id="InterpretRawArrayInitByValue">
+<span class="nm">InterpretRawArrayInitByValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretRawArrayInitByValue()</div>
+
+</div><div class="mi priv" id="InterpretRawArrayLiteralInit">
+<span class="nm">InterpretRawArrayLiteralInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretRawArrayLiteralInit()</div>
+
+</div><div class="mi priv" id="InterpretRefEq">
+<span class="nm">InterpretRefEq</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretRefEq()</div>
+
+</div><div class="mi priv" id="InterpretReturn">
+<span class="nm">InterpretReturn</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretReturn()</div>
+
+</div><div class="mi priv" id="InterpretStoreInRef">
+<span class="nm">InterpretStoreInRef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretStoreInRef()</div>
+
+</div><div class="mi priv" id="InterpretString">
+<span class="nm">InterpretString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretString()</div>
+
+</div><div class="mi priv" id="InterpretSwitch">
+<span class="nm">InterpretSwitch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretSwitch()</div>
+
+</div><div class="mi priv" id="InterpretSwitchWithType">
+<span class="nm">InterpretSwitchWithType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename Ty&gt; void InterpretSwitchWithType()</div>
+
+</div><div class="mi priv" id="InterpretSyscall">
+<span class="nm">InterpretSyscall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InterpretSyscall()</div>
+
+</div><div class="mi priv" id="InterpretTypeCastForFloat">
+<span class="nm">InterpretTypeCastForFloat</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool InterpretTypeCastForFloat(T floatVal, CHIR::Type::TypeKind targetKind, Bchir::ByteCodeIndex opIdx)</div>
+
+</div><div class="mi priv" id="InterpretVArrayGet">
+<span class="nm">InterpretVArrayGet</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns true if exception is raised</div>
+<div class="sig">void InterpretVArrayGet()</div>
+
+</div><div class="mi priv" id="IsSubclass">
+<span class="nm">IsSubclass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsSubclass(Bchir::ByteCodeContent lhs, Bchir::ByteCodeContent rhs)</div>
+
+</div><div class="mi priv" id="PushIfNotOverflow">
+<span class="nm">PushIfNotOverflow</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Adds res to the argument stack or raises exception. Returns true if excetion is raised</div>
+<div class="sig">template &lt;typename T, typename S&gt; bool PushIfNotOverflow(bool overflow, S res, Cangjie::OverflowStrategy strat)</div>
+
+</div><div class="mi priv" id="RaiseArithmeticException">
+<span class="nm">RaiseArithmeticException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseArithmeticException(Bchir::ByteCodeIndex sourcePc)</div>
+
+</div><div class="mi priv" id="RaiseArithmeticExceptionMsg">
+<span class="nm">RaiseArithmeticExceptionMsg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseArithmeticExceptionMsg(Bchir::ByteCodeIndex sourcePc, const std::string&amp; str)</div>
+
+</div><div class="mi priv" id="RaiseError">
+<span class="nm">RaiseError</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseError(Bchir::ByteCodeIndex, const std::string&amp;)</div>
+
+</div><div class="mi priv" id="RaiseError">
+<span class="nm">RaiseError</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">RaiseError(opIdx, excErrorMsg)</div>
+
+</div><div class="mi priv" id="RaiseIndexOutOfBoundsException">
+<span class="nm">RaiseIndexOutOfBoundsException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseIndexOutOfBoundsException(Bchir::ByteCodeIndex sourcePc)</div>
+
+</div><div class="mi priv" id="RaiseNegativeArraySizeException">
+<span class="nm">RaiseNegativeArraySizeException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseNegativeArraySizeException(Bchir::ByteCodeIndex sourcePc)</div>
+
+</div><div class="mi priv" id="RaiseOutOfMemoryError">
+<span class="nm">RaiseOutOfMemoryError</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseOutOfMemoryError(Bchir::ByteCodeIndex sourcePc)</div>
+
+</div><div class="mi priv" id="RaiseOverflowException">
+<span class="nm">RaiseOverflowException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RaiseOverflowException(Bchir::ByteCodeIndex sourcePc)</div>
+
+</div><div class="mi priv" id="ReportConstEvalException">
+<span class="nm">ReportConstEvalException</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportConstEvalException(Bchir::ByteCodeIndex opIdx, std::string exceptionName)</div>
+
+</div><div class="mi priv" id="SizeOfFFIType">
+<span class="nm">SizeOfFFIType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Calculates the size required to store the C type corresponding to `ty`</div>
+<div class="sig">unsigned long SizeOfFFIType(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi priv" id="void">
+<span class="nm">void</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const std::string&amp; name, Bchir::ByteCodeIndex opIdx, void(*func) (void), size_t args, const CHIR::Type&amp; resTy)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

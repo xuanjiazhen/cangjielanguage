@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CGType - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / <a href="../../subdir/codegen/Base.html">Base</a> / <a href="../../subdir/codegen/Base_CGTypes.html">CGTypes</a> / CGType</div>
+<h1>CGType</h1><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a> · 文件: src/CodeGen/Base/CGTypes/CGType.h</div><h2>嵌套类型</h2><p>CGTypeMgr, DIBuilder, TypeExtraInfo, TypeExtraInfoHasher, CGGenericKind</p><h2>Public 方法 (63)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="CGType">
+<span class="nm">CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CGType() = delete</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(llvmType-&gt;isPointerTy() )</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(tmp.size() == 1)</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(idx &lt; tmp.size() )</div>
+
+</div><div class="mi pub" id="CJC_NULLPTR_CHECK">
+<span class="nm">CJC_NULLPTR_CHECK</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_NULLPTR_CHECK(llvmType)</div>
+
+</div><div class="mi pub" id="CalculateSizeAndAlign">
+<span class="nm">CalculateSizeAndAlign</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual void CalculateSizeAndAlign() = 0</div>
+
+</div><div class="mi pub" id="GenAlignOfTypeInfo">
+<span class="nm">GenAlignOfTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual llvm::Constant* GenAlignOfTypeInfo()</div>
+
+</div><div class="mi pub" id="GenSizeOfTypeInfo">
+<span class="nm">GenSizeOfTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual llvm::Constant* GenSizeOfTypeInfo()</div>
+
+</div><div class="mi pub" id="GenTypeArgsOfGenericCustomTypeInfo">
+<span class="nm">GenTypeArgsOfGenericCustomTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Constant* GenTypeArgsOfGenericCustomTypeInfo()</div>
+
+</div><div class="mi pub" id="GenTypeInfo">
+<span class="nm">GenTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void GenTypeInfo()</div>
+
+</div><div class="mi pub" id="GetArrayBaseType">
+<span class="nm">GetArrayBaseType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::Type* GetArrayBaseType(CGContext&amp; cgCtx)</div>
+
+</div><div class="mi pub" id="GetBitMapType">
+<span class="nm">GetBitMapType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::Type* GetBitMapType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetBoolCGType">
+<span class="nm">GetBoolCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetBoolCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetCGGenericKind">
+<span class="nm">GetCGGenericKind</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGGenericKind GetCGGenericKind(const CHIR::Type&amp; chirType)</div>
+
+</div><div class="mi pub" id="GetCGTI">
+<span class="nm">GetCGTI</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetCGTI(CGModule&amp; cgModule)</div>
+
+</div><div class="mi pub" id="GetCStringCGType">
+<span class="nm">GetCStringCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetCStringCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetClassTTExtTypeVer1">
+<span class="nm">GetClassTTExtTypeVer1</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetClassTTExtTypeVer1(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetFloat16CGType">
+<span class="nm">GetFloat16CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetFloat16CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetFloat32CGType">
+<span class="nm">GetFloat32CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetFloat32CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetFloat64CGType">
+<span class="nm">GetFloat64CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetFloat64CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetInt16CGType">
+<span class="nm">GetInt16CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetInt16CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetInt32CGType">
+<span class="nm">GetInt32CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetInt32CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetInt64CGType">
+<span class="nm">GetInt64CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetInt64CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetInt8CGType">
+<span class="nm">GetInt8CGType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For specified numeric type</div>
+<div class="sig">static CGType* GetInt8CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetInt8PtrCGType">
+<span class="nm">GetInt8PtrCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetInt8PtrCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetIntNativeCGType">
+<span class="nm">GetIntNativeCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetIntNativeCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetLLVMType">
+<span class="nm">GetLLVMType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetLLVMType() -&gt;isStructTy()</div>
+
+</div><div class="mi pub" id="GetLLVMType">
+<span class="nm">GetLLVMType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return GetLLVMType() -&gt;isArrayTy()</div>
+
+</div><div class="mi pub" id="GetLandingPadType">
+<span class="nm">GetLandingPadType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::Type* GetLandingPadType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetNameOfTypeInfoGV">
+<span class="nm">GetNameOfTypeInfoGV</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::string GetNameOfTypeInfoGV(const CHIR::Type&amp; chirType)</div>
+
+</div><div class="mi pub" id="GetNameOfTypeTemplateGV">
+<span class="nm">GetNameOfTypeTemplateGV</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::string GetNameOfTypeTemplateGV(const CHIR::Type&amp; chirType)</div>
+
+</div><div class="mi pub" id="GetNothingCGType">
+<span class="nm">GetNothingCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetNothingCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetObjectCGType">
+<span class="nm">GetObjectCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetObjectCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetOrCreate">
+<span class="nm">GetOrCreate</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For any CHIRType</div>
+<div class="sig">static CGType* GetOrCreate(CGModule&amp; cgModule, const CHIR::Type* chirTy, const TypeExtraInfo&amp; extraInfo = {})</div>
+
+</div><div class="mi pub" id="GetOrCreateExtensionDefPtrType">
+<span class="nm">GetOrCreateExtensionDefPtrType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::PointerType* GetOrCreateExtensionDefPtrType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateExtensionDefType">
+<span class="nm">GetOrCreateExtensionDefType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetOrCreateExtensionDefType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateGenericCustomTypeInfo">
+<span class="nm">GetOrCreateGenericCustomTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::GlobalVariable* GetOrCreateGenericCustomTypeInfo()</div>
+
+</div><div class="mi pub" id="GetOrCreateGenericCustomTypeInfoType">
+<span class="nm">GetOrCreateGenericCustomTypeInfoType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetOrCreateGenericCustomTypeInfoType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateGenericTypeInfoType">
+<span class="nm">GetOrCreateGenericTypeInfoType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetOrCreateGenericTypeInfoType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateTypeInfo">
+<span class="nm">GetOrCreateTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual llvm::GlobalVariable* GetOrCreateTypeInfo()</div>
+
+</div><div class="mi pub" id="GetOrCreateTypeInfoPtrType">
+<span class="nm">GetOrCreateTypeInfoPtrType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::PointerType* GetOrCreateTypeInfoPtrType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateTypeInfoType">
+<span class="nm">GetOrCreateTypeInfoType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetOrCreateTypeInfoType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetOrCreateTypeTemplate">
+<span class="nm">GetOrCreateTypeTemplate</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::GlobalVariable* GetOrCreateTypeTemplate()</div>
+
+</div><div class="mi pub" id="GetOrCreateTypeTemplateType">
+<span class="nm">GetOrCreateTypeTemplateType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::StructType* GetOrCreateTypeTemplateType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetRefType">
+<span class="nm">GetRefType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::Type* GetRefType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetRefTypeOf">
+<span class="nm">GetRefTypeOf</span> <span class="tag tag-pub">public</span>
+<div class='desc'>To get a RefType of chir</div>
+<div class="sig">static CHIR::RefType* GetRefTypeOf(CHIR::CHIRBuilder&amp; chirBuilder, const CHIR::Type&amp; typeOfCHIR)</div>
+
+</div><div class="mi pub" id="GetRefTypeOfCHIRInt8">
+<span class="nm">GetRefTypeOfCHIRInt8</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CHIR::RefType* GetRefTypeOfCHIRInt8(CHIR::CHIRBuilder&amp; chirBuilder)</div>
+
+</div><div class="mi pub" id="GetSize">
+<span class="nm">GetSize</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::optional&lt;uint32_t&gt; GetSize() const</div>
+
+</div><div class="mi pub" id="GetUInt16CGType">
+<span class="nm">GetUInt16CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetUInt16CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetUInt32CGType">
+<span class="nm">GetUInt32CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetUInt32CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetUInt64CGType">
+<span class="nm">GetUInt64CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetUInt64CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetUInt8CGType">
+<span class="nm">GetUInt8CGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetUInt8CGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetUnitCGType">
+<span class="nm">GetUnitCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetUnitCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="GetUnitType">
+<span class="nm">GetUnitType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static llvm::Type* GetUnitType(llvm::LLVMContext&amp; llvmCtx)</div>
+
+</div><div class="mi pub" id="GetZeroSizedCGType">
+<span class="nm">GetZeroSizedCGType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static CGType* GetZeroSizedCGType(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="IsLoadableCPointer">
+<span class="nm">IsLoadableCPointer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsLoadableCPointer()</div>
+
+</div><div class="mi pub" id="IsOptionLikeRef">
+<span class="nm">IsOptionLikeRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsOptionLikeRef() const</div>
+
+</div><div class="mi pub" id="IsPointerType">
+<span class="nm">IsPointerType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsPointerType() &amp;&amp; GetPointerElementType()-&gt;GetLLVMType()-&gt;isStructTy()</div>
+
+</div><div class="mi pub" id="IsPointerType">
+<span class="nm">IsPointerType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsPointerType() &amp;&amp; GetPointerElementType()-&gt;GetLLVMType()-&gt;isFunctionTy()</div>
+
+</div><div class="mi pub" id="IsPointerType">
+<span class="nm">IsPointerType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return llvmType &amp;&amp; IsPointerType() &amp;&amp; GetPointerElementType()-&gt;IsPointerType()</div>
+
+</div><div class="mi pub" id="IsPointerType">
+<span class="nm">IsPointerType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsPointerType() &amp;&amp; GetPointerElementType()-&gt;GetLLVMType()-&gt;isArrayTy()</div>
+
+</div><div class="mi pub" id="IsReference">
+<span class="nm">IsReference</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsReference() const</div>
+
+</div><div class="mi pub" id="IsStructPtrType">
+<span class="nm">IsStructPtrType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsStructPtrType() &amp;&amp; GetLLVMType()-&gt;getPointerAddressSpace() == 1</div>
+
+</div></div><h2>Protected 方法 (17)</h2><div class="mi prot" id="CGType">
+<span class="nm">CGType</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">CGType(CGModule&amp; cgMod, CGContext&amp; cgCtx, const CHIR::Type&amp; chirType, CGTypeKind cgTypeKind = CGTypeKind::OTHERS)</div>
+
+</div><div class="mi prot" id="GenContainedCGTypes">
+<span class="nm">GenContainedCGTypes</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual void GenContainedCGTypes() = 0</div>
+
+</div><div class="mi prot" id="GenExtensionDefPtrOfTypeInfo">
+<span class="nm">GenExtensionDefPtrOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenExtensionDefPtrOfTypeInfo() const</div>
+
+</div><div class="mi prot" id="GenFieldsNumOfTypeInfo">
+<span class="nm">GenFieldsNumOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenFieldsNumOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenFieldsOfTypeInfo">
+<span class="nm">GenFieldsOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenFieldsOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenFlagOfTypeInfo">
+<span class="nm">GenFlagOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenFlagOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenInheritedClassNumOfTypeInfo">
+<span class="nm">GenInheritedClassNumOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenInheritedClassNumOfTypeInfo() const</div>
+
+</div><div class="mi prot" id="GenKindOfTypeInfo">
+<span class="nm">GenKindOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenKindOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenLLVMType">
+<span class="nm">GenLLVMType</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Type* GenLLVMType() = 0</div>
+
+</div><div class="mi prot" id="GenMTableOfTypeInfo">
+<span class="nm">GenMTableOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenMTableOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenNameOfTypeInfo">
+<span class="nm">GenNameOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">llvm::Constant* GenNameOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenOffsetsOfTypeInfo">
+<span class="nm">GenOffsetsOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenOffsetsOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenReflectionOfTypeInfo">
+<span class="nm">GenReflectionOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenReflectionOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenSourceGenericOfTypeInfo">
+<span class="nm">GenSourceGenericOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenSourceGenericOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenSuperOfTypeInfo">
+<span class="nm">GenSuperOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenSuperOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenTypeArgsNumOfTypeInfo">
+<span class="nm">GenTypeArgsNumOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenTypeArgsNumOfTypeInfo()</div>
+
+</div><div class="mi prot" id="GenTypeArgsOfTypeInfo">
+<span class="nm">GenTypeArgsOfTypeInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual llvm::Constant* GenTypeArgsOfTypeInfo()</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,692 @@
+{
+  "moduleId": "option",
+  "className": "GlobalOptions",
+  "type": "class",
+  "headerFile": "include/cangjie/Option/Option.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Option"
+  ],
+  "nestedTypes": [
+    "Environment",
+    "InteropLanguage",
+    "OptimizationLevel",
+    "OutputMode",
+    "CompileTarget",
+    "LTOMode",
+    "SanitizerCoverageOptions",
+    "Type",
+    "StackTraceFormat",
+    "OptimizationFlag"
+  ],
+  "methods": [
+    {
+      "name": "ParseFromArgs",
+      "signature": "bool ParseFromArgs(ArgList& argList) override",
+      "description": "Parse from arguments",
+      "visibility": "public",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFrontendOptions",
+      "signature": "std::vector<std::string> GenerateFrontendOptions() const",
+      "description": "Generate frontend options",
+      "visibility": "public",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCacheRelativeFilePath",
+      "signature": "std::string GetCacheRelativeFilePath(const std::string& filePath) const",
+      "description": "Get the relative file path related to cache",
+      "visibility": "public",
+      "line": 357,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCachedPathName",
+      "signature": "std::string GenerateCachedPathName(const std::string& fullPackageName, const std::string& extension) const",
+      "description": "Generate the cached path name",
+      "visibility": "public",
+      "line": 366,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCachedPathNameForCodeGen",
+      "signature": "std::string GenerateCachedPathNameForCodeGen(const std::string& subModuleName, const std::string& extension) const",
+      "description": "Generate the cached path name for code generation",
+      "visibility": "public",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateNamesOfCachedDirAndFile",
+      "signature": "std::pair<std::string, std::string> GenerateNamesOfCachedDirAndFile(const std::string& fullPackageName) const",
+      "description": "Generates the names of the cached directory and file based on the full package name",
+      "visibility": "public",
+      "line": 384,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetHashedObjFileName",
+      "signature": "std::string GetHashedObjFileName(const std::string& objFileName) const",
+      "description": "Gets the hashed filename for the given object file name",
+      "visibility": "public",
+      "line": 392,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateCachedDirName",
+      "signature": "void UpdateCachedDirName(const std::string& fullPackageName)",
+      "description": "Updates the cached directory name to reflect the full package name",
+      "visibility": "public",
+      "line": 399,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpAST",
+      "signature": "bool NeedDumpAST() const",
+      "description": "Check if AST dump is needed",
+      "visibility": "public",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpASTToFile",
+      "signature": "bool NeedDumpASTToFile() const",
+      "description": "Check if AST should be dumped to file",
+      "visibility": "public",
+      "line": 413,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpASTToScreen",
+      "signature": "bool NeedDumpASTToScreen() const",
+      "description": "Check if AST should be dumped to screen",
+      "visibility": "public",
+      "line": 420,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpCHIR",
+      "signature": "bool NeedDumpCHIR() const",
+      "description": "Check if CHIR dump is needed",
+      "visibility": "public",
+      "line": 427,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpCHIRToScreen",
+      "signature": "bool NeedDumpCHIRToScreen() const",
+      "description": "Check if CHIR should be dumped to screen",
+      "visibility": "public",
+      "line": 434,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpCHIRToFile",
+      "signature": "bool NeedDumpCHIRToFile() const",
+      "description": "Check if CHIR should be dumped to file",
+      "visibility": "public",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpIR",
+      "signature": "bool NeedDumpIR() const",
+      "description": "Check if IR dump is needed",
+      "visibility": "public",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpIRToFile",
+      "signature": "bool NeedDumpIRToFile() const",
+      "description": "Check if IR should be dumped to file",
+      "visibility": "public",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedDumpIRToScreen",
+      "signature": "bool NeedDumpIRToScreen() const",
+      "description": "Check if IR should be dumped to screen",
+      "visibility": "public",
+      "line": 461,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SanitizerCoverageOptions",
+      "signature": "SanitizerCoverageOptions() = default",
+      "description": "Default constructor of SanitizerCoverageOptions",
+      "visibility": "public",
+      "line": 706,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSerializedString",
+      "signature": "std::string ToSerializedString() const",
+      "description": "Serializes the SanitizerCoverageOptions object into string",
+      "visibility": "public",
+      "line": 734,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCangjieLibHostPathName",
+      "signature": "std::string GetCangjieLibHostPathName() const",
+      "description": "Get Cangjie library path name of host",
+      "visibility": "public",
+      "line": 888,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCangjieLibTargetPathName",
+      "signature": "std::string GetCangjieLibTargetPathName() const",
+      "description": "Get Cangjie library path of target",
+      "visibility": "public",
+      "line": 895,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOptimizationLevel",
+      "signature": "bool SetOptimizationLevel(OptimizationLevel level)",
+      "description": "Set optimization level",
+      "visibility": "public",
+      "line": 945,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SanitizerTypeToShortString",
+      "signature": "std::string SanitizerTypeToShortString() const",
+      "description": "Converts the sanitizer type to a short string representation",
+      "visibility": "public",
+      "line": 1015,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseIntOptionValue",
+      "signature": "static std::optional<int> ParseIntOptionValue(const OptionArgInstance& arg, int from = INT_MIN, int to = INT_MAX)",
+      "description": "Parses an integer value from an option argument instance",
+      "visibility": "public",
+      "line": 1045,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSharedLibraryExtension",
+      "signature": "static std::string GetSharedLibraryExtension(Triple::OSType osType)",
+      "description": "Gets the extension of a shared library file",
+      "visibility": "public",
+      "line": 1053,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadPathsFromEnvironmentVars",
+      "signature": "virtual void ReadPathsFromEnvironmentVars(const std::unordered_map<std::string, std::string>& environmentVars)",
+      "description": "Reads paths from environment variables",
+      "visibility": "public",
+      "line": 1060,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CheckDirectoryPath",
+      "signature": "std::optional<std::string> CheckDirectoryPath(const std::string& path) const",
+      "description": "Checks if a directory path exists",
+      "visibility": "public",
+      "line": 1068,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValidateDirectoryPath",
+      "signature": "std::optional<std::string> ValidateDirectoryPath(const std::string& path, FileUtil::FileMode mode) const",
+      "description": "Checks if a directory path with file mode exists",
+      "visibility": "public",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInputFilePath",
+      "signature": "std::optional<std::string> CheckInputFilePath(const std::string& path) const",
+      "description": "Checks if the input file path is valid",
+      "visibility": "public",
+      "line": 1085,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompilationCachedPath",
+      "signature": "void SetCompilationCachedPath()",
+      "description": "Sets the path for the compilation cache",
+      "visibility": "public",
+      "line": 1117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSerialized",
+      "signature": "std::vector<std::string> ToSerialized() const",
+      "description": "Converts the object to a serialized form",
+      "visibility": "public",
+      "line": 1124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCompilingCJMPSpecific",
+      "signature": "return IsCompilingCJMPSpecific() || outputMode == GlobalOptions::OutputMode::CHIR",
+      "description": "",
+      "visibility": "public",
+      "line": 1161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseOption",
+      "signature": "virtual std::optional<bool> ParseOption(OptionArgInstance& arg)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1165,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformPostActions",
+      "signature": "virtual bool PerformPostActions()",
+      "description": "",
+      "visibility": "protected",
+      "line": 1166,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "TryParsePreOption",
+      "signature": "bool TryParsePreOption(OptionArgInstance& arg, ArgList& argList, bool& skipParsing)",
+      "description": "",
+      "visibility": "private",
+      "line": 1169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryParseOption",
+      "signature": "bool TryParseOption(OptionArgInstance& arg, ArgList& argList)",
+      "description": "",
+      "visibility": "private",
+      "line": 1170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OccurrenceCheck",
+      "signature": "void OccurrenceCheck(const OptionArgInstance& arg, ArgList& argList) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeprecatedOptionCheck",
+      "signature": "void DeprecatedOptionCheck(const OptionArgInstance& arg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 1172,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetupConditionalCompilationCfg",
+      "signature": "bool SetupConditionalCompilationCfg()",
+      "description": "",
+      "visibility": "private",
+      "line": 1174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetupChirOptions",
+      "signature": "void SetupChirOptions()",
+      "description": "",
+      "visibility": "private",
+      "line": 1175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetupCompileTargetOptions",
+      "signature": "void SetupCompileTargetOptions()",
+      "description": "",
+      "visibility": "private",
+      "line": 1176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReprocessOutputs",
+      "signature": "bool ReprocessOutputs()",
+      "description": "",
+      "visibility": "private",
+      "line": 1177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOutputPathLength",
+      "signature": "bool CheckOutputPathLength() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReprocessInputs",
+      "signature": "bool ReprocessInputs()",
+      "description": "",
+      "visibility": "private",
+      "line": 1179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReprocessCoverageOptions",
+      "signature": "bool ReprocessCoverageOptions()",
+      "description": "",
+      "visibility": "private",
+      "line": 1180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReprocessReflectionOption",
+      "signature": "bool ReprocessReflectionOption()",
+      "description": "",
+      "visibility": "private",
+      "line": 1181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckScanDependencyOptions",
+      "signature": "bool CheckScanDependencyOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSanitizerOptions",
+      "signature": "bool CheckSanitizerOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLtoOptions",
+      "signature": "bool CheckLtoOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOutputModeOptions",
+      "signature": "bool CheckOutputModeOptions()",
+      "description": "",
+      "visibility": "private",
+      "line": 1185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCompileAsExeOptions",
+      "signature": "bool CheckCompileAsExeOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPgoOptions",
+      "signature": "bool CheckPgoOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCompileMacro",
+      "signature": "bool CheckCompileMacro() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RefactJobs",
+      "signature": "void RefactJobs()",
+      "description": "",
+      "visibility": "private",
+      "line": 1189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RefactAggressiveParallelCompileOption",
+      "signature": "void RefactAggressiveParallelCompileOption()",
+      "description": "",
+      "visibility": "private",
+      "line": 1190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableStaticStdForOhos",
+      "signature": "void DisableStaticStdForOhos()",
+      "description": "",
+      "visibility": "private",
+      "line": 1191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessInputs",
+      "signature": "bool ProcessInputs(const std::vector<std::string>& inputs)",
+      "description": "",
+      "visibility": "private",
+      "line": 1193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleArchiveExtension",
+      "signature": "bool HandleArchiveExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCJOExtension",
+      "signature": "bool HandleCJOExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCJExtension",
+      "signature": "bool HandleCJExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCHIRExtension",
+      "signature": "bool HandleCHIRExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleCJDExtension",
+      "signature": "bool HandleCJDExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleBCExtension",
+      "signature": "bool HandleBCExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleNoExtension",
+      "signature": "bool HandleNoExtension(DiagnosticEngine& diag, const std::string& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 1200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PassedWhenKeyValueToSerializedString",
+      "signature": "std::string PassedWhenKeyValueToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BackendTypeToSerializedString",
+      "signature": "std::string BackendTypeToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OptimizationLevelToSerializedString",
+      "signature": "std::string OptimizationLevelToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StackTraceFormatToSerializedString",
+      "signature": "std::string StackTraceFormatToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OutputModeToSerializedString",
+      "signature": "std::string OutputModeToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CompileTargetToSerializedString",
+      "signature": "std::string CompileTargetToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SelectedCHIROptsToSerializedString",
+      "signature": "std::string SelectedCHIROptsToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OverflowStrategyToSerializedString",
+      "signature": "std::string OverflowStrategyToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SanitizerTypeToSerializedString",
+      "signature": "std::string SanitizerTypeToSerializedString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectOrderedInputFiles",
+      "signature": "void CollectOrderedInputFiles(ArgInstance& arg, uint64_t idx)",
+      "description": "",
+      "visibility": "private",
+      "line": 1217,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 279
+}

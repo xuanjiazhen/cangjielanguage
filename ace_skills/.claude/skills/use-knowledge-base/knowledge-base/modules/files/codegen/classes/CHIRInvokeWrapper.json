@@ -1,0 +1,69 @@
+{
+  "moduleId": "codegen",
+  "className": "CHIRInvokeWrapper",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CHIRExprWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CHIRInvokeExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CHIRInvokeWrapper",
+      "signature": "~CHIRInvokeWrapper() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!IsCalleeStatic() )",
+      "description": "",
+      "visibility": "public",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "Errorln(\"Should not get a nullptr:\\n\", chirExpr.ToString() )",
+      "description": "",
+      "visibility": "public",
+      "line": 386,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(false)",
+      "description": "",
+      "visibility": "public",
+      "line": 388,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!IsCalleeStatic() )",
+      "description": "",
+      "visibility": "public",
+      "line": 395,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObject",
+      "signature": "return GetObject()",
+      "description": "",
+      "visibility": "public",
+      "line": 396,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 290
+}

@@ -1,0 +1,524 @@
+{
+  "moduleId": "modules",
+  "functionCount": 74,
+  "functions": [
+    {
+      "name": "IsAllFuncDecl",
+      "signature": "template <typename T> bool IsAllFuncDecl(T& results)",
+      "description": "",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 22
+    },
+    {
+      "name": "IsSuperPackage",
+      "signature": "inline bool IsSuperPackage(const std::string& srcFullPackageName, const std::string& targetFullPackageName)",
+      "description": "Return true if 'srcFullPackageName' is direct parent package of 'targetFullPackageName'. Eg: 1. srcFullPackageName: a, targetFullPackageName: a.b, return true. 2. srcFullPackageName: a, targetFullPackageName: a.b.c, return false.",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 48
+    },
+    {
+      "name": "RelationToString",
+      "signature": "inline std::string RelationToString(PackageRelation relation)",
+      "description": "",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 62
+    },
+    {
+      "name": "IsVisible",
+      "signature": "inline bool IsVisible(const AST::Node& node, PackageRelation relation)",
+      "description": "",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 70
+    },
+    {
+      "name": "AddImportedDeclToMap",
+      "signature": "inline void AddImportedDeclToMap(const AST::OrderedDeclSet& decls, AST::OrderedDeclSet& targetSet, AST::AccessLevel importLevel)",
+      "description": "",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 78
+    },
+    {
+      "name": "GetVisibleDeclToMap",
+      "signature": "inline AST::OrderedDeclSet GetVisibleDeclToMap(const AST::OrderedDeclSet& decls, AST::AccessLevel importLevel, PackageRelation relation)",
+      "description": "",
+      "file": "include/cangjie/Modules/ModulesUtils.h",
+      "line": 88
+    },
+    {
+      "name": "SetDeclBody",
+      "signature": "template <typename DeclT> void SetDeclBody(DeclT& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 94
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<DeclT, EnumDecl> || std::is_same_v<DeclT, ExtendDecl>)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 96
+    },
+    {
+      "name": "SetOuterDeclForParamDecl",
+      "signature": "void SetOuterDeclForParamDecl(FuncDecl& func, Decl& parentDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 111
+    },
+    {
+      "name": "SetOuterDeclForSetterAndGetter",
+      "signature": "void SetOuterDeclForSetterAndGetter(PropDecl& propDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 123
+    },
+    {
+      "name": "SetOuterDeclForMemberDecl",
+      "signature": "void SetOuterDeclForMemberDecl(Decl& member, Decl& parentDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 142
+    },
+    {
+      "name": "DeclaredInDifferentFiles",
+      "signature": "inline bool DeclaredInDifferentFiles(const Decl& d1, const Decl& d2)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 153
+    },
+    {
+      "name": "LoadAnnoTargets",
+      "signature": "static void LoadAnnoTargets(const PackageFormat::ClassInfo& info, Annotation& anno)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "line": 837
+    },
+    {
+      "name": "LoadFeaturesDirective",
+      "signature": "OwnedPtr<AST::FeaturesDirective> LoadFeaturesDirective(const PackageFormat::FeaturesDirective* raw)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoaderCJMP.cpp",
+      "line": 23
+    },
+    {
+      "name": "ReportPackageMismatch",
+      "signature": "void ReportPackageMismatch(DiagnosticEngine& diag, AST::Package& node, std::string& expectedPackageName, std::string& actualPackageName)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoaderCJMP.cpp",
+      "line": 42
+    },
+    {
+      "name": "CollectFeaturesFromPackage",
+      "signature": "std::set<std::string> CollectFeaturesFromPackage(AST::Package& pkg)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoaderCJMP.cpp",
+      "line": 56
+    },
+    {
+      "name": "ValidateCommonSpecificFeatureSetsRelations",
+      "signature": "void ValidateCommonSpecificFeatureSetsRelations(const AST::File& commonFile,\n    const std::set<std::string>& specificFeatures,\n    DiagnosticEngine& diag,\n    const AST::Package& pkg)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTLoaderCJMP.cpp",
+      "line": 61
+    },
+    {
+      "name": "GetFileIndexInPkg",
+      "signature": "inline uint32_t GetFileIndexInPkg(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTSerializeUtils.h",
+      "line": 67
+    },
+    {
+      "name": "IsFullInstantiatedDecl",
+      "signature": "inline bool IsFullInstantiatedDecl(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTSerializeUtils.h",
+      "line": 81
+    },
+    {
+      "name": "IsExportedMemberFunc",
+      "signature": "inline bool IsExportedMemberFunc(const AST::FuncDecl& fd)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTSerializeUtils.h",
+      "line": 86
+    },
+    {
+      "name": "AppendDecl",
+      "signature": "void AppendDecl(std::vector<Ptr<const Decl>>& decls, Ptr<const Decl> decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 96
+    },
+    {
+      "name": "CheckForConflictExportId",
+      "signature": "void CheckForConflictExportId(const std::vector<Ptr<const Decl>>& decls)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 120
+    },
+    {
+      "name": "SaveInlineLabel",
+      "signature": "inline bool SaveInlineLabel(const FuncDecl& funcDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 149
+    },
+    {
+      "name": "IsExternalNorminalDecl",
+      "signature": "inline bool IsExternalNorminalDecl(const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 155
+    },
+    {
+      "name": "ShouldAlwaysExport",
+      "signature": "inline bool ShouldAlwaysExport(const Decl& decl, bool serializingCommon)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 160
+    },
+    {
+      "name": "MangleExportId",
+      "signature": "void MangleExportId(Package& pkg)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 175
+    },
+    {
+      "name": "CollectBodyToQueue",
+      "signature": "void CollectBodyToQueue(const Decl& decl, std::queue<Ptr<Decl>>& queue)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 181
+    },
+    {
+      "name": "Walker",
+      "signature": " Walker(nodeToBeWalk, [&queue](auto node)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 190
+    },
+    {
+      "name": "IsGenericInCommonSerialization",
+      "signature": "bool IsGenericInCommonSerialization(bool serializingCommon, const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 199
+    },
+    {
+      "name": "CollectFullExportParamDecl",
+      "signature": "void CollectFullExportParamDecl(std::vector<Ptr<Decl>>& decls, FuncDecl& fd, std::queue<Ptr<Decl>>& queue, bool serializingCommon)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 211
+    },
+    {
+      "name": "CollectInstantiatedTys",
+      "signature": "void CollectInstantiatedTys(Ty* ty, std::unordered_set<Ty*>& tys)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 236
+    },
+    {
+      "name": "CollectInstantiations",
+      "signature": "std::unordered_set<Ty*> CollectInstantiations(const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 251
+    },
+    {
+      "name": "CollectInstantiationRecursively",
+      "signature": "void CollectInstantiationRecursively(std::unordered_set<Ty*>& instTys)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 271
+    },
+    {
+      "name": "GetCallee",
+      "signature": "inline Ptr<Decl> GetCallee(const CallExpr& ce)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 302
+    },
+    {
+      "name": "ShouldExportSource",
+      "signature": "bool ShouldExportSource(const VarDecl& varDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 307
+    },
+    {
+      "name": "SaveDeclBasicInfo",
+      "signature": "void SaveDeclBasicInfo(const DeclInfo& declInfo, PackageFormat::DeclBuilder& dbuilder)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 345
+    },
+    {
+      "name": "CanSkip4CJMP",
+      "signature": "inline bool CanSkip4CJMP(const Decl& decl, bool serializingCommon)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 370
+    },
+    {
+      "name": "GetImportPackageNameByImportSpec",
+      "signature": "std::string GetImportPackageNameByImportSpec(const AST::ImportSpec& importSpec)",
+      "description": "Get the import package name by import spec",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 384
+    },
+    {
+      "name": "CollectAnnotations",
+      "signature": "void CollectAnnotations(const Decl& decl, std::vector<Ptr<Expr>>& fullExportExprs)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 404
+    },
+    {
+      "name": "CollectMembers",
+      "signature": "void CollectMembers(const Decl& decl, std::queue<Ptr<Decl>>& searchingQueue, bool serializingCommon)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 415
+    },
+    {
+      "name": "IterateToplevelDecls",
+      "signature": " IterateToplevelDecls(package, [&searchingQueue, this](auto& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 534
+    },
+    {
+      "name": "TryGetSpecificImplementationTy",
+      "signature": "template <typename T>\nstd::optional<Ptr<const Ty>> TryGetSpecificImplementationTy(const Ptr<const Ty>& pType)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 915
+    },
+    {
+      "name": "WriteAnnoTargets",
+      "signature": "static void WriteAnnoTargets(PackageFormat::ClassInfoBuilder& builder, AnnotationTargetT targets)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "line": 1401
+    },
+    {
+      "name": "IsChangedDeclMayOmitType",
+      "signature": "inline bool IsChangedDeclMayOmitType(const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/IncrementalLoader.cpp",
+      "line": 29
+    },
+    {
+      "name": "DoNotLoadCache",
+      "signature": "inline bool DoNotLoadCache(const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/IncrementalLoader.cpp",
+      "line": 35
+    },
+    {
+      "name": "CollectRemovedDecl",
+      "signature": "void CollectRemovedDecl(const std::string& mangledName, std::unordered_set<std::string>& needRemoved)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/IncrementalLoader.cpp",
+      "line": 139
+    },
+    {
+      "name": "SetFuncParentReference",
+      "signature": "void SetFuncParentReference(const FuncDecl& fd, Decl& parentDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 25
+    },
+    {
+      "name": "SetMemberDeclReference",
+      "signature": "void SetMemberDeclReference(Decl& member, Decl& parentDecl)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 36
+    },
+    {
+      "name": "Wrap2RefType",
+      "signature": "OwnedPtr<RefType> Wrap2RefType(Ptr<Ty> ty)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 66
+    },
+    {
+      "name": "WrapType",
+      "signature": "OwnedPtr<Type> WrapType(Ptr<Ty> ty)",
+      "description": "Wrap a semantic type to an AST type node. TypeAliasTy will create a alias type reference.",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 111
+    },
+    {
+      "name": "UpdateType",
+      "signature": "void UpdateType(OwnedPtr<Type>& astType, OwnedPtr<Type> loadedType)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 154
+    },
+    {
+      "name": "PostLoadReference",
+      "signature": "void PostLoadReference(Expr& expr)",
+      "description": "",
+      "file": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "line": 171
+    },
+    {
+      "name": "AddDeclToMap",
+      "signature": "void AddDeclToMap(Decl& decl, std::map<std::string, OrderedDeclSet>& declMap)",
+      "description": "",
+      "file": "src/Modules/CjoManager.cpp",
+      "line": 29
+    },
+    {
+      "name": "CanInline",
+      "signature": "bool CanInline(const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/Modules/CjoManager.cpp",
+      "line": 49
+    },
+    {
+      "name": "AddImplicitImportAll",
+      "signature": "void AddImplicitImportAll(File& file, const std::string& fullPackageName)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 39
+    },
+    {
+      "name": "AddImplicitImports",
+      "signature": "void AddImplicitImports(Package& pkg, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 66
+    },
+    {
+      "name": "Jsonfy",
+      "signature": "std::string Jsonfy(bool b)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 90
+    },
+    {
+      "name": "CollectStdDependency",
+      "signature": "void CollectStdDependency(std::map<std::string, std::set<std::string>>& stdDependencies, const std::string& stdpkg,\n    const ImportManager& importMgr, CjoManager& cjoManager)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 225
+    },
+    {
+      "name": "GetPackageNameRange",
+      "signature": "Range GetPackageNameRange(const CjoManager& cjoManager, const ImportSpec& import)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 270
+    },
+    {
+      "name": "ValidateFileFeatureSpec",
+      "signature": "void ValidateFileFeatureSpec(DiagnosticEngine &diag, const Package& pkg,\n    std::unordered_map<std::string, bool>& refMap, Ptr<File>& refFile, bool& anno)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 774
+    },
+    {
+      "name": "CollectInvalidFeatureFiles",
+      "signature": "void CollectInvalidFeatureFiles(const Package& pkg, std::vector<Ptr<File>>& invalidFeatures,\n    std::unordered_map<std::string, bool>& refMap, bool hasAnno)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 808
+    },
+    {
+      "name": "CheckPackageFeatureSpec",
+      "signature": "static void CheckPackageFeatureSpec(DiagnosticEngine& diag, const Package& pkg)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 840
+    },
+    {
+      "name": "IsRootPackage",
+      "signature": "static bool IsRootPackage(const PackageSpec& p)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 867
+    },
+    {
+      "name": "CheckPackageSpecsIdentical",
+      "signature": "static void CheckPackageSpecsIdentical(DiagnosticEngine& diag, const Package& pkg)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 875
+    },
+    {
+      "name": "AddNoteForExtendExportDiag",
+      "signature": "inline void AddNoteForExtendExportDiag(const Ptr<DiagnosticBuilder> builder, const std::string note)",
+      "description": "",
+      "file": "src/Modules/ImportManager.cpp",
+      "line": 1364
+    },
+    {
+      "name": "IsSamePosition",
+      "signature": "bool IsSamePosition(const Position& pos1, const Position& pos2)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 20
+    },
+    {
+      "name": "WarnUselessImport",
+      "signature": "void WarnUselessImport(DiagnosticEngine& diag, const Range& importRange, const Decl& decl)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 25
+    },
+    {
+      "name": "WarnConflictImport",
+      "signature": "void WarnConflictImport(DiagnosticEngine& diag, const std::string& name, const Range& current, const Range& previous)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 32
+    },
+    {
+      "name": "WarnRepeatedFeatureName",
+      "signature": "void WarnRepeatedFeatureName(DiagnosticEngine& diag, std::string& name, const Range& current, const Range& previous)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 38
+    },
+    {
+      "name": "DiagForNullPackageFeature",
+      "signature": "void DiagForNullPackageFeature(DiagnosticEngine& diag, const Range& current, const Ptr<FeaturesDirective> refFeature)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 44
+    },
+    {
+      "name": "DiagForDifferentPackageFeatureConsistency",
+      "signature": "void DiagForDifferentPackageFeatureConsistency(DiagnosticEngine& diag, const Ptr<FeaturesDirective> feature,\n    const Ptr<FeaturesDirective> refFeature, bool hasAnno)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 52
+    },
+    {
+      "name": "DiagForDifferentPackageNames",
+      "signature": "void DiagForDifferentPackageNames(DiagnosticEngine& diag,\n    const std::map<std::pair<std::string, std::string>, std::pair<Position, bool>>& packageNamePosMap)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 67
+    },
+    {
+      "name": "DiagRootPackageModifier",
+      "signature": "void DiagRootPackageModifier(DiagnosticEngine& diag, const PackageSpec& packageSpec)",
+      "description": "",
+      "file": "src/Modules/ModulesDiag.cpp",
+      "line": 101
+    },
+    {
+      "name": "GetPackageRelation",
+      "signature": "PackageRelation GetPackageRelation(const std::string& srcFullPkgName, const std::string& targetFullPkgName)",
+      "description": "",
+      "file": "src/Modules/ModulesUtils.cpp",
+      "line": 16
+    }
+  ]
+}

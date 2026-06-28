@@ -1,0 +1,80 @@
+{
+  "moduleId": "chir",
+  "className": "TranslateWhileExpr",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/AST2CHIR/TranslateASTNode/TranslateIfExpr.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "TranslateCondCtrlExpr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~TranslateWhileExpr",
+      "signature": "~TranslateWhileExpr() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateWhileExpr",
+      "signature": "explicit TranslateWhileExpr(Translator& trs) : TranslateCondCtrlExpr",
+      "description": "",
+      "visibility": "public",
+      "line": 532,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TranslateConditionBlock",
+      "signature": "TranslateConditionBlock()",
+      "description": "",
+      "visibility": "public",
+      "line": 539,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*bodyBlock, *topRes.tb)",
+      "description": "",
+      "visibility": "public",
+      "line": 552,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*endBlock, *topRes.fb)",
+      "description": "",
+      "visibility": "public",
+      "line": 555,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGoto",
+      "signature": "CreateGoto(*conditionBlock, *tr.GetCurrentBlock() )",
+      "description": "",
+      "visibility": "protected",
+      "line": 568,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!bodyBlock)",
+      "description": "",
+      "visibility": "protected",
+      "line": 574,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 527
+}

@@ -1,0 +1,128 @@
+{
+  "moduleId": "chir",
+  "className": "EnumDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/EnumDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomTypeDef"
+  ],
+  "nestedTypes": [
+    "CustomDefTypeConverter",
+    "XXX",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "EnumType* GetType() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetType",
+      "signature": "void SetType(CustomType& ty) override",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExhaustive",
+      "signature": "bool IsExhaustive() const",
+      "description": "an enum def like: enum XXX { A | B | ... }, is named NOT exhaustive",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCtor",
+      "signature": "void AddCtor(EnumCtorInfo ctor)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCtor",
+      "signature": "EnumCtorInfo GetCtor(size_t index) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCtors",
+      "signature": "std::vector<EnumCtorInfo> GetCtors() const",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCtors",
+      "signature": "void SetCtors(const std::vector<EnumCtorInfo>& items)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAllCtorsTrivial",
+      "signature": "bool IsAllCtorsTrivial() const",
+      "description": "check if all constructors is trivial",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintAttrAndTitle",
+      "signature": "void PrintAttrAndTitle(std::stringstream& ss) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~EnumDef",
+      "signature": "~EnumDef() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintConstructor",
+      "signature": "void PrintConstructor(std::stringstream& ss) const",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ty - AST (抽象语法树) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html" class="active">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/ast.html">AST (抽象语法树)</a> / Ty</div>
+<h1>Ty</h1><p>Base type.</p><div class="meta">模块: <a href="../../module/ast.html">AST (抽象语法树)</a> · 文件: include/cangjie/AST/Types.h</div><h2>Private 方法 (75)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="Contains">
+<span class="nm">Contains</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty contains given</div>
+<div class="sig">bool Contains(Ptr&lt;Ty&gt; ty) const</div>
+
+</div><div class="mi priv" id="ExistGeneric">
+<span class="nm">ExistGeneric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether some tys has Generic. U: GenericInstantiator.</div>
+<div class="sig">static bool ExistGeneric(const std::vector&lt;Ptr&lt;Ty&gt;&gt;&amp; tySet)</div>
+
+</div><div class="mi priv" id="GetGenericTyArgs">
+<span class="nm">GetGenericTyArgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return generic typeArgs (among the candidates) of a ty. U: Sema.</div>
+<div class="sig">std::set&lt;Ptr&lt;Ty&gt;&gt; GetGenericTyArgs()</div>
+
+</div><div class="mi priv" id="GetGenericTyArgs">
+<span class="nm">GetGenericTyArgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return generic typeArgs (among the candidates) of a ty. U: Sema.</div>
+<div class="sig">std::set&lt;Ptr&lt;AST::GenericsTy&gt;&gt; GetGenericTyArgs(const std::set&lt;Ptr&lt;AST::GenericsTy&gt;&gt;&amp; candidates)</div>
+
+</div><div class="mi priv" id="GetGenericTyOfInsTy">
+<span class="nm">GetGenericTyOfInsTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Get instantiated ty&#x27;s corresponding generic ty.</div>
+<div class="sig">static Ptr&lt;AST::Ty&gt; GetGenericTyOfInsTy(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="GetInitialTy">
+<span class="nm">GetInitialTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static Ptr&lt;AST::Ty&gt; GetInitialTy()</div>
+
+</div><div class="mi priv" id="GetPrimitiveUpperBound">
+<span class="nm">GetPrimitiveUpperBound</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return the upper bound of a primitive type. U: Sema.</div>
+<div class="sig">static Ptr&lt;Ty&gt; GetPrimitiveUpperBound(Ptr&lt;Ty&gt; ty)</div>
+
+</div><div class="mi priv" id="GetTypesToStableStr">
+<span class="nm">GetTypesToStableStr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::string GetTypesToStableStr(const Container&amp; tys, const std::string&amp; delimiter)</div>
+
+</div><div class="mi priv" id="HasAliasTy">
+<span class="nm">HasAliasTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has alias ty. U: ImportManager.</div>
+<div class="sig">bool HasAliasTy() const</div>
+
+</div><div class="mi priv" id="HasGeneric">
+<span class="nm">HasGeneric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has Generic. U: Sema, GenericInstantiator, AST2CHIR.</div>
+<div class="sig">bool HasGeneric() const</div>
+
+</div><div class="mi priv" id="HasIdealTy">
+<span class="nm">HasIdealTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has IdealTy. U: Sema, GenericInstantiator.</div>
+<div class="sig">bool HasIdealTy() const</div>
+
+</div><div class="mi priv" id="HasIntersectionTy">
+<span class="nm">HasIntersectionTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has IntersectionTy. U: Sema.</div>
+<div class="sig">bool HasIntersectionTy() const</div>
+
+</div><div class="mi priv" id="HasInvalidTy">
+<span class="nm">HasInvalidTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has InvalidTy. U: Sema, GenericInstantiator.</div>
+<div class="sig">bool HasInvalidTy() const</div>
+
+</div><div class="mi priv" id="HasPlaceholder">
+<span class="nm">HasPlaceholder</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has placeholder ty var. U: Sema.</div>
+<div class="sig">bool HasPlaceholder() const</div>
+
+</div><div class="mi priv" id="HasQuestTy">
+<span class="nm">HasQuestTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty has QuestTy. U: Sema.</div>
+<div class="sig">bool HasQuestTy() const</div>
+
+</div><div class="mi priv" id="Hash">
+<span class="nm">Hash</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Hash current ty. For nominal type, hash with typeArgs&#x27; address and associated decl&#x27;s address. For other types, hash with typeArgs&#x27; address, members and typeKind. For basic implementation, hash with current ty&#x27;s address.</div>
+<div class="sig">virtual size_t Hash() const</div>
+
+</div><div class="mi priv" id="IsAny">
+<span class="nm">IsAny</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is any. U: Sema.</div>
+<div class="sig">bool IsAny() const</div>
+
+</div><div class="mi priv" id="IsArray">
+<span class="nm">IsArray</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is built-in RawArray. U: Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen, Utils.</div>
+<div class="sig">bool IsArray() const</div>
+
+</div><div class="mi priv" id="IsBoolean">
+<span class="nm">IsBoolean</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is bool. U: Sema, HLIRCodeGen.</div>
+<div class="sig">bool IsBoolean() const</div>
+
+</div><div class="mi priv" id="IsBooleanSubType">
+<span class="nm">IsBooleanSubType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsBooleanSubType() const</div>
+
+</div><div class="mi priv" id="IsBuiltin">
+<span class="nm">IsBuiltin</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is builtin. U: Sema, AST2CHIR.</div>
+<div class="sig">bool IsBuiltin() const</div>
+
+</div><div class="mi priv" id="IsCString">
+<span class="nm">IsCString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is C char . U: Sema, CodeGen, AST, CHIR</div>
+<div class="sig">bool IsCString() const</div>
+
+</div><div class="mi priv" id="IsCStructType">
+<span class="nm">IsCStructType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsCStructType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="IsCType">
+<span class="nm">IsCType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is CType interface. U: Sema.</div>
+<div class="sig">bool IsCType() const</div>
+
+</div><div class="mi priv" id="IsCTypeConstraint">
+<span class="nm">IsCTypeConstraint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsCTypeConstraint(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="IsClass">
+<span class="nm">IsClass</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is class. U: Sema.</div>
+<div class="sig">bool IsClass() const</div>
+
+</div><div class="mi priv" id="IsClassLike">
+<span class="nm">IsClassLike</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is class like. U: Sema, AST2CHIR, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">bool IsClassLike() const</div>
+
+</div><div class="mi priv" id="IsClosureType">
+<span class="nm">IsClosureType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is closure. U: AST2CHIR, CodeGen</div>
+<div class="sig">bool IsClosureType() const</div>
+
+</div><div class="mi priv" id="IsCoreOptionType">
+<span class="nm">IsCoreOptionType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is option. U: Sema, CodeGen</div>
+<div class="sig">bool IsCoreOptionType() const</div>
+
+</div><div class="mi priv" id="IsEnum">
+<span class="nm">IsEnum</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is enum. U: Sema, GenericInstantiator, LLVMCodeGen.</div>
+<div class="sig">bool IsEnum() const</div>
+
+</div><div class="mi priv" id="IsEraseGeneric">
+<span class="nm">IsEraseGeneric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is erase generic. U: Sema.</div>
+<div class="sig">bool IsEraseGeneric() const</div>
+
+</div><div class="mi priv" id="IsExtendable">
+<span class="nm">IsExtendable</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty can be extend. U: Sema.</div>
+<div class="sig">bool IsExtendable() const</div>
+
+</div><div class="mi priv" id="IsFloating">
+<span class="nm">IsFloating</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is float. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsFloating() const</div>
+
+</div><div class="mi priv" id="IsFloatingSubType">
+<span class="nm">IsFloatingSubType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsFloatingSubType() const</div>
+
+</div><div class="mi priv" id="IsFunc">
+<span class="nm">IsFunc</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is func. U: Sema, AST2CHIR, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">bool IsFunc() const</div>
+
+</div><div class="mi priv" id="IsGeneric">
+<span class="nm">IsGeneric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is generic. U: Sema, GenericInstantiator, AST2CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsGeneric() const</div>
+
+</div><div class="mi priv" id="IsIdeal">
+<span class="nm">IsIdeal</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is ideal. U: Sema.</div>
+<div class="sig">bool IsIdeal() const</div>
+
+</div><div class="mi priv" id="IsImmutableType">
+<span class="nm">IsImmutableType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is immutable. U: Sema.</div>
+<div class="sig">bool IsImmutableType() const</div>
+
+</div><div class="mi priv" id="IsInitialTy">
+<span class="nm">IsInitialTy</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether this ty is an initial ty value.</div>
+<div class="sig">static bool IsInitialTy(Ptr&lt;const AST::Ty&gt; ty)</div>
+
+</div><div class="mi priv" id="IsInteger">
+<span class="nm">IsInteger</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is integer. U: ImportManager, Sema, CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsInteger() const</div>
+
+</div><div class="mi priv" id="IsIntegerSubType">
+<span class="nm">IsIntegerSubType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsIntegerSubType() const</div>
+
+</div><div class="mi priv" id="IsInterface">
+<span class="nm">IsInterface</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is interface. U: Sema.</div>
+<div class="sig">bool IsInterface() const</div>
+
+</div><div class="mi priv" id="IsIntersection">
+<span class="nm">IsIntersection</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is intersection. U: Sema.</div>
+<div class="sig">bool IsIntersection() const</div>
+
+</div><div class="mi priv" id="IsInvalid">
+<span class="nm">IsInvalid</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is invalid. U: Sema, AST2CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsInvalid() const</div>
+
+</div><div class="mi priv" id="IsMetCType">
+<span class="nm">IsMetCType</span> <span class="tag tag-priv">private</span>
+<div class='desc'>APIs to check given</div>
+<div class="sig">static bool IsMetCType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="IsNative">
+<span class="nm">IsNative</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is native. U: Sema.</div>
+<div class="sig">bool IsNative() const</div>
+
+</div><div class="mi priv" id="IsNominal">
+<span class="nm">IsNominal</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is nominal. U: Sema.</div>
+<div class="sig">bool IsNominal() const</div>
+
+</div><div class="mi priv" id="IsNothing">
+<span class="nm">IsNothing</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is nothing. U: Sema.</div>
+<div class="sig">bool IsNothing() const</div>
+
+</div><div class="mi priv" id="IsNumeric">
+<span class="nm">IsNumeric</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is numeric. U: Sema.</div>
+<div class="sig">bool IsNumeric() const</div>
+
+</div><div class="mi priv" id="IsObject">
+<span class="nm">IsObject</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is object. U: Sema.</div>
+<div class="sig">bool IsObject() const</div>
+
+</div><div class="mi priv" id="IsPlaceholder">
+<span class="nm">IsPlaceholder</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is a placeholder type variable. U: Sema.</div>
+<div class="sig">bool IsPlaceholder() const</div>
+
+</div><div class="mi priv" id="IsPointer">
+<span class="nm">IsPointer</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is CPointer. U: Sema, HLIRCodeGen, LLVMCodeGen, CHIR.</div>
+<div class="sig">bool IsPointer() const</div>
+
+</div><div class="mi priv" id="IsPrimitive">
+<span class="nm">IsPrimitive</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is primitive. U: ImportManager, Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">bool IsPrimitive() const</div>
+
+</div><div class="mi priv" id="IsPrimitiveCType">
+<span class="nm">IsPrimitiveCType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsPrimitiveCType(const AST::Ty&amp; ty)</div>
+
+</div><div class="mi priv" id="IsPrimitiveSubType">
+<span class="nm">IsPrimitiveSubType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsPrimitiveSubType() const</div>
+
+</div><div class="mi priv" id="IsQuest">
+<span class="nm">IsQuest</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is quest. U: Sema.</div>
+<div class="sig">bool IsQuest() const</div>
+
+</div><div class="mi priv" id="IsRange">
+<span class="nm">IsRange</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is range. U: Sema.</div>
+<div class="sig">bool IsRange() const</div>
+
+</div><div class="mi priv" id="IsRune">
+<span class="nm">IsRune</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is char. U: Sema.</div>
+<div class="sig">bool IsRune() const</div>
+
+</div><div class="mi priv" id="IsSignedInteger">
+<span class="nm">IsSignedInteger</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is signed integer. U: Sema, AST2CHIR, CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsSignedInteger() const</div>
+
+</div><div class="mi priv" id="IsString">
+<span class="nm">IsString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is string. U: Sema, HLIRCodeGen.</div>
+<div class="sig">bool IsString() const</div>
+
+</div><div class="mi priv" id="IsStruct">
+<span class="nm">IsStruct</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is struct. U: Sema, AST2CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsStruct() const</div>
+
+</div><div class="mi priv" id="IsStructArray">
+<span class="nm">IsStructArray</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is struct Array that defined in core package. U: Sema, GenericInstantiator, HLIRCodeGen, LLVMCodeGen, Utils.</div>
+<div class="sig">bool IsStructArray() const</div>
+
+</div><div class="mi priv" id="IsTuple">
+<span class="nm">IsTuple</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is tuple. U: Sema, LLVMCodeGen.</div>
+<div class="sig">bool IsTuple() const</div>
+
+</div><div class="mi priv" id="IsTyArgsSingleton">
+<span class="nm">IsTyArgsSingleton</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether the typeArgs of a ty is only one. U: Sema.</div>
+<div class="sig">bool IsTyArgsSingleton() const</div>
+
+</div><div class="mi priv" id="IsTyArgsSizeEqual">
+<span class="nm">IsTyArgsSizeEqual</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether two tys has the same typeArgs number. U: Sema.</div>
+<div class="sig">static bool IsTyArgsSizeEqual(const Ty&amp; ty1, const Ty&amp; ty2)</div>
+
+</div><div class="mi priv" id="IsTyCorrect">
+<span class="nm">IsTyCorrect</span> <span class="tag tag-priv">private</span>
+<div class='desc'>A correct type does not contain InvalidTy or nullptr. U: Sema, GenericInstantiator, AST2CHIR.</div>
+<div class="sig">static bool IsTyCorrect(Ptr&lt;const Ty&gt; ty) noexcept</div>
+
+</div><div class="mi priv" id="IsUnion">
+<span class="nm">IsUnion</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is union. U: Sema.</div>
+<div class="sig">bool IsUnion() const</div>
+
+</div><div class="mi priv" id="IsUnit">
+<span class="nm">IsUnit</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is unit. U: Sema, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">bool IsUnit() const</div>
+
+</div><div class="mi priv" id="IsUnitOrNothing">
+<span class="nm">IsUnitOrNothing</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is unit or nothing. U: Sema, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">bool IsUnitOrNothing() const</div>
+
+</div><div class="mi priv" id="IsUnsignedInteger">
+<span class="nm">IsUnsignedInteger</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return whether a ty is unsigned integer. U: Sema, AST2CHIR, CHIR, HLIRCodeGen.</div>
+<div class="sig">bool IsUnsignedInteger() const</div>
+
+</div><div class="mi priv" id="KindName">
+<span class="nm">KindName</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static std::string KindName(TypeKind k)</div>
+
+</div><div class="mi priv" id="NominalTyEqualTo">
+<span class="nm">NominalTyEqualTo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename TypeDeclT&gt; static bool NominalTyEqualTo(const TypeDeclT&amp; base, const Ty&amp; other)</div>
+
+</div><div class="mi priv" id="PrintTypeArgs">
+<span class="nm">PrintTypeArgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Print typeArgs of a ty. U: Sema.</div>
+<div class="sig">std::string PrintTypeArgs() const</div>
+
+</div><div class="mi priv" id="String">
+<span class="nm">String</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.</div>
+<div class="sig">virtual std::string String() const = 0</div>
+
+</div><div class="mi priv" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Return the unique name of a ty if not null, otherwise return &quot;Invalid&quot;. U: Sema.</div>
+<div class="sig">static std::string ToString(Ptr&lt;const Ty&gt; ty)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

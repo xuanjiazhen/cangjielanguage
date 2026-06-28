@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MPTypeCheckerImpl - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/CJMP.html">CJMP</a> / MPTypeCheckerImpl</div>
+<h1>MPTypeCheckerImpl</h1><p>类型检查</p><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/CJMP/MPTypeCheckerImpl.h</div><h2>Public 方法 (13)</h2><div class="mi pub" id="CheckMatchedFunctionReturnTypes">
+<span class="nm">CheckMatchedFunctionReturnTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CheckMatchedFunctionReturnTypes(AST::FuncDecl&amp; specificFunc, AST::FuncDecl&amp; commonFunc)</div>
+
+</div><div class="mi pub" id="CheckMatchedVariableTypes">
+<span class="nm">CheckMatchedVariableTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CheckMatchedVariableTypes(AST::VarDecl&amp; specificVar, AST::VarDecl&amp; commonVar)</div>
+
+</div><div class="mi pub" id="CheckNotAllowedAnnotations">
+<span class="nm">CheckNotAllowedAnnotations</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CheckNotAllowedAnnotations(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="CheckReturnAndVariableTypes">
+<span class="nm">CheckReturnAndVariableTypes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CheckReturnAndVariableTypes(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="FilterOutCommonCandidatesIfSpecificExist">
+<span class="nm">FilterOutCommonCandidatesIfSpecificExist</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static void FilterOutCommonCandidatesIfSpecificExist(std::map&lt;Names, std::vector&lt;Ptr&lt;AST::FuncDecl&gt;&gt;&gt;&amp; candidates)</div>
+
+</div><div class="mi pub" id="MPTypeCheckerImpl">
+<span class="nm">MPTypeCheckerImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit MPTypeCheckerImpl(const CompilerInstance&amp; ci)</div>
+
+</div><div class="mi pub" id="MapCJMPGenericTypeArgs">
+<span class="nm">MapCJMPGenericTypeArgs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MapCJMPGenericTypeArgs(TypeSubst&amp; genericTyMap, const AST::Decl&amp; commonDecl, const AST::Decl&amp; specificDecl)</div>
+
+</div><div class="mi pub" id="MatchSpecificWithCommon">
+<span class="nm">MatchSpecificWithCommon</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void MatchSpecificWithCommon(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="PreCheck4CJMP">
+<span class="nm">PreCheck4CJMP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PreCheck4CJMP(const AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="PrepareTypeCheck4CJMP">
+<span class="nm">PrepareTypeCheck4CJMP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void PrepareTypeCheck4CJMP(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="RemoveCommonCandidatesIfHasSpecific">
+<span class="nm">RemoveCommonCandidatesIfHasSpecific</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemoveCommonCandidatesIfHasSpecific(std::vector&lt;Ptr&lt;AST::FuncDecl&gt;&gt;&amp; candidates)</div>
+
+</div><div class="mi pub" id="UpdateGenericTyInMemberFromCommon">
+<span class="nm">UpdateGenericTyInMemberFromCommon</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void UpdateGenericTyInMemberFromCommon(TypeSubst&amp; genericTyMap, Ptr&lt;AST::Decl&gt;&amp; member)</div>
+
+</div><div class="mi pub" id="ValidateMatchedAnnotationsAndModifiers">
+<span class="nm">ValidateMatchedAnnotationsAndModifiers</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ValidateMatchedAnnotationsAndModifiers(AST::Package&amp; pkg)</div>
+
+</div><h2>Private 方法 (17)</h2><div class="mi priv" id="CheckAbstractClassMembers">
+<span class="nm">CheckAbstractClassMembers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAbstractClassMembers(const AST::InheritableDecl&amp; specificDecl)</div>
+
+</div><div class="mi priv" id="CheckCommonExtensions">
+<span class="nm">CheckCommonExtensions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCommonExtensions(std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; commonDecls)</div>
+
+</div><div class="mi priv" id="CheckCommonSpecificGenericMatch">
+<span class="nm">CheckCommonSpecificGenericMatch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckCommonSpecificGenericMatch(const AST::Decl&amp; specificDecl, const AST::Decl&amp; commonDecl)</div>
+
+</div><div class="mi priv" id="IsCJMPDeclMatchable">
+<span class="nm">IsCJMPDeclMatchable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsCJMPDeclMatchable(AST::Decl&amp; lhsDecl, AST::Decl&amp; rhsDecl) const</div>
+
+</div><div class="mi priv" id="MatchCJMPDeclAnnotations">
+<span class="nm">MatchCJMPDeclAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchCJMPDeclAnnotations(const AST::Decl&amp; common, AST::Decl&amp; specific) const</div>
+
+</div><div class="mi priv" id="MatchCJMPDecls">
+<span class="nm">MatchCJMPDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void MatchCJMPDecls(std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; commonDecls, std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; specificDecls)</div>
+
+</div><div class="mi priv" id="MatchCJMPEnumConstructor">
+<span class="nm">MatchCJMPEnumConstructor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchCJMPEnumConstructor(AST::Decl&amp; specificDecl, AST::Decl&amp; commonDecl)</div>
+
+</div><div class="mi priv" id="MatchCJMPFunction">
+<span class="nm">MatchCJMPFunction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchCJMPFunction(AST::FuncDecl&amp; specificFunc, AST::FuncDecl&amp; commonFunc)</div>
+
+</div><div class="mi priv" id="MatchCJMPProp">
+<span class="nm">MatchCJMPProp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchCJMPProp(AST::PropDecl&amp; specificProp, AST::PropDecl&amp; commonProp)</div>
+
+</div><div class="mi priv" id="MatchCJMPVar">
+<span class="nm">MatchCJMPVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchCJMPVar(AST::VarDecl&amp; specificVar, AST::VarDecl&amp; commonVar)</div>
+
+</div><div class="mi priv" id="MatchCommonNominalDeclWithSpecific">
+<span class="nm">MatchCommonNominalDeclWithSpecific</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Returns `true` if there is not platform declaration, in other cases check that common can me matched with platform(e.g. modifiers conform)</div>
+<div class="sig">bool MatchCommonNominalDeclWithSpecific(const AST::InheritableDecl&amp; commonDecl)</div>
+
+</div><div class="mi priv" id="MatchEnumFuncTypes">
+<span class="nm">MatchEnumFuncTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchEnumFuncTypes(const AST::FuncDecl&amp; specific, const AST::FuncDecl&amp; common)</div>
+
+</div><div class="mi priv" id="MatchSpecificDeclWithCommonDecls">
+<span class="nm">MatchSpecificDeclWithCommonDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool MatchSpecificDeclWithCommonDecls(AST::Decl&amp; specificDecl, const std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; commonDecls)</div>
+
+</div><div class="mi priv" id="MergeCJMPNominalsExceptExtension">
+<span class="nm">MergeCJMPNominalsExceptExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void MergeCJMPNominalsExceptExtension(AST::Package&amp; pkg)</div>
+
+</div><div class="mi priv" id="PreCheckCJMPClass">
+<span class="nm">PreCheckCJMPClass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PreCheckCJMPClass(const AST::ClassDecl&amp; cls)</div>
+
+</div><div class="mi priv" id="PropagateCJMPDeclAnnotations">
+<span class="nm">PropagateCJMPDeclAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PropagateCJMPDeclAnnotations(const AST::Decl&amp; common, AST::Decl&amp; specific) const</div>
+
+</div><div class="mi priv" id="TrySetSpecificImpl">
+<span class="nm">TrySetSpecificImpl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TrySetSpecificImpl(AST::Decl&amp; specificDecl, AST::Decl&amp; commonDecl, const std::string&amp; kind)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

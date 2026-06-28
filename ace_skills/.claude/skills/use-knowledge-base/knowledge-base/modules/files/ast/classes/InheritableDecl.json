@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "InheritableDecl",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Decl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetSuperInterfaceTys",
+      "signature": "std::set<Ptr<InterfaceTy>> GetSuperInterfaceTys() const",
+      "description": "Get the desugar decl of this decl",
+      "visibility": "private",
+      "line": 1049,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStableSuperInterfaceTys",
+      "signature": "std::vector<Ptr<InterfaceTy>> GetStableSuperInterfaceTys() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1050,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllSuperDecls",
+      "signature": "std::vector<Ptr<AST::ClassLikeDecl>> GetAllSuperDecls()",
+      "description": "",
+      "visibility": "private",
+      "line": 1052,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1045
+}

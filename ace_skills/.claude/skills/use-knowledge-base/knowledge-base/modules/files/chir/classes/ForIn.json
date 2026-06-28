@@ -1,0 +1,127 @@
+{
+  "moduleId": "chir",
+  "className": "ForIn",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "A high-level description for `for-in` in Cangjie. `ForIn` expression will be desugared to `Branch` + `GoTo` in the end",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "BGExecutionOrder"
+  ],
+  "methods": [
+    {
+      "name": "GetInductionVar",
+      "signature": "Value* GetInductionVar() const",
+      "description": "Get the induction variable of this ForIn Expression",
+      "visibility": "public",
+      "line": 1843,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLoopCondVar",
+      "signature": "Value* GetLoopCondVar() const",
+      "description": "Get the loop condition variable of this ForIn Expression",
+      "visibility": "public",
+      "line": 1846,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBody",
+      "signature": "BlockGroup* GetBody() const",
+      "description": "Get the body block group of this ForIn Expression",
+      "visibility": "public",
+      "line": 1849,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLatch",
+      "signature": "BlockGroup* GetLatch() const",
+      "description": "Get the latch block group of this ForIn Expression",
+      "visibility": "public",
+      "line": 1852,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCond",
+      "signature": "BlockGroup* GetCond() const",
+      "description": "Get the conditional block group of this ForIn Expression",
+      "visibility": "public",
+      "line": 1855,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitBlockGroups",
+      "signature": "void InitBlockGroups(BlockGroup& body, BlockGroup& latch, BlockGroup& cond)",
+      "description": "Init the body, latch, and conditional block groups of this ForIn Expression",
+      "visibility": "public",
+      "line": 1858,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1863,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(bgs.size() == BG_NUMBER)",
+      "description": "",
+      "visibility": "public",
+      "line": 1869,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ForIn",
+      "signature": "explicit ForIn(ExprKind kind, Value* inductionVar, Value* loopCondVar, Block* parent)",
+      "description": "",
+      "visibility": "protected",
+      "line": 1889,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ForIn",
+      "signature": "~ForIn() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 1890,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CloneBase",
+      "signature": "template <class T> T* CloneBase(CHIRBuilder& builder, Block& parent) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 1892,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExecutionOrder",
+      "signature": "virtual BGExecutionOrder GetExecutionOrder() const = 0",
+      "description": "Get the execution order of a forin expression. The first block is the jump target from outer expressions.",
+      "visibility": "private",
+      "line": 1886,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 1835
+}

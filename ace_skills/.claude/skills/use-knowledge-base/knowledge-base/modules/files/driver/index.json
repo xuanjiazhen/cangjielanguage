@@ -1,0 +1,437 @@
+{
+  "moduleId": "driver",
+  "generatedAt": "2026-03-21T12:58:18.739906+00:00",
+  "fileCount": 27,
+  "totalClasses": 26,
+  "totalFreeFunctions": 48,
+  "files": [
+    {
+      "path": "include/cangjie/Driver/Backend/Backend.h",
+      "description": "",
+      "classes": [
+        "Backend"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/DriverOptions.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/Backend/CJNATIVEBackend.h",
+      "description": "",
+      "classes": [
+        "CJNATIVEBackend"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/DriverOptions.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/Driver.h",
+      "description": "",
+      "classes": [
+        "Driver"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Driver/DriverOptions.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/DriverOptions.h",
+      "description": "",
+      "classes": [
+        "DriverOptions"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/TempFileInfo.h",
+      "description": "",
+      "classes": [
+        "TempFileInfo"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "include/cangjie/Driver/TempFileManager.h",
+      "description": "",
+      "classes": [
+        "TempFileManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/TempFileInfo.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/Tool.h",
+      "description": "",
+      "classes": [
+        "Tool",
+        "ToolInfo"
+      ],
+      "freeFunctions": [
+        "MakeSingleToolBatch"
+      ],
+      "includes": [
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Driver/ToolFuture.h",
+        "cangjie/Driver/Tools.inc",
+        "cangjie/Driver/Tools.inc"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/ToolFuture.h",
+      "description": "",
+      "classes": [
+        "ToolFuture",
+        "ErrorFuture",
+        "ThreadFuture",
+        "WindowsProcessFuture",
+        "LinuxProcessFuture"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/Toolchains/GCCPathScanner.h",
+      "description": "",
+      "classes": [
+        "GCCVersion",
+        "GCCPath",
+        "GCCPathScanner"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Driver/Toolchains/ToolChain.h",
+      "description": "",
+      "classes": [
+        "ToolChain"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/DriverOptions.h",
+        "cangjie/Driver/Tool.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Backend/Backend.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckOutputNameByTrustList"
+      ],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Basic/Print.h",
+        "Job.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Driver.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "StartsWith",
+        "IsWarningArg",
+        "FrontendCmdPrint",
+        "DeleteInstance"
+      ],
+      "includes": [
+        "cangjie/Driver/Driver.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Driver/Utils.h",
+        "cangjie/FrontendTool/DefaultCompilerInstance.h",
+        "cangjie/FrontendTool/IncrementalCompilerInstance.h",
+        "cangjie/FrontendTool/FrontendTool.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/Signal.h",
+        "cangjie/Utils/Utils.h",
+        "Job.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Job.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckExecuteResult"
+      ],
+      "includes": [
+        "Job.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Driver/Tool.h",
+        "cangjie/Driver/Backend/CJNATIVEBackend.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/Semaphore.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Job.h",
+      "description": "",
+      "classes": [
+        "Job"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/DriverOptions.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/Driver/TempFileManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "TempDirLegalityCheck",
+        "GetErrMessage",
+        "constexpr",
+        "SetNowTimeEncodedString",
+        "CreateTempDirName",
+        "MakeTempDir",
+        "RemoveDirRecursively",
+        "RemoveDirRecursively"
+      ],
+      "includes": [
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Tool.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetSystemErrorMessage",
+        "GetSystemErrorMessage",
+        "constexpr"
+      ],
+      "includes": [
+        "cangjie/Driver/Tool.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/Semaphore.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Driver/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Driver/ToolOptions.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetEffectiveOptimizationLevel",
+        "SetOptionStringArgs",
+        "SetOptionIf",
+        "SetMtripleOption",
+        "SetOptimizationLevelOptions",
+        "SetNewPassManagerOptions",
+        "SetCodeLayoutObfuscationOptions",
+        "SetCodeObfuscationOptions",
+        "SetLTOOptions",
+        "SetVerifyOptions",
+        "SetOptions",
+        "SetTripleOptions",
+        "SetTransparentOptions",
+        "SetPgoOptions",
+        "SetOptimizationLevelOptions",
+        "SetOptions",
+        "SetTripleOptions",
+        "SetTransparentOptions",
+        "SetLTOOptimizationLevelOptions",
+        "SetLTOOptions",
+        "SetPgoOptions",
+        "SetOptions",
+        "SetOptions"
+      ],
+      "includes": [
+        "cangjie/Driver/ToolOptions.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/Android_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "Android_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Toolchains/CJNATIVE/Linux_CJNATIVE.h",
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/Toolchains/ToolChain.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/Darwin_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "Darwin_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "Toolchains/MachO.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "Toolchains/BackendOptions.inc",
+        "Toolchains/BackendOptions.inc"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/IOS_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "IOS_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Toolchains/CJNATIVE/Darwin_CJNATIVE.h",
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "Toolchains/BackendOptions.inc",
+        "Toolchains/BackendOptions.inc"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/Linux_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "Linux_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "Toolchains/Gnu.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "Toolchains/BackendOptions.inc",
+        "Toolchains/BackendOptions.inc"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/MinGW_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "MinGW_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "Toolchains/Gnu.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "Toolchains/BackendOptions.inc"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/CJNATIVE/Ohos_CJNATIVE.h",
+      "description": "",
+      "classes": [
+        "Ohos_CJNATIVE"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "Toolchains/CJNATIVE/Linux_CJNATIVE.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/Gnu.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LinkStaticLibrary",
+        "GenericHandleSanitizerRuntime",
+        "GenericHandleSanitizerRuntime"
+      ],
+      "includes": [
+        "Toolchains/Gnu.h",
+        "cangjie/Driver/TempFileManager.h",
+        "cangjie/Driver/Toolchains/GCCPathScanner.h",
+        "cangjie/Driver/Toolchains/ToolChain.h",
+        "cangjie/Driver/Utils.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/Gnu.h",
+      "description": "",
+      "classes": [
+        "Gnu"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h",
+        "cangjie/Driver/Toolchains/ToolChain.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Toolchains/MachO.h",
+      "description": "",
+      "classes": [
+        "MachO"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Driver/Backend/Backend.h",
+        "cangjie/Driver/Driver.h"
+      ]
+    },
+    {
+      "path": "src/Driver/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetSingleQuoted",
+        "GetCommandLineArgumentQuoted",
+        "PrependToPaths",
+        "GetDarwinSDKVersion"
+      ],
+      "includes": [
+        "cangjie/Driver/Utils.h",
+        "cangjie/Utils/FileUtil.h",
+        "llvm/Support/JSON.h",
+        "llvm/Support/Error.h"
+      ]
+    }
+  ]
+}

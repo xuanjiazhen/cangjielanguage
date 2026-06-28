@@ -1,0 +1,96 @@
+{
+  "moduleId": "chir",
+  "className": "Node",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+  "implFiles": [],
+  "description": "A node in the call graph for a package. Typically represents a function in the call graph. There are also special \"null\" nodes used to represent theoretical entries in the call graph.",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CallGraph"
+  ],
+  "methods": [
+    {
+      "name": "Node",
+      "signature": "Node(const Node&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "Iterator Begin()",
+      "description": "iterator operation of call graph.",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "Iterator End()",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Begin",
+      "signature": "ConstIterator Begin() const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "End",
+      "signature": "ConstIterator End() const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Empty",
+      "signature": "bool Empty() const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFunction",
+      "signature": "Func* GetFunction() const",
+      "description": "Returns the function that this call graph node represents.",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCalledEdge",
+      "signature": "void AddCalledEdge(const Edge& edge)",
+      "description": "Adds a edge to current node.",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteCalledEdge",
+      "signature": "void DeleteCalledEdge(const Edge& edge)",
+      "description": "Delete a edge from current node.",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

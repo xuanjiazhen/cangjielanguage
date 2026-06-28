@@ -1,0 +1,195 @@
+{
+  "moduleId": "option",
+  "functionCount": 27,
+  "functions": [
+    {
+      "name": "VectorStrToSerializedString",
+      "signature": "std::string VectorStrToSerializedString(const std::vector<std::string>& vec, const std::string& sep)",
+      "description": "",
+      "file": "src/Option/Option.cpp",
+      "line": 54
+    },
+    {
+      "name": "BoolToSerializedString",
+      "signature": "std::string BoolToSerializedString(bool val)",
+      "description": "",
+      "file": "src/Option/Option.cpp",
+      "line": 63
+    },
+    {
+      "name": "RaiseArgumentUnusedMessage",
+      "signature": "inline void RaiseArgumentUnusedMessage(DiagnosticEngine& diag, DiagKindRefactor diagKind, const Args... args)",
+      "description": "",
+      "file": "src/Option/Option.cpp",
+      "line": 92
+    },
+    {
+      "name": "IsUnsafeBackend",
+      "signature": "bool IsUnsafeBackend(Triple::BackendType backendType)",
+      "description": "",
+      "file": "src/Option/Option.cpp",
+      "line": 103
+    },
+    {
+      "name": "HashString",
+      "signature": "static std::string HashString(const std::string& str)",
+      "description": "",
+      "file": "src/Option/Option.cpp",
+      "line": 1240
+    },
+    {
+      "name": "SeeingTomlComment",
+      "signature": "bool SeeingTomlComment(const std::string& inputLine)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 125
+    },
+    {
+      "name": "ParseOptimizationValue",
+      "signature": "std::optional<GlobalOptions::OptimizationLevel> ParseOptimizationValue(const std::string& value)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 146
+    },
+    {
+      "name": "ParseAppleTargetTriple",
+      "signature": "bool ParseAppleTargetTriple(GlobalOptions& opts, const std::vector<std::string>& parts)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 169
+    },
+    {
+      "name": "ParseTargetTriple",
+      "signature": "bool ParseTargetTriple(GlobalOptions& opts, const std::string& triple)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 205
+    },
+    {
+      "name": "ParseErrorCountLimit",
+      "signature": "bool ParseErrorCountLimit(GlobalOptions& opts, const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 277
+    },
+    {
+      "name": "ParseSancovValue",
+      "signature": "std::optional<GlobalOptions::SanitizerCoverageOptions::Type> ParseSancovValue(const std::string& value)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 291
+    },
+    {
+      "name": "ParseConditionalCompileConfigMode",
+      "signature": "ConditionalCompileConfigMode ParseConditionalCompileConfigMode(const std::string& cfgValue)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 309
+    },
+    {
+      "name": "RemoveEscapedSymbol",
+      "signature": "void RemoveEscapedSymbol(std::string &input, const std::string& from, const std::string& to)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 326
+    },
+    {
+      "name": "CheckPassWhenKey",
+      "signature": "bool CheckPassWhenKey(const std::string key, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 335
+    },
+    {
+      "name": "ParseAndCheckConditionVar",
+      "signature": "bool ParseAndCheckConditionVar(std::string& id, std::unordered_map<std::string, std::string>& res, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 347
+    },
+    {
+      "name": "ParsePassedWhen",
+      "signature": "bool ParsePassedWhen(const std::string& input, std::unordered_map<std::string, std::string>& res, std::vector<std::string>& paths)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 365
+    },
+    {
+      "name": "ParseCHIREA",
+      "signature": "bool ParseCHIREA(GlobalOptions& opts, const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 404
+    },
+    {
+      "name": "ParseCHIRWFC",
+      "signature": "bool ParseCHIRWFC(GlobalOptions& opts, const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 419
+    },
+    {
+      "name": "ParseJobsValue",
+      "signature": "std::optional<std::size_t> ParseJobsValue(const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 436
+    },
+    {
+      "name": "ParseJobs",
+      "signature": "bool ParseJobs(GlobalOptions& opts, const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 465
+    },
+    {
+      "name": "ParseAPCJobs",
+      "signature": "bool ParseAPCJobs(GlobalOptions& opts, const OptionArgInstance& arg)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 481
+    },
+    {
+      "name": "IsEscaped",
+      "signature": "bool IsEscaped(const std::string& str, size_t index)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 500
+    },
+    {
+      "name": "FindTomlComment",
+      "signature": "size_t FindTomlComment(const std::string& inputLine)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 511
+    },
+    {
+      "name": "ParseConditionKeyValueLine",
+      "signature": "bool ParseConditionKeyValueLine(const std::string& inputLine, std::unordered_map<std::string, std::string>& res, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 527
+    },
+    {
+      "name": "SetupConditionalCompilationCfgFromFile",
+      "signature": "bool SetupConditionalCompilationCfgFromFile(const std::string& filePath,\n    std::unordered_map<std::string, std::string>& passedWhenKeyValue, DiagnosticEngine& diag)",
+      "description": "",
+      "file": "src/Option/OptionAction.cpp",
+      "line": 1099
+    },
+    {
+      "name": "CheckValueInFlags",
+      "signature": "static bool CheckValueInFlags(const std::string& value, const OptionTable::OptionInfo& info)",
+      "description": "",
+      "file": "src/Option/OptionTable.cpp",
+      "line": 46
+    },
+    {
+      "name": "CreateOptionTable",
+      "signature": "std::unique_ptr<OptionTable> CreateOptionTable(bool frontendMode)",
+      "description": "",
+      "file": "src/Option/OptionTable.cpp",
+      "line": 328
+    }
+  ]
+}

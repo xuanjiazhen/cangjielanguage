@@ -1,0 +1,104 @@
+{
+  "moduleId": "frontend-tool",
+  "functionCount": 14,
+  "functions": [
+    {
+      "name": "InitializeCompilerInvocation",
+      "signature": "static bool InitializeCompilerInvocation(CompilerInvocation& ci, const std::vector<std::string>& args)",
+      "description": "",
+      "file": "src/FrontendTool/FrontendTool.cpp",
+      "line": 39
+    },
+    {
+      "name": "PerformDumpAction",
+      "signature": "static bool PerformDumpAction(DefaultCompilerInstance& instance, const FrontendOptions::DumpAction dumpAction)",
+      "description": "",
+      "file": "src/FrontendTool/FrontendTool.cpp",
+      "line": 48
+    },
+    {
+      "name": "IsEmptyInputFile",
+      "signature": "static bool IsEmptyInputFile(const DefaultCompilerInstance& instance)",
+      "description": "",
+      "file": "src/FrontendTool/FrontendTool.cpp",
+      "line": 75
+    },
+    {
+      "name": "HandleEmptyInputFileSituation",
+      "signature": "static bool HandleEmptyInputFileSituation(const DefaultCompilerInstance& instance)",
+      "description": "",
+      "file": "src/FrontendTool/FrontendTool.cpp",
+      "line": 89
+    },
+    {
+      "name": "ExecuteCompile",
+      "signature": "static bool ExecuteCompile(DefaultCompilerInstance& instance)",
+      "description": "",
+      "file": "src/FrontendTool/FrontendTool.cpp",
+      "line": 104
+    },
+    {
+      "name": "GetCachedSplitNum",
+      "signature": "std::optional<size_t> GetCachedSplitNum(const std::string& cachedCodeGenPath)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 100
+    },
+    {
+      "name": "CheckCachedBitcode",
+      "signature": "bool CheckCachedBitcode(const std::string& packageName, size_t splitNum, const GlobalOptions& globalOp)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 123
+    },
+    {
+      "name": "CheckCachedBitcodeInfo",
+      "signature": "bool CheckCachedBitcodeInfo(const std::string& packageName, const GlobalOptions& options)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 140
+    },
+    {
+      "name": "CheckCachedObjFile",
+      "signature": "bool CheckCachedObjFile(const GlobalOptions& options, CompilationCache& cachedInfo)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 162
+    },
+    {
+      "name": "CheckCachedBitcodeInfoForLTO",
+      "signature": "bool CheckCachedBitcodeInfoForLTO(const GlobalOptions& options, CompilationCache& cachedInfo)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 175
+    },
+    {
+      "name": "HasSimpleInitialiser",
+      "signature": "static bool HasSimpleInitialiser(const AST::VarDecl& decl)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 253
+    },
+    {
+      "name": "IterateAllExportableDecls",
+      "signature": " IterateAllExportableDecls(*srcPkg, [this](auto& decl)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 351
+    },
+    {
+      "name": "UpdateIncrRemovedDeclsForVirtualFuncDep",
+      "signature": "void UpdateIncrRemovedDeclsForVirtualFuncDep(CachedMangleMap& cacheMangles, std::list<std::string>& rawIncrRemovedDecls,\n    VirtualWrapperDepMap& virtualFuncDep, VirtualWrapperDepMap& delVirtFuncWrapForIncr)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 422
+    },
+    {
+      "name": "UpdateIncrRemovedDeclsForVarInitDep",
+      "signature": "void UpdateIncrRemovedDeclsForVarInitDep(CachedMangleMap& cacheMangles, std::list<std::string>& rawIncrRemovedDecls,\n    VarInitDepMap& varInitDepMap)",
+      "description": "",
+      "file": "src/FrontendTool/IncrementalCompilerInstance.cpp",
+      "line": 437
+    }
+  ]
+}

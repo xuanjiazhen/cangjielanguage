@@ -1,0 +1,148 @@
+{
+  "moduleId": "sema",
+  "className": "AutoBoxing",
+  "type": "class",
+  "headerFile": "src/Sema/Desugar/AutoBoxing.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~AutoBoxing",
+      "signature": "~AutoBoxing() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBox",
+      "signature": "void AddOptionBox(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryOptionBox",
+      "signature": "void TryOptionBox(AST::EnumTy& target, AST::Expr& expr)",
+      "description": "Boxing functions for option box.",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedBoxOption",
+      "signature": "bool NeedBoxOption(AST::Ty& child, AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleReturnExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleReturnExpr(const AST::ReturnExpr& re)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleVarDecl",
+      "signature": "AST::VisitAction AddOptionBoxHandleVarDecl(const AST::VarDecl& vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleAssignExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleAssignExpr(const AST::AssignExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleCallExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleCallExpr(AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleIfExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleIfExpr(const AST::IfExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleTryExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleTryExpr(AST::TryExpr& te)",
+      "description": "",
+      "visibility": "private",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleArrayLit",
+      "signature": "AST::VisitAction AddOptionBoxHandleArrayLit(AST::ArrayLit& lit)",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleMatchExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleMatchExpr(AST::MatchExpr& me)",
+      "description": "",
+      "visibility": "private",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleArrayExpr",
+      "signature": "AST::VisitAction AddOptionBoxHandleArrayExpr(AST::ArrayExpr& ae)",
+      "description": "",
+      "visibility": "private",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleTupleList",
+      "signature": "AST::VisitAction AddOptionBoxHandleTupleList(const AST::TupleLit& tl)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddOptionBoxHandleBlock",
+      "signature": "void AddOptionBoxHandleBlock(AST::Block& block, AST::Ty& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

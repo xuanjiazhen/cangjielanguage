@@ -1,0 +1,22 @@
+{
+  "moduleId": "basic",
+  "className": "MultiLineHashFunc",
+  "type": "struct",
+  "headerFile": "src/Basic/DiagnosticEmitterImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "return",
+      "signature": "return(info.range.Hash() << rangeHashLen) ^ static_cast<size_t>(info.isMain << 1) ^ (info.isMultiLine)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 52
+}

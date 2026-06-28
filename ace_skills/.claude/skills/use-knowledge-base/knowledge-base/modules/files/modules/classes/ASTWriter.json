@@ -1,0 +1,622 @@
+{
+  "moduleId": "modules",
+  "className": "ASTWriter",
+  "type": "class",
+  "headerFile": "include/cangjie/Modules/ASTSerialization.h",
+  "implFiles": [
+    "src/Modules/ASTSerialization/ASTWriterImpl.h"
+  ],
+  "description": "",
+  "baseClasses": [
+    ":ASTWriterImpl"
+  ],
+  "nestedTypes": [
+    "ASTWriterImpl"
+  ],
+  "methods": [
+    {
+      "name": "~ASTWriter",
+      "signature": "~ASTWriter()",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSerializingCommon",
+      "signature": "void SetSerializingCommon()",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExportAST",
+      "signature": "void ExportAST(const AST::PackageDecl& package) const",
+      "description": "Export external decls of a package AST to a buffer.",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreSaveFullExportDecls",
+      "signature": "void PreSaveFullExportDecls(AST::Package& package) const",
+      "description": "Pre-save serialized generic decls, inlinable function, default functions, constant vardecls.",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AST2FB",
+      "signature": "void AST2FB(std::vector<uint8_t>& data, const AST::PackageDecl& package) const",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveType",
+      "signature": "FormattedIndex SaveType(Ptr<const AST::Ty> pType) const",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIsChirNow",
+      "signature": "void SetIsChirNow(bool isChirNow = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedToExportDecl",
+      "signature": "inline bool NeedToExportDecl(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SavePackageName",
+      "signature": "FormattedIndex SavePackageName(const std::string& fullPackageName)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFileInfo",
+      "signature": "void SaveFileInfo(const AST::File& file)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFileImports",
+      "signature": "flatbuffers::Offset<PackageFormat::Imports> SaveFileImports(const AST::File& file)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFeatureId",
+      "signature": "TFeatureIdOffset CreateFeatureId(const AST::FeatureId& featureId)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFeaturesDirective",
+      "signature": "TFeaturesDirectiveOffset SaveFeaturesDirective(Ptr<AST::FeaturesDirective> fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveDecl",
+      "signature": "FormattedIndex SaveDecl(const AST::Decl& decl, bool isTopLevel = false)",
+      "description": "Save decls, return FormattedIndex and construct savedDeclMap, isTopLevel Indicates saving toplevel decl. NOTE: should only be called in GetDeclIndex or used when saving local decl.",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveVarDecl",
+      "signature": "TDeclOffset SaveVarDecl(const AST::VarDecl& varDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveVarWithPatternDecl",
+      "signature": "TDeclOffset SaveVarWithPatternDecl(const AST::VarWithPatternDecl& vpd, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SavePropDecl",
+      "signature": "TDeclOffset SavePropDecl(const AST::PropDecl& propDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFuncDecl",
+      "signature": "TDeclOffset SaveFuncDecl(const AST::FuncDecl& funcDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveParamDecl",
+      "signature": "TDeclOffset SaveParamDecl(const AST::FuncParam& paramDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveStructDecl",
+      "signature": "TDeclOffset SaveStructDecl(const AST::StructDecl& structDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveEnumDecl",
+      "signature": "TDeclOffset SaveEnumDecl(const AST::EnumDecl& enumDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveInterfaceDecl",
+      "signature": "TDeclOffset SaveInterfaceDecl(const AST::InterfaceDecl& interfaceDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveClassDecl",
+      "signature": "TDeclOffset SaveClassDecl(const AST::ClassDecl& classDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveExtendDecl",
+      "signature": "TDeclOffset SaveExtendDecl(const AST::ExtendDecl& extendDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveTypeAliasDecl",
+      "signature": "TDeclOffset SaveTypeAliasDecl(const AST::TypeAliasDecl& typeAliasDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveBuiltInDecl",
+      "signature": "TDeclOffset SaveBuiltInDecl(const AST::BuiltInDecl& builtInDecl, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveGenericParamDecl",
+      "signature": "TDeclOffset SaveGenericParamDecl(const AST::GenericParamDecl& gpd, const DeclInfo& declInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveUnsupportDecl",
+      "signature": "TDeclOffset SaveUnsupportDecl(const DeclInfo& declInfo, const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PlannedToBeSerialized",
+      "signature": "bool PlannedToBeSerialized(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFuncBody",
+      "signature": "TFuncBodyOffset SaveFuncBody(const AST::FuncBody& funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveGeneric",
+      "signature": "flatbuffers::Offset<PackageFormat::Generic> SaveGeneric(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFuncParamList",
+      "signature": "flatbuffers::Offset<PackageFormat::FuncParamList> SaveFuncParamList(const AST::FuncParamList& paramList)",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileIndex",
+      "signature": "std::pair<FormattedIndex, FormattedIndex> GetFileIndex(unsigned int fileId)",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclIndex",
+      "signature": "FormattedIndex GetDeclIndex(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFullDeclIndex",
+      "signature": "TFullIdOffset GetFullDeclIndex(Ptr<const AST::Decl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveAnnotations",
+      "signature": "std::vector<TAnnoOffset> SaveAnnotations(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveAnnotationArgs",
+      "signature": "std::vector<TAnnoArgOffset> SaveAnnotationArgs(const AST::Annotation& annotation)",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveAttributes",
+      "signature": "flatbuffers::Offset<flatbuffers::Vector<AST::AttrSizeType>> SaveAttributes(const AST::AttributePack& attrs)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualParamLists",
+      "signature": "auto GetVirtualParamLists(const AST::FuncBody& funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBody",
+      "signature": "template <typename T> TVectorOffset<FormattedIndex> GetBody(T& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MarkImplicitExportOfImportSpec",
+      "signature": "void MarkImplicitExportOfImportSpec(AST::Package& package)",
+      "description": "",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PackNodeInfo",
+      "signature": "NodeInfo PackNodeInfo(const AST::Node& node)",
+      "description": "",
+      "visibility": "private",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveExpr",
+      "signature": "FormattedIndex SaveExpr(const AST::Expr& expr)",
+      "description": "NOTE: Main entrance of 'SaveExpr' is only from 'SaveFuncBody', 'SaveVarDecl' and 'SaveVarWithPatternDecl'.",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveExpression",
+      "signature": "TExprOffset SaveExpression(const AST::PrimitiveTypeExpr& pte, const NodeInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveUnsupportExpr",
+      "signature": "TExprOffset SaveUnsupportExpr(const AST::Expr& expr, const NodeInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFuncArg",
+      "signature": "FormattedIndex SaveFuncArg(const AST::FuncArg& arg)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveMatchCase",
+      "signature": "FormattedIndex SaveMatchCase(const AST::MatchCase& mc)",
+      "description": "",
+      "visibility": "private",
+      "line": 301,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveMatchCaseOther",
+      "signature": "FormattedIndex SaveMatchCaseOther(const AST::MatchCaseOther& mco)",
+      "description": "",
+      "visibility": "private",
+      "line": 302,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SavePattern",
+      "signature": "TPatternOffset SavePattern(const AST::Pattern& pattern)",
+      "description": "NOTE: Main entrance of 'SavePattern' is only from 'SaveExpr' and 'SaveVarWithPatternDecl'",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveConstPattern",
+      "signature": "TPatternOffset SaveConstPattern(const AST::ConstPattern& cp)",
+      "description": "",
+      "visibility": "private",
+      "line": 306,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveWildcardPattern",
+      "signature": "TPatternOffset SaveWildcardPattern(const AST::WildcardPattern& wp)",
+      "description": "",
+      "visibility": "private",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveVarPattern",
+      "signature": "TPatternOffset SaveVarPattern(const AST::VarPattern& vp)",
+      "description": "",
+      "visibility": "private",
+      "line": 308,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveTuplePattern",
+      "signature": "TPatternOffset SaveTuplePattern(const AST::TuplePattern& tp)",
+      "description": "",
+      "visibility": "private",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveTypePattern",
+      "signature": "TPatternOffset SaveTypePattern(const AST::TypePattern& tp)",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveEnumPattern",
+      "signature": "TPatternOffset SaveEnumPattern(const AST::EnumPattern& ep)",
+      "description": "",
+      "visibility": "private",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveExceptTypePattern",
+      "signature": "TPatternOffset SaveExceptTypePattern(const AST::ExceptTypePattern& etp)",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveCommandTypePattern",
+      "signature": "TPatternOffset SaveCommandTypePattern(const AST::CommandTypePattern& ctp)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SavePointerTy",
+      "signature": "TTypeOffset SavePointerTy(const AST::PointerTy& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveArrayTy",
+      "signature": "TTypeOffset SaveArrayTy(const AST::ArrayTy& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveVArrayTy",
+      "signature": "TTypeOffset SaveVArrayTy(const AST::VArrayTy& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveTupleTy",
+      "signature": "TTypeOffset SaveTupleTy(const AST::TupleTy& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveFuncTy",
+      "signature": "TTypeOffset SaveFuncTy(const AST::FuncTy& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 320,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveGenericsTy",
+      "signature": "TTypeOffset SaveGenericsTy(const AST::GenericsTy& gty)",
+      "description": "",
+      "visibility": "private",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveNominalTy",
+      "signature": "TTypeOffset SaveNominalTy(const AST::Ty& type)",
+      "description": "",
+      "visibility": "private",
+      "line": 322,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveBasicNodeInfo",
+      "signature": "void SaveBasicNodeInfo(PackageFormat::ExprBuilder& dbuilder, const NodeInfo& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRealExpr",
+      "signature": "Ptr<const AST::Expr> GetRealExpr(const AST::Expr& expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(found != savedExprMap.end() )",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 42
+}

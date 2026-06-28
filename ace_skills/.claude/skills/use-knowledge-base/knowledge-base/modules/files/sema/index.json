@@ -1,0 +1,3894 @@
+{
+  "moduleId": "sema",
+  "generatedAt": "2026-03-21T12:58:18.870080+00:00",
+  "fileCount": 175,
+  "totalClasses": 161,
+  "totalFreeFunctions": 1029,
+  "files": [
+    {
+      "path": "include/cangjie/Sema/CommonTypeAlias.h",
+      "description": "",
+      "classes": [
+        "Blame",
+        "TyVarBounds",
+        "SubstPack",
+        "StableTyCmp",
+        "SolvingErrInfo"
+      ],
+      "freeFunctions": [
+        "StaticToTyVars"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Utils/PartiallyPersistent.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Sema/GenericInstantiationManager.h",
+      "description": "",
+      "classes": [
+        "GenericInfo",
+        "GenericInstantiationManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Sema/CommonTypeAlias.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Sema/TestManager.h",
+      "description": "",
+      "classes": [
+        "TestManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Sema/TypeChecker.h",
+      "description": "",
+      "classes": [
+        "TypeChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Sema/TypeManager.h",
+      "description": "",
+      "classes": [
+        "TypeManager",
+        "TypePointer",
+        "TypeHash",
+        "TypeInfo",
+        "TypeInfoHash",
+        "TypeInfoEqual",
+        "SubtypeCacheKey",
+        "SubtypeCacheKeyHash",
+        "SubtypeCacheKeyEqual",
+        "OverrideOrShadowKey",
+        "OverrideOrShadowEqual",
+        "OverrideOrShadowHash",
+        "TyInstantiator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Assumption.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddConstraint",
+        "LookUpConstraintCollection",
+        "IsUpperBoundsValid"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Sema/BuiltInOperatorUtil.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsUnaryOperator",
+        "IsBinaryOperator",
+        "IsBuiltinUnaryExpr",
+        "IsBuiltinBinaryExpr",
+        "GetBuiltinBinaryExprReturnKind",
+        "GetBuiltinUnaryOpReturnKind"
+      ],
+      "includes": [
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CJMP/CheckCJMP.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetTypeNameFromTy",
+        "CalculatedGenericConstraintsStr",
+        "DiagNotMatchedDecl",
+        "DiagNotMatchedCommonDecl",
+        "DiagNotMatchedSpecificDecl",
+        "DiagNotMatchedSuperType",
+        "MatchNominativeDecl",
+        "UpdateVarDependencies",
+        "Check4CommonInstanceVar",
+        "MergeCommonIntoSpecific",
+        "UpdateDeclMap",
+        "HasGeneralSubClass",
+        "IterateToplevelDecls",
+        "CheckFuncReturnType",
+        "IsCommon",
+        "IsEnumConstructor",
+        "CollectDecl",
+        "CollectCJMPDecls",
+        "MustMatchWithPlatform",
+        "NeedToReportMissingBody",
+        "GenericsCount"
+      ],
+      "includes": [
+        "MPTypeCheckerImpl.h",
+        "../Sema/InheritanceChecker/StructInheritanceChecker.h",
+        "Collector.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CJMP/CheckCJMPAnnotations.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PostCheckDeprecatedAnnotation",
+        "FuncArgEquals",
+        "AnnotationEquals",
+        "FindAnnotation",
+        "FormatAnnotationMismatchNote",
+        "FormatAnnotationMismatchNote",
+        "ReportAnnotationMismatch",
+        "PostCheckNonSerializedAnnotations",
+        "IsSpecialHandledAnnotation",
+        "MatchAnnotationsFromSource",
+        "IsCommonOrSpecific",
+        "IsUnsupported",
+        "PropagateDeprecatedAnnotations",
+        "PropagateAttributeAnnotations"
+      ],
+      "includes": [
+        "MPTypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Parse/Parser.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CJMP/MPTypeCheckerImpl.h",
+      "description": "",
+      "classes": [
+        "MPTypeCheckerImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "ScopeManager.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CheckFuncInline.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CanExportForInline",
+        "CanCountedRefExprOrMemberExpr",
+        "ContainsInternalType",
+        "CountNodeNumber",
+        "IsInlineFunction",
+        "CheckDefaultParameterFunctionIsInline",
+        "ProcessFuncDeclWithInline",
+        "CheckFuncDeclIsInline"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CheckFunctionLinkage.cpp",
+      "description": "",
+      "classes": [
+        "ExternalLinkageAnalyzer"
+      ],
+      "freeFunctions": [
+        "IsSpecialFunction",
+        "MarkFunctionLinkage",
+        "MarkFunctionAsInternalLinkage",
+        "MarkFunctionAsExternalLinkage",
+        "MarkVarDeclAbstractLinkage",
+        "MarkTypeAliasDeclLinkage",
+        "IsIntrinsicFile",
+        "IsInternalSrcExportedFunction",
+        "AnalyzeMemberDeclAsInternalLinkageInStruct",
+        "IterateAllFunctionInStruct",
+        "AnalyzeFunctionAsInternalLinkageInExtend",
+        "IterateAllFunctionInStruct",
+        "AnalyzeLinkageBasedOnModifier",
+        "IsMemberInMemLayout",
+        "IterateAllMembersInStruct",
+        "foo",
+        "IterateToplevelDecls",
+        "IterateAllMembersInStruct",
+        "IterateToplevelDecls"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Driver/StdlibMap.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CheckTypeCompatible.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CompareIntAndFloat"
+      ],
+      "includes": [
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/CheckUnusedImportImpl.cpp",
+      "description": "",
+      "classes": [
+        "CheckUnusedImportImpl"
+      ],
+      "freeFunctions": [
+        "GetRefIdentifier"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Collector.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "WalkMacroCall"
+      ],
+      "includes": [
+        "Collector.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/FileUtil.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Collector.h",
+      "description": "",
+      "classes": [
+        "NodeInfo",
+        "Collector"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "ScopeManager.h",
+        "cangjie/AST/ASTContext.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ConstEvaluationChecker.cpp",
+      "description": "",
+      "classes": [
+        "ConstEvaluationChecker"
+      ],
+      "freeFunctions": [
+        "DiagExpectConstFunc",
+        "DiagExpectConstExpr",
+        "DiagDefineVarInConstFunction",
+        "DiagNoConstInit",
+        "DiagCannotDefineConstInit",
+        "HasAnnotationDeclTarget",
+        "IsStringBinaryExpr",
+        "CollectMembers",
+        "HasConstInit",
+        "IsConstSafe"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/DeclAttributeChecker.cpp",
+      "description": "",
+      "classes": [
+        "DeclAttributeChecker"
+      ],
+      "freeFunctions": [
+        "SetParentDecl",
+        "SetContextDecl",
+        "InheritMemberAttrRecursively",
+        "SetDeclInternal"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/AsExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateAsExprSomeCall",
+        "match",
+        "DesugarAsExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/BinaryExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "BlockifyFlowExpr",
+        "DesugarBinaryExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/CallExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DesugarComparableIntrinsic",
+        "DesugarIntrinsicCallExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/Coalescing.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetValueMatchCase",
+        "match"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/Create.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateRuntimePreparedTypePattern"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Create.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/EffectHandlers.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateRefValue",
+        "CreateRefExc",
+        "CreateRefErr",
+        "GetDefaultInitDecl",
+        "match"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/ForInExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateIndexVar",
+        "GetVarRef",
+        "GetVarRef",
+        "CreateStopVar",
+        "CreateFirstFlag",
+        "CreateRangeCond",
+        "CreateGuard",
+        "CreateUpdate",
+        "CreateFirstIf",
+        "CreateLetIter",
+        "CreateNoneCaseForForInIter",
+        "CreateSomeCaseForForInIter",
+        "IsStepOne",
+        "IsCallRangeConstructor"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/Driver/StdlibMap.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/FuncParam.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "RemoveSubScriptTypeLineInfo",
+        "CleanCallExprLineInfo",
+        "CleanExprLineInfo",
+        "ProcessDefaultParamLineInfo",
+        "PostProcessFuncParam"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/IfExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InsertUnitForIfExpr",
+        "DesugarIfExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/IsExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "match",
+        "DesugarIsExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/Package.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ShouldInsertReturnUnit",
+        "InsertUnitForFuncBody",
+        "init",
+        "MakeLastNodeReturn",
+        "AddReturnExprForFuncBody",
+        "InsertStaticInitCall",
+        "init",
+        "init",
+        "AddStaticInitForTypeDecl",
+        "CopyNecessaryAnnoForPropDecl",
+        "DesugarDeclsForPackage",
+        "Walker"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/RangeExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateRangeExprArgs",
+        "DesugarRangeExpr"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp",
+      "description": "",
+      "classes": [
+        "SemanticUsageCollector"
+      ],
+      "freeFunctions": [
+        "GetSemanticUsage"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "ExtendBoxMarker.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/Mangle/ASTMangler.h",
+        "cangjie/Sema/IncrementalUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/StrInterpolationExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "EstimatingLengthOfString",
+        "MatchAppendFuncByParamTy"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Create.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/TryExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateRefSome",
+        "CreateRefNone",
+        "CreateThrowExpr",
+        "match",
+        "CreateMatchExpr",
+        "CreateCallExpr",
+        "match",
+        "match",
+        "match",
+        "match",
+        "match"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Desugar/AfterTypeCheck.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "LookupEnumMember",
+        "UnitifyBlock",
+        "RearrangeRefLoop"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AfterTypeCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateConvInt64",
+        "CreateMainInvokeDecl",
+        "TrySetMappedExprForProp",
+        "GetFuncArgsForDesugaredPropDecl",
+        "DesugarGetForPropDecl",
+        "DesugarSetForPropDecl",
+        "UpdatePosForMacroExpandedNodes"
+      ],
+      "includes": [
+        "Desugar/AfterTypeCheck.h",
+        "AutoBoxing.h",
+        "ExtraScopes.h",
+        "NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h",
+        "NativeFFI/ObjC/AfterTypeCheck/Desugar.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Driver/StdlibMap.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/AutoBoxing.h",
+      "description": "",
+      "classes": [
+        "AutoBoxing"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/DesugarAfterInstantiation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "UpdateDeclAttributes",
+        "Walker",
+        "ClearLineInfoAfterSema"
+      ],
+      "includes": [
+        "DesugarInTypeCheck.h",
+        "AutoBoxing.h",
+        "ExtendBoxMarker.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/DesugarBeforeTypeCheck.cpp",
+      "description": "",
+      "classes": [
+        "VisitContext",
+        "DiscardedHelper"
+      ],
+      "freeFunctions": [
+        "DesugarSynchronizedExpr",
+        "GetOptionalExpr",
+        "CreateSelector",
+        "DesugarOptionalChainWithMatchCase",
+        "CreateOptionalChainCallSome",
+        "match",
+        "match",
+        "DesugarOptionalChainExpr",
+        "GetOptionalChainExprForLeftVale",
+        "CreateCompoundAssignExpr",
+        "DesugarIncOrDecExpr",
+        "DesugarAssignExprRecursively",
+        "DesugarAssignExpr",
+        "DesugarOptionType",
+        "DesugarMainDecl",
+        "DesugarTrailClosureAsCall",
+        "DesugarTrailingClosureExpr",
+        "DesugarIfAvailableLevelCondition",
+        "DesugarIfAvailableSyscapCondition",
+        "DesugarIfAvailableCondition",
+        "DesugarIfAvailableExpr",
+        "PerformDesugarBeforeTypeCheck"
+      ],
+      "includes": [
+        "cangjie/Sema/Desugar.h",
+        "DesugarInTypeCheck.h",
+        "DesugarMacro.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/DesugarInTypeCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "TryDesugarFunctionCallExpr",
+        "DesugarPipelineExpr",
+        "DesugarCompositionExpr",
+        "IgnoreEmptyIntersection",
+        "CreateArgumentForCompoundAssignOverload",
+        "DesugarPrimaryCtorHandleSuper",
+        "DesugarPrimaryCtorHandleParamSetEachParam",
+        "DesugarPrimaryCtorHandleParam",
+        "DesugarPrimaryCtorSetPrimaryFunc",
+        "DesugarFlowExpr",
+        "DesugarOperatorOverloadExpr",
+        "DesugarOperatorOverloadExpr",
+        "DesugarOperatorOverloadExpr",
+        "DesugarSubscriptOverloadExpr",
+        "DesugarOperatorOverloadExpr",
+        "DesugarCallExpr",
+        "DesugarVariadicCallExpr",
+        "DesugarPrimaryCtor"
+      ],
+      "includes": [
+        "DesugarInTypeCheck.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/DesugarMacro.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DesugarTokensNormalizeString",
+        "DesugarTokensToArrayLiteral",
+        "CreateQuoteDesugarExpr",
+        "CreateReadingForInExpr",
+        "CreateReadingVarDecl",
+        "CreateTokensParamDecl",
+        "CreateIllegalTokensDecl",
+        "CreateAttrCall",
+        "CreateCommonCall",
+        "CreateToBytesVar",
+        "CreateReturnExpr",
+        "CreateWrapperFuncDecl",
+        "CreateCatchReturnExpr",
+        "CreateCatchBlock",
+        "CreateCatchPattern",
+        "CreateTLAssignExpr",
+        "CreateFinallyBlock",
+        "catch",
+        "catch",
+        "catch",
+        "CreateWrapperTryExpr",
+        "CreateWrapperIfExpr",
+        "CreateWrapperTryBlock",
+        "AddMacroFuncDecl",
+        "CreateToTokensMethod",
+        "DesugarQuoteExpr",
+        "DesugarMacroDecl"
+      ],
+      "includes": [
+        "DesugarMacro.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Macro/TokenSerialization.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Desugar/DesugarMacro.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "catch",
+        "catch"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Sema/DiagSuppressor.h",
+      "description": "",
+      "classes": [
+        "DiagSuppressor"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Diags.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetParamsType",
+        "DiagWrongNumberOfArgumentsCommon",
+        "GetRestNamedParams",
+        "GetRestArgNames",
+        "MakeRangeForDeclIdentifier",
+        "IsSamePosition",
+        "IsSameDeserializedFunction",
+        "IsFeatureSupersetRelation",
+        "IgnoreCJMPFalsePositiveRedefinition",
+        "DiagRedefinitionWithFoundNode",
+        "DiagOverloadConflict",
+        "DiagMismatchedTypesWithFoundTy",
+        "DiagMismatchedTypesWithFoundTy",
+        "DiagMismatchedTypes",
+        "DiagMismatchedTypes",
+        "DiagUnableToInferReturnType",
+        "DiagUnableToInferReturnType",
+        "DiagUnableToInferReturnType",
+        "DiagWrongNumberOfArguments",
+        "DiagWrongNumberOfArguments",
+        "DiagGenericFuncWithoutTypeArg",
+        "DiagStaticAndNonStaticOverload",
+        "DiagImmutableAccessMutableFunc",
+        "DiagCannotAssignToImmutable",
+        "DiagCJMPCannotAssignToImmutableCommonInCtor",
+        "DiagCannotOverride",
+        "DiagCannotHaveDefaultParam",
+        "DiagCannotInheritSealed",
+        "DiagPackageMemberNotFound",
+        "DiagAmbiguousUse",
+        "GetNoteMessageForMemberDecl",
+        "AddDiagNotesForImportedDecls",
+        "DiagInvalidAssign",
+        "DiagLowerAccessLevelTypesUse",
+        "DiagPatternInternalTypesUse",
+        "DiagAmbiguousUpperBoundTargets",
+        "DiagUseClosureCaptureVarAlone",
+        "DiagNeedNamedArgument",
+        "DiagForStaticVariableDependsGeneric",
+        "RecommendImportForMemberAccess"
+      ],
+      "includes": [
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/EliminateRecursiveTypes.cpp",
+      "description": "",
+      "classes": [
+        "CmpNodeByPackagePos",
+        "Graph",
+        "TarjanContext"
+      ],
+      "freeFunctions": [
+        "CheckAndUpdateDeclTyWithNewTy"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h"
+      ]
+    },
+    {
+      "path": "src/Sema/EnumSugarChecker.h",
+      "description": "",
+      "classes": [
+        "TypeChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "EnumSugarTargetsFinder.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Sema/EnumSugarTargetsFinder.h",
+      "description": "",
+      "classes": [
+        "EnumSugarTargetsFinder"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ExtendBoxMarker.h",
+      "description": "",
+      "classes": [
+        "ExtendBoxMarker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ExtraScopes.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsCurrentGeneric",
+        "IsBaseTypeOmittedTypeArgs",
+        "GetEffectiveTypeArgsForCall"
+      ],
+      "includes": [
+        "ExtraScopes.h",
+        "TypeCheckUtil.h",
+        "Promotion.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ExtraScopes.h",
+      "description": "",
+      "classes": [
+        "TyVarScope",
+        "InstCtxScope"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/AST/ASTContext.h",
+        "TypeCheckerImpl.h",
+        "Diags.h"
+      ]
+    },
+    {
+      "path": "src/Sema/FFI/CFFICheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckAnnoC",
+        "CheckAnnoCallingConv",
+        "CheckAnnoFastNative",
+        "CheckAnnoFrozen",
+        "GetAnnoCheckMap",
+        "IsZeroSizedTy",
+        "GetFuncBodyRange",
+        "Walker"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/GenericInstantiationContext.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "WalkImportedInstantiations",
+        "WalkImportedInstantiations",
+        "WorkForMembers",
+        "GetAllRelatedExtendsByTy",
+        "AppendGenericFuncMap",
+        "AppendGenericPropMap"
+      ],
+      "includes": [
+        "GenericInstantiationManagerImpl.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "ImplUtils.h",
+        "PartialInstantiation.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "backend",
+        "UpdateInstantiatedDeclsLinkage",
+        "UnsetBoxStatus",
+        "Walker",
+        "ClearInstTysIsNeeded",
+        "GetOriginalTy",
+        "GetReversedTypeSubst",
+        "IsGenericFuncWithDefaultParam",
+        "BuildGenericsTyMap",
+        "CountSkippedMembersBefore",
+        "GetMemberByOffset",
+        "ClearUnusedSrcImportedDecls",
+        "IterateToplevelDecls",
+        "WorkForMembers",
+        "init",
+        "init"
+      ],
+      "includes": [
+        "GenericInstantiationManagerImpl.h",
+        "BuiltInOperatorUtil.h",
+        "ImplUtils.h",
+        "InstantiatedExtendRecorder.h",
+        "TypeCheckUtil.h",
+        "PartialInstantiation.h",
+        "cangjie/AST/ASTTypeValidator.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/Desugar.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/GenericInstantiationManagerImpl.h",
+      "description": "",
+      "classes": [
+        "GenericInfoHash",
+        "GenericInfoEqual",
+        "GenericInstantiationManager",
+        "IncrementalContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Promotion.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/ImplUtils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetDeclTy",
+        "GetOuterStructDecl",
+        "IsGenericInGenericStruct",
+        "GetRealIndexingMembers",
+        "NeedSwitchContext"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Sema/TestManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/InstantiatedExtendRecorder.h",
+      "description": "",
+      "classes": [
+        "GenericInstantiationManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "GenericInstantiationManagerImpl.h",
+        "Promotion.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/PartialInstantiation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsCPointerFrozenMember",
+        "SetOptLevel",
+        "GetOptLevel",
+        "IsOpenDecl",
+        "RequireInstantiation",
+        "DefaultVisitFunc",
+        "InstantiateGeneric",
+        "InstantiateMacroInvocation",
+        "CopyNodeField"
+      ],
+      "includes": [
+        "PartialInstantiation.h",
+        "ImplUtils.h",
+        "cangjie/AST/Create.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Utils/Casting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/GenericInstantiation/PartialInstantiation.h",
+      "description": "",
+      "classes": [
+        "PartialInstantiation",
+        "TyGeneralizer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/Sema/IncrementalUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsInstanceMemberVar",
+        "IsStaticMemberVar",
+        "MarkIncrementalCheckForCtor",
+        "CollectChangedStructTypes",
+        "IsNeedRecompileCtor",
+        "HandleCtorForIncr",
+        "IterateToplevelDecls",
+        "GetTypeRawMangleName",
+        "GetRawMangleOfBoxedType",
+        "CollectImplicitAddedMembers",
+        "CollectAllNoninstantiatedDeclsOfTypeArgs",
+        "CollectCompilerAddedDeclUsage",
+        "IterateToplevelDecls",
+        "CollectRemovedMangles",
+        "CollectDefaultCtorIfNeeded",
+        "CollectRemovedManglesForReCompile"
+      ],
+      "includes": [
+        "cangjie/Sema/IncrementalUtils.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Mangle/ASTMangler.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/GenericInheritanceChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetSmallestClassTy",
+        "Walker"
+      ],
+      "includes": [
+        "StructInheritanceChecker.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/TypeManager.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/InstantiatedChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MarkUpperBoundIgnored",
+        "Walker",
+        "Walker"
+      ],
+      "includes": [
+        "StructInheritanceChecker.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/TypeManager.h",
+        "Diags.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/MemberSignature.h",
+      "description": "",
+      "classes": [
+        "MemberSignature"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/MergeInheritedMemberHelper.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "UpdateInconsistentTypes",
+        "UpdateUpperBoundsSet",
+        "MergeUpperBounds",
+        "SetPossibleInconsistentType"
+      ],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "TypeCheckUtil.h",
+        "NativeFFI/Java/TypeCheck/InheritanceChecker.h",
+        "InheritanceChecker/MemberSignature.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/StructInheritanceChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "RemoveMembersShouldNotInherit",
+        "IsInvisibleMember",
+        "RemoveInvisibleMember",
+        "AreFuncParameterNameIdentical",
+        "DiagnoseParameterName",
+        "StringifyInconsistentTypes",
+        "GetConstraintNodeByIndex",
+        "DiagWeakVisibility",
+        "NeedRecheck",
+        "NeedCheck",
+        "CompMemberSignatureByPosAndTy",
+        "GetAllGenericUpperBounds",
+        "Walker",
+        "GenericsCount",
+        "CheckGenericTypeBoundsMapped"
+      ],
+      "includes": [
+        "StructInheritanceChecker.h",
+        "../NativeFFI/Java/AfterTypeCheck/Utils.h",
+        "NativeFFI/Java/AfterTypeCheck/Utils.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ModulesUtils.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "NativeFFI/Java/AfterTypeCheck/Utils.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "NativeFFI/Java/TypeCheck/InheritanceChecker.h",
+        "NativeFFI/ObjC/Utils/OCStructInheritanceCheckerImpl.h",
+        "CJMP/MPTypeCheckerImpl.h"
+      ]
+    },
+    {
+      "path": "src/Sema/InheritanceChecker/StructInheritanceChecker.h",
+      "description": "",
+      "classes": [
+        "StructInheritanceChecker",
+        "InstantiatedContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Modules/ImportManager.h",
+        "MemberSignature.h"
+      ]
+    },
+    {
+      "path": "src/Sema/JoinAndMeet.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckFuncUniformity",
+        "CheckTupleUniformity"
+      ],
+      "includes": [
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/JoinAndMeet.h",
+      "description": "",
+      "classes": [
+        "DualMode",
+        "JoinAndMeet"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LegalityOfUsage/CheckInternalTypeUse.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectGenericTyAccessibility"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LegalityOfUsage/GlobalVarChecker.cpp",
+      "description": "",
+      "classes": [
+        "UseEdge",
+        "DefNode",
+        "VarWithPatternDeclMap",
+        "DefUseGraph",
+        "GlobalVarChecker"
+      ],
+      "freeFunctions": [
+        "foo",
+        "bar",
+        "IsGlobalOrStaticOrConstVar",
+        "IsRefGlobalOrStaticVar",
+        "GetTargetIfShouldCollect",
+        "CanBeIgnored",
+        "IsInSameFile",
+        "foo",
+        "bar"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Match.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LegalityOfUsage/InitializationChecker.cpp",
+      "description": "",
+      "classes": [
+        "GetPatternVarsImpl"
+      ],
+      "freeFunctions": [
+        "IsFuncOrProp",
+        "IsInitialized",
+        "IsInStructDecl",
+        "IsDeclaredInSameFile",
+        "IsInitializedButUnReachable",
+        "IsAllInitialized",
+        "IsRelatedTypeDecl",
+        "IsUsedInInitFunction",
+        "GetInitsInExpr",
+        "GetUnInitsInExpr",
+        "GetLocalUnInitsInExpr",
+        "Walker",
+        "IsImutFieldInCtorOfCommonClassStruct",
+        "NotAssignableVariable",
+        "CanSkipInitCheck",
+        "IsMemberUseOutsideCtor",
+        "IsInDifferentFunction",
+        "IsAssignLetDefinedOuterLoop",
+        "CollectDeclsFromPropDecl",
+        "UpdateContextVariables",
+        "MayBeStructTy",
+        "FromCommonPart",
+        "Walker",
+        "MetControlTransferExpr",
+        "UpdateInitCondition",
+        "GetReferencedDeclsBeforeJumpExpr",
+        "ConstWalker"
+      ],
+      "includes": [
+        "InitializationChecker.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LegalityOfUsage/InitializationChecker.h",
+      "description": "",
+      "classes": [
+        "InitializationChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LegalityOfUsage/LegalityOfUsage.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SetFuncBodyCaptureKind",
+        "IterateToplevelDecls",
+        "IterateToplevelDecls",
+        "Walker",
+        "Walker",
+        "Walker"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "InitializationChecker.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LocalTypeArgumentSynthesis.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetOrderedCheckingIndexes",
+        "MeetUpperBounds"
+      ],
+      "includes": [
+        "LocalTypeArgumentSynthesis.h",
+        "TypeCheckerImpl.h",
+        "JoinAndMeet.h",
+        "Promotion.h",
+        "TyVarConstraintGraph.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LocalTypeArgumentSynthesis.h",
+      "description": "",
+      "classes": [
+        "LocTyArgSynArgPack",
+        "LocalTypeArgumentSynthesis",
+        "ConstraintWithMemo",
+        "Tracked"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/LookUpImpl.cpp",
+      "description": "",
+      "classes": [
+        "LookUpImpl"
+      ],
+      "freeFunctions": [
+        "IgnoredMember",
+        "UpdatePropOverriddenCache",
+        "GetSpecificDecl",
+        "IsDefinedAfter",
+        "IsNodeInVarDecl",
+        "IsNodeInDestructed",
+        "IsNodeInTypeAliasDecl",
+        "IsTargetVisibleToNode"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/MultiTypeSubstUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetDirectMappingTys",
+        "FilterUnusedMapping",
+        "FilterUnusedMapping",
+        "ExpandFilteredMultiTypeSubst",
+        "MultiTypeSubstToTypeSubst",
+        "GetDeclTypeParams",
+        "GetAllGenericTys",
+        "ReduceMultiTypeSubst",
+        "ExpandMultiTypeSubst",
+        "ExpandMultiTypeSubst",
+        "GetMappedTy",
+        "GetMappedTy",
+        "InsertInstMapping",
+        "GenerateTypeMappingByArgs",
+        "GenerateTypeMappingByArgs",
+        "GenerateTypeMappingByTy",
+        "GenerateTypeMapping",
+        "RelayMappingFromExtendToExtended",
+        "GenerateTypeMapping",
+        "InverseMapping",
+        "MergeTypeSubstToMultiTypeSubst",
+        "MergeMultiTypeSubsts",
+        "HaveCyclicSubstitution"
+      ],
+      "includes": [
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarCJMapping.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetFwdClassField",
+        "GetFwdClassMethod"
+      ],
+      "includes": [
+        "JavaDesugarManager.h",
+        "NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h",
+        "Utils.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Symbol.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/DesugarJavaImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "TryGetSuperCall",
+        "GetCtorId",
+        "IsInstMember",
+        "IsStaticMember",
+        "IsPrivateStaticMember",
+        "Walker",
+        "CollectStaticRefs",
+        "Walker",
+        "GetNativeFuncTy",
+        "Walker",
+        "ShouldDesugarTypecheck",
+        "CollectTypePatternsWithJavaClass",
+        "Walker",
+        "CollectTypePatternsWithJavaClass",
+        "CreateTmpVarPattern",
+        "Walker",
+        "Walker"
+      ],
+      "includes": [
+        "JavaDesugarManager.h",
+        "NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h",
+        "NativeFFI/Utils.h",
+        "Utils.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/DiagsInterop.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MakeJavaImplJavaNameRange",
+        "DiagJavaImplRedefinitionInJava",
+        "DiagJavaMirrorChildMustBeAnnotated",
+        "DiagJavaDeclCannotInheritPureCangjieType",
+        "DiagJavaDeclCannotBeExtendedWithInterface",
+        "GetVarKindName",
+        "GetOuterDeclKindName",
+        "DiagUsageOfJavaTypes",
+        "DiagJavaTypesAsGenericParam"
+      ],
+      "includes": [
+        "DiagsInterop.h",
+        "Diags.h",
+        "Utils.h",
+        "cangjie/AST/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/EscapeChecks.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectJavaTypes",
+        "CollectJavaTypesAndDiag",
+        "CheckMemberDeclsUseJavaTypes",
+        "CheckEnumConstructorsUseJavaTypes",
+        "CollectJavaTypesAndDiag",
+        "CollectJavaTypesAndDiag",
+        "IsInstantiationWithJavaTypeAllowed",
+        "IsInstantiationWithJavaTypeAllowed"
+      ],
+      "includes": [
+        "JavaInteropManager.h",
+        "DiagsInterop.h",
+        "Utils.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateTypeMappingWithSelector",
+        "GenerateTypeMappingWithSelector",
+        "GenerateTypeMappingWithSelector",
+        "GetJavaEntityIsNullCall"
+      ],
+      "includes": [
+        "InteropLibBridge.h",
+        "Desugar/AfterTypeCheck.h",
+        "JavaDesugarManager.h",
+        "NativeFFI/Utils.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h",
+      "description": "",
+      "classes": [
+        "MemberJNISignature",
+        "InteropLibBridge"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Utils.h",
+        "NativeFFI/Utils.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/AST/Match.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h",
+      "description": "",
+      "classes": [
+        "JavaDesugarManager"
+      ],
+      "freeFunctions": [
+        "init",
+        "init",
+        "Java_CJMappingInterface_1fwd_foo_1default_1impl",
+        "test",
+        "test",
+        "test2",
+        "withExceptionHandling",
+        "withExceptionHandling"
+      ],
+      "includes": [
+        "InteropLibBridge.h",
+        "Utils.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "InheritanceChecker/MemberSignature.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/JavaInteropManager.h",
+      "description": "",
+      "classes": [
+        "JavaInteropManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "InheritanceChecker/MemberSignature.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/TypeCheckJavaInterop.cpp",
+      "description": "",
+      "classes": [
+        "JavaInteropTypeChecker"
+      ],
+      "freeFunctions": [
+        "IsJavaMirrorSubtype"
+      ],
+      "includes": [
+        "JavaDesugarManager.h",
+        "JavaInteropManager.h",
+        "DiagsInterop.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "Utils.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateSyntheticClassFuncStub",
+        "GenerateSyntheticClassPropStub",
+        "GetJavaRefField",
+        "GetJavaRefField",
+        "IsJavaRefGetter",
+        "GetJavaRefGetter",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "CreateJavaRefCall",
+        "IsGeneratedJavaMirrorConstructor",
+        "GetGeneratedConstructorInMirror",
+        "GetGeneratedJavaMirrorConstructor",
+        "IsGeneratedJavaImplConstructor",
+        "GetJavaMemberName",
+        "HasPredefinedJavaName",
+        "GetJavaMirrorAnnoAttr",
+        "StringJoin",
+        "GetFQNameParts",
+        "GetFQNameJoinBy",
+        "GetJavaFQNameFromExtendDecl",
+        "GetJavaFQName",
+        "GetJavaFQSourceCodeName",
+        "DestructJavaClassName",
+        "GetArrayOperationKind",
+        "GetJavaPackage",
+        "MangleJNIName",
+        "GetMangledJniInitCjObjectFuncName",
+        "GetMangledJniInitCjObjectFuncName",
+        "GetMangledJniInitCjObjectFuncNameForEnum",
+        "IsMirror",
+        "IsImpl",
+        "IsCJMappingInterface",
+        "IsCJMapping",
+        "IsCJMappingTuple",
+        "GetSyntheticClass",
+        "ReplaceClassName",
+        "NormalizeJavaSignature",
+        "CreateMirrorConstructorCall",
+        "IsSynthetic",
+        "IsJArray",
+        "IsJArray",
+        "GetConstructorMarkerFQName",
+        "GetConstructorMarkerClassName",
+        "CreateConstructorMarkerClassDecl",
+        "GenerateSyntheticClassMemberStubs"
+      ],
+      "includes": [
+        "Utils.h",
+        "NativeFFI/Utils.h",
+        "TypeCheckUtil.h",
+        "Desugar/AfterTypeCheck.h",
+        "JavaDesugarManager.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/AfterTypeCheck/Utils.h",
+      "description": "",
+      "classes": [
+        "Utils",
+        "DestructedJavaClassName"
+      ],
+      "freeFunctions": [
+        "Nodes",
+        "WrapArg",
+        "CreateCall"
+      ],
+      "includes": [
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "InheritanceChecker/MemberSignature.h",
+        "InheritanceChecker/MemberSignature.h",
+        "NativeFFI/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirror.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrepareTypeCheck"
+      ],
+      "includes": [
+        "GenerateJavaMirror.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "Utils.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Match.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/BeforeTypeCheck/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InsertMethodStub",
+        "InsertJavaHasDefaultMethodStubs",
+        "RemoveAbstractAttributeForJavaHasDefaultMethods",
+        "GetExceptionDecl"
+      ],
+      "includes": [
+        "Utils.h",
+        "NativeFFI/Utils.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/AST/Create.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "outputFilePath"
+      ],
+      "includes": [
+        "AbstractSourceCodeGenerator.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/JavaCodeGenerator/AbstractSourceCodeGenerator.h",
+      "description": "",
+      "classes": [
+        "AbstractSourceCodeGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsFuncDeclAndNotConstructor",
+        "GetModifier",
+        "GetMethodModifier",
+        "NeedExtraFinalModifier",
+        "FuncParamToString",
+        "IsCJMappingOpenClass",
+        "isInteropCJPackageConfig",
+        "isInteropCJPackageConfig",
+        "isInteropCJPackageConfig",
+        "isInteropCJPackageConfig",
+        "isInteropCJPackageConfig",
+        "lambdaPattern",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "GenerateParamLists",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent",
+        "AddWithIndent"
+      ],
+      "includes": [
+        "JavaSourceCodeGenerator.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/JavaCodeGenerator/JavaSourceCodeGenerator.h",
+      "description": "",
+      "classes": [
+        "JavaSourceCodeGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "AbstractSourceCodeGenerator.h",
+        "NativeFFI/Java/AfterTypeCheck/JavaDesugarManager.h",
+        "NativeFFI/Java/AfterTypeCheck/Utils.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/TypeCheck/DiagsInterop.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DiagJavaHasDefaultNoArgs",
+        "DiagJavaHasDefaultIncorrectScope",
+        "DiagJavaHasDefaultConflictWithStatic"
+      ],
+      "includes": [
+        "DiagsInterop.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/TypeCheck/InheritanceChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAnnoValue",
+        "DiagConflictingForeignName",
+        "NeedCheck",
+        "CheckForeignName"
+      ],
+      "includes": [
+        "InheritanceChecker.h",
+        "NativeFFI/Java/AfterTypeCheck/Utils.h",
+        "cangjie/AST/Clone.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Java/TypeCheck/TypeCheckAnnotation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckJavaHasDefaultAnnotation"
+      ],
+      "includes": [
+        "TypeCheckAnnotation.h",
+        "DiagsInterop.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/CheckObjCFuncTypeArguments.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ReportObjCIncompatibleType"
+      ],
+      "includes": [
+        "NativeFFI/Utils.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "cangjie/AST/Walker.h",
+        "Handlers.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Context.h",
+      "description": "",
+      "classes": [
+        "InteropContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/TypeManager.h",
+        "NativeFFI/ObjC/Utils/ASTFactory.h",
+        "NativeFFI/ObjC/Utils/InteropLibBridge.h",
+        "NativeFFI/ObjC/Utils/NameGenerator.h",
+        "NativeFFI/ObjC/Utils/TypeMapper.h",
+        "InheritanceChecker/MemberSignature.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarImpls.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DesugarSuperCtorCall",
+        "DesugarThisCtorCall"
+      ],
+      "includes": [
+        "Context.h",
+        "Handlers.h",
+        "NativeFFI/ObjC/Utils/ASTFactory.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "NativeFFI/Utils.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Walker.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarMirrors.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DesugarGetter",
+        "DesugarSetter",
+        "DesugarFieldGetter",
+        "DesugarFieldSetter"
+      ],
+      "includes": [
+        "Handlers.h",
+        "NativeFFI/Utils.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/GenerateFwdClass.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateMemCall",
+        "CreateParamsAndArgs",
+        "CreateParamsAndArgs",
+        "CollectTys",
+        "UpdateWrapperAttr",
+        "CollectOpenMemberFuncs",
+        "CJImpl_ObjC_glue_A_Fwd_initCJObject",
+        "CJImpl_ObjC_glue_AFwd_deleteCJObject",
+        "CJImpl_ObjC_glue_A_Fwd_foo",
+        "init",
+        "fooImpl"
+      ],
+      "includes": [
+        "Handlers.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "NativeFFI/Utils.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Create.h",
+        "NativeFFI/ObjC/Utils/ASTFactory.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+      "description": "",
+      "classes": [
+        "FindMirrors",
+        "CheckMirrorTypes",
+        "CheckImplTypes",
+        "InsertNativeHandleField",
+        "InsertNativeHandleGetterDecl",
+        "InsertNativeHandleGetterBody",
+        "InsertGetObjCClass",
+        "InsertBaseCtorDecl",
+        "InsertBaseCtorBody",
+        "InsertFinalizer",
+        "GenerateDeleteCJObjectMethod",
+        "GenerateInSyntheticWrappers",
+        "DesugarMirrors",
+        "DesugarSyntheticWrappers",
+        "GenerateObjCImplMembers",
+        "GenerateInitCJObjectMethods",
+        "DesugarImpls",
+        "GenerateWrappers",
+        "GenerateGlueCode",
+        "CheckObjCPointerTypeArguments",
+        "CheckObjCFuncTypeArguments",
+        "RewriteObjCPointerAccess",
+        "RewriteObjCFuncCall",
+        "RewriteObjCBlockConstruction",
+        "DrainGeneratedDecls",
+        "FindCJMapping",
+        "FindCJMappingInterface",
+        "FindFwdClass",
+        "CheckCJMappingTypes",
+        "InsertFwdClasses",
+        "GenerateFwdClass"
+      ],
+      "freeFunctions": [
+        "init",
+        "init"
+      ],
+      "includes": [
+        "Context.h",
+        "NativeFFI/ObjC/Utils/Handler.h",
+        "cangjie/AST/Walker.h",
+        "NativeFFI/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCFuncCall.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetDirectlyReferencedMemberDecl",
+        "CreateReceiverExpr",
+        "FTypeKindByCallPropertyDecl"
+      ],
+      "includes": [
+        "NativeFFI/Utils.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Clone.h",
+        "Handlers.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCPointerAccess.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateZero",
+        "HandleObjCPointerRead",
+        "HandleObjCPointerWrite"
+      ],
+      "includes": [
+        "NativeFFI/Utils.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Clone.h",
+        "Handlers.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/BeforeTypeCheck/Desugar.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrepareTypeCheck"
+      ],
+      "includes": [
+        "Desugar.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Utils/CastingTemplate.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ToDecl",
+        "interopType",
+        "isGenericGlueCode",
+        "WriteFunc",
+        "WriteFunc",
+        "WriteFunc",
+        "WriteFunc",
+        "WriteIf",
+        "calcMask"
+      ],
+      "includes": [
+        "ObjCGenerator.h",
+        "NativeFFI/ObjC/Utils/ASTFactory.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "NativeFFI/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/FileUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/ObjCCodeGenerator/ObjCGenerator.h",
+      "description": "",
+      "classes": [
+        "ObjCGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "NativeFFI/ObjC/AfterTypeCheck/Interop/Context.h",
+        "NativeFFI/ObjC/Utils/Handler.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Types.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/TypeCheck/CheckForeignName.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MustHaveForeignName",
+        "HasForeignName"
+      ],
+      "includes": [
+        "NativeFFI/Utils.h",
+        "Handlers.h",
+        "cangjie/AST/Match.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/TypeCheck/Context.h",
+      "description": "",
+      "classes": [
+        "TypeCheckContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "NativeFFI/ObjC/Utils/TypeMapper.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h",
+      "description": "",
+      "classes": [
+        "CheckAbstractClass",
+        "CheckInheritanceInterface",
+        "CheckMirrorSubtypeAttr",
+        "CheckMirrorInheritMirror",
+        "CheckImplInheritMirror",
+        "CheckGeneric",
+        "CheckInitMethod",
+        "CheckMemberTypes",
+        "CheckTopLevelFuncTypes",
+        "CheckForeignName"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "NativeFFI/ObjC/Utils/Handler.h",
+        "Context.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/TypeCheck/TypeCheckAnnotation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckForeignSetterNameAnnotation"
+      ],
+      "includes": [
+        "TypeCheckAnnotation.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/ASTFactory.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "match"
+      ],
+      "includes": [
+        "ASTFactory.h",
+        "Desugar/AfterTypeCheck.h",
+        "NativeFFI/ObjC/Utils/Common.h",
+        "NativeFFI/Utils.h",
+        "TypeCheckUtil.h",
+        "TypeMapper.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/ASTFactory.h",
+      "description": "",
+      "classes": [
+        "ASTFactory"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "InteropLibBridge.h",
+        "NameGenerator.h",
+        "TypeMapper.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Utils/SafePointer.h",
+        "NativeFFI/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/Common.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetMirrorSuperClass",
+        "GenerateSyntheticClassFuncStub",
+        "GenerateSyntheticClassPropStub",
+        "FindMirrorMember",
+        "HasMirrorSuperClass",
+        "HasMirrorSuperInterface",
+        "GetNativeVarHandle",
+        "IsStaticInitMethod",
+        "GetNativeHandleGetter",
+        "GetSyntheticWrapper",
+        "GetFinalizer",
+        "IsSyntheticWrapper",
+        "GenerateSyntheticClassAbstractMemberImplStubs",
+        "GetImplSuperClass",
+        "HasImplSuperClass"
+      ],
+      "includes": [
+        "Common.h",
+        "TypeMapper.h",
+        "cangjie/AST/Clone.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/Handler.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Handle",
+        "Handler"
+      ],
+      "includes": []
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetObjCBlockConstructorByABIName"
+      ],
+      "includes": [
+        "InteropLibBridge.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/InteropLibBridge.h",
+      "description": "",
+      "classes": [
+        "InteropLibBridge"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/NameGenerator.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "get",
+        "get",
+        "match"
+      ],
+      "includes": [
+        "ASTFactory.h",
+        "NameGenerator.h",
+        "cangjie/AST/Match.h",
+        "NativeFFI/Utils.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/NameGenerator.h",
+      "description": "",
+      "classes": [
+        "NameGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/OCStructInheritanceCheckerImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAnnoValue",
+        "DiagConflictingAnnotation",
+        "NeedCheckForeignName",
+        "IsForeignNameLikeAnnotation",
+        "CheckAnnotation",
+        "CheckForeignAnnotations"
+      ],
+      "includes": [
+        "OCStructInheritanceCheckerImpl.h",
+        "../../Utils.h",
+        "InheritanceChecker/StructInheritanceChecker.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/TypeMapper.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MangleTypedefName",
+        "IsObjCPointerImpl",
+        "IsObjCFuncImpl",
+        "IsObjCBlockImpl",
+        "SupportMembers",
+        "IsOpenClassTy"
+      ],
+      "includes": [
+        "TypeMapper.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/ObjC/Utils/TypeMapper.h",
+      "description": "",
+      "classes": [
+        "MappedCType",
+        "TypeMapper"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/SafePointer.h",
+        "InteropLibBridge.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateThisRef",
+        "CreateThisCall",
+        "CreateUnitType",
+        "GetParamTys",
+        "CreateSuperRef",
+        "CreateSuperCall",
+        "CreateType",
+        "CreateFuncType",
+        "CreateBoolMatch",
+        "GetStringDecl",
+        "WrapReturningLambdaCall",
+        "WrapReturningLambdaExpr",
+        "GetCangjieLibName",
+        "GetMangledMethodName",
+        "GetForeignNameAnnotation",
+        "IsSuperConstructorCall",
+        "GetAnnotation",
+        "GetSingleArgumentAnnotationValue",
+        "GetPrimitiveType",
+        "IsCJMappingGeneric",
+        "SplitAndTrim",
+        "JoinVector",
+        "InitGenericConfigs",
+        "GetGenericActualType",
+        "GetActualTypeKind",
+        "GetGenericInstTy",
+        "GetGenericInstTy",
+        "GetTyByName",
+        "GetGenericInstType",
+        "GetTypeByName",
+        "GetGenericInstType",
+        "IsThisConstructorCall",
+        "ReplaceGenericTyForFunc",
+        "GetArgsAndRetGenericActualTyVector",
+        "GetInstantyForGenericTy",
+        "IsGenericParam",
+        "IsVisibalFunc",
+        "GetCjMappingTupleName",
+        "GetLambdaJavaClassName",
+        "GetLambdaJavaClassName"
+      ],
+      "includes": [
+        "Utils.h",
+        "TypeCheckUtil.h",
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/NativeFFI/Utils.h",
+      "description": "",
+      "classes": [
+        "GenericConfigInfo"
+      ],
+      "freeFunctions": [
+        "WrapArg",
+        "WithinFile",
+        "CreateMemberCall"
+      ],
+      "includes": [
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/PatternUsefulness.cpp",
+      "description": "",
+      "classes": [
+        "EnumConstructor",
+        "Constructor",
+        "DestructedPattern",
+        "PatternStack",
+        "Matrix",
+        "UsefulnessChecker"
+      ],
+      "freeFunctions": [
+        "match",
+        "match",
+        "IsValidTy",
+        "IsSuperTypeForFFI",
+        "IsSealedLikeCommon",
+        "HasVisibleInit",
+        "IsSealedLike",
+        "AsSealedLikeClassLikeTy",
+        "LitConstExprEq",
+        "CheckMatchExprHasSelectorExhaustivenessAndReachability"
+      ],
+      "includes": [
+        "PatternUsefulness.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Plugin/ParseJson.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ParseJsonString",
+        "ParseJsonNumber",
+        "ParseJsonArray",
+        "ParseJsonObject",
+        "GetJsonString",
+        "GetJsonObject"
+      ],
+      "includes": [
+        "ParseJson.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Plugin/ParseJson.h",
+      "description": "",
+      "classes": [
+        "JsonPair",
+        "JsonObject"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Plugin/PluginCustomAnnoChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "Str2LevelType",
+        "ParseLevel",
+        "ParseSince",
+        "ParseSysCap",
+        "ParseCheckingHide",
+        "ClearAnnoInfoOfDepPkg",
+        "MarkTargetAsExternalWeak",
+        "GetModuleName",
+        "FormatSyscapsString"
+      ],
+      "includes": [
+        "PluginCustomAnnoChecker.h",
+        "ParseJson.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/SafePointer.h",
+        "cangjie/Utils/StdUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Plugin/PluginCustomAnnoChecker.h",
+      "description": "",
+      "classes": [
+        "PluginCustomAnnoInfo",
+        "PluginCustomAnnoChecker",
+        "DiagConfig"
+      ],
+      "freeFunctions": [
+        "init"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/NodeX.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/PreCheck.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ConstructDiagInfoForCycle",
+        "MarkInvalidInheritanceForNonClassLike",
+        "GetSubstituteMap",
+        "FindASTKindInDeclMap",
+        "IsGenericParamExistInUpperBounds",
+        "AreUpperBoundsDirectlyRecursive",
+        "CreateGenericConstraints",
+        "IterateToplevelDecls",
+        "IterateToplevelDecls",
+        "IterateToplevelDecls",
+        "IsSamePosition",
+        "IsSameDeserializedFunction",
+        "GetDanglingReturn",
+        "GetTypeDecl",
+        "GetTypeDeclOfMember",
+        "MemDecl2Sig"
+      ],
+      "includes": [
+        "Diags.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Promotion.h",
+      "description": "",
+      "classes": [
+        "Promotion"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ScopeManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsRefLoop"
+      ],
+      "includes": [
+        "ScopeManager.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/Utils.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/ScopeManager.h",
+      "description": "",
+      "classes": [
+        "ScopeManager"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Symbol.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockContext.h",
+      "description": "",
+      "classes": [
+        "MockContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetDeclFromMockPackage",
+        "IsDeclAccessible",
+        "mockUtils",
+        "EndsWith"
+      ],
+      "includes": [
+        "MockManager.h",
+        "TypeCheckUtil.h",
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Mangle/BaseMangler.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockManager.h",
+      "description": "",
+      "classes": [
+        "MockManager",
+        "GeneratedClassResult"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Modules/ImportManager.h",
+        "MockUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockSupportManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreateThisRef",
+        "IsFieldOrVariable",
+        "IsStaticField",
+        "IsTopLevelField",
+        "mockUtils",
+        "ExtractLastDesugaredExpr",
+        "IsMemberOfGenericDecl",
+        "MarkFuncMockSupportedIfNeeded",
+        "HasDefaults",
+        "FindInterfacesWithDefaults",
+        "CreateRefForFieldAccess",
+        "CreateBoolMatch"
+      ],
+      "includes": [
+        "MockSupportManager.h",
+        "TypeCheckUtil.h",
+        "Desugar/AfterTypeCheck.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "GenericInstantiation/PartialInstantiation.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockSupportManager.h",
+      "description": "",
+      "classes": [
+        "MockSupportManager",
+        "DeclsToPrepare"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h",
+        "MockUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockUtils.cpp",
+      "description": "",
+      "classes": [
+        "InternalTypesChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "MockUtils.h",
+        "cangjie/Sema/TestManager.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "GenericInstantiation/PartialInstantiation.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "GenericInstantiation/GenericInstantiationManagerImpl.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/MockUtils.h",
+      "description": "",
+      "classes": [
+        "MockUtils"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/GenericInstantiationManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Test/TestManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DeparenthesizeExpr",
+        "IsAnyTypeParamUsedInTypeArgs",
+        "exportForTest",
+        "IsLocalDecl",
+        "ShouldHandleMockAnnotatedLambdaValue",
+        "ShouldPrepareDecl",
+        "IsMockAnnotedLambda"
+      ],
+      "includes": [
+        "cangjie/Sema/TestManager.h",
+        "Desugar/AfterTypeCheck.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Sema/GenericInstantiationManager.h",
+        "GenericInstantiation/GenericInstantiationManagerImpl.h",
+        "GenericInstantiation/PartialInstantiation.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/Driver/DriverOptions.h",
+        "MockManager.h",
+        "MockSupportManager.h",
+        "MockUtils.h",
+        "MockContext.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TyVarConstraintGraph.h",
+      "description": "",
+      "classes": [
+        "TyVarConstraintGraph"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/Casting.h",
+        "cangjie/AST/Types.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeArgumentInference.cpp",
+      "description": "",
+      "classes": [
+        "TyArgSynState"
+      ],
+      "freeFunctions": [
+        "GetUnivTyVarsToSolve",
+        "TryReplaceIdeal",
+        "MakeOneBlameHint",
+        "MakeBlameMsg",
+        "DiagnoseForCallInference",
+        "IsConcrete",
+        "UnsolvedAsQuest",
+        "MayNeedNextIteration",
+        "PrepareQuestParamTy",
+        "ValidateArgTys",
+        "MakeArgBlames",
+        "DisableBodyInferForArgs",
+        "NeedLastTry",
+        "TryUpdateEnumTyByTarget",
+        "ConstrainByUpperbound"
+      ],
+      "includes": [
+        "cangjie/AST/Match.h",
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "ExtraScopes.h",
+        "LocalTypeArgumentSynthesis.h",
+        "DiagSuppressor.h",
+        "Diags.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckAccess.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "MaybeStruct",
+        "CheckMutationInStructNonMut"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ModulesUtils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckAnnotation.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DiagAnnotationArgTarget",
+        "DesugarCustomAnnotation",
+        "RecoverToCustomAnnotation",
+        "DesugarAnnotationsArray",
+        "CheckCustomAnnotationPlace"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "NativeFFI/Java/TypeCheck/TypeCheckAnnotation.h",
+        "NativeFFI/ObjC/TypeCheck/TypeCheckAnnotation.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckBuiltinExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetArrayElementTy",
+        "HasInheritGivenDecl"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckCall.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetInoutTargetTy",
+        "CheckNameArgInParams",
+        "SortCallArgumentByParamOrder",
+        "UpdateCallTargetsForLSP",
+        "ProcessParamToArg",
+        "IsSuperCall",
+        "IsPossibleEnumConstructor",
+        "IsInGenericStructDecl",
+        "GetAllGenericTys",
+        "CalculateEnumCtorScopeLevel",
+        "CompareParamTys",
+        "ResolveTypeMappings",
+        "DiagnoseForMultiMapping",
+        "IsInterfaceFuncWithSameSignature",
+        "IsFuncDeclPossibleVariadic",
+        "GetPositionalParamSize",
+        "GetInitializedlNameParamSize",
+        "GetPositionalArgSize",
+        "HasSamePositionalArgsSize",
+        "IsCallSourceExprVariadic",
+        "AreFuncDeclAndCallExprFullfillVariadicInequality",
+        "IsPossibleVariadicFunction",
+        "IsPossibleVariadicFunction",
+        "IsPossibleVariadicFunction",
+        "GetRealNonOptionTy",
+        "SyntaxFilterCandidates",
+        "ChkArgsOrder",
+        "IsSearchTargetInMemberAccessUpperBound",
+        "RemoveNonAnnotationCandidates",
+        "IsFunctionalType",
+        "CheckUseTrailingClosureWithFunctionType",
+        "FilterOverriden",
+        "ReduceSubstPack",
+        "FilterAndReduceSubstPacks",
+        "b",
+        "CheckEmptyMatchResult",
+        "CheckCallArgs",
+        "CanReachFuncCallByQuestable",
+        "Walker",
+        "MakePlaceholderFuncTy",
+        "TryCastingToFuncTy"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "JoinAndMeet.h",
+        "LocalTypeArgumentSynthesis.h",
+        "TypeCheckUtil.h",
+        "ExtraScopes.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckClassLike.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckAnnotationHasConstInit"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Sema/TestManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckDecl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InsertEnumConstructors",
+        "DiagUnableToInferDecl",
+        "GetTyArgsRecursive"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "BuiltInOperatorUtil.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/AssignExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DiagCannotAssignToSubscript",
+        "MaySubscriptAssignOnlyBeOverload",
+        "IsAssignableSubScriptExpr",
+        "CheckMatchOfDimensionAndTypes",
+        "CheckMultipleAssignExpr"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "BuiltInOperatorUtil.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/RecoverDesugar.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/BinaryExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetChildBinaryExpr",
+        "HasInvalidChild",
+        "RefExprTargetIsFuncDeclAndHasNamedParam",
+        "MarkOutermostBinaryExpr",
+        "Walker",
+        "HasSideEffect",
+        "GetTupleElements"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "BuiltInOperatorUtil.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/RecoverDesugar.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/Diags.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "DiagInvalidMultipleAssignExpr",
+        "DiagInvalidBinaryExpr",
+        "DiagInvalidUnaryExpr",
+        "DiagInvalidUnaryExprWithTarget",
+        "DiagInvalidSubscriptExpr",
+        "DiagUnableToInferExpr"
+      ],
+      "includes": [
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/Basic/DiagnosticEngine.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/IfAvailableExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ChkIfImportDeviceInfo",
+        "ChkIfImportBase"
+      ],
+      "includes": [
+        "Desugar/DesugarInTypeCheck.h",
+        "Diags.h",
+        "TypeCheckerImpl.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/IfExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsIfExprWithoutElse",
+        "CollectVariables",
+        "Walker",
+        "PropagateCtxExpr",
+        "Walker"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/RecoverDesugar.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/JumpExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "FindLoopExpr"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/LambdaExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ClearLambdaBodyForReCheck",
+        "IsAnyParamTypeOmitted",
+        "ClearCacheForNames",
+        "ClearInvalidTypeCheckCache",
+        "IsLambdaIncompatible",
+        "DiagInferParamTyFail",
+        "EraseIf"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "ExtraScopes.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/LitConstExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetInnerNumericType"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/LoopExprs.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetIterableTy"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/NameReferenceExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsEnumNeedSynthesis",
+        "CheckInferrableEnumReference",
+        "CheckNonFunctionReference",
+        "GetTargetsSameASTKind",
+        "GetTargetsSameASTKind",
+        "IsCloserToImpl",
+        "FoundSameSignatureMember",
+        "MergeFuncTargetsInUpperBounds",
+        "MergeFuncTargetsInSum",
+        "DiagForGenericParamMemberNotFound"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "EnumSugarChecker.h",
+        "EnumSugarTargetsFinder.h",
+        "LocalTypeArgumentSynthesis.h",
+        "TypeCheckUtil.h",
+        "ExtraScopes.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Basic/Match.h",
+        "cangjie/Modules/ModulesUtils.h",
+        "cangjie/Macro/TestEntryConstructor.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/QuoteExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ChkIfImportLibAST"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr/UnaryExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetNonParenExpr",
+        "GetLeafUnaryExpr"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "BuiltInOperatorUtil.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "Diags.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/RecoverDesugar.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "DiagSuppressor.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsLocalDeclOutOfFuncBody"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckExtend.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsExtendedASTKind",
+        "UpdateExtendMap"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckForLSP.cpp",
+      "description": "",
+      "classes": [
+        "BaseNameFinder",
+        "ScopeNameSetter",
+        "TypeChecker",
+        "SynCtx"
+      ],
+      "freeFunctions": [
+        "Visit",
+        "VisitNode",
+        "GetRelativePos"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "DiagSuppressor.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckGeneric.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CollectStaticMember"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckMatchExpr.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckMatchExprSetTy"
+      ],
+      "includes": [
+        "Diags.h",
+        "JoinAndMeet.h",
+        "PatternUsefulness.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckOverflow.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsOverflowOp",
+        "SetIncOrDecOverflowExpr",
+        "SetAssignOverflowExpr",
+        "SetUnaryOverflowExpr",
+        "SetBinaryOverflowExpr",
+        "SetOverflowFlag",
+        "SetOverflowStrategyForPkg",
+        "SetOverflowStrategy"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Frontend/CompilerInstance.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckPattern.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "InvalidateNonTopLevelCache",
+        "VarOrEnumPatternToEnumPattern",
+        "VarOrEnumPatternToVarPattern",
+        "FillEnumPatternMemberAccessTypeArgumentsTy",
+        "SetTyForEnumPatternConstructor",
+        "IsTupleSubtypeBoxed",
+        "IsFuncSubTypeBoxed",
+        "IsSubtypeBoxed"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "BuiltInOperatorUtil.h",
+        "Collector.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "JoinAndMeet.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Sema/CommonTypeAlias.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckReference.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CheckTargetTypeArgs",
+        "CheckForQuestFuncRetType"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Diags.h",
+        "ScopeManager.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/ASTContext.h",
+        "cangjie/AST/AttributePack.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Position.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Modules/ModulesUtils.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "BackupTypes",
+        "RestoreTypes"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Print.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckUtil.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetIdealTypesByKind",
+        "UpdateInstTysWithTypeArgs",
+        "SetIsNotAlone",
+        "HasIntersectionTy",
+        "NeedFurtherInstantiation",
+        "ModifyTargetOfRef",
+        "AddFuncTargetsForMemberAccess",
+        "ReplaceTarget",
+        "IsFuncReturnThisType",
+        "CheckThisTypeCompatibility",
+        "HasMainDecl",
+        "Walker",
+        "MarkParamWithInitialValue",
+        "IsOverloadableOperator",
+        "CanSkipDiag",
+        "IsFieldOperator",
+        "GetParamTys",
+        "GetFuncBodyParamTys",
+        "GenerateTypeMappingBetweenFuncs",
+        "IsOverrideOrShadow",
+        "IsOverrideOrShadow",
+        "IsGenericUpperBoundCall",
+        "IsNode1ScopeVisibleForNode2",
+        "GetRealTarget",
+        "GetUsedMemberDecl",
+        "DeclKindToString",
+        "GetTypesStr",
+        "FindValidPropAccessor",
+        "GetUsableGetterForProperty",
+        "GetUsableSetterForProperty",
+        "CollectAllRelatedExtends",
+        "CountOptionNestedLevel",
+        "UnboxOptionType",
+        "GetFullInheritedTy",
+        "GetFuncTargets",
+        "FindModifier",
+        "FindFirstAnnotation",
+        "AddArrayLitConstructor",
+        "GetArgName",
+        "GetCurrentGeneric",
+        "GetTyVars",
+        "HasTyVarsToSolve",
+        "HasUnsolvedTyVars",
+        "GetTyVarsToSolve",
+        "GetParamTysInArgsOrder",
+        "IsEnumCtorWithoutTypeArgs",
+        "IsQuestableNode",
+        "AcceptPlaceholderTarget",
+        "IsNeedRuntimeCheck",
+        "GetLastTypeAliasTargetVisit",
+        "GetLastTypeAliasTarget",
+        "MergeSubstPack",
+        "TryEnforceCandidate",
+        "TypeMapToTys",
+        "GetGenericParamsForDecl",
+        "GetGenericParamsForTy",
+        "GetGenericParamsForCall",
+        "CreateInitCall",
+        "CreateThrowException",
+        "CreateGenericParamDecl",
+        "CreateGenericParamDecl",
+        "GenerateGetTypeForTypeParamIntrinsic",
+        "GenerateIsSubtypeTypesIntrinsic",
+        "SearchTargetDeclForProtectMember",
+        "IsNormalCtorRef",
+        "IsLegalAccess",
+        "FindCorrespondingCommonDecl"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "Promotion.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckUtil.h",
+      "description": "",
+      "classes": [
+        "FuncSigCmp"
+      ],
+      "freeFunctions": [
+        "MakeOwnedNode",
+        "IsAllFuncDecl",
+        "GetInstanationTys",
+        "RemoveDuplicateElements",
+        "NeedSynOnUsed",
+        "GetCurInheritableDecl",
+        "IsTypeObjectCreation",
+        "HasCFuncAttr",
+        "GetMemberDecl"
+      ],
+      "includes": [
+        "ScopeManager.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeChecker.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddUnitType",
+        "AddReturnTypeForPropMemDecl",
+        "AddSetterGetterInProp",
+        "IsNodeDesugared",
+        "GetCacheKeyForSyn",
+        "GetCacheKeyForChk",
+        "RestoreCached",
+        "HasNonParamCtorForClass",
+        "MarkOverflow",
+        "AddBuiltInArrayDecl",
+        "AddBuiltInPointerDecl",
+        "AddBuiltInCStringDecl",
+        "AddBuiltInVArrayDecl",
+        "AddBuiltinCFuncDecl",
+        "AddAttrForDefaultFuncParam",
+        "Walker",
+        "MarkImplicitUsedFunctions",
+        "IterateToplevelDecls",
+        "IterateToplevelDecls",
+        "HasCtorForTypeDecl",
+        "CollectGenericParam",
+        "MakeDefaultParamFunction"
+      ],
+      "includes": [
+        "TypeCheckerImpl.h",
+        "Collector.h",
+        "Desugar/DesugarInTypeCheck.h",
+        "DiagSuppressor.h",
+        "Diags.h",
+        "ExtraScopes.h",
+        "JoinAndMeet.h",
+        "NativeFFI/Java/BeforeTypeCheck/GenerateJavaMirror.h",
+        "NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h",
+        "NativeFFI/ObjC/BeforeTypeCheck/Desugar.h",
+        "NativeFFI/ObjC/Utils/InteropLibBridge.h",
+        "Plugin/PluginCustomAnnoChecker.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Basic/Print.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeCheckerImpl.h",
+      "description": "",
+      "classes": [
+        "MatchingStat",
+        "FunctionMatchingUnit",
+        "FunctionCandidate",
+        "ArgumentTypeUnit",
+        "LookupInfo",
+        "CollectDeclsInfo",
+        "CheckerContext",
+        "TypeChecker"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Promotion.h",
+        "ScopeManager.h",
+        "TypeCheckUtil.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Symbol.h",
+        "cangjie/AST/Types.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ImportManager.h",
+        "cangjie/Sema/TypeChecker.h",
+        "cangjie/Sema/TypeManager.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "CJMP/MPTypeCheckerImpl.h",
+        "InheritanceChecker/MemberSignature.h"
+      ]
+    },
+    {
+      "path": "src/Sema/TypeManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsInheritableType",
+        "IsCommonAndSpecificRelation",
+        "GetAllUpperBounds",
+        "GetGreedySubst"
+      ],
+      "includes": [
+        "cangjie/Sema/TypeManager.h",
+        "TypeCheckUtil.h",
+        "LocalTypeArgumentSynthesis.h",
+        "ExtraScopes.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/ScopeManagerApi.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Sema/Utils.cpp",
+      "description": "",
+      "classes": [
+        "RecursiveCtorCtx"
+      ],
+      "freeFunctions": [
+        "GetCycleOnPath",
+        "IsInitRef",
+        "CollectInitRefsInVar",
+        "CollectInitRefsInVar",
+        "VisitRecursiveCtorCtx",
+        "CheckRecursiveCtorFoundCycle",
+        "MakeRangeForRecursiveConstructorCall",
+        "DiagRecursiveConstructorCall",
+        "SetCtorFuncPosition",
+        "HasOnlyStructTypeInCycle",
+        "HasRecompilingMemberVar",
+        "ToStringC",
+        "ToStringS",
+        "ToStringMS",
+        "ToStringP"
+      ],
+      "includes": [
+        "TypeCheckUtil.h",
+        "Diags.h",
+        "TypeCheckerImpl.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h"
+      ]
+    }
+  ]
+}

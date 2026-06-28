@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParserImpl - Parse (语法分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html" class="active">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/parse.html">Parse (语法分析)</a> / ParserImpl</div>
+<h1>ParserImpl</h1><p>语法解析</p><div class="meta">模块: <a href="../../module/parse.html">Parse (语法分析)</a> · 文件: src/Parse/ParserImpl.h</div><h2>嵌套类型</h2><p>CombinatorInfo, ParserScope, ChainScope, MPParserImpl, FFIParserImpl, JFFIParserImpl, OCFFIParserImpl, ParserContext</p><h2>Public 方法 (23)</h2><div class="mi pub" id="EnableCustomAnno">
+<span class="nm">EnableCustomAnno</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; EnableCustomAnno()</div>
+
+</div><div class="mi pub" id="GetDiagnosticEngine">
+<span class="nm">GetDiagnosticEngine</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">DiagnosticEngine&amp; GetDiagnosticEngine() const</div>
+
+</div><div class="mi pub" id="GetLineNum">
+<span class="nm">GetLineNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetLineNum() const</div>
+
+</div><div class="mi pub" id="GetPrimaryDeclIdentRawValue">
+<span class="nm">GetPrimaryDeclIdentRawValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::string GetPrimaryDeclIdentRawValue() const</div>
+
+</div><div class="mi pub" id="GetProcessedTokens">
+<span class="nm">GetProcessedTokens</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::size_t GetProcessedTokens() const</div>
+
+</div><div class="mi pub" id="Next">
+<span class="nm">Next</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Next()</div>
+
+</div><div class="mi pub" id="ParseExpr">
+<span class="nm">ParseExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseExpr(ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi pub" id="ParseTopLevel">
+<span class="nm">ParseTopLevel</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::File&gt; ParseTopLevel()</div>
+
+</div><div class="mi pub" id="ParseType">
+<span class="nm">ParseType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseType()</div>
+
+</div><div class="mi pub" id="Peek">
+<span class="nm">Peek</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const Token&amp; Peek()</div>
+
+</div><div class="mi pub" id="Peek">
+<span class="nm">Peek</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return Peek() .kind == kind</div>
+
+</div><div class="mi pub" id="Peek">
+<span class="nm">Peek</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return Peek() .kind &gt;= rangeLeft &amp;&amp; Peek().kind &lt;= rangeRight</div>
+
+</div><div class="mi pub" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool Seeing(const std::vector&lt;TokenKind&gt;&amp; kinds, bool skipNewline = true)</div>
+
+</div><div class="mi pub" id="SeeingCombinator">
+<span class="nm">SeeingCombinator</span> <span class="tag tag-pub">public</span>
+<div class='desc'>See several tokens without space between them, skip all the tokens except the last token.</div>
+<div class="sig">bool SeeingCombinator(const std::vector&lt;TokenKind&gt;&amp; kinds)</div>
+
+</div><div class="mi pub" id="SeeingTokenAndCombinator">
+<span class="nm">SeeingTokenAndCombinator</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Whether the next token is of the given token type and follows the given combined token</div>
+<div class="sig">bool SeeingTokenAndCombinator(TokenKind kind, const std::vector&lt;TokenKind&gt;&amp; cmb)</div>
+
+</div><div class="mi pub" id="SetCompileOptions">
+<span class="nm">SetCompileOptions</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetCompileOptions(const GlobalOptions&amp; opts)</div>
+
+</div><div class="mi pub" id="SetCurFile">
+<span class="nm">SetCurFile</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetCurFile(Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="SetForImport">
+<span class="nm">SetForImport</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetForImport(const bool isForImport)</div>
+
+</div><div class="mi pub" id="SetModuleName">
+<span class="nm">SetModuleName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Parser&amp; SetModuleName(const std::string&amp; name)</div>
+
+</div><div class="mi pub" id="SetPrimaryDecl">
+<span class="nm">SetPrimaryDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetPrimaryDecl(const std::string&amp; decl, bool isRawId = false)</div>
+
+</div><div class="mi pub" id="Skip">
+<span class="nm">Skip</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool Skip(TokenKind kind)</div>
+
+</div><div class="mi pub" id="SkipCombinator">
+<span class="nm">SkipCombinator</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SkipCombinator(const std::vector&lt;TokenKind&gt;&amp; kinds)</div>
+
+</div><div class="mi pub" id="~ParserImpl">
+<span class="nm">~ParserImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~ParserImpl()</div>
+
+</div><h2>Private 方法 (210)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="AssignCurFile">
+<span class="nm">AssignCurFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AssignCurFile(const OwnedPtr&lt;AST::File&gt;&amp; file) const</div>
+
+</div><div class="mi priv" id="AttachCommentToFile">
+<span class="nm">AttachCommentToFile</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Attach comment group to the ast nodes in File</div>
+<div class="sig">void AttachCommentToFile(Ptr&lt;AST::File&gt; node)</div>
+
+</div><div class="mi priv" id="AttachCommentToNodes">
+<span class="nm">AttachCommentToNodes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AttachCommentToNodes(std::vector&lt;OwnedPtr&lt;Node&gt;&gt;&amp; nodes)</div>
+
+</div><div class="mi priv" id="CanMatchBracketInStack">
+<span class="nm">CanMatchBracketInStack</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CanMatchBracketInStack()</div>
+
+</div><div class="mi priv" id="CheckAndHandleUnexpectedTopLevelDeclAfterFeatures">
+<span class="nm">CheckAndHandleUnexpectedTopLevelDeclAfterFeatures</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckAndHandleUnexpectedTopLevelDeclAfterFeatures()</div>
+
+</div><div class="mi priv" id="CheckCondition">
+<span class="nm">CheckCondition</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check if the given condition is has a condition subclause. Side Effects: if a non &amp;&amp;, || is used to connect to conditions, emit a diagnostic. \returns whether this condition contains a condition subclause. The return value is only meant to be used recursively, and it DOES NOT mean whether the condition is good or not.</div>
+<div class="sig">bool CheckCondition(AST::Expr* e)</div>
+
+</div><div class="mi priv" id="CheckGetterAnnotations">
+<span class="nm">CheckGetterAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckGetterAnnotations(std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos, const Ptr&lt;AST::Node&gt; getter)</div>
+
+</div><div class="mi priv" id="CheckIntrinsicFunc">
+<span class="nm">CheckIntrinsicFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename T&gt; void CheckIntrinsicFunc(T&amp; fd)</div>
+
+</div><div class="mi priv" id="CheckMacroExprRules">
+<span class="nm">CheckMacroExprRules</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckMacroExprRules(const Token&amp; pre, const Token&amp; tok, AST::Expr&amp; expr)</div>
+
+</div><div class="mi priv" id="CheckMacroParamType">
+<span class="nm">CheckMacroParamType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckMacroParamType(AST::Type&amp; type, bool isReturnTy = false)</div>
+
+</div><div class="mi priv" id="CheckSetterAnnotations">
+<span class="nm">CheckSetterAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckSetterAnnotations(std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos, const Ptr&lt;AST::Node&gt; setter)</div>
+
+</div><div class="mi priv" id="ConsumeCommon">
+<span class="nm">ConsumeCommon</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Common part of all consume strategies.</div>
+<div class="sig">bool ConsumeCommon(bool&amp; flag)</div>
+
+</div><div class="mi priv" id="ConsumeUntil">
+<span class="nm">ConsumeUntil</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Consume tokens until target token, and if newline consumed the skipNL will be true.</div>
+<div class="sig">void ConsumeUntil(TokenKind kind, bool targetTokenConsumed = true)</div>
+
+</div><div class="mi priv" id="ConsumeUntilAny">
+<span class="nm">ConsumeUntilAny</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Consume tokens until target tokens, and if newline consumed the skipNL will be true. If token NL is among target tokens, it will be always consumed.</div>
+<div class="sig">void ConsumeUntilAny(std::vector&lt;TokenKind&gt;&amp;&amp; tokens, bool targetTokenConsumed = true)</div>
+
+</div><div class="mi priv" id="ConsumeUntilAny">
+<span class="nm">ConsumeUntilAny</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Consume tokens until target tokens, and if newline consumed the skipNL will be true. If token NL is among target tokens, it will be always consumed.</div>
+<div class="sig">void ConsumeUntilAny(const std::function&lt;bool() &gt;&amp; functor, bool targetTokenConsumed = true)</div>
+
+</div><div class="mi priv" id="ConsumeUntilDecl">
+<span class="nm">ConsumeUntilDecl</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Consume tokens until start of declaration.</div>
+<div class="sig">void ConsumeUntilDecl(TokenKind kind = TokenKind::SENTINEL)</div>
+
+</div><div class="mi priv" id="ConsumeUntilDeclOrNL">
+<span class="nm">ConsumeUntilDeclOrNL</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Consume tokens until start of declaration.</div>
+<div class="sig">void ConsumeUntilDeclOrNL(TokenKind kind = TokenKind::SENTINEL)</div>
+
+</div><div class="mi priv" id="ConsumeUntilIfExprEnd">
+<span class="nm">ConsumeUntilIfExprEnd</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ConsumeUntilIfExprEnd()</div>
+
+</div><div class="mi priv" id="DetectPrematureEnd">
+<span class="nm">DetectPrematureEnd</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool DetectPrematureEnd()</div>
+
+</div><div class="mi priv" id="DiagMissingPropertyBody">
+<span class="nm">DiagMissingPropertyBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DiagMissingPropertyBody(AST::PropDecl&amp; prop)</div>
+
+</div><div class="mi priv" id="EnterNormalMod">
+<span class="nm">EnterNormalMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnterNormalMod()</div>
+
+</div><div class="mi priv" id="EnterQuoteExprMod">
+<span class="nm">EnterQuoteExprMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnterQuoteExprMod()</div>
+
+</div><div class="mi priv" id="EnterQuoteInterpolateMod">
+<span class="nm">EnterQuoteInterpolateMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EnterQuoteInterpolateMod()</div>
+
+</div><div class="mi priv" id="ExitNormalMod">
+<span class="nm">ExitNormalMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExitNormalMod()</div>
+
+</div><div class="mi priv" id="ExitQuoteExprMod">
+<span class="nm">ExitQuoteExprMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExitQuoteExprMod()</div>
+
+</div><div class="mi priv" id="ExitQuoteInterpolateMod">
+<span class="nm">ExitQuoteInterpolateMod</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExitQuoteInterpolateMod()</div>
+
+</div><div class="mi priv" id="ExpectIdentifierWithPos">
+<span class="nm">ExpectIdentifierWithPos</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SrcIdentifier ExpectIdentifierWithPos(AST::Node&amp; node)</div>
+
+</div><div class="mi priv" id="ExpectOperatorIdentifier">
+<span class="nm">ExpectOperatorIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string ExpectOperatorIdentifier(AST::FuncDecl&amp; fd)</div>
+
+</div><div class="mi priv" id="ExpectPackageIdentWithPos">
+<span class="nm">ExpectPackageIdentWithPos</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SrcIdentifier ExpectPackageIdentWithPos(AST::Node&amp; node)</div>
+
+</div><div class="mi priv" id="GetExprOperator">
+<span class="nm">GetExprOperator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Token GetExprOperator()</div>
+
+</div><div class="mi priv" id="HasAnnotation">
+<span class="nm">HasAnnotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool HasAnnotation(const std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos, AST::AnnotationKind ak)</div>
+
+</div><div class="mi priv" id="HasModifier">
+<span class="nm">HasModifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool HasModifier(const std::set&lt;AST::Modifier&gt;&amp; modifiers, TokenKind tk)</div>
+
+</div><div class="mi priv" id="ImplementConsumeStrategy">
+<span class="nm">ImplementConsumeStrategy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ImplementConsumeStrategy(ScopeKind sc)</div>
+
+</div><div class="mi priv" id="Init">
+<span class="nm">Init</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Common initializer shared among constructors.</div>
+<div class="sig">void Init()</div>
+
+</div><div class="mi priv" id="IsConditionExpr">
+<span class="nm">IsConditionExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static bool IsConditionExpr(ExprKind ek)</div>
+
+</div><div class="mi priv" id="IsExpectedTokenAfterFeaturesOrPackage">
+<span class="nm">IsExpectedTokenAfterFeaturesOrPackage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsExpectedTokenAfterFeaturesOrPackage(bool allowPackageKeyword)</div>
+
+</div><div class="mi priv" id="IsLeftAuxExpression">
+<span class="nm">IsLeftAuxExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsLeftAuxExpression(const OwnedPtr&lt;AST::Expr&gt;&amp; expr, const Token&amp; tok)</div>
+
+</div><div class="mi priv" id="IsLeftValueExpression">
+<span class="nm">IsLeftValueExpression</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsLeftValueExpression(const OwnedPtr&lt;AST::Expr&gt;&amp; expr, const Token&amp; tok)</div>
+
+</div><div class="mi priv" id="IsLegFollowForGenArgInExprWithComma">
+<span class="nm">IsLegFollowForGenArgInExprWithComma</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsLegFollowForGenArgInExprWithComma(ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="IsNeedToCreateOptionalChain">
+<span class="nm">IsNeedToCreateOptionalChain</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsNeedToCreateOptionalChain(TokenKind token, AST::Expr&amp; expr) const</div>
+
+</div><div class="mi priv" id="IsNoneAssociative">
+<span class="nm">IsNoneAssociative</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsNoneAssociative(const Token&amp; tok) const</div>
+
+</div><div class="mi priv" id="IsRawIdentifier">
+<span class="nm">IsRawIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsRawIdentifier(const std::string&amp; identifier) const</div>
+
+</div><div class="mi priv" id="LookupDeclHandler">
+<span class="nm">LookupDeclHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static DeclHandler LookupDeclHandler(TokenKind kind)</div>
+
+</div><div class="mi priv" id="LookupDiagExpectedIdentifierHandler">
+<span class="nm">LookupDiagExpectedIdentifierHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static DiagIdentifierHandler LookupDiagExpectedIdentifierHandler(AST::ASTKind kind)</div>
+
+</div><div class="mi priv" id="LookupExprHandler">
+<span class="nm">LookupExprHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">static ExprHandler LookupExprHandler(TokenKind kind)</div>
+
+</div><div class="mi priv" id="LookupExprsFollowedCommas">
+<span class="nm">LookupExprsFollowedCommas</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return LookupExprsFollowedCommas(ek) != nullptr</div>
+
+</div><div class="mi priv" id="LookupSeenCombinator">
+<span class="nm">LookupSeenCombinator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">const CombinatorInfo* LookupSeenCombinator()</div>
+
+</div><div class="mi priv" id="MakeOperatorExpr">
+<span class="nm">MakeOperatorExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; MakeOperatorExpr(OwnedPtr&lt;AST::Expr&gt;&amp; lExpr, const Token&amp; oTok)</div>
+
+</div><div class="mi priv" id="Next">
+<span class="nm">Next</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Next()</div>
+
+</div><div class="mi priv" id="ParseAnnotation">
+<span class="nm">ParseAnnotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Annotation&gt; ParseAnnotation()</div>
+
+</div><div class="mi priv" id="ParseAnnotationLambdaExpr">
+<span class="nm">ParseAnnotationLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseAnnotationLambdaExpr(bool isTailClosure = false)</div>
+
+</div><div class="mi priv" id="ParseAnnotations">
+<span class="nm">ParseAnnotations</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseAnnotations(PtrVector&lt;AST::Annotation&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="ParseArrayLitExpr">
+<span class="nm">ParseArrayLitExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Parses expressions starting with &#x27;[&#x27;: array literals. like: [1, 2, 3]</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseArrayLitExpr()</div>
+
+</div><div class="mi priv" id="ParseAssignInParam">
+<span class="nm">ParseAssignInParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseAssignInParam(AST::FuncParam&amp; fp)</div>
+
+</div><div class="mi priv" id="ParseAtom">
+<span class="nm">ParseAtom</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseAtom(ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseBaseExpr">
+<span class="nm">ParseBaseExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Parse UnaryExpr, PrefixExpr, PostfixExpr, or AtomExpr</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseBaseExpr(OwnedPtr&lt;AST::Expr&gt; expr = nullptr, ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseBaseExprPostfix">
+<span class="nm">ParseBaseExprPostfix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseBaseExprPostfix(OwnedPtr&lt;AST::Expr&gt;&amp; baseExpr, ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseBaseType">
+<span class="nm">ParseBaseType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseBaseType()</div>
+
+</div><div class="mi priv" id="ParseBreakJumpExpr">
+<span class="nm">ParseBreakJumpExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseBreakJumpExpr()</div>
+
+</div><div class="mi priv" id="ParseCallExpr">
+<span class="nm">ParseCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseCallExpr(OwnedPtr&lt;AST::Expr&gt; baseExpr)</div>
+
+</div><div class="mi priv" id="ParseCaseBody">
+<span class="nm">ParseCaseBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseCaseBody(AST::EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="ParseContinueJumpExpr">
+<span class="nm">ParseContinueJumpExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseContinueJumpExpr()</div>
+
+</div><div class="mi priv" id="ParseCustomAnnotation">
+<span class="nm">ParseCustomAnnotation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Annotation&gt; ParseCustomAnnotation()</div>
+
+</div><div class="mi priv" id="ParseEllipsisParameter">
+<span class="nm">ParseEllipsisParameter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseEllipsisParameter(AST::FuncParam&amp; funcParam)</div>
+
+</div><div class="mi priv" id="ParseElse">
+<span class="nm">ParseElse</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseElse(AST::IfExpr&amp; ret)</div>
+
+</div><div class="mi priv" id="ParseEnumBody">
+<span class="nm">ParseEnumBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseEnumBody(AST::EnumDecl&amp; enumDecl)</div>
+
+</div><div class="mi priv" id="ParseEnumConstructorWithArgs">
+<span class="nm">ParseEnumConstructorWithArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Decl&gt; ParseEnumConstructorWithArgs(const Token&amp; id, PtrVector&lt;AST::Annotation&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="ParseExpr">
+<span class="nm">ParseExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseExpr(const Token&amp; preT, OwnedPtr&lt;AST::Expr&gt; expr = nullptr, ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseExprWithRightExprOrType">
+<span class="nm">ParseExprWithRightExprOrType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseExprWithRightExprOrType(OwnedPtr&lt;AST::Expr&gt;&amp; base, const Token&amp; tok, ExprKind ek)</div>
+
+</div><div class="mi priv" id="ParseExtendBody">
+<span class="nm">ParseExtendBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseExtendBody(AST::ExtendDecl&amp; ed)</div>
+
+</div><div class="mi priv" id="ParseExtendedType">
+<span class="nm">ParseExtendedType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseExtendedType(AST::ExtendDecl&amp; extendDecl)</div>
+
+</div><div class="mi priv" id="ParseFuncBody">
+<span class="nm">ParseFuncBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncBody&gt; ParseFuncBody(ScopeKind scopeKind)</div>
+
+</div><div class="mi priv" id="ParseFuncBodyInLambdaExpr">
+<span class="nm">ParseFuncBodyInLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncBody&gt; ParseFuncBodyInLambdaExpr(bool isTailClosure = false)</div>
+
+</div><div class="mi priv" id="ParseFuncGenericConstraints">
+<span class="nm">ParseFuncGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseFuncGenericConstraints(const AST::FuncBody&amp; fb)</div>
+
+</div><div class="mi priv" id="ParseFuncParam">
+<span class="nm">ParseFuncParam</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;FuncParam&gt; ParseFuncParam()</div>
+
+</div><div class="mi priv" id="ParseFuncParamListInLambdaExpr">
+<span class="nm">ParseFuncParamListInLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncParamList&gt; ParseFuncParamListInLambdaExpr()</div>
+
+</div><div class="mi priv" id="ParseFuncParameters">
+<span class="nm">ParseFuncParameters</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseFuncParameters(const ScopeKind&amp; scopeKind, AST::FuncBody&amp; fb)</div>
+
+</div><div class="mi priv" id="ParseGeneric">
+<span class="nm">ParseGeneric</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Generic&gt; ParseGeneric()</div>
+
+</div><div class="mi priv" id="ParseGenericConstraints">
+<span class="nm">ParseGenericConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;OwnedPtr&lt;AST::GenericConstraint&gt;&gt; ParseGenericConstraints()</div>
+
+</div><div class="mi priv" id="ParseGenericParamDecl">
+<span class="nm">ParseGenericParamDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::GenericParamDecl&gt; ParseGenericParamDecl()</div>
+
+</div><div class="mi priv" id="ParseGenericUpperBound">
+<span class="nm">ParseGenericUpperBound</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseGenericUpperBound(const OwnedPtr&lt;AST::GenericConstraint&gt;&amp; genericConstraint)</div>
+
+</div><div class="mi priv" id="ParseIdentifierFromToken">
+<span class="nm">ParseIdentifierFromToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SrcIdentifier ParseIdentifierFromToken(const Token&amp; token) const</div>
+
+</div><div class="mi priv" id="ParseIfAvailable">
+<span class="nm">ParseIfAvailable</span> <span class="tag tag-priv">private</span>
+<div class='desc'>A valid ifAvailable expression has the following form. @IfAvailable(paramName: arg, lambda1, lambda2)</div>
+<div class="sig">OwnedPtr&lt;AST::IfAvailableExpr&gt; ParseIfAvailable()</div>
+
+</div><div class="mi priv" id="ParseIfExpr">
+<span class="nm">ParseIfExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseIfExpr()</div>
+
+</div><div class="mi priv" id="ParseIncOrDec">
+<span class="nm">ParseIncOrDec</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseIncOrDec(OwnedPtr&lt;AST::Expr&gt;&amp; baseExpr)</div>
+
+</div><div class="mi priv" id="ParseIndexAccess">
+<span class="nm">ParseIndexAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseIndexAccess()</div>
+
+</div><div class="mi priv" id="ParseInterfaceDeclOrClassDeclGeneric">
+<span class="nm">ParseInterfaceDeclOrClassDeclGeneric</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseInterfaceDeclOrClassDeclGeneric(AST::InheritableDecl&amp; ret)</div>
+
+</div><div class="mi priv" id="ParseInterpolationExpr">
+<span class="nm">ParseInterpolationExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseInterpolationExpr(const std::string&amp; value, const Position&amp; pos)</div>
+
+</div><div class="mi priv" id="ParseLambdaExpr">
+<span class="nm">ParseLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::LambdaExpr&gt; ParseLambdaExpr()</div>
+
+</div><div class="mi priv" id="ParseLambdaExprWithTrailingClosure">
+<span class="nm">ParseLambdaExprWithTrailingClosure</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::LambdaExpr&gt; ParseLambdaExprWithTrailingClosure()</div>
+
+</div><div class="mi priv" id="ParseLeftParenExpr">
+<span class="nm">ParseLeftParenExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Parses expressions starting with &#x27;(&#x27;  - ParenExpr    -- parenthesized expressions - UnitExpr     -- the 0-tuple &#x27;()&#x27; - TupleLiteral -- a tuple</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseLeftParenExpr()</div>
+
+</div><div class="mi priv" id="ParseLeftParenExprInKind">
+<span class="nm">ParseLeftParenExprInKind</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseLeftParenExprInKind(ExprKind ek)</div>
+
+</div><div class="mi priv" id="ParseLetOrVarInParamList">
+<span class="nm">ParseLetOrVarInParamList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseLetOrVarInParamList(const ScopeKind&amp; scopeKind, AST::FuncParam&amp; fp, Position&amp; memberStartPos)</div>
+
+</div><div class="mi priv" id="ParseLetPattern">
+<span class="nm">ParseLetPattern</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::LetPatternDestructor&gt; ParseLetPattern(ExprKind ek)</div>
+
+</div><div class="mi priv" id="ParseLitConst">
+<span class="nm">ParseLitConst</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseLitConst()</div>
+
+</div><div class="mi priv" id="ParseMacroBody">
+<span class="nm">ParseMacroBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncBody&gt; ParseMacroBody(AST::MacroDecl&amp; macro)</div>
+
+</div><div class="mi priv" id="ParseMacroCallArgsWithParen">
+<span class="nm">ParseMacroCallArgsWithParen</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseMacroCallArgsWithParen(AST::MacroInvocation&amp; invocation)</div>
+
+</div><div class="mi priv" id="ParseMacroCallAttr">
+<span class="nm">ParseMacroCallAttr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseMacroCallAttr(AST::MacroInvocation&amp; invocation)</div>
+
+</div><div class="mi priv" id="ParseMacroCallEscapeTokens">
+<span class="nm">ParseMacroCallEscapeTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseMacroCallEscapeTokens(const TokenKind&amp; left, std::vector&lt;Token&gt;&amp; tokens, bool isAttr)</div>
+
+</div><div class="mi priv" id="ParseMacroCallIdentifier">
+<span class="nm">ParseMacroCallIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseMacroCallIdentifier(AST::MacroInvocation&amp; invocation, AST::Node&amp; node)</div>
+
+</div><div class="mi priv" id="ParseMacroCallTokens">
+<span class="nm">ParseMacroCallTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseMacroCallTokens(TokenKind left, std::vector&lt;Token&gt;&amp; tokens)</div>
+
+</div><div class="mi priv" id="ParseMacroCallTokens">
+<span class="nm">ParseMacroCallTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParseMacroCallTokens(const TokenKind&amp; left, const TokenKind&amp; right, std::vector&lt;Token&gt;&amp; tokens, bool isAttr)</div>
+
+</div><div class="mi priv" id="ParseMacroExprOrLambdaExpr">
+<span class="nm">ParseMacroExprOrLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseMacroExprOrLambdaExpr()</div>
+
+</div><div class="mi priv" id="ParseMacroParameterList">
+<span class="nm">ParseMacroParameterList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncParamList&gt; ParseMacroParameterList()</div>
+
+</div><div class="mi priv" id="ParseMatchCases">
+<span class="nm">ParseMatchCases</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseMatchCases(AST::MatchExpr&amp; matchExpr)</div>
+
+</div><div class="mi priv" id="ParseMatchExpr">
+<span class="nm">ParseMatchExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::MatchExpr&gt; ParseMatchExpr()</div>
+
+</div><div class="mi priv" id="ParseMatchNoSelector">
+<span class="nm">ParseMatchNoSelector</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseMatchNoSelector(AST::MatchExpr&amp; matchExpr)</div>
+
+</div><div class="mi priv" id="ParseMemberAccess">
+<span class="nm">ParseMemberAccess</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::MemberAccess&gt; ParseMemberAccess(OwnedPtr&lt;AST::Expr&gt; baseExpr, ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseModifiers">
+<span class="nm">ParseModifiers</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseModifiers(std::set&lt;AST::Modifier&gt;&amp; modifiers)</div>
+
+</div><div class="mi priv" id="ParseNameFromRawIdentifier">
+<span class="nm">ParseNameFromRawIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string ParseNameFromRawIdentifier(const std::string&amp; rawIdentifier) const</div>
+
+</div><div class="mi priv" id="ParseNegativeLiteral">
+<span class="nm">ParseNegativeLiteral</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseNegativeLiteral()</div>
+
+</div><div class="mi priv" id="ParseNoArgsEnumConstructor">
+<span class="nm">ParseNoArgsEnumConstructor</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Decl&gt; ParseNoArgsEnumConstructor(const Token&amp; id, PtrVector&lt;AST::Annotation&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="ParseNodeToTokens">
+<span class="nm">ParseNodeToTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseNodeToTokens(const AST::Node&amp; node, const Token&amp; begin, std::vector&lt;Token&gt;&amp; tokens)</div>
+
+</div><div class="mi priv" id="ParsePackageHeader">
+<span class="nm">ParsePackageHeader</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::PackageSpec&gt; ParsePackageHeader(std::set&lt;AST::Modifier&gt;&amp;&amp; modifiers)</div>
+
+</div><div class="mi priv" id="ParsePackageHeaderEnd">
+<span class="nm">ParsePackageHeaderEnd</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ParsePackageHeaderEnd()</div>
+
+</div><div class="mi priv" id="ParseParameter">
+<span class="nm">ParseParameter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseParameter(ScopeKind scopeKind, AST::FuncParam&amp; fp)</div>
+
+</div><div class="mi priv" id="ParseParameterList">
+<span class="nm">ParseParameterList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncParamList&gt; ParseParameterList(ScopeKind scopeKind = ScopeKind::UNKNOWN_SCOPE)</div>
+
+</div><div class="mi priv" id="ParsePatternsInCase">
+<span class="nm">ParsePatternsInCase</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Parse match expr functions begin</div>
+<div class="sig">void ParsePatternsInCase(const OwnedPtr&lt;AST::MatchCase&gt;&amp; matchCase, const AST::MatchExpr&amp; matchExpr)</div>
+
+</div><div class="mi priv" id="ParsePerformExpr">
+<span class="nm">ParsePerformExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::PerformExpr&gt; ParsePerformExpr()</div>
+
+</div><div class="mi priv" id="ParsePrefixType">
+<span class="nm">ParsePrefixType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParsePrefixType()</div>
+
+</div><div class="mi priv" id="ParsePropBody">
+<span class="nm">ParsePropBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParsePropBody(const std::set&lt;AST::Modifier&gt;&amp; modifiers, AST::PropDecl&amp; propDecl)</div>
+
+</div><div class="mi priv" id="ParsePropMemberBody">
+<span class="nm">ParsePropMemberBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParsePropMemberBody(const ScopeKind&amp; scopeKind, AST::FuncBody&amp; fb)</div>
+
+</div><div class="mi priv" id="ParsePropMemberDecl">
+<span class="nm">ParsePropMemberDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; ParsePropMemberDecl(const std::set&lt;AST::Modifier&gt;&amp; modifiers)</div>
+
+</div><div class="mi priv" id="ParseQualifiedType">
+<span class="nm">ParseQualifiedType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseQualifiedType()</div>
+
+</div><div class="mi priv" id="ParseQuestSuffixExpr">
+<span class="nm">ParseQuestSuffixExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseQuestSuffixExpr(OwnedPtr&lt;AST::Expr&gt;&amp; expr)</div>
+
+</div><div class="mi priv" id="ParseQuoteDollarInterpolation">
+<span class="nm">ParseQuoteDollarInterpolation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseQuoteDollarInterpolation(AST::QuoteExpr&amp; qe)</div>
+
+</div><div class="mi priv" id="ParseQuoteDollarInterpolationWithParen">
+<span class="nm">ParseQuoteDollarInterpolationWithParen</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseQuoteDollarInterpolationWithParen(AST::QuoteExpr&amp; qe)</div>
+
+</div><div class="mi priv" id="ParseQuoteEscapeToken">
+<span class="nm">ParseQuoteEscapeToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseQuoteEscapeToken(std::vector&lt;Token&gt;&amp; tokens)</div>
+
+</div><div class="mi priv" id="ParseQuoteExpr">
+<span class="nm">ParseQuoteExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Parse quote expr functions begin</div>
+<div class="sig">OwnedPtr&lt;AST::QuoteExpr&gt; ParseQuoteExpr()</div>
+
+</div><div class="mi priv" id="ParseQuoteTokens">
+<span class="nm">ParseQuoteTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseQuoteTokens(AST::QuoteExpr&amp; qe)</div>
+
+</div><div class="mi priv" id="ParseRefType">
+<span class="nm">ParseRefType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::RefType&gt; ParseRefType(bool onlyRef = false)</div>
+
+</div><div class="mi priv" id="ParseResumeExpr">
+<span class="nm">ParseResumeExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ResumeExpr&gt; ParseResumeExpr()</div>
+
+</div><div class="mi priv" id="ParseReturnExpr">
+<span class="nm">ParseReturnExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ReturnExpr&gt; ParseReturnExpr()</div>
+
+</div><div class="mi priv" id="ParseStructBody">
+<span class="nm">ParseStructBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::StructBody&gt; ParseStructBody(AST::StructDecl&amp; sd)</div>
+
+</div><div class="mi priv" id="ParseStructInheritedTypes">
+<span class="nm">ParseStructInheritedTypes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseStructInheritedTypes(AST::StructDecl&amp; structDecl)</div>
+
+</div><div class="mi priv" id="ParseSubscriptExpr">
+<span class="nm">ParseSubscriptExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseSubscriptExpr(OwnedPtr&lt;AST::Expr&gt; baseExpr)</div>
+
+</div><div class="mi priv" id="ParseSuffix">
+<span class="nm">ParseSuffix</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">AST::SuffixKind ParseSuffix(OwnedPtr&lt;AST::Expr&gt;&amp; baseExpr)</div>
+
+</div><div class="mi priv" id="ParseThisOrSuper">
+<span class="nm">ParseThisOrSuper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::RefExpr&gt; ParseThisOrSuper() const</div>
+
+</div><div class="mi priv" id="ParseThrowExpr">
+<span class="nm">ParseThrowExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::ThrowExpr&gt; ParseThrowExpr()</div>
+
+</div><div class="mi priv" id="ParseTopLevelDecl">
+<span class="nm">ParseTopLevelDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseTopLevelDecl(AST::File&amp; file, std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="ParseTopLevelDecls">
+<span class="nm">ParseTopLevelDecls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseTopLevelDecls(AST::File&amp; file, std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="ParseTrailingClosureExpr">
+<span class="nm">ParseTrailingClosureExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::TrailingClosureExpr&gt; ParseTrailingClosureExpr(OwnedPtr&lt;AST::Expr&gt; baseExpr)</div>
+
+</div><div class="mi priv" id="ParseTupleLitForParenExpr">
+<span class="nm">ParseTupleLitForParenExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::TupleLit&gt; ParseTupleLitForParenExpr(const Position&amp; leftParenPos)</div>
+
+</div><div class="mi priv" id="ParseTupleLitForParenExprComma">
+<span class="nm">ParseTupleLitForParenExprComma</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::TupleLit&gt; ParseTupleLitForParenExprComma(const Position&amp; leftParenPos, OwnedPtr&lt;AST::Expr&gt; expr)</div>
+
+</div><div class="mi priv" id="ParseTypeArguments">
+<span class="nm">ParseTypeArguments</span> <span class="tag tag-priv">private</span>
+<div class='desc'>return type is `&lt;bool, vector&lt;unique_ptr&lt;Type&gt;&gt;&gt;` 1. `bool` indicates whether source input `&lt;...&gt;` is (recognized as) a `generic arg list` 2. vector contains parsed `Type`</div>
+<div class="sig">std::pair&lt;bool, std::vector&lt;OwnedPtr&lt;AST::Type&gt;&gt;&gt; ParseTypeArguments(ExprKind ek = ExprKind::UNKNOWN_EXPR)</div>
+
+</div><div class="mi priv" id="ParseTypeConvExpr">
+<span class="nm">ParseTypeConvExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseTypeConvExpr()</div>
+
+</div><div class="mi priv" id="ParseTypeWithParen">
+<span class="nm">ParseTypeWithParen</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseTypeWithParen()</div>
+
+</div><div class="mi priv" id="ParseUnaryExpr">
+<span class="nm">ParseUnaryExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseUnaryExpr(ExprKind ek = ExprKind::ALL)</div>
+
+</div><div class="mi priv" id="ParseVArrayExpr">
+<span class="nm">ParseVArrayExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ParseVArrayExpr()</div>
+
+</div><div class="mi priv" id="ParseVarrayType">
+<span class="nm">ParseVarrayType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">OwnedPtr&lt;AST::Type&gt; ParseVarrayType()</div>
+
+</div><div class="mi priv" id="ParseWhenModifierHandler">
+<span class="nm">ParseWhenModifierHandler</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ParseWhenModifierHandler(std::vector&lt;OwnedPtr&lt;AST::Decl&gt;&gt;&amp; ret, std::vector&lt;OwnedPtr&lt;AST::Annotation&gt;&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="Peek">
+<span class="nm">Peek</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Peek() .kind == TokenKind::FEATURES</div>
+
+</div><div class="mi priv" id="Precedence">
+<span class="nm">Precedence</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">uint8_t Precedence(TokenKind kind) const</div>
+
+</div><div class="mi priv" id="ProcessStringInterpolation">
+<span class="nm">ProcessStringInterpolation</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Combines zero or more string fragments into a concatenation of these fragments. String fragments are either literal strings, or string interpolations, arbitrary expressions wrapped in code that converts that expression&#x27;s result to a string.</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; ProcessStringInterpolation(const Token&amp; token)</div>
+
+</div><div class="mi priv" id="RegisterRightExpr">
+<span class="nm">RegisterRightExpr</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Register \param rExpr as part of \param expr, taking its memory and set necessary values. This should be called on right expr of a binary expr, or initializer of an initialization/assignment expr, for example.</div>
+<div class="sig">void RegisterRightExpr(const OwnedPtr&lt;AST::Expr&gt;&amp; expr, OwnedPtr&lt;AST::Expr&gt;&amp;&amp; rExpr)</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::IMPORT) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::PROTECTED, TokenKind::IMPORT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::PRIVATE, TokenKind::IMPORT})</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::PACKAGE)</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::FEATURES)</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing({TokenKind::MACRO, TokenKind::PACKAGE})</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing({TokenKind::AT, TokenKind::IDENTIFIER, TokenKind::LCURL}) &amp;&amp; SeeingBuiltinAnnotation()</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing({TokenKind::INT8, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::INT32, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::INTNATIVE, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::UINT16, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::UINT64, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::FLOAT16, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::FLOAT64, TokenKind::LPAREN}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing({TokenKind::INT8, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::INT32, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::INTNATIVE, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::UINT16, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::UINT64, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::FLOAT16, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::FLOAT64, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::BOOLEAN, TokenKind::DOT}) || Seeing(</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Seeing({TokenKind::NOTHING, TokenKind::DOT})</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::INIT) || SeeingPrimaryIdentifer()</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::IDENTIFIER) &amp;&amp; (lookahead == &quot;get&quot; || lookahead == &quot;set&quot;)</div>
+
+</div><div class="mi priv" id="Seeing">
+<span class="nm">Seeing</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return Seeing(TokenKind::INIT)</div>
+
+</div><div class="mi priv" id="SeeingAnnotationLambdaExpr">
+<span class="nm">SeeingAnnotationLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return SeeingAnnotationLambdaExpr() || SeeingAnnotationTrailingClosure(</div>
+
+</div><div class="mi priv" id="SeeingAnnotationTrailingClosure">
+<span class="nm">SeeingAnnotationTrailingClosure</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingAnnotationTrailingClosure(const std::vector&lt;TokenKind&gt;&amp; tokenKinds)</div>
+
+</div><div class="mi priv" id="SeeingExpr">
+<span class="nm">SeeingExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingExpr()</div>
+
+</div><div class="mi priv" id="SeeingExprOperator">
+<span class="nm">SeeingExprOperator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingExprOperator()</div>
+
+</div><div class="mi priv" id="SeeingIdentifierAndTargetOp">
+<span class="nm">SeeingIdentifierAndTargetOp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingIdentifierAndTargetOp(const std::vector&lt;TokenKind&gt;&amp; tokenKinds)</div>
+
+</div><div class="mi priv" id="SeeingImport">
+<span class="nm">SeeingImport</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SeeingImport()</div>
+
+</div><div class="mi priv" id="SeeingInvaildOperaterInLambdaExpr">
+<span class="nm">SeeingInvaildOperaterInLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingInvaildOperaterInLambdaExpr()</div>
+
+</div><div class="mi priv" id="SeeingInvaildParamListInLambdaExpr">
+<span class="nm">SeeingInvaildParamListInLambdaExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingInvaildParamListInLambdaExpr()</div>
+
+</div><div class="mi priv" id="SeeingKeywordAndOperater">
+<span class="nm">SeeingKeywordAndOperater</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingKeywordAndOperater()</div>
+
+</div><div class="mi priv" id="SeeingKeywordWithDecl">
+<span class="nm">SeeingKeywordWithDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingKeywordWithDecl()</div>
+
+</div><div class="mi priv" id="SeeingModifier">
+<span class="nm">SeeingModifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingModifier()</div>
+
+</div><div class="mi priv" id="SeeingNamedFuncArgs">
+<span class="nm">SeeingNamedFuncArgs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingNamedFuncArgs()</div>
+
+</div><div class="mi priv" id="SeeingParamInMacroCallExpr">
+<span class="nm">SeeingParamInMacroCallExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingParamInMacroCallExpr()</div>
+
+</div><div class="mi priv" id="SeeingPrimaryIdentifer">
+<span class="nm">SeeingPrimaryIdentifer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SeeingPrimaryIdentifer()</div>
+
+</div><div class="mi priv" id="SetBeginToAnnotationsBegin">
+<span class="nm">SetBeginToAnnotationsBegin</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetBeginToAnnotationsBegin(Node&amp; node, const PtrVector&lt;Annotation&gt;&amp; annos)</div>
+
+</div><div class="mi priv" id="SetDefaultFunc">
+<span class="nm">SetDefaultFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetDefaultFunc(ScopeKind scopeKind, AST::Decl&amp; decl) const</div>
+
+</div><div class="mi priv" id="SetUnsafe">
+<span class="nm">SetUnsafe</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetUnsafe(Ptr&lt;AST::Node&gt; node, const std::set&lt;AST::Modifier&gt;&amp; modifiers = {})</div>
+
+</div><div class="mi priv" id="Skip">
+<span class="nm">Skip</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Skip(TokenKind::NOTEQ) || Skip(TokenKind::BITAND) || Skip(TokenKind::BITXOR) || Skip(TokenKind::BITOR)</div>
+
+</div><div class="mi priv" id="SkipAmbiguousToken">
+<span class="nm">SkipAmbiguousToken</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SkipAmbiguousToken()</div>
+
+</div><div class="mi priv" id="SkipAndReturnOverloadingOperator">
+<span class="nm">SkipAndReturnOverloadingOperator</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Skip all overloading operator and return the operator&#x27;s token.</div>
+<div class="sig">Token SkipAndReturnOverloadingOperator()</div>
+
+</div><div class="mi priv" id="SkipBlank">
+<span class="nm">SkipBlank</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SkipBlank(TokenKind blank0, TokenKind blank1 = TokenKind::SENTINEL)</div>
+
+</div><div class="mi priv" id="SkipCombinedDoubleArrow">
+<span class="nm">SkipCombinedDoubleArrow</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SkipCombinedDoubleArrow()</div>
+
+</div><div class="mi priv" id="SkipExprOperator">
+<span class="nm">SkipExprOperator</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SkipExprOperator()</div>
+
+</div><div class="mi priv" id="SkipPairedBrackets">
+<span class="nm">SkipPairedBrackets</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SkipPairedBrackets()</div>
+
+</div><div class="mi priv" id="SpreadAttrAndConsume">
+<span class="nm">SpreadAttrAndConsume</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SpreadAttrAndConsume(Ptr&lt;const AST::Node&gt; source, Ptr&lt;AST::Node&gt; target, std::vector&lt;TokenKind&gt;&amp;&amp; kind)</div>
+
+</div><div class="mi priv" id="TargetTokenConsumedControl">
+<span class="nm">TargetTokenConsumedControl</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Control if consume target token.</div>
+<div class="sig">void TargetTokenConsumedControl(bool&amp; flag, bool targetTokenConsumed)</div>
+
+</div><div class="mi priv" id="TryConsumeUntilAny">
+<span class="nm">TryConsumeUntilAny</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TryConsumeUntilAny(std::vector&lt;TokenKind&gt; tokens)</div>
+
+</div><div class="mi priv" id="TypeArgsMaybeConfusedWithExprWithComma">
+<span class="nm">TypeArgsMaybeConfusedWithExprWithComma</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TypeArgsMaybeConfusedWithExprWithComma(const std::vector&lt;OwnedPtr&lt;AST::Type&gt;&gt;&amp; typeArgs) const</div>
+
+</div><div class="mi priv" id="TypesMaybeConfusedWithExprWithComma">
+<span class="nm">TypesMaybeConfusedWithExprWithComma</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TypesMaybeConfusedWithExprWithComma(const std::vector&lt;Ptr&lt;AST::Type&gt;&gt;&amp; types) const</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

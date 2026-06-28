@@ -1,0 +1,76 @@
+{
+  "moduleId": "macro",
+  "className": "TestEntryConstructor",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/TestEntryConstructor.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TestEntryConstructor",
+      "signature": "explicit TestEntryConstructor(DiagnosticEngine& diag) : diag(diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTestSuite",
+      "signature": "void CheckTestSuite(const std::vector<OwnedPtr<AST::Package>>& packages)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTestRegistrationFunction",
+      "signature": "static bool IsTestRegistrationFunction(const Ptr<AST::Decl> funcDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTestSuiteConstraints",
+      "signature": "void CheckTestSuiteConstraints(AST::Node& root, const std::vector<Ptr<AST::FuncDecl>>& funcs)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckClassWithMacro",
+      "signature": "void CheckClassWithMacro(AST::MacroExpandDecl& med)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructTestImports",
+      "signature": "static void ConstructTestImports(AST::Package& pkg, TestModule& module)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstructTestEntry",
+      "signature": "static void ConstructTestEntry(AST::Package& pkg, TestModule& module, bool mockEnabled)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 45
+}

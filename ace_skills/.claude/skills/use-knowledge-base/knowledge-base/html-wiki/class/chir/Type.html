@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/IR.html">IR</a> / <a href="../../subdir/chir/IR_Type.html">Type</a> / Type</div>
+<h1>Type</h1><p>Definitions of all of the base types for the Type system.  The instances of the Type class are immutable: once they are created,they are never changed</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/IR/Type/Type.h</div><h2>嵌套类型</h2><p>TypeKind</p><h2>Public 方法 (28)</h2><div class="mi pub" id="Dump">
+<span class="nm">Dump</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Dump() const</div>
+
+</div><div class="mi pub" id="GetDeclareAndExtendMethods">
+<span class="nm">GetDeclareAndExtendMethods</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual std::vector&lt;FuncBase*&gt; GetDeclareAndExtendMethods(CHIRBuilder&amp; builder) const</div>
+
+</div><div class="mi pub" id="GetExtends">
+<span class="nm">GetExtends</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual const std::vector&lt;ExtendDef*&gt;&amp; GetExtends(CHIRBuilder* builder = nullptr) const</div>
+
+</div><div class="mi pub" id="Hash">
+<span class="nm">Hash</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get hash value</div>
+<div class="sig">virtual size_t Hash() const</div>
+
+</div><div class="mi pub" id="IsAny">
+<span class="nm">IsAny</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsAny() const</div>
+
+</div><div class="mi pub" id="IsAutoEnv">
+<span class="nm">IsAutoEnv</span> <span class="tag tag-pub">public</span>
+<div class='desc'>if this is a class type for representing the context of a closure, return true</div>
+<div class="sig">bool IsAutoEnv() const</div>
+
+</div><div class="mi pub" id="IsAutoEnvBase">
+<span class="nm">IsAutoEnvBase</span> <span class="tag tag-pub">public</span>
+<div class='desc'>if this is a abstract class type for representing the context of a closure, return true</div>
+<div class="sig">bool IsAutoEnvBase() const</div>
+
+</div><div class="mi pub" id="IsAutoEnvGenericBase">
+<span class="nm">IsAutoEnvGenericBase</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsAutoEnvGenericBase() const</div>
+
+</div><div class="mi pub" id="IsAutoEnvInstBase">
+<span class="nm">IsAutoEnvInstBase</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsAutoEnvInstBase() const</div>
+
+</div><div class="mi pub" id="IsBoxRefTypeOf">
+<span class="nm">IsBoxRefTypeOf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsBoxRefTypeOf(const Type&amp; baseType) const</div>
+
+</div><div class="mi pub" id="IsBuiltinType">
+<span class="nm">IsBuiltinType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsBuiltinType() const</div>
+
+</div><div class="mi pub" id="IsCFunc">
+<span class="nm">IsCFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCFunc() const</div>
+
+</div><div class="mi pub" id="IsCJFunc">
+<span class="nm">IsCJFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCJFunc() const</div>
+
+</div><div class="mi pub" id="IsCType">
+<span class="nm">IsCType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsCType() const</div>
+
+</div><div class="mi pub" id="IsClassOrArray">
+<span class="nm">IsClassOrArray</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsClassOrArray() || IsBox() || IsThis()</div>
+
+</div><div class="mi pub" id="IsClassRef">
+<span class="nm">IsClassRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsClassRef(bool nullable = false) const</div>
+
+</div><div class="mi pub" id="IsConstant">
+<span class="nm">IsConstant</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsConstant() const</div>
+
+</div><div class="mi pub" id="IsFunc">
+<span class="nm">IsFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">IsFunc()</div>
+
+</div><div class="mi pub" id="IsReferenceTypeWithRefDims">
+<span class="nm">IsReferenceTypeWithRefDims</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsReferenceTypeWithRefDims(size_t dims) const</div>
+
+</div><div class="mi pub" id="IsString">
+<span class="nm">IsString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsString() const</div>
+
+</div><div class="mi pub" id="IsStructArray">
+<span class="nm">IsStructArray</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsStructArray() const</div>
+
+</div><div class="mi pub" id="IsValueOrGenericTypeWithRefDims">
+<span class="nm">IsValueOrGenericTypeWithRefDims</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsValueOrGenericTypeWithRefDims(size_t dims) const</div>
+
+</div><div class="mi pub" id="IsValueType">
+<span class="nm">IsValueType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsValueType() || IsGeneric()</div>
+
+</div><div class="mi pub" id="SatisfyCType">
+<span class="nm">SatisfyCType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool SatisfyCType() const</div>
+
+</div><div class="mi pub" id="StripAllRefs">
+<span class="nm">StripAllRefs</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Type* StripAllRefs() const</div>
+
+</div><div class="mi pub" id="ToSrcCodeString">
+<span class="nm">ToSrcCodeString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual std::string ToSrcCodeString() const</div>
+
+</div><div class="mi pub" id="ToString">
+<span class="nm">ToString</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual std::string ToString() const</div>
+
+</div><div class="mi pub" id="VisitTypeRecursively">
+<span class="nm">VisitTypeRecursively</span> <span class="tag tag-pub">public</span>
+<div class='desc'>visit type, its type args, its type args&#x27; type args recursively</div>
+<div class="sig">void VisitTypeRecursively(const std::function&lt;bool(const Type&amp;) &gt;&amp; visitor) const</div>
+
+</div><h2>Protected 方法 (1)</h2><div class="mi prot" id="Type">
+<span class="nm">Type</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">explicit Type(TypeKind kind)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

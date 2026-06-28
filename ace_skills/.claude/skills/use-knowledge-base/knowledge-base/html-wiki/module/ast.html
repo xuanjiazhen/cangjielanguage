@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AST (抽象语法树) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html" class="active">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / AST (抽象语法树)</div>
+
+<h1>AST (抽象语法树)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">33</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">182</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">429</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">273</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="basic.html">Basic (基础设施)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="conditional-compilation.html">ConditionalCompilation (条件编译)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (165)</h2><div class="card">
+<h3><a href="../class/ast/ASTCloner.html">ASTCloner</a></h3>
+<div class="desc">克隆</div>
+<div class="meta">83 方法 (0 public) · include/cangjie/AST/Clone.h</div></div><div class="card">
+<h3><a href="../class/ast/Ty.html">Ty</a></h3>
+<div class="desc">Base type.</div>
+<div class="meta">75 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/Searcher.html">Searcher</a></h3>
+<div class="desc">AST Searcher will find the AST node by Query.</div>
+<div class="meta">24 方法 (3 public) · include/cangjie/AST/Searcher.h</div></div><div class="card">
+<h3><a href="../class/ast/ASTContext.html">ASTContext</a></h3>
+<div class="desc">AST Context for sema and codegen.</div>
+<div class="meta">22 方法 (21 public) · include/cangjie/AST/ASTContext.h</div></div><div class="card">
+<h3><a href="../class/ast/Node.html">Node</a></h3>
+<div class="desc">Base struct for all nodes of the abstract syntax tree. All nodes contain position information marking the beginning of the corresponding source text segment.</div>
+<div class="meta">19 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/IntLiteral.html">IntLiteral</a></h3>
+<div class="desc">IntLiteral in CHIR.  Define signed or unsigned integer literal value. The integer literal value can be Int8, Int16, Int32, Int64, IntNative, UInt8, UInt16, UInt32, UInt64, UIntNative type</div>
+<div class="meta">17 方法 (14 public) · include/cangjie/AST/IntLiteral.h</div></div><div class="card">
+<h3><a href="../class/ast/Decl.html">Decl</a></h3>
+<div class="desc">Base decl node.</div>
+<div class="meta">10 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Identifier.html">Identifier</a></h3>
+<div class="desc">Data class that stores the string value after NFC transformation, start location and length of a source code identifier. Note that the length of source code identifier may not equal to the length of \ref value because of NFC transformation.</div>
+<div class="meta">8 方法 (0 public) · include/cangjie/AST/Identifier.h</div></div><div class="card">
+<h3><a href="../class/ast/Trie.html">Trie</a></h3>
+<div class="desc"></div>
+<div class="meta">8 方法 (8 public) · include/cangjie/AST/Searcher.h</div></div><div class="card">
+<h3><a href="../class/ast/QueryParser.html">QueryParser</a></h3>
+<div class="desc">The main class used for parsing query statements</div>
+<div class="meta">7 方法 (1 public) · src/AST/QueryParser.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassTy.html">ClassTy</a></h3>
+<div class="desc">Class type.</div>
+<div class="meta">6 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/EnumTy.html">EnumTy</a></h3>
+<div class="desc">Enum type.</div>
+<div class="meta">6 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/PosSearchApi.html">PosSearchApi</a></h3>
+<div class="desc">Simplified range query realization.</div>
+<div class="meta">6 方法 (6 public) · include/cangjie/AST/Searcher.h</div></div><div class="card">
+<h3><a href="../class/ast/ASTTypeValidator.html">ASTTypeValidator</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (5 public) · src/AST/ASTTypeValidator.cpp</div></div><div class="card">
+<h3><a href="../class/ast/ImportContent.html">ImportContent</a></h3>
+<div class="desc">single import: a.b.c or a::b.c multi import: a.b.{c, d} or a::b.{c, d} or a::{c, d} alias import: a.b as ab or a::b as orgaB import all: a.b. or a::b. . a:: is invalid.</div>
+<div class="meta">5 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/InterfaceTy.html">InterfaceTy</a></h3>
+<div class="desc">Interface type.</div>
+<div class="meta">5 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/StructTy.html">StructTy</a></h3>
+<div class="desc">Struct type.</div>
+<div class="meta">5 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/Reference.html">Reference</a></h3>
+<div class="desc">Reference represent a map of identifier and target, which is determined by sema.</div>
+<div class="meta">4 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/SrcIdentifier.html">SrcIdentifier</a></h3>
+<div class="desc">A source identifier differs from its base class \ref Identifier in that it can be a rawIdentifier (i.e. surrounded by a pair of backquotes).</div>
+<div class="meta">4 方法 (0 public) · include/cangjie/AST/Identifier.h</div></div><div class="card">
+<h3><a href="../class/ast/AttributePack.html">AttributePack</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (3 public) · include/cangjie/AST/AttributePack.h</div></div><div class="card">
+<h3><a href="../class/ast/FuncDecl.html">FuncDecl</a></h3>
+<div class="desc">A FuncDecl node represents a function declaration.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/GenericsTy.html">GenericsTy</a></h3>
+<div class="desc">Generic type.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/InheritableDecl.html">InheritableDecl</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/IntersectionTy.html">IntersectionTy</a></h3>
+<div class="desc">Intersection type. Note: not used as normal &#x27;Node&#x27; &#x27;s type, so does not need to set &#x27;invalid&#x27; and &#x27;generic&#x27; value.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/InvertedIndex.html">InvertedIndex</a></h3>
+<div class="desc">Lucene like inverted index.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/ASTContext.h</div></div><div class="card">
+<h3><a href="../class/ast/MacroExpandExpr.html">MacroExpandExpr</a></h3>
+<div class="desc">A MacroExpandExpr node represents where Macro need to be expanded. When and only when representing a @IfAvailable(namedParam: arg, lambda1, lambda2), methods GetNamedArg and GetLambda are available to get the sub-exprs. They are put into invocation.nodes just for backward compatibility of ast nodes.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/NameReferenceExpr.html">NameReferenceExpr</a></h3>
+<div class="desc">NameReferenceExpr is used as an attribute holder abstraction for RefExpr and MemberAccess.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PropDecl.html">PropDecl</a></h3>
+<div class="desc">A PropDecl node represents a property declaration.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/RefType.html">RefType</a></h3>
+<div class="desc">Represents a reference type.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/TypeAliasTy.html">TypeAliasTy</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/UnionTy.html">UnionTy</a></h3>
+<div class="desc">Union type. Note: not used as normal &#x27;Node&#x27; &#x27;s type, so does not need to set &#x27;invalid&#x27; and &#x27;generic&#x27; value.</div>
+<div class="meta">3 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/WalkerT.html">WalkerT</a></h3>
+<div class="desc">遍历器</div>
+<div class="meta">3 方法 (2 public) · include/cangjie/AST/Walker.h</div></div><div class="card">
+<h3><a href="../class/ast/ArrayTy.html">ArrayTy</a></h3>
+<div class="desc">Array type.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/CallExpr.html">CallExpr</a></h3>
+<div class="desc">CallExpr node represents function-call expression.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/FuncArg.html">FuncArg</a></h3>
+<div class="desc">Function arguments in CallExpr.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/FuncTy.html">FuncTy</a></h3>
+<div class="desc">Function type.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/InvalidExpr.html">InvalidExpr</a></h3>
+<div class="desc">Placeholder for invalid expression.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/InvalidPattern.html">InvalidPattern</a></h3>
+<div class="desc">An InvalidPattern node represents the invalid pattern.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/LitConstExpr.html">LitConstExpr</a></h3>
+<div class="desc">There should not be a need to treat literals of different primitives types as different C++ classes instead, just fill the type in Expr during parsing, which is the only field that needs any testing</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/MemberAccess.html">MemberAccess</a></h3>
+<div class="desc">MemberAccess node represents object member access expression like obj.a.b.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PointerTy.html">PointerTy</a></h3>
+<div class="desc">Pointer type.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/QualifiedType.html">QualifiedType</a></h3>
+<div class="desc">Represents a Nested Type with scope like obja.objb.c,</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Query.html">Query</a></h3>
+<div class="desc">Query is a query tree, Leaf Node represent the query, none leaf node is query condition.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Query.h</div></div><div class="card">
+<h3><a href="../class/ast/RefEnumTy.html">RefEnumTy</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/RefExpr.html">RefExpr</a></h3>
+<div class="desc">RefExpr represents an expression of reference.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ScopeManagerApi.html">ScopeManagerApi</a></h3>
+<div class="desc">Static methods and fields of ScopeManager.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/ScopeManagerApi.h</div></div><div class="card">
+<h3><a href="../class/ast/TupleTy.html">TupleTy</a></h3>
+<div class="desc">Tuple type.</div>
+<div class="meta">2 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/Annotation.html">Annotation</a></h3>
+<div class="desc">Built-in or custom Annotation.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ArrayExpr.html">ArrayExpr</a></h3>
+<div class="desc">An ArrayExpr node represents a &#x27;RawArray&#x27; or a &#x27;VArray&#x27; constructing expressions. For RawArray it can be: ``` RawArray&lt;Int32&gt;() RawArray&lt;Int32&gt;(n, 9) RawArray&lt;Int32&gt;(5, (i) =&gt; {i 2}) RawArray&lt;Int32&gt;(Collection/List) ``` For VArray it can be: ``` VArray&lt;Int32, $3&gt;(repeat: 1) VArray&lt;Int64, $3&gt;({i =&gt; i}) ```</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ArrayLit.html">ArrayLit</a></h3>
+<div class="desc">An ArrayLit node represents a List literal with expressions between comma. ``` [1, 2, 3, 4, 5] ```</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/AssignExpr.html">AssignExpr</a></h3>
+<div class="desc">An AssignExpr Node represents assignment expression. example: a = b ^^^^^</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/BinaryExpr.html">BinaryExpr</a></h3>
+<div class="desc">BinaryExpr node represents binary operation expression. e.g. a + b  or  a % b ^^^^^      ^^^^^</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Block.html">Block</a></h3>
+<div class="desc">A Block Node represents block.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Candidate.html">Candidate</a></h3>
+<div class="desc">This structure is used for lsp dot completion. Since std::variant cannot perform correctly in windows, we chose to use this custom type.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/ASTContext.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassDecl.html">ClassDecl</a></h3>
+<div class="desc">A CLassDecl node represents a class declaration.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassLikeTy.html">ClassLikeTy</a></h3>
+<div class="desc">Base type for class and interface. Note: middle inherited type, does not need to set &#x27;invalid&#x27; and &#x27;generic&#x27; value.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassThisTy.html">ClassThisTy</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/CmpNodeByPos.html">CmpNodeByPos</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/CmpTyByName.html">CmpTyByName</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/Comment.html">Comment</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Comment.h</div></div><div class="card">
+<h3><a href="../class/ast/CommentGroup.html">CommentGroup</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Comment.h</div></div><div class="card">
+<h3><a href="../class/ast/CommentGroups.html">CommentGroups</a></h3>
+<div class="desc"> Comments are classified into leadingComments, innerComments and trailingComments based on the location relationship among nodes and comments, For details, see the description in AttachComment.cpp. e.g. /** c0 lead classDecl of class A */ class A { // c1 lead var decl of a // c2 lead varDecl of a var a = 1 // c3 trail varDecl of a // c4 trail varDecl of a } // c5 trail classDecl of A // c6 lead funcDecl of foo func foo(/* c7 inner funcParamList of foo */) { } // c8 trail funcDecl of foo  main() { 0 } </div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Comment.h</div></div><div class="card">
+<h3><a href="../class/ast/EnumPattern.html">EnumPattern</a></h3>
+<div class="desc">A EnumPattern node represents the enum pattern.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Expr.html">Expr</a></h3>
+<div class="desc">Base expression node.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ExtendDecl.html">ExtendDecl</a></h3>
+<div class="desc">An ExtendDecl node represents a extend declaration.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/FeatureId.html">FeatureId</a></h3>
+<div class="desc">featureId : (Ident | ContextIdent) (DOT (Ident | ContextIdent))  ;</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ForInExpr.html">ForInExpr</a></h3>
+<div class="desc">A ForInExpr node represents for-in expression.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/FuncParam.html">FuncParam</a></h3>
+<div class="desc">A parameter to a method or lambda. For most semantic / codegen purposes, a parameter is equivalent to a variable, but its assignment is different from a normal initializer.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/InvalidDecl.html">InvalidDecl</a></h3>
+<div class="desc">Placeholder for invalid declaration.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/InvalidType.html">InvalidType</a></h3>
+<div class="desc">Bad type node emitted on parse errors.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/LetPatternDestructor.html">LetPatternDestructor</a></h3>
+<div class="desc">A LetPatternDestructor only appears in if expr or while expr condition. such as: if(let Some(v) &lt;- x) {...}</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/MacroDecl.html">MacroDecl</a></h3>
+<div class="desc">A MacroDecl node represents a macro declaration.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/MacroInvocation.html">MacroInvocation</a></h3>
+<div class="desc">A MacroInvocation represents Macro Invocation Information.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/MainDecl.html">MainDecl</a></h3>
+<div class="desc">A MainDecl node represents Program Entry Point Definition.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Modifier.html">Modifier</a></h3>
+<div class="desc">Access control modifiers</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Package.html">Package</a></h3>
+<div class="desc">A Package Node represents a package contains multi files and imports.</div>
+<div class="meta">1 方法 (1 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PackageDecl.html">PackageDecl</a></h3>
+<div class="desc">A PackageDecl node represents imported package.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PackageSpec.html">PackageSpec</a></h3>
+<div class="desc">A PackageSpec node represents the package of the current file.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ParenExpr.html">ParenExpr</a></h3>
+<div class="desc">A ParenExpr node represents a parenthesized expression which the expression between &quot;(&quot; and &quot;)&quot;. ``` a = (1+2) 3; ```</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PointerExpr.html">PointerExpr</a></h3>
+<div class="desc">Represents an Pointer Constructor. Currently, only two kinds: init()，init(origin: CPointer&lt;U&gt;).</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/PrimaryCtorDecl.html">PrimaryCtorDecl</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/SubscriptExpr.html">SubscriptExpr</a></h3>
+<div class="desc">SubscriptExpr node represents an index access expression. e.g. a[x]  or  b[1][2] ^^^^      ^^^^^^^</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Symbol.html">Symbol</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Symbol.h</div></div><div class="card">
+<h3><a href="../class/ast/Type.html">Type</a></h3>
+<div class="desc">Base type node.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/UnaryExpr.html">UnaryExpr</a></h3>
+<div class="desc">UnaryExpr node represents unary operation expression. e.g. !a  or  -a ^^      ^^</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/VArrayTy.html">VArrayTy</a></h3>
+<div class="desc">VArray type.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/VarDecl.html">VarDecl</a></h3>
+<div class="desc">A VarDecl node represents a local variable declaration.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/VarOrEnumPattern.html">VarOrEnumPattern</a></h3>
+<div class="desc">A VarOrEnumPattern node represents a VarPattern or an EnumPattern.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/AnyTy.html">AnyTy</a></h3>
+<div class="desc">Top type.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/AsExpr.html">AsExpr</a></h3>
+<div class="desc">AsExpr node represents `as` operation expression.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/BuiltInDecl.html">BuiltInDecl</a></h3>
+<div class="desc">Built-in decl is for built-in types, such as Array, CString.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassBody.html">ClassBody</a></h3>
+<div class="desc">ClassBody definition.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ClassLikeDecl.html">ClassLikeDecl</a></h3>
+<div class="desc">Common parts of ClassDecl and InterfaceDecl.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/CommandTypePattern.html">CommandTypePattern</a></h3>
+<div class="desc">A CommandTypePattern node represents the effect type pattern.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/Config.html">Config</a></h3>
+<div class="desc">Constructor. U: Sema, CHIR, Modules.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Types.h</div></div><div class="card">
+<h3><a href="../class/ast/ConstPattern.html">ConstPattern</a></h3>
+<div class="desc">A ConstPattern node represents the constant pattern.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/ConstantType.html">ConstantType</a></h3>
+<div class="desc">A ConstantType node represents the constant value start with &#x27;$&#x27; in generic parameter list. Currently, this type is used only in VArrayType.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/DoWhileExpr.html">DoWhileExpr</a></h3>
+<div class="desc">A DoWhileExpr node represents do-while expression.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/DummyBody.html">DummyBody</a></h3>
+<div class="desc">Empty DummyBody scope for LSP split decl scopes.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><div class="card">
+<h3><a href="../class/ast/EnumDecl.html">EnumDecl</a></h3>
+<div class="desc">An EnumDecl node represents an enum declaration.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/AST/Node.h</div></div><h2>自由函数 (273)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/ast/AddCurFile.html">AddCurFile</a></span>
+<div class="desc"></div>
+<div class="sig">void AddCurFile(Node&amp; root, Ptr&lt;File&gt; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/AddMacroAttr.html">AddMacroAttr</a></span>
+<div class="desc">Add Attribute and curfile in macro expanded node.</div>
+<div class="sig">void AddMacroAttr(AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/As.html">As</a></span>
+<div class="desc">Convert Node to certain ASTKind, use static_cast as possible.</div>
+<div class="sig">template &lt;ASTKind Kind&gt; auto As(Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CalcWrappingValue.html">CalcWrappingValue</a></span>
+<div class="desc"></div>
+<div class="sig">uint64_t CalcWrappingValue(uint64_t value, TypeKind type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CalcWrappingValue.html">CalcWrappingValue</a></span>
+<div class="desc"></div>
+<div class="sig">int64_t CalcWrappingValue(int64_t value, TypeKind type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CanBeSrcExported.html">CanBeSrcExported</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanBeSrcExported(const AST::FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CloneGeneric.html">CloneGeneric</a></span>
+<div class="desc">克隆</div>
+<div class="sig">OwnedPtr&lt;Generic&gt; CloneGeneric(const Generic&amp; generic, const VisitFunc&amp; visitor)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CloneMacroInvocation.html">CloneMacroInvocation</a></span>
+<div class="desc">克隆</div>
+<div class="sig">MacroInvocation CloneMacroInvocation(const MacroInvocation&amp; me)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CollectTargets.html">CollectTargets</a></span>
+<div class="desc"></div>
+<div class="sig">TargetCache CollectTargets(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CompNodeByPos.html">CompNodeByPos</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CompNodeByPos(Ptr&lt;const AST::Node&gt; n1, Ptr&lt;const AST::Node&gt; n2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CompTyByNames.html">CompTyByNames</a></span>
+<div class="desc"></div>
+<div class="sig">bool CompTyByNames(Ptr&lt;const Ty&gt; ty1, Ptr&lt;const Ty&gt; ty2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/ConverVector.html">ConverVector</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; std::vector&lt;Ptr&lt;T&gt;&gt; ConverVector(const std::vector&lt;OwnedPtr&lt;T&gt;&gt;&amp; source)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CopyBasicInfo.html">CopyBasicInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyBasicInfo(Ptr&lt;const Node&gt; source, Ptr&lt;Node&gt; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CopyFileID.html">CopyFileID</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyFileID(Ptr&lt;Node&gt; ret, Ptr&lt;const Node&gt; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CopyNodeField.html">CopyNodeField</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyNodeField(Ptr&lt;Node&gt; ret, const Node&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CopyNodeScopeInfo.html">CopyNodeScopeInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyNodeScopeInfo(Ptr&lt;Node&gt; ret, Ptr&lt;const Node&gt; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CopyNodeWithFileID.html">CopyNodeWithFileID</a></span>
+<div class="desc"></div>
+<div class="sig">void CopyNodeWithFileID(Ptr&lt;Node&gt; ret, Ptr&lt;const Node&gt; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateArrayLit.html">CreateArrayLit</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ArrayLit&gt; CreateArrayLit(std::vector&lt;OwnedPtr&lt;Expr&gt;&gt; elements, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateAssignExpr.html">CreateAssignExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;AssignExpr&gt; CreateAssignExpr(OwnedPtr&lt;Expr&gt; leftValue, OwnedPtr&lt;Expr&gt; rightExpr, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateBinaryExpr.html">CreateBinaryExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;BinaryExpr&gt; CreateBinaryExpr(OwnedPtr&lt;Expr&gt; leftExpr, OwnedPtr&lt;Expr&gt; rightExpr, TokenKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateBlock.html">CreateBlock</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Block&gt; CreateBlock(std::vector&lt;OwnedPtr&lt;Node&gt;&gt; nodes, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateBoolLit.html">CreateBoolLit</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;LitConstExpr&gt; CreateBoolLit(bool isTrue)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateBreakExpr.html">CreateBreakExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;JumpExpr&gt; CreateBreakExpr(Expr&amp; refLoop)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateCallExpr.html">CreateCallExpr</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateCallExpr(OwnedPtr&lt;Expr&gt; funcExpr,
+    std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt; args, Ptr&lt;FuncDecl&gt; resolv</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateConstraintForFFI.html">CreateConstraintForFFI</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;GenericConstraint&gt; CreateConstraintForFFI(const std::string&amp; upperBound)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateForInExpr.html">CreateForInExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ForInExpr&gt; CreateForInExpr(OwnedPtr&lt;Pattern&gt;&amp;&amp; pattern, OwnedPtr&lt;Expr&gt;&amp;&amp; inExpression, OwnedPtr&lt;Block&gt;&amp;&amp; body)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncArg.html">CreateFuncArg</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncArg&gt; CreateFuncArg(OwnedPtr&lt;Expr&gt; expr, const std::string&amp; argName, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncArgForOptional.html">CreateFuncArgForOptional</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncArg&gt; CreateFuncArgForOptional(const FuncParam&amp; param)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncBody.html">CreateFuncBody</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncBody&gt; CreateFuncBody(std::vector&lt;OwnedPtr&lt;FuncParamList&gt;&gt; paramLists,
+    OwnedPtr&lt;AST::Type&gt; retType, Owne</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncDecl.html">CreateFuncDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncDecl&gt; CreateFuncDecl(const std::string&amp; funcName, OwnedPtr&lt;FuncBody&gt; body, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncParam.html">CreateFuncParam</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncParam&gt; CreateFuncParam(const std::string&amp; paramName, OwnedPtr&lt;AST::Type&gt; paramType, OwnedPtr&lt;Expr&gt; paramVal</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncParamForOptional.html">CreateFuncParamForOptional</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncParam&gt; CreateFuncParamForOptional(const FuncParam&amp; param)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncParamList.html">CreateFuncParamList</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncParamList&gt; CreateFuncParamList(std::vector&lt;Ptr&lt;FuncParam&gt;&gt; params, const VisitFunc&amp; visitor)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateFuncParamList.html">CreateFuncParamList</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;FuncParamList&gt; CreateFuncParamList(std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt; params, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateIfExpr.html">CreateIfExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;IfExpr&gt; CreateIfExpr(OwnedPtr&lt;Expr&gt; condExpr, OwnedPtr&lt;Block&gt; body, OwnedPtr&lt;Block&gt; elseBody, Ptr&lt;Ty&gt; semaType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateImportSpec.html">CreateImportSpec</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ImportSpec&gt; CreateImportSpec(const std::string&amp; fullPackageName, const std::string&amp; item,
+    const std::string</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateLambdaExpr.html">CreateLambdaExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;LambdaExpr&gt; CreateLambdaExpr(OwnedPtr&lt;FuncBody&gt; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateLitConstExpr.html">CreateLitConstExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;LitConstExpr&gt; CreateLitConstExpr(LitConstKind kind, const std::string&amp; val, Ptr&lt;Ty&gt; ty, bool needToMakeRef)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateMatchCase.html">CreateMatchCase</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;MatchCase&gt; CreateMatchCase(OwnedPtr&lt;Pattern&gt; pattern, OwnedPtr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateMatchExpr.html">CreateMatchExpr</a></span>
+<div class="desc">Create the following match expression. match (freshExc) { case Some(v) =&gt; throw v case None =&gt; noneBody }</div>
+<div class="sig">OwnedPtr&lt;MatchExpr&gt; CreateMatchExpr(OwnedPtr&lt;Expr&gt; selector,
+    std::vector&lt;OwnedPtr&lt;MatchCase&gt;&gt; matchCases, Ptr&lt;Ty&gt; ty</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateMemberAccess.html">CreateMemberAccess</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;MemberAccess&gt; CreateMemberAccess(OwnedPtr&lt;Expr&gt; expr, const std::string&amp; field)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateMemberAccess.html">CreateMemberAccess</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;AST::MemberAccess&gt; CreateMemberAccess(OwnedPtr&lt;AST::Expr&gt; expr, Decl&amp; field)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreatePerformExpr.html">CreatePerformExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;PerformExpr&gt; CreatePerformExpr(Decl&amp; var)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExpr.html">CreateRefExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExpr(const SrcIdentifier&amp; id, Ptr&lt;Ty&gt; ty, const Position&amp; pos, std::vector&lt;Ptr&lt;Type&gt;&gt; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExpr.html">CreateRefExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExpr(const std::string&amp; name, const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExpr.html">CreateRefExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExpr(Decl&amp; vd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExpr.html">CreateRefExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExpr(Decl&amp; vd, const Node&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExprInAST.html">CreateRefExprInAST</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExprInAST(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefExprInCore.html">CreateRefExprInCore</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateRefExprInCore(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefType.html">CreateRefType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefType&gt; CreateRefType(const std::string&amp; refName, std::vector&lt;Ptr&lt;Type&gt;&gt; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefType.html">CreateRefType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefType&gt; CreateRefType(InheritableDecl&amp; typeDecl, Ptr&lt;Ty&gt; instantTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateRefTypeInCore.html">CreateRefTypeInCore</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefType&gt; CreateRefTypeInCore(const std::string&amp; name)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateReturnExpr.html">CreateReturnExpr</a></span>
+<div class="desc">Create return expression, like : return unsafePointerCastFromUint8Array(tBuffer).</div>
+<div class="sig">OwnedPtr&lt;ReturnExpr&gt; CreateReturnExpr(OwnedPtr&lt;Expr&gt; expr, Ptr&lt;FuncBody&gt; refFuncBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateThrowExpr.html">CreateThrowExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;ThrowExpr&gt; CreateThrowExpr(Decl&amp; var)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateTmpVarDecl.html">CreateTmpVarDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateTmpVarDecl(Ptr&lt;Type&gt; type, Ptr&lt;Expr&gt; initializer)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateTupleAccess.html">CreateTupleAccess</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;SubscriptExpr&gt; CreateTupleAccess(OwnedPtr&lt;Expr&gt; expr, size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateTupleLit.html">CreateTupleLit</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TupleLit&gt; CreateTupleLit(std::vector&lt;OwnedPtr&lt;Expr&gt;&gt; elements, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateTypePattern.html">CreateTypePattern</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;TypePattern&gt; CreateTypePattern(OwnedPtr&lt;Pattern&gt; &amp;&amp; pattern, OwnedPtr&lt;Type&gt; &amp;&amp; type, Expr&amp; selector)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateUnaryExpr.html">CreateUnaryExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;UnaryExpr&gt; CreateUnaryExpr(OwnedPtr&lt;Expr&gt; expr, TokenKind op)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateUnitExpr.html">CreateUnitExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateUnitExpr(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateVarDecl.html">CreateVarDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateVarDecl(const std::string&amp; varName, OwnedPtr&lt;Expr&gt; initializer, Ptr&lt;AST::Type&gt; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/CreateVarPattern.html">CreateVarPattern</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarPattern&gt; CreateVarPattern(const std::string&amp; varName, Ptr&lt;AST::Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/DefaultVisitFunc.html">DefaultVisitFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void DefaultVisitFunc(const Node&amp; /* source */, const Node&amp; /* target */)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/DoesNotHaveEnumSubpattern.html">DoesNotHaveEnumSubpattern</a></span>
+<div class="desc"></div>
+<div class="sig">bool DoesNotHaveEnumSubpattern(const LetPatternDestructor&amp; let)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/ExtractArgumentsOfDeprecatedAnno.html">ExtractArgumentsOfDeprecatedAnno</a></span>
+<div class="desc"></div>
+<div class="sig">void ExtractArgumentsOfDeprecatedAnno(const Ptr&lt;AST::Annotation&gt; annotation,
+    std::string&amp; message,
+    std::string&amp; </div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/FlattenVarWithPatternDecl.html">FlattenVarWithPatternDecl</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::Pattern&gt;&gt; FlattenVarWithPatternDecl(const AST::VarWithPatternDecl&amp; vwpDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetAccessLevel.html">GetAccessLevel</a></span>
+<div class="desc"></div>
+<div class="sig">AccessLevel GetAccessLevel(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetAccessLevelStr.html">GetAccessLevelStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetAccessLevelStr(const AST::Node&amp; node, const std::string&amp; surround)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetAccessLevelStr.html">GetAccessLevelStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetAccessLevelStr(const AST::Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetAnnotatedDeclKindString.html">GetAnnotatedDeclKindString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetAnnotatedDeclKindString(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetAttrByAccessLevel.html">GetAttrByAccessLevel</a></span>
+<div class="desc"></div>
+<div class="sig">Attribute GetAttrByAccessLevel(AccessLevel level)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetFloatTypeInfoByKind.html">GetFloatTypeInfoByKind</a></span>
+<div class="desc"></div>
+<div class="sig">FloatTypeInfo GetFloatTypeInfoByKind(AST::TypeKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetImportedItemFullName.html">GetImportedItemFullName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetImportedItemFullName(const ImportContent&amp; content, const std::string&amp; commonPrefix)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetMacroCallEndPos.html">GetMacroCallEndPos</a></span>
+<div class="desc">Get the end position of a token in .macrocall file by the same token&#x27;s position in curfile</div>
+<div class="sig">Position GetMacroCallEndPos(bool isCurFile, uint32_t key, uint32_t first, const Position second)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetMacroCallEndPosforLsp.html">GetMacroCallEndPosforLsp</a></span>
+<div class="desc">Get the end position of a token for LSP using new2originPosMap</div>
+<div class="sig">Position GetMacroCallEndPosforLsp(uint32_t newPos, uint32_t first, const Position second)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetMacroSourcePos.html">GetMacroSourcePos</a></span>
+<div class="desc">Get the sourcePos of macrocall by the curfile&#x27;s pos. For cjc, we get sourcePos only in .macrocall file </div>
+<div class="sig">Position GetMacroSourcePos(const MacroInvocation&amp; invocation, const Position&amp; pos, bool isLowerBound = false)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetPrimitiveUpperBoundTy.html">GetPrimitiveUpperBoundTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;PrimitiveTy&gt; GetPrimitiveUpperBoundTy(Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetRealTypeKindOfNative.html">GetRealTypeKindOfNative</a></span>
+<div class="desc"></div>
+<div class="sig">static TypeKind GetRealTypeKindOfNative(Ptr&lt;const Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetSizeDecl.html">GetSizeDecl</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; GetSizeDecl(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetSyntheticNameFromClassLike.html">GetSyntheticNameFromClassLike</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSyntheticNameFromClassLike(const ClassLikeDecl&amp; cld)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetSyntheticNameFromClassLike.html">GetSyntheticNameFromClassLike</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetSyntheticNameFromClassLike(const ClassLikeDecl&amp; classLikeDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/GetVarsInitializationOrderWithPositions.html">GetVarsInitializationOrderWithPositions</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;VarDeclWithPosition&gt; GetVarsInitializationOrderWithPositions(const Decl&amp; parentDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/HashNominalTy.html">HashNominalTy</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename TypeDeclT&gt; size_t HashNominalTy(const TypeDeclT&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InitializeLitConstValue.html">InitializeLitConstValue</a></span>
+<div class="desc"></div>
+<div class="sig">void InitializeLitConstValue(LitConstExpr&amp; lce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertJavaRefGetterStubWithBody.html">InsertJavaRefGetterStubWithBody</a></span>
+<div class="desc">public func $getJavaRef(): Java_CFFI_JavaEntity { return Java_CFFI_JavaEntity() }</div>
+<div class="sig">void InsertJavaRefGetterStubWithBody(ClassDecl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertMirrorVarProp.html">InsertMirrorVarProp</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertMirrorVarProp(ClassDecl&amp; decl, Attribute attrToBeSet)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertPropConvertedByField.html">InsertPropConvertedByField</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertPropConvertedByField(ClassDecl&amp; decl, VarDecl&amp; varDecl, Attribute attrToBeSet)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertPropGetterSignature.html">InsertPropGetterSignature</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertPropGetterSignature(PropDecl&amp; prop, Attribute attrToBeSet)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertPropSetterSignature.html">InsertPropSetterSignature</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertPropSetterSignature(PropDecl&amp; prop, Attribute attrToBeSet)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertSyntheticClassDecl.html">InsertSyntheticClassDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertSyntheticClassDecl(ClassLikeDecl&amp; decl, File&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsertSyntheticClassDecl.html">InsertSyntheticClassDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertSyntheticClassDecl(ClassLikeDecl&amp; decl, File&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/InsideAtJavaDecl.html">InsideAtJavaDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool InsideAtJavaDecl(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsCJMapping.html">IsCJMapping</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJMapping(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsClassOrEnumConstructor.html">IsClassOrEnumConstructor</a></span>
+<div class="desc">Whether the given decl is a class, struct or enum constructor.</div>
+<div class="sig">inline bool IsClassOrEnumConstructor(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsCommonWithoutDefault.html">IsCommonWithoutDefault</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsCommonWithoutDefault(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsCompatibleAccessLevel.html">IsCompatibleAccessLevel</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsCompatibleAccessLevel(AST::AccessLevel srcLevel, AST::AccessLevel refLevel)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsCondition.html">IsCondition</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCondition(const Expr&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsDeclAppropriateForSyntheticClassGeneration.html">IsDeclAppropriateForSyntheticClassGeneration</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsDeclAppropriateForSyntheticClassGeneration(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsDeclAppropriateForSyntheticClassGeneration.html">IsDeclAppropriateForSyntheticClassGeneration</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsDeclAppropriateForSyntheticClassGeneration(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsDefaultImplementation.html">IsDefaultImplementation</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsDefaultImplementation(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsFwdClass.html">IsFwdClass</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsFwdClass(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsGlobalOrMember.html">IsGlobalOrMember</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsGlobalOrMember(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsGlobalOrStaticVar.html">IsGlobalOrStaticVar</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsGlobalOrStaticVar(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsImpl.html">IsImpl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsImpl(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInDeclWithAttribute.html">IsInDeclWithAttribute</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInDeclWithAttribute(const Decl&amp; decl, AST::Attribute attr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInheritableClass.html">IsInheritableClass</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInheritableClass(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstMemberVarInGenericDecl.html">IsInstMemberVarInGenericDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInstMemberVarInGenericDecl(const AST::VarDecl&amp; vd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceConstructor.html">IsInstanceConstructor</a></span>
+<div class="desc">Whether the given node is a class or struct constructor.</div>
+<div class="sig">inline bool IsInstanceConstructor(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceMember.html">IsInstanceMember</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInstanceMember(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsInstanceOf.html">IsInstanceOf</a></span>
+<div class="desc"></div>
+<div class="sig">static inline bool IsInstanceOf(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsJObject.html">IsJObject</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJObject(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsJObject.html">IsJObject</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJObject(const Decl&amp; decl, const std::string&amp; packageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsJavaGeneric.html">IsJavaGeneric</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsJavaGeneric(const GenericParamDecl&amp; gpd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsMemberParam.html">IsMemberParam</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMemberParam(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsMemberVarShouldBeSrcExported.html">IsMemberVarShouldBeSrcExported</a></span>
+<div class="desc">If the member variable has initializer and there is const init in its parent declaration, it should be source exported.</div>
+<div class="sig">inline bool IsMemberVarShouldBeSrcExported(const AST::VarDecl&amp; vd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsMirror.html">IsMirror</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMirror(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsNestedFunc.html">IsNestedFunc</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsNestedFunc(const AST::FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsObject.html">IsObject</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsObject(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsPackageMemberAccess.html">IsPackageMemberAccess</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsPackageMemberAccess(const AST::MemberAccess&amp; ma)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsPureAnnotation.html">IsPureAnnotation</a></span>
+<div class="desc">Whether the macrocall node is actually a pure annotation.</div>
+<div class="sig">inline bool IsPureAnnotation(const AST::MacroInvocation&amp; invocation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsReferenceType.html">IsReferenceType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsReferenceType(const AST::Ty&amp; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsSingleByteStringLiteral.html">IsSingleByteStringLiteral</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSingleByteStringLiteral(const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsSingleRuneStringLiteral.html">IsSingleRuneStringLiteral</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSingleRuneStringLiteral(const Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsStaticInitializer.html">IsStaticInitializer</a></span>
+<div class="desc">Whether the given decl is the static initializer.</div>
+<div class="sig">inline bool IsStaticInitializer(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsStaticVar.html">IsStaticVar</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsStaticVar(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsThisOrSuper.html">IsThisOrSuper</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsThisOrSuper(const AST::Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsValidCFuncConstructorCall.html">IsValidCFuncConstructorCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsValidCFuncConstructorCall(const CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/IsVirtualMember.html">IsVirtualMember</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsVirtualMember(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/LinkageToString.html">LinkageToString</a></span>
+<div class="desc"></div>
+<div class="sig">const char* LinkageToString(Linkage linkage)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/NeedPoint.html">NeedPoint</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool NeedPoint(const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/NextSpan.html">NextSpan</a></span>
+<div class="desc"></div>
+<div class="sig">Span NextSpan(const std::string&amp; str, const Position&amp; begin, const Position&amp; end, int offset = 0)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/NormalizeQuery.html">NormalizeQuery</a></span>
+<div class="desc"></div>
+<div class="sig">std::string NormalizeQuery(const Query&amp; query, const Order&amp; order)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/OpToStr.html">OpToStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string OpToStr(Operator op)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/ParseByteIntLitString.html">ParseByteIntLitString</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">static int ParseByteIntLitString(const std::string&amp; val)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintAnnotation.html">PrintAnnotation</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintAnnotation(unsigned indent, const Annotation&amp; anno, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintAnnotations.html">PrintAnnotations</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintAnnotations(const Decl&amp; decl, unsigned indent, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintArrayExpr.html">PrintArrayExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintArrayExpr(unsigned indent, const ArrayExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintArrayLit.html">PrintArrayLit</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintArrayLit(unsigned indent, const ArrayLit&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintAsExpr.html">PrintAsExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintAsExpr(unsigned indent, const AsExpr&amp; asExpr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintAssignExpr.html">PrintAssignExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintAssignExpr(unsigned indent, const AssignExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBasic.html">PrintBasic</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBasic(unsigned indent, const Node&amp; node, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBasicpeAliasDecl.html">PrintBasicpeAliasDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBasicpeAliasDecl(unsigned indent, const TypeAliasDecl&amp; alias, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBasicpeConvExpr.html">PrintBasicpeConvExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBasicpeConvExpr(unsigned indent, const TypeConvExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBasicpePattern.html">PrintBasicpePattern</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBasicpePattern(unsigned indent, const TypePattern&amp; typePattern, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBinaryExpr.html">PrintBinaryExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBinaryExpr(unsigned indent, const BinaryExpr&amp; binaryExpr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintBlock.html">PrintBlock</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintBlock(unsigned indent, const Block&amp; block, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintCallExpr.html">PrintCallExpr</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">void PrintCallExpr(unsigned indent, const CallExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintClassBody.html">PrintClassBody</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintClassBody(unsigned indent, const ClassBody&amp; body, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintClassDecl.html">PrintClassDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintClassDecl(unsigned indent, const ClassDecl&amp; classDecl, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintCommandTypePattern.html">PrintCommandTypePattern</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintCommandTypePattern(unsigned indent, const CommandTypePattern&amp; commandTypePattern, std::ostream&amp; stream = std::</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintConstPattern.html">PrintConstPattern</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintConstPattern(unsigned indent, const ConstPattern&amp; constPattern, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintDoWhileExpr.html">PrintDoWhileExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintDoWhileExpr(unsigned indent, const DoWhileExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintEnumDecl.html">PrintEnumDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintEnumDecl(unsigned indent, const EnumDecl&amp; enumDecl, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintEnumPattern.html">PrintEnumPattern</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintEnumPattern(unsigned indent, const EnumPattern&amp; enumPattern, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintExceptTypePattern.html">PrintExceptTypePattern</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintExceptTypePattern(unsigned indent, const ExceptTypePattern&amp; exceptTypePattern, std::ostream&amp; stream = std::cou</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintExtendDecl.html">PrintExtendDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintExtendDecl(unsigned indent, const ExtendDecl&amp; ed, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFeatureId.html">PrintFeatureId</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFeatureId(unsigned indent, const FeatureId&amp; featureId, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFeaturesDirective.html">PrintFeaturesDirective</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFeaturesDirective(unsigned indent, const FeaturesDirective&amp; featuresDirective, std::ostream&amp; stream = std::cou</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFeaturesSet.html">PrintFeaturesSet</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFeaturesSet(unsigned indent, const FeaturesSet&amp; featuresSet, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFile.html">PrintFile</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFile(unsigned indent, const File&amp; file, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintForInExpr.html">PrintForInExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintForInExpr(unsigned indent, const ForInExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncArg.html">PrintFuncArg</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncArg(unsigned indent, const FuncArg&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncBody.html">PrintFuncBody</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncBody(unsigned indent, const FuncBody&amp; body, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncDecl.html">PrintFuncDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncDecl(unsigned indent, const FuncDecl&amp; funcDecl, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncParam.html">PrintFuncParam</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncParam(unsigned indent, const FuncParam&amp; param, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncParamList.html">PrintFuncParamList</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncParamList(unsigned indent, const FuncParamList&amp; paramList, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintFuncType.html">PrintFuncType</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintFuncType(unsigned indent, const FuncType&amp; type, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintGeneric.html">PrintGeneric</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintGeneric(unsigned indent, const Generic&amp; generic, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintGenericConstraint.html">PrintGenericConstraint</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintGenericConstraint(unsigned indent, const GenericConstraint&amp; generic, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintGenericParamDecl.html">PrintGenericParamDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintGenericParamDecl(unsigned indent, const AST::GenericParamDecl&amp; gpd, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIfAvailableExpr.html">PrintIfAvailableExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIfAvailableExpr(unsigned indent, const IfAvailableExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIfExpr.html">PrintIfExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIfExpr(unsigned indent, const IfExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintImportSpec.html">PrintImportSpec</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintImportSpec(unsigned indent, const ImportSpec&amp; import, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIncOrDecExpr.html">PrintIncOrDecExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIncOrDecExpr(unsigned indent, const IncOrDecExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIndentOnly.html">PrintIndentOnly</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">inline void PrintIndentOnly(std::ostream&amp; stream, unsigned indent, unsigned numSpaces = 2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIndentTokens.html">PrintIndentTokens</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIndentTokens(unsigned indent, const std::vector&lt;Token&gt;&amp; args, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintInterfaceBody.html">PrintInterfaceBody</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintInterfaceBody(unsigned indent, const InterfaceBody&amp; body, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintInterfaceDecl.html">PrintInterfaceDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintInterfaceDecl(unsigned indent, const InterfaceDecl&amp; interfaceDecl, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintInterpolationExpr.html">PrintInterpolationExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintInterpolationExpr(unsigned indent, const InterpolationExpr&amp; ie, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintIsExpr.html">PrintIsExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintIsExpr(unsigned indent, const IsExpr&amp; isExpr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintJumpExpr.html">PrintJumpExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintJumpExpr(unsigned indent, const JumpExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintLambdaExpr.html">PrintLambdaExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintLambdaExpr(unsigned indent, const LambdaExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintLetPatternDestructor.html">PrintLetPatternDestructor</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintLetPatternDestructor(unsigned indent, const LetPatternDestructor&amp; expr, std::ostream&amp; stream = std::cout)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/ast/PrintLitConstExpr.html">PrintLitConstExpr</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintLitConstExpr(unsigned indent, const LitConstExpr&amp; expr, std::ostream&amp; stream = std::cout)</div></div></div><h2>源文件 (33)</h2><div class="fl"><div class="fi">include/cangjie/AST/ASTCasting.h</div><div class="fi">include/cangjie/AST/ASTContext.h</div><div class="fi">include/cangjie/AST/AttributePack.h</div><div class="fi">include/cangjie/AST/Cache.h</div><div class="fi">include/cangjie/AST/Clone.h</div><div class="fi">include/cangjie/AST/Comment.h</div><div class="fi">include/cangjie/AST/Identifier.h</div><div class="fi">include/cangjie/AST/IntLiteral.h</div><div class="fi">include/cangjie/AST/Match.h</div><div class="fi">include/cangjie/AST/Node.h</div><div class="fi">include/cangjie/AST/NodeX.h</div><div class="fi">include/cangjie/AST/Query.h</div><div class="fi">include/cangjie/AST/ReferenceType.h</div><div class="fi">include/cangjie/AST/ScopeManagerApi.h</div><div class="fi">include/cangjie/AST/Searcher.h</div><div class="fi">include/cangjie/AST/Symbol.h</div><div class="fi">include/cangjie/AST/Types.h</div><div class="fi">include/cangjie/AST/Utils.h</div><div class="fi">include/cangjie/AST/Walker.h</div><div class="fi">src/AST/ASTContext.cpp</div><div class="fi">src/AST/ASTTypeValidator.cpp</div><div class="fi">src/AST/Cache.cpp</div><div class="fi">src/AST/Clone.cpp</div><div class="fi">src/AST/Create.cpp</div><div class="fi">src/AST/IntLiteral.cpp</div><div class="fi">src/AST/Node.cpp</div><div class="fi">src/AST/PrintNode.cpp</div><div class="fi">src/AST/Query.cpp</div><div class="fi">src/AST/QueryParser.h</div><div class="fi">src/AST/RecoverDesugar.cpp</div><div class="fi">src/AST/Searcher.cpp</div><div class="fi">src/AST/Types.cpp</div><div class="fi">src/AST/Utils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

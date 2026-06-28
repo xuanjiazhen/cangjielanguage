@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "StructDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/StructDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomTypeDef"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "StructType* GetType() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 20,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetType",
+      "signature": "void SetType(CustomType& ty) override",
+      "description": "",
+      "visibility": "public",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCStruct",
+      "signature": "bool IsCStruct() const",
+      "description": "return true if this struct annotated with @C",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCStruct",
+      "signature": "void SetCStruct(bool value)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintComment",
+      "signature": "void PrintComment(std::stringstream& ss) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~StructDef",
+      "signature": "~StructDef() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

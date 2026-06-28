@@ -1,0 +1,184 @@
+{
+  "moduleId": "chir",
+  "className": "BoolDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/BoolDomain.h",
+  "implFiles": [],
+  "description": "Represents all possible values of a CHIRNode that has Ty bool.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BoolDomain",
+      "signature": "BoolDomain(bool) = delete",
+      "description": "deleted constructor, use BoolDomain::FromBool instead.",
+      "visibility": "public",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BoolDomain",
+      "signature": "BoolDomain(const BoolDomain& other)",
+      "description": "",
+      "visibility": "public",
+      "line": 21,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BoolDomain",
+      "signature": "BoolDomain(BoolDomain&& other)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~BoolDomain",
+      "signature": "~BoolDomain()",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "True",
+      "signature": "static BoolDomain True()",
+      "description": "Shared instances that represents all the possible values of BoolDomain.",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "False",
+      "signature": "static BoolDomain False()",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Top",
+      "signature": "static BoolDomain Top()",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Bottom",
+      "signature": "static BoolDomain Bottom()",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTrue",
+      "signature": "bool IsTrue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFalse",
+      "signature": "bool IsFalse() const",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsTop",
+      "signature": "bool IsTop() const",
+      "description": "every bool is possible.",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBottom",
+      "signature": "bool IsBottom() const",
+      "description": "every bool is not possible or init state.",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNonTrivial",
+      "signature": "bool IsNonTrivial() const",
+      "description": "non top",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSingleValue",
+      "signature": "bool IsSingleValue() const",
+      "description": "whether state is determined.",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSingleValue",
+      "signature": "bool GetSingleValue() const",
+      "description": "get determined state.",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromBool",
+      "signature": "static BoolDomain FromBool(bool v)",
+      "description": "Construct from bool value",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "Union",
+      "signature": "static BoolDomain Union(const BoolDomain& a, const BoolDomain& b)",
+      "description": "union of two states",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSame",
+      "signature": "bool IsSame(const BoolDomain& domain) const",
+      "description": "whether two states are same",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BoolDomain",
+      "signature": "explicit BoolDomain(unsigned v)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

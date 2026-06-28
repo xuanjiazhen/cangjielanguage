@@ -1,0 +1,31 @@
+{
+  "moduleId": "chir",
+  "className": "UselessAllocateElimination",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/UselessAllocateElimination.h",
+  "implFiles": [],
+  "description": "CHIR Opt Pass: delete all useless allocation in CHIR IR.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RunOnPackage",
+      "signature": "static void RunOnPackage(const Package& package, bool isDebug)",
+      "description": "Main process to do useless allocate elimination",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "static void RunOnFunc(const Func& func, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 26,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

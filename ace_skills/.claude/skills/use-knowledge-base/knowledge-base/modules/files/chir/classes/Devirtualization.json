@@ -1,0 +1,124 @@
+{
+  "moduleId": "chir",
+  "className": "Devirtualization",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/Devirtualization.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "RewriteInfo",
+    "FuncSig"
+  ],
+  "methods": [
+    {
+      "name": "Devirtualization",
+      "signature": "Devirtualization() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Devirtualization",
+      "signature": "explicit Devirtualization(TypeAnalysisWrapper* typeAnalysisWrapper, DevirtualizationInfo& devirtFuncInfo)",
+      "description": "constructor for Devirtualization pass",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFuncs",
+      "signature": "void RunOnFuncs(const std::vector<Func*>& funcs, CHIRBuilder& builder, bool isDebug)",
+      "description": "main optimization pass entry",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectContainInvokeExprFuncs",
+      "signature": "static std::vector<Func*> CollectContainInvokeExprFuncs(const Ptr<const Package>& package)",
+      "description": "get functions containing invoke expression",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFrozenInstFuns",
+      "signature": "const std::vector<Func*>& GetFrozenInstFuns() const",
+      "description": "get optimized functions which are marked frozen.",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendFrozenFuncState",
+      "signature": "void AppendFrozenFuncState(const Func* func, std::unique_ptr<Results<TypeDomain>> analysisRes)",
+      "description": "after first devirt pass, do second devirtualization for frozen func. this function mainly get results from second type analysis.",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Func* func, CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInstantiationOf",
+      "signature": "bool IsInstantiationOf(CHIRBuilder& builder, const GenericType* generic, const Type* instantiated) const",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncIfPossible",
+      "signature": "void InstantiateFuncIfPossible(CHIRBuilder& builder, std::vector<RewriteInfo>& rewriteInfoList)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteToApply",
+      "signature": "static void RewriteToApply(CHIRBuilder& builder, std::vector<RewriteInfo>& rewriteInfos, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "RewriteToBuiltinOp",
+      "signature": "static bool RewriteToBuiltinOp(CHIRBuilder& builder, const RewriteInfo& info, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncHasInvoke",
+      "signature": "static bool CheckFuncHasInvoke(const BlockGroup& bg)",
+      "description": "check func whether has invoke expression, implement func for CollectContainInvokeExprFuncs",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 18
+}

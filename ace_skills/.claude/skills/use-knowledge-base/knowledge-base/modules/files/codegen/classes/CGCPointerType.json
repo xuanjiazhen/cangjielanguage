@@ -1,0 +1,80 @@
+{
+  "moduleId": "codegen",
+  "className": "CGCPointerType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGCPointerType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 18,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 19,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGCPointerType",
+      "signature": "CGCPointerType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSuperOfTypeInfo",
+      "signature": "llvm::Constant* GenSuperOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTypeArgsOfTypeInfo",
+      "signature": "llvm::Constant* GenTypeArgsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

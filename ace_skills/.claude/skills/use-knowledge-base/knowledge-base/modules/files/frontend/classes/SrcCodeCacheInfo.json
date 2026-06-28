@@ -1,0 +1,76 @@
+{
+  "moduleId": "frontend",
+  "className": "SrcCodeCacheInfo",
+  "type": "struct",
+  "headerFile": "include/cangjie/Frontend/CompilerInstance.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo() = default",
+      "description": "",
+      "visibility": "private",
+      "line": 439,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeCacheInfo&& info) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(const SrcCodeCacheInfo& info) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(const std::string& code) : code(code)",
+      "description": "",
+      "visibility": "private",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(std::string&& code) : code(std::move(code))",
+      "description": "",
+      "visibility": "private",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeChangeState state, const std::string& code) : state(state), code(code)",
+      "description": "",
+      "visibility": "private",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcCodeCacheInfo",
+      "signature": "SrcCodeCacheInfo(SrcCodeChangeState state, std::string&& code) : state(state), code(std::move(code))",
+      "description": "",
+      "visibility": "private",
+      "line": 447,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 436
+}

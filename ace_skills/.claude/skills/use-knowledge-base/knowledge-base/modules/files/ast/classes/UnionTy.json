@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "UnionTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "Union type. Note: not used as normal 'Node' 's type, so does not need to set 'invalid' and 'generic' value.",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 762,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnionTy",
+      "signature": "UnionTy(const UnionTy&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 763,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 765,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 745
+}

@@ -1,0 +1,31 @@
+{
+  "moduleId": "chir",
+  "className": "TypeConverter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ConvertType",
+      "signature": "virtual Type* ConvertType(Type& type)",
+      "description": "",
+      "visibility": "protected",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ConvertFuncParamsAndRetType",
+      "signature": "FuncType* ConvertFuncParamsAndRetType(const FuncType& input)",
+      "description": "",
+      "visibility": "protected",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 199
+}

@@ -1,0 +1,148 @@
+{
+  "moduleId": "basic",
+  "className": "DiagnosticJsonFormatter",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticJsonFormatter.h",
+  "implFiles": [],
+  "description": "Print diagnostic as json. Used when --diagnostic-format=json enabled.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "FormatDiagnosticToJson",
+      "signature": "std::string FormatDiagnosticToJson(const Diagnostic& d, size_t deep = DIAG_JSON_DEEP)",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticCountToJsonString",
+      "signature": "std::string FormatDiagnosticCountToJsonString()",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticJsonFormatter",
+      "signature": "DiagnosticJsonFormatter(const DiagnosticJsonFormatter&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagnosticJsonFormatter",
+      "signature": "DiagnosticJsonFormatter(const DiagnosticJsonFormatter&&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AssembleDiagnosticsJsonString",
+      "signature": "static std::string AssembleDiagnosticsJsonString(const std::list<std::string>& diagsJsonBuff)",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticMainContentJson",
+      "signature": "std::string FormatDiagnosticMainContentJson(size_t deep, const Diagnostic& d)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticNotesJson",
+      "signature": "std::string FormatDiagnosticNotesJson(size_t deep, const std::vector<SubDiagnostic>& subDiags)",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticHelpsJson",
+      "signature": "std::string FormatDiagnosticHelpsJson(size_t deep, const std::vector<DiagHelp>& helps)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticSubDiagJson",
+      "signature": "std::string FormatDiagnosticSubDiagJson(size_t deep, const SubDiagnostic& subDiag)",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatDiagnosticDiagHelpJson",
+      "signature": "std::string FormatDiagnosticDiagHelpJson(size_t deep, const DiagHelp& help, bool newLine = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatHintJson",
+      "signature": "std::string FormatHintJson(size_t deep, const IntegratedString& hint, bool newLine = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatSubstitutionJson",
+      "signature": "std::string FormatSubstitutionJson(size_t deep, const Substitution& substitution)",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatHintsJson",
+      "signature": "std::string FormatHintsJson(size_t deep, const std::vector<IntegratedString>& hints)",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatRangeJson",
+      "signature": "std::string FormatRangeJson(size_t deep, const Range& range)",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FormatPostionJson",
+      "signature": "std::string FormatPostionJson(size_t deep, const Position& pos)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

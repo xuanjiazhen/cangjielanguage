@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalOptions - Option (编译选项) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html" class="active">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/option.html">Option (编译选项)</a> / GlobalOptions</div>
+<h1>GlobalOptions</h1><div class="meta">模块: <a href="../../module/option.html">Option (编译选项)</a> · 文件: include/cangjie/Option/Option.h</div><h2>继承</h2><p><a href="../../class/option/Option.html">Option</a></p><h2>嵌套类型</h2><p>Environment, InteropLanguage, OptimizationLevel, OutputMode, CompileTarget, LTOMode, SanitizerCoverageOptions, Type, StackTraceFormat, OptimizationFlag</p><h2>Public 方法 (32)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="CheckDirectoryPath">
+<span class="nm">CheckDirectoryPath</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Checks if a directory path exists</div>
+<div class="sig">std::optional&lt;std::string&gt; CheckDirectoryPath(const std::string&amp; path) const</div>
+
+</div><div class="mi pub" id="CheckInputFilePath">
+<span class="nm">CheckInputFilePath</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Checks if the input file path is valid</div>
+<div class="sig">std::optional&lt;std::string&gt; CheckInputFilePath(const std::string&amp; path) const</div>
+
+</div><div class="mi pub" id="GenerateCachedPathName">
+<span class="nm">GenerateCachedPathName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generate the cached path name</div>
+<div class="sig">std::string GenerateCachedPathName(const std::string&amp; fullPackageName, const std::string&amp; extension) const</div>
+
+</div><div class="mi pub" id="GenerateCachedPathNameForCodeGen">
+<span class="nm">GenerateCachedPathNameForCodeGen</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generate the cached path name for code generation</div>
+<div class="sig">std::string GenerateCachedPathNameForCodeGen(const std::string&amp; subModuleName, const std::string&amp; extension) const</div>
+
+</div><div class="mi pub" id="GenerateFrontendOptions">
+<span class="nm">GenerateFrontendOptions</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generate frontend options</div>
+<div class="sig">std::vector&lt;std::string&gt; GenerateFrontendOptions() const</div>
+
+</div><div class="mi pub" id="GenerateNamesOfCachedDirAndFile">
+<span class="nm">GenerateNamesOfCachedDirAndFile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Generates the names of the cached directory and file based on the full package name</div>
+<div class="sig">std::pair&lt;std::string, std::string&gt; GenerateNamesOfCachedDirAndFile(const std::string&amp; fullPackageName) const</div>
+
+</div><div class="mi pub" id="GetCacheRelativeFilePath">
+<span class="nm">GetCacheRelativeFilePath</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get the relative file path related to cache</div>
+<div class="sig">std::string GetCacheRelativeFilePath(const std::string&amp; filePath) const</div>
+
+</div><div class="mi pub" id="GetCangjieLibHostPathName">
+<span class="nm">GetCangjieLibHostPathName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get Cangjie library path name of host</div>
+<div class="sig">std::string GetCangjieLibHostPathName() const</div>
+
+</div><div class="mi pub" id="GetCangjieLibTargetPathName">
+<span class="nm">GetCangjieLibTargetPathName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get Cangjie library path of target</div>
+<div class="sig">std::string GetCangjieLibTargetPathName() const</div>
+
+</div><div class="mi pub" id="GetHashedObjFileName">
+<span class="nm">GetHashedObjFileName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Gets the hashed filename for the given object file name</div>
+<div class="sig">std::string GetHashedObjFileName(const std::string&amp; objFileName) const</div>
+
+</div><div class="mi pub" id="GetSharedLibraryExtension">
+<span class="nm">GetSharedLibraryExtension</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Gets the extension of a shared library file</div>
+<div class="sig">static std::string GetSharedLibraryExtension(Triple::OSType osType)</div>
+
+</div><div class="mi pub" id="IsCompilingCJMPSpecific">
+<span class="nm">IsCompilingCJMPSpecific</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">return IsCompilingCJMPSpecific() || outputMode == GlobalOptions::OutputMode::CHIR</div>
+
+</div><div class="mi pub" id="NeedDumpAST">
+<span class="nm">NeedDumpAST</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if AST dump is needed</div>
+<div class="sig">bool NeedDumpAST() const</div>
+
+</div><div class="mi pub" id="NeedDumpASTToFile">
+<span class="nm">NeedDumpASTToFile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if AST should be dumped to file</div>
+<div class="sig">bool NeedDumpASTToFile() const</div>
+
+</div><div class="mi pub" id="NeedDumpASTToScreen">
+<span class="nm">NeedDumpASTToScreen</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if AST should be dumped to screen</div>
+<div class="sig">bool NeedDumpASTToScreen() const</div>
+
+</div><div class="mi pub" id="NeedDumpCHIR">
+<span class="nm">NeedDumpCHIR</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if CHIR dump is needed</div>
+<div class="sig">bool NeedDumpCHIR() const</div>
+
+</div><div class="mi pub" id="NeedDumpCHIRToFile">
+<span class="nm">NeedDumpCHIRToFile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if CHIR should be dumped to file</div>
+<div class="sig">bool NeedDumpCHIRToFile() const</div>
+
+</div><div class="mi pub" id="NeedDumpCHIRToScreen">
+<span class="nm">NeedDumpCHIRToScreen</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if CHIR should be dumped to screen</div>
+<div class="sig">bool NeedDumpCHIRToScreen() const</div>
+
+</div><div class="mi pub" id="NeedDumpIR">
+<span class="nm">NeedDumpIR</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if IR dump is needed</div>
+<div class="sig">bool NeedDumpIR() const</div>
+
+</div><div class="mi pub" id="NeedDumpIRToFile">
+<span class="nm">NeedDumpIRToFile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if IR should be dumped to file</div>
+<div class="sig">bool NeedDumpIRToFile() const</div>
+
+</div><div class="mi pub" id="NeedDumpIRToScreen">
+<span class="nm">NeedDumpIRToScreen</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Check if IR should be dumped to screen</div>
+<div class="sig">bool NeedDumpIRToScreen() const</div>
+
+</div><div class="mi pub" id="ParseFromArgs">
+<span class="nm">ParseFromArgs</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Parse from arguments</div>
+<div class="sig">bool ParseFromArgs(ArgList&amp; argList) override</div>
+
+</div><div class="mi pub" id="ParseIntOptionValue">
+<span class="nm">ParseIntOptionValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Parses an integer value from an option argument instance</div>
+<div class="sig">static std::optional&lt;int&gt; ParseIntOptionValue(const OptionArgInstance&amp; arg, int from = INT_MIN, int to = INT_MAX)</div>
+
+</div><div class="mi pub" id="ReadPathsFromEnvironmentVars">
+<span class="nm">ReadPathsFromEnvironmentVars</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Reads paths from environment variables</div>
+<div class="sig">virtual void ReadPathsFromEnvironmentVars(const std::unordered_map&lt;std::string, std::string&gt;&amp; environmentVars)</div>
+
+</div><div class="mi pub" id="SanitizerCoverageOptions">
+<span class="nm">SanitizerCoverageOptions</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Default constructor of SanitizerCoverageOptions</div>
+<div class="sig">SanitizerCoverageOptions() = default</div>
+
+</div><div class="mi pub" id="SanitizerTypeToShortString">
+<span class="nm">SanitizerTypeToShortString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Converts the sanitizer type to a short string representation</div>
+<div class="sig">std::string SanitizerTypeToShortString() const</div>
+
+</div><div class="mi pub" id="SetCompilationCachedPath">
+<span class="nm">SetCompilationCachedPath</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Sets the path for the compilation cache</div>
+<div class="sig">void SetCompilationCachedPath()</div>
+
+</div><div class="mi pub" id="SetOptimizationLevel">
+<span class="nm">SetOptimizationLevel</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Set optimization level</div>
+<div class="sig">bool SetOptimizationLevel(OptimizationLevel level)</div>
+
+</div><div class="mi pub" id="ToSerialized">
+<span class="nm">ToSerialized</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Converts the object to a serialized form</div>
+<div class="sig">std::vector&lt;std::string&gt; ToSerialized() const</div>
+
+</div><div class="mi pub" id="ToSerializedString">
+<span class="nm">ToSerializedString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Serializes the SanitizerCoverageOptions object into string</div>
+<div class="sig">std::string ToSerializedString() const</div>
+
+</div><div class="mi pub" id="UpdateCachedDirName">
+<span class="nm">UpdateCachedDirName</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Updates the cached directory name to reflect the full package name</div>
+<div class="sig">void UpdateCachedDirName(const std::string&amp; fullPackageName)</div>
+
+</div><div class="mi pub" id="ValidateDirectoryPath">
+<span class="nm">ValidateDirectoryPath</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Checks if a directory path with file mode exists</div>
+<div class="sig">std::optional&lt;std::string&gt; ValidateDirectoryPath(const std::string&amp; path, FileUtil::FileMode mode) const</div>
+
+</div></div><h2>Protected 方法 (2)</h2><div class="mi prot" id="ParseOption">
+<span class="nm">ParseOption</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual std::optional&lt;bool&gt; ParseOption(OptionArgInstance&amp; arg)</div>
+
+</div><div class="mi prot" id="PerformPostActions">
+<span class="nm">PerformPostActions</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">virtual bool PerformPostActions()</div>
+
+</div><h2>Private 方法 (40)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="BackendTypeToSerializedString">
+<span class="nm">BackendTypeToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string BackendTypeToSerializedString() const</div>
+
+</div><div class="mi priv" id="CheckCompileAsExeOptions">
+<span class="nm">CheckCompileAsExeOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCompileAsExeOptions() const</div>
+
+</div><div class="mi priv" id="CheckCompileMacro">
+<span class="nm">CheckCompileMacro</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckCompileMacro() const</div>
+
+</div><div class="mi priv" id="CheckLtoOptions">
+<span class="nm">CheckLtoOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckLtoOptions() const</div>
+
+</div><div class="mi priv" id="CheckOutputModeOptions">
+<span class="nm">CheckOutputModeOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckOutputModeOptions()</div>
+
+</div><div class="mi priv" id="CheckOutputPathLength">
+<span class="nm">CheckOutputPathLength</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckOutputPathLength() const</div>
+
+</div><div class="mi priv" id="CheckPgoOptions">
+<span class="nm">CheckPgoOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckPgoOptions() const</div>
+
+</div><div class="mi priv" id="CheckSanitizerOptions">
+<span class="nm">CheckSanitizerOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckSanitizerOptions() const</div>
+
+</div><div class="mi priv" id="CheckScanDependencyOptions">
+<span class="nm">CheckScanDependencyOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckScanDependencyOptions() const</div>
+
+</div><div class="mi priv" id="CollectOrderedInputFiles">
+<span class="nm">CollectOrderedInputFiles</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectOrderedInputFiles(ArgInstance&amp; arg, uint64_t idx)</div>
+
+</div><div class="mi priv" id="CompileTargetToSerializedString">
+<span class="nm">CompileTargetToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string CompileTargetToSerializedString() const</div>
+
+</div><div class="mi priv" id="DeprecatedOptionCheck">
+<span class="nm">DeprecatedOptionCheck</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DeprecatedOptionCheck(const OptionArgInstance&amp; arg) const</div>
+
+</div><div class="mi priv" id="DisableStaticStdForOhos">
+<span class="nm">DisableStaticStdForOhos</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DisableStaticStdForOhos()</div>
+
+</div><div class="mi priv" id="HandleArchiveExtension">
+<span class="nm">HandleArchiveExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleArchiveExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleBCExtension">
+<span class="nm">HandleBCExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleBCExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleCHIRExtension">
+<span class="nm">HandleCHIRExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleCHIRExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleCJDExtension">
+<span class="nm">HandleCJDExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleCJDExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleCJExtension">
+<span class="nm">HandleCJExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleCJExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleCJOExtension">
+<span class="nm">HandleCJOExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleCJOExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="HandleNoExtension">
+<span class="nm">HandleNoExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HandleNoExtension(DiagnosticEngine&amp; diag, const std::string&amp; value)</div>
+
+</div><div class="mi priv" id="OccurrenceCheck">
+<span class="nm">OccurrenceCheck</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void OccurrenceCheck(const OptionArgInstance&amp; arg, ArgList&amp; argList) const</div>
+
+</div><div class="mi priv" id="OptimizationLevelToSerializedString">
+<span class="nm">OptimizationLevelToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string OptimizationLevelToSerializedString() const</div>
+
+</div><div class="mi priv" id="OutputModeToSerializedString">
+<span class="nm">OutputModeToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string OutputModeToSerializedString() const</div>
+
+</div><div class="mi priv" id="OverflowStrategyToSerializedString">
+<span class="nm">OverflowStrategyToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string OverflowStrategyToSerializedString() const</div>
+
+</div><div class="mi priv" id="PassedWhenKeyValueToSerializedString">
+<span class="nm">PassedWhenKeyValueToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string PassedWhenKeyValueToSerializedString() const</div>
+
+</div><div class="mi priv" id="ProcessInputs">
+<span class="nm">ProcessInputs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ProcessInputs(const std::vector&lt;std::string&gt;&amp; inputs)</div>
+
+</div><div class="mi priv" id="RefactAggressiveParallelCompileOption">
+<span class="nm">RefactAggressiveParallelCompileOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RefactAggressiveParallelCompileOption()</div>
+
+</div><div class="mi priv" id="RefactJobs">
+<span class="nm">RefactJobs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RefactJobs()</div>
+
+</div><div class="mi priv" id="ReprocessCoverageOptions">
+<span class="nm">ReprocessCoverageOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ReprocessCoverageOptions()</div>
+
+</div><div class="mi priv" id="ReprocessInputs">
+<span class="nm">ReprocessInputs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ReprocessInputs()</div>
+
+</div><div class="mi priv" id="ReprocessOutputs">
+<span class="nm">ReprocessOutputs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ReprocessOutputs()</div>
+
+</div><div class="mi priv" id="ReprocessReflectionOption">
+<span class="nm">ReprocessReflectionOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ReprocessReflectionOption()</div>
+
+</div><div class="mi priv" id="SanitizerTypeToSerializedString">
+<span class="nm">SanitizerTypeToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string SanitizerTypeToSerializedString() const</div>
+
+</div><div class="mi priv" id="SelectedCHIROptsToSerializedString">
+<span class="nm">SelectedCHIROptsToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string SelectedCHIROptsToSerializedString() const</div>
+
+</div><div class="mi priv" id="SetupChirOptions">
+<span class="nm">SetupChirOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetupChirOptions()</div>
+
+</div><div class="mi priv" id="SetupCompileTargetOptions">
+<span class="nm">SetupCompileTargetOptions</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetupCompileTargetOptions()</div>
+
+</div><div class="mi priv" id="SetupConditionalCompilationCfg">
+<span class="nm">SetupConditionalCompilationCfg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SetupConditionalCompilationCfg()</div>
+
+</div><div class="mi priv" id="StackTraceFormatToSerializedString">
+<span class="nm">StackTraceFormatToSerializedString</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::string StackTraceFormatToSerializedString() const</div>
+
+</div><div class="mi priv" id="TryParseOption">
+<span class="nm">TryParseOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TryParseOption(OptionArgInstance&amp; arg, ArgList&amp; argList)</div>
+
+</div><div class="mi priv" id="TryParsePreOption">
+<span class="nm">TryParsePreOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool TryParsePreOption(OptionArgInstance&amp; arg, ArgList&amp; argList, bool&amp; skipParsing)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

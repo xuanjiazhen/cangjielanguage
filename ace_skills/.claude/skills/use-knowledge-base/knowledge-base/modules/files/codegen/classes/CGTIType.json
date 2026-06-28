@@ -1,0 +1,53 @@
+{
+  "moduleId": "codegen",
+  "className": "CGTIType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr"
+  ],
+  "methods": [
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGTIType",
+      "signature": "explicit CGTIType(CGModule& cgMod)",
+      "description": "",
+      "visibility": "private",
+      "line": 444,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGTIType",
+      "signature": "CGTIType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 445,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 428
+}

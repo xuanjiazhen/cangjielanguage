@@ -1,0 +1,652 @@
+{
+  "moduleId": "sema",
+  "className": "PartialInstantiation",
+  "type": "class",
+  "headerFile": "src/Sema/GenericInstantiation/PartialInstantiation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InstantiateWithRearrange",
+      "signature": "OwnedPtr<AST::Node> InstantiateWithRearrange(Ptr<AST::Node> node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateNode",
+      "signature": "template <typename NodeT> static OwnedPtr<NodeT> InstantiateNode(Ptr<NodeT> node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateType",
+      "signature": "static OwnedPtr<AST::Type> InstantiateType(Ptr<AST::Type> type, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateExpr",
+      "signature": "static OwnedPtr<ExprT> InstantiateExpr(Ptr<ExprT> expr, const VisitFunc& visitor = DefaultVisitFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateDecl(Ptr<AST::Decl> decl, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiatePattern",
+      "signature": "static OwnedPtr<AST::Pattern> InstantiatePattern(Ptr<AST::Pattern> pattern, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateParenType",
+      "signature": "static OwnedPtr<AST::ParenType> InstantiateParenType(const AST::ParenType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateOptionType",
+      "signature": "static OwnedPtr<AST::OptionType> InstantiateOptionType(const AST::OptionType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncType",
+      "signature": "static OwnedPtr<AST::FuncType> InstantiateFuncType(const AST::FuncType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTupleType",
+      "signature": "static OwnedPtr<AST::TupleType> InstantiateTupleType(const AST::TupleType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateConstantType",
+      "signature": "static OwnedPtr<AST::ConstantType> InstantiateConstantType(const AST::ConstantType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateVArrayType",
+      "signature": "static OwnedPtr<AST::VArrayType> InstantiateVArrayType(const AST::VArrayType& node, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateRefType",
+      "signature": "static OwnedPtr<AST::RefType> InstantiateRefType(const AST::RefType& type, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTokenPart",
+      "signature": "static OwnedPtr<AST::TokenPart> InstantiateTokenPart(const AST::TokenPart& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateQuoteExpr",
+      "signature": "static OwnedPtr<AST::QuoteExpr> InstantiateQuoteExpr(const AST::QuoteExpr& qe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateIfExpr",
+      "signature": "static OwnedPtr<AST::IfExpr> InstantiateIfExpr(const AST::IfExpr& ie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTryExpr",
+      "signature": "static OwnedPtr<AST::TryExpr> InstantiateTryExpr(const AST::TryExpr& te, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateThrowExpr",
+      "signature": "static OwnedPtr<AST::ThrowExpr> InstantiateThrowExpr(const AST::ThrowExpr& te, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateReturnExpr",
+      "signature": "static OwnedPtr<AST::ReturnExpr> InstantiateReturnExpr(const AST::ReturnExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateWhileExpr",
+      "signature": "static OwnedPtr<AST::WhileExpr> InstantiateWhileExpr(const AST::WhileExpr& we, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateDoWhileExpr",
+      "signature": "static OwnedPtr<AST::DoWhileExpr> InstantiateDoWhileExpr(const AST::DoWhileExpr& dwe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateAssignExpr",
+      "signature": "static OwnedPtr<AST::AssignExpr> InstantiateAssignExpr(const AST::AssignExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateIncOrDecExpr",
+      "signature": "static OwnedPtr<AST::IncOrDecExpr> InstantiateIncOrDecExpr(const AST::IncOrDecExpr& ide, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateUnaryExpr",
+      "signature": "static OwnedPtr<AST::UnaryExpr> InstantiateUnaryExpr(const AST::UnaryExpr& ue, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateBinaryExpr",
+      "signature": "static OwnedPtr<AST::BinaryExpr> InstantiateBinaryExpr(const AST::BinaryExpr& be, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateRangeExpr",
+      "signature": "static OwnedPtr<AST::RangeExpr> InstantiateRangeExpr(const AST::RangeExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateMemberAccess",
+      "signature": "static OwnedPtr<AST::MemberAccess> InstantiateMemberAccess(const AST::MemberAccess& ma, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 116,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateCallExpr",
+      "signature": "static OwnedPtr<AST::CallExpr> InstantiateCallExpr(const AST::CallExpr& ce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateParenExpr",
+      "signature": "static OwnedPtr<AST::ParenExpr> InstantiateParenExpr(const AST::ParenExpr& pe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 118,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateLambdaExpr",
+      "signature": "static OwnedPtr<AST::LambdaExpr> InstantiateLambdaExpr(const AST::LambdaExpr& le, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateLitConstExpr",
+      "signature": "static OwnedPtr<AST::LitConstExpr> InstantiateLitConstExpr(const AST::LitConstExpr& lce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateArrayLit",
+      "signature": "static OwnedPtr<AST::ArrayLit> InstantiateArrayLit(const AST::ArrayLit& al, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateArrayExpr",
+      "signature": "static OwnedPtr<AST::ArrayExpr> InstantiateArrayExpr(const AST::ArrayExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiatePointerExpr",
+      "signature": "static OwnedPtr<AST::PointerExpr> InstantiatePointerExpr(const AST::PointerExpr& ptre, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTupleLit",
+      "signature": "static OwnedPtr<AST::TupleLit> InstantiateTupleLit(const AST::TupleLit& tl, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateRefExpr",
+      "signature": "static OwnedPtr<AST::RefExpr> InstantiateRefExpr(const AST::RefExpr& re, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateForInExpr",
+      "signature": "static OwnedPtr<AST::ForInExpr> InstantiateForInExpr(const AST::ForInExpr& fie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateMatchExpr",
+      "signature": "static OwnedPtr<AST::MatchExpr> InstantiateMatchExpr(const AST::MatchExpr& me, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 127,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateJumpExpr",
+      "signature": "static OwnedPtr<AST::JumpExpr> InstantiateJumpExpr(const AST::JumpExpr& je)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTypeConvExpr",
+      "signature": "static OwnedPtr<AST::TypeConvExpr> InstantiateTypeConvExpr(const AST::TypeConvExpr& tce, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateSpawnExpr",
+      "signature": "static OwnedPtr<AST::SpawnExpr> InstantiateSpawnExpr(const AST::SpawnExpr& se, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateInvalidExpr",
+      "signature": "static OwnedPtr<AST::InvalidExpr> InstantiateInvalidExpr(const AST::InvalidExpr& ie)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateIsExpr",
+      "signature": "static OwnedPtr<AST::IsExpr> InstantiateIsExpr(const AST::IsExpr& ie, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateAsExpr",
+      "signature": "static OwnedPtr<AST::AsExpr> InstantiateAsExpr(const AST::AsExpr& ae, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateOptionalExpr",
+      "signature": "static OwnedPtr<AST::OptionalExpr> InstantiateOptionalExpr(const AST::OptionalExpr& oe, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateConstPattern",
+      "signature": "static OwnedPtr<AST::ConstPattern> InstantiateConstPattern(const AST::ConstPattern& cp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateVarPattern",
+      "signature": "static OwnedPtr<AST::VarPattern> InstantiateVarPattern(const AST::VarPattern& vp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTuplePattern",
+      "signature": "static OwnedPtr<AST::TuplePattern> InstantiateTuplePattern(const AST::TuplePattern& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTypePattern",
+      "signature": "static OwnedPtr<AST::TypePattern> InstantiateTypePattern(const AST::TypePattern& tp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateEnumPattern",
+      "signature": "static OwnedPtr<AST::EnumPattern> InstantiateEnumPattern(const AST::EnumPattern& ep, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateBlock",
+      "signature": "static OwnedPtr<AST::Block> InstantiateBlock(const AST::Block& block, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateClassBody",
+      "signature": "static OwnedPtr<AST::ClassBody> InstantiateClassBody(const AST::ClassBody& cb, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateStructBody",
+      "signature": "static OwnedPtr<AST::StructBody> InstantiateStructBody(const AST::StructBody& sb, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncBody",
+      "signature": "static OwnedPtr<AST::FuncBody> InstantiateFuncBody(const AST::FuncBody& fb, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncParam",
+      "signature": "static OwnedPtr<AST::VarDecl> InstantiateFuncParam(const AST::FuncParam& fp, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncArg",
+      "signature": "static OwnedPtr<AST::FuncArg> InstantiateFuncArg(const AST::FuncArg& fa, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateAnnotation",
+      "signature": "static OwnedPtr<AST::Annotation> InstantiateAnnotation(const AST::Annotation& annotation, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateImportSpec",
+      "signature": "static OwnedPtr<AST::ImportSpec> InstantiateImportSpec(const AST::ImportSpec& is, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateMatchCase",
+      "signature": "static OwnedPtr<AST::MatchCase> InstantiateMatchCase(const AST::MatchCase& mc, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateGenericParamDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateGenericParamDecl(const AST::GenericParamDecl& gpd)",
+      "description": "",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateVarDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateVarDecl(const AST::VarDecl& vd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateFuncDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateFuncDecl(const AST::FuncDecl& fd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiatePrimaryCtorDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiatePrimaryCtorDecl(const AST::PrimaryCtorDecl& pcd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiatePropDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiatePropDecl(const AST::PropDecl& pd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateExtendDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateExtendDecl(const AST::ExtendDecl& ed, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateMacroExpandDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateMacroExpandDecl(const AST::MacroExpandDecl& med)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateStructDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateStructDecl(const AST::StructDecl& sd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateClassDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateClassDecl(const AST::ClassDecl& cd, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateInterfaceDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateInterfaceDecl(const AST::InterfaceDecl& id, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateEnumDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateEnumDecl(const AST::EnumDecl& ed, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "InstantiateTypeAliasDecl",
+      "signature": "static OwnedPtr<AST::Decl> InstantiateTypeAliasDecl(const AST::TypeAliasDecl& tad, const VisitFunc& visitor)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 36
+}

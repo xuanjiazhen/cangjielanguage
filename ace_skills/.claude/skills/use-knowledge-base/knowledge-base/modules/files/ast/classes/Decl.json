@@ -1,0 +1,105 @@
+{
+  "moduleId": "ast",
+  "className": "Decl",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "Base decl node.",
+  "baseClasses": [
+    "Node"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~Decl",
+      "signature": "~Decl() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 964,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMemberDeclPtrs",
+      "signature": "std::vector<Ptr<Decl>> GetMemberDeclPtrs() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1005,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBuiltIn",
+      "signature": "bool IsBuiltIn() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1006,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGeneric",
+      "signature": "Ptr<Generic> GetGeneric() const",
+      "description": "Get a generic decl's generic declaration.",
+      "visibility": "private",
+      "line": 1010,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifierPos",
+      "signature": "Position GetIdentifierPos() const",
+      "description": "Get the identifier Position of the Decl.",
+      "visibility": "private",
+      "line": 1016,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsExportedDecl",
+      "signature": "virtual bool IsExportedDecl() const",
+      "description": "Check if a declaration can be exported.",
+      "visibility": "private",
+      "line": 1022,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsConst",
+      "signature": "bool IsConst() const",
+      "description": "Check if a declaration is marked with 'const'.",
+      "visibility": "private",
+      "line": 1028,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDesugarDecl",
+      "signature": "Ptr<FuncDecl> GetDesugarDecl() const",
+      "description": "Get the desugar decl of this decl",
+      "visibility": "private",
+      "line": 1034,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCommonOrSpecific",
+      "signature": "bool IsCommonOrSpecific() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1036,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCommonMatchedWithSpecific",
+      "signature": "bool IsCommonMatchedWithSpecific() const",
+      "description": "",
+      "visibility": "private",
+      "line": 1038,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 931
+}

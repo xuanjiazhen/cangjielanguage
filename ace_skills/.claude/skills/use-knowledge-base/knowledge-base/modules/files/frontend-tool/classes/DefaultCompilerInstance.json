@@ -1,0 +1,186 @@
+{
+  "moduleId": "frontend-tool",
+  "className": "DefaultCompilerInstance",
+  "type": "class",
+  "headerFile": "include/cangjie/FrontendTool/DefaultCompilerInstance.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CompilerInstance"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DefaultCompilerInstance",
+      "signature": "DefaultCompilerInstance(CompilerInvocation& invocation, DiagnosticEngine& diag)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DefaultCompilerInstance",
+      "signature": "~DefaultCompilerInstance() override",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformParse",
+      "signature": "bool PerformParse() override",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformImportPackage",
+      "signature": "bool PerformImportPackage() override",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformConditionCompile",
+      "signature": "bool PerformConditionCompile() override",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformMacroExpand",
+      "signature": "bool PerformMacroExpand() override",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformSema",
+      "signature": "bool PerformSema() override",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformOverflowStrategy",
+      "signature": "bool PerformOverflowStrategy() override",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformDesugarAfterSema",
+      "signature": "bool PerformDesugarAfterSema() override",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformGenericInstantiation",
+      "signature": "bool PerformGenericInstantiation() override",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCHIRCompilation",
+      "signature": "bool PerformCHIRCompilation() override",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCodeGen",
+      "signature": "bool PerformCodeGen() override",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCjoSaving",
+      "signature": "bool PerformCjoSaving() override",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformResultsSaving",
+      "signature": "bool PerformResultsSaving() override",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformMangling",
+      "signature": "bool PerformMangling() override",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DumpDepPackage",
+      "signature": "void DumpDepPackage()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveCjo",
+      "signature": "bool SaveCjo(const AST::Package& pkg) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeImportedPackageDependence",
+      "signature": "void RearrangeImportedPackageDependence() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CodegenOnePackage",
+      "signature": "bool CodegenOnePackage(AST::Package& pkg, bool enableIncrement) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

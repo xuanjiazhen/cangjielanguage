@@ -1,0 +1,430 @@
+{
+  "moduleId": "modules",
+  "generatedAt": "2026-03-21T12:58:18.809979+00:00",
+  "fileCount": 20,
+  "totalClasses": 21,
+  "totalFreeFunctions": 92,
+  "files": [
+    {
+      "path": "include/cangjie/Modules/ASTSerialization.h",
+      "description": "",
+      "classes": [
+        "ASTWriter",
+        "ASTLoader"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Modules/ASTSerializationTypeDef.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Modules/ASTSerializationTypeDef.h",
+      "description": "",
+      "classes": [
+        "ExportConfig"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "flatbuffers/CachedASTFormat_generated.h",
+        "flatbuffers/ModuleFormat_generated.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Modules/CjoManager.h",
+      "description": "",
+      "classes": [
+        "CjoManager",
+        "Config"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Sema/TypeManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Modules/ImportManager.h",
+      "description": "",
+      "classes": [
+        "ExternalLibCfg",
+        "ImportManager",
+        "ParsedPackageContext",
+        "DependencyGraph"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Node.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/CHIR/Interpreter/BCHIR.h",
+        "cangjie/Modules/CjoManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "CjoManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Modules/ModulesUtils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsAllFuncDecl",
+        "IsSuperPackage",
+        "RelationToString",
+        "IsVisible",
+        "AddImportedDeclToMap",
+        "GetVisibleDeclToMap"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Modules/PackageManager.h",
+      "description": "",
+      "classes": [
+        "PackageInfo",
+        "PackageManager",
+        "TarjanContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTLoader.cpp",
+      "description": "This file implements the AST Loader related classes. /",
+      "classes": [],
+      "freeFunctions": [
+        "SetDeclBody",
+        "constexpr",
+        "SetOuterDeclForParamDecl",
+        "SetOuterDeclForSetterAndGetter",
+        "SetOuterDeclForMemberDecl",
+        "DeclaredInDifferentFiles",
+        "LoadAnnoTargets",
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "ASTLoaderImpl.h",
+        "ASTLoaderCJMP.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Lex/Token.h",
+        "cangjie/Utils/CheckUtils.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTLoaderCJMP.cpp",
+      "description": "This file implements CJMP (Common JavaScript/Multi-platform) related loading functions. /",
+      "classes": [],
+      "freeFunctions": [
+        "LoadFeaturesDirective",
+        "ReportPackageMismatch",
+        "CollectFeaturesFromPackage",
+        "ValidateCommonSpecificFeatureSetsRelations"
+      ],
+      "includes": [
+        "ASTLoaderCJMP.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/DiagnosticEngine.h",
+        "ASTLoaderImpl.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTLoaderImpl.h",
+      "description": "",
+      "classes": [
+        "ASTLoader",
+        "CacheLoadingStatus"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Modules/ASTSerialization.h",
+        "cangjie/Modules/CjoManager.h",
+        "ASTSerializeUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTSerializeUtils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetFileIndexInPkg",
+        "IsFullInstantiatedDecl",
+        "IsExportedMemberFunc"
+      ],
+      "includes": [
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTWriter.cpp",
+      "description": "This file implements the AST Writer related classes. /",
+      "classes": [],
+      "freeFunctions": [
+        "AppendDecl",
+        "CheckForConflictExportId",
+        "SaveInlineLabel",
+        "IsExternalNorminalDecl",
+        "ShouldAlwaysExport",
+        "MangleExportId",
+        "CollectBodyToQueue",
+        "Walker",
+        "IsGenericInCommonSerialization",
+        "CollectFullExportParamDecl",
+        "CollectInstantiatedTys",
+        "CollectInstantiations",
+        "CollectInstantiationRecursively",
+        "GetCallee",
+        "ShouldExportSource",
+        "SaveDeclBasicInfo",
+        "CanSkip4CJMP",
+        "GetImportPackageNameByImportSpec",
+        "CollectAnnotations",
+        "CollectMembers",
+        "IterateToplevelDecls",
+        "TryGetSpecificImplementationTy",
+        "TryGetSpecificImplementationTy",
+        "WriteAnnoTargets"
+      ],
+      "includes": [
+        "ASTWriterImpl.h",
+        "cangjie/AST/AttributePack.h",
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Mangle/ASTMangler.h",
+        "cangjie/Mangle/BaseMangler.h",
+        "cangjie/Mangle/CHIRMangler.h",
+        "cangjie/Modules/CjoManager.h",
+        "cangjie/Utils/CheckUtils.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h",
+        "Mapping.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ASTWriterImpl.h",
+      "description": "",
+      "classes": [
+        "DeclInfo",
+        "NodeInfo",
+        "ASTWriter"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Modules/ASTSerialization.h",
+        "ASTSerializeUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ExprLoader.cpp",
+      "description": "This file implements the AST Loader related classes. /",
+      "classes": [],
+      "freeFunctions": [
+        "constexpr"
+      ],
+      "includes": [
+        "ASTLoaderImpl.h",
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/Lex/Token.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/IncrementalLoader.cpp",
+      "description": "This file implements the AST Loader related classes. /",
+      "classes": [],
+      "freeFunctions": [
+        "IsChangedDeclMayOmitType",
+        "DoNotLoadCache",
+        "CollectRemovedDecl"
+      ],
+      "includes": [
+        "ASTLoaderImpl.h",
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ASTSerialization/ReferenceLoader.cpp",
+      "description": "This file implements the AST Loader related classes. /",
+      "classes": [],
+      "freeFunctions": [
+        "SetFuncParentReference",
+        "SetMemberDeclReference",
+        "Wrap2RefType",
+        "WrapType",
+        "UpdateType",
+        "PostLoadReference",
+        "constexpr",
+        "constexpr",
+        "constexpr",
+        "constexpr"
+      ],
+      "includes": [
+        "ASTLoaderImpl.h",
+        "flatbuffers/ModuleFormat_generated.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/CjoManager.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddDeclToMap",
+        "CanInline"
+      ],
+      "includes": [
+        "cangjie/Modules/CjoManager.h",
+        "CjoManagerImpl.h",
+        "cangjie/AST/ASTCasting.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Modules/ASTSerialization.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/CjoManagerImpl.h",
+      "description": "",
+      "classes": [
+        "CjoManagerImpl",
+        "PackageInfo",
+        "CjoCacheInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Modules/CjoManager.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ImportManager.cpp",
+      "description": "",
+      "classes": [
+        "DependencyInfoItem"
+      ],
+      "freeFunctions": [
+        "AddImplicitImportAll",
+        "AddImplicitImports",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "Jsonfy",
+        "CollectStdDependency",
+        "GetPackageNameRange",
+        "ValidateFileFeatureSpec",
+        "CollectInvalidFeatureFiles",
+        "CheckPackageFeatureSpec",
+        "IsRootPackage",
+        "CheckPackageSpecsIdentical",
+        "AddNoteForExtendExportDiag",
+        "AddNoteForExtendExportDiag"
+      ],
+      "includes": [
+        "cangjie/Modules/ImportManager.h",
+        "ModulesDiag.h",
+        "cangjie/AST/Clone.h",
+        "cangjie/AST/Create.h",
+        "cangjie/AST/Match.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/Modules/ASTSerialization.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ModulesDiag.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsSamePosition",
+        "WarnUselessImport",
+        "WarnConflictImport",
+        "WarnRepeatedFeatureName",
+        "DiagForNullPackageFeature",
+        "DiagForDifferentPackageFeatureConsistency",
+        "DiagForDifferentPackageNames",
+        "DiagRootPackageModifier"
+      ],
+      "includes": [
+        "ModulesDiag.h",
+        "cangjie/AST/Match.h",
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    },
+    {
+      "path": "src/Modules/ModulesUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetPackageRelation"
+      ],
+      "includes": [
+        "cangjie/Modules/ModulesUtils.h"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "moduleId": "chir",
+  "className": "BinaryExprBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "BinaryExprBase",
+      "signature": "explicit BinaryExprBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinaryExprBase",
+      "signature": "explicit BinaryExprBase(const BinaryExpression* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BinaryExprBase",
+      "signature": "explicit BinaryExprBase(const IntOpWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOpKind",
+      "signature": "ExprKind GetOpKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExprKindName",
+      "signature": "std::string GetExprKindName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLHSOperand",
+      "signature": "Value* GetLHSOperand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRHSOperand",
+      "signature": "Value* GetRHSOperand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 121
+}

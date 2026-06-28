@@ -1,0 +1,73 @@
+{
+  "moduleId": "lex",
+  "generatedAt": "2026-03-21T12:58:18.777262+00:00",
+  "fileCount": 4,
+  "totalClasses": 6,
+  "totalFreeFunctions": 7,
+  "files": [
+    {
+      "path": "include/cangjie/Lex/Lexer.h",
+      "description": "",
+      "classes": [
+        "Lexer"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/DiagnosticEngine.h",
+        "cangjie/Lex/Token.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/Lex/Token.h",
+      "description": "",
+      "classes": [
+        "Token",
+        "StringPart"
+      ],
+      "freeFunctions": [
+        "IsExperimental",
+        "Len"
+      ],
+      "includes": [
+        "cangjie/Basic/Position.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/Lex/Tokens.inc",
+        "cangjie/Lex/Tokens.inc",
+        "cangjie/Lex/Tokens.inc",
+        "cangjie/Lex/Tokens.inc",
+        "cangjie/Lex/Tokens.inc"
+      ]
+    },
+    {
+      "path": "src/Lex/Lexer.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsLegalEscape",
+        "IsMacroEscape",
+        "IsSingleQuote",
+        "GetContextualKeyword",
+        "IsContextualKeyword"
+      ],
+      "includes": [
+        "LexerImpl.h",
+        "cangjie/Basic/Display.h",
+        "cangjie/Basic/Utils.h",
+        "cangjie/Utils/Unicode.h"
+      ]
+    },
+    {
+      "path": "src/Lex/LexerImpl.h",
+      "description": "",
+      "classes": [
+        "LexerConfig",
+        "LexerImpl",
+        "PositionHash32"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Lex/Lexer.h"
+      ]
+    }
+  ]
+}

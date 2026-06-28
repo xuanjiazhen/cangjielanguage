@@ -1,0 +1,42 @@
+{
+  "moduleId": "chir",
+  "className": "ExpressionWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Terminator"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetSuccessBlock",
+      "signature": "Block* GetSuccessBlock() const",
+      "description": "Retrieves the success block",
+      "visibility": "public",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetErrorBlock",
+      "signature": "Block* GetErrorBlock() const",
+      "description": "Retrieves the error block",
+      "visibility": "public",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExpressionWithException",
+      "signature": "explicit ExpressionWithException(ExprKind kind, Block* parent)",
+      "description": "",
+      "visibility": "protected",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 251
+}

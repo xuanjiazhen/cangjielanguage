@@ -1,0 +1,141 @@
+{
+  "moduleId": "chir",
+  "className": "AnnotationTranslator",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CHIR/Checker/AnnotationChecker.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PushAnnotation",
+      "signature": "PushAnnotation(StaticCast<ClassDef>(type) , StaticCast<ClassDecl>(decl), *anno)",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotationInfo",
+      "signature": "CollectAnnotationInfo(*anno, StaticCast<ClassDecl&>(decl) , type)",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushTypeAnno",
+      "signature": "PushTypeAnno(type, std::move(res) )",
+      "description": "",
+      "visibility": "public",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectPropAnnoInfo",
+      "signature": "CollectPropAnnoInfo(*prop)",
+      "description": "",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnoInfo",
+      "signature": "CollectAnnoInfo(*member)",
+      "description": "",
+      "visibility": "public",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnoInfo",
+      "signature": "CollectAnnoInfo(*cons)",
+      "description": "",
+      "visibility": "public",
+      "line": 116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushValueAnno",
+      "signature": "PushValueAnno(decl, std::move(res) )",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushValueAnno",
+      "signature": "PushValueAnno(*param, std::move(res) )",
+      "description": "",
+      "visibility": "public",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushAnnotation",
+      "signature": "PushAnnotation(StaticCast<ClassDef>(type) , decl, anno)",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushAnnotation",
+      "signature": "PushAnnotation(StaticCast<ClassDef>(type) , std::move(info))",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(resolvedFunction)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "vars",
+      "signature": "std::vector<GlobalVar*> vars(annoTargetNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "funcs",
+      "signature": "std::vector<Func*> funcs(annoTargetNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushValueAnno",
+      "signature": "PushValueAnno(decl, std::move(res) )",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 52
+}

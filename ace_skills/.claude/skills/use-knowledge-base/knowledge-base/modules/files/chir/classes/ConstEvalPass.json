@@ -1,0 +1,40 @@
+{
+  "moduleId": "chir",
+  "className": "ConstEvalPass",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Interpreter/ConstEval.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ConstEvalPass",
+      "signature": "ConstEvalPass(const ConstEvalPass&) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceGlobalConstantInitializers",
+      "signature": "void ReplaceGlobalConstantInitializers(Package& package, BCHIRInterpreter& interpreter, BCHIRLinker& linker)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveConstructorCalls",
+      "signature": "void RemoveConstructorCalls(const Value& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 65
+}

@@ -1,0 +1,69 @@
+{
+  "moduleId": "chir",
+  "className": "CallGraphAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/CallGraphAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "StackElement"
+  ],
+  "methods": [
+    {
+      "name": "DoCallGraphAnalysis",
+      "signature": "void DoCallGraphAnalysis(bool isDebug)",
+      "description": "Call Graph Analysis for specific Package.",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildSCC",
+      "signature": "void BuildSCC(const CallGraph& callGraph)",
+      "description": "Build the SCCs for Call Graph.",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintCallGraph",
+      "signature": "void PrintCallGraph(const CallGraph& callGraph) const",
+      "description": "Print the Call Graph for debug.",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DFSVisitOne",
+      "signature": "void DFSVisitOne(CallGraph::Node& node)",
+      "description": "A single \"visit\" within the non-recursive DFS traversal.",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DFSVisitChildren",
+      "signature": "void DFSVisitChildren()",
+      "description": "The stack-based DFS traversal; defined below.",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNextSCC",
+      "signature": "void GetNextSCC()",
+      "description": "Compute the next SCC using the DFS traversal.",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 129
+}

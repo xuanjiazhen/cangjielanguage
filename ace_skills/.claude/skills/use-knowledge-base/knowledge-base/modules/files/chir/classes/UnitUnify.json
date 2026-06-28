@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "UnitUnify",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Optimization/UnitUnify.h",
+  "implFiles": [],
+  "description": "unify all used units to one in a function. eliminate side effects for unit variables  before pass: %0: Unit = Apply(@_CN7default3fooEv) %1: Void = Apply(@_CN7default3foo2Ev, %0) %2: Void = Apply(@_CN7default3foo3Ev, %0) after pass: %3: Unit = Constant(unit) %0: Unit = Apply(@_CN7default3fooEv) %1: Void = Apply(@_CN7default3foo2Ev, %3)  // change used unit to const value %3 %2: Void = Apply(@_CN7default3foo3Ev, %3)  // change used unit to const value %3",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UnitUnify",
+      "signature": "explicit UnitUnify(CHIRBuilder& builder)",
+      "description": "constructor to unify all used units to one in a function",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnPackage",
+      "signature": "void RunOnPackage(const Ptr<const Package>& package, bool isDebug)",
+      "description": "Main process to unify all used units to one in a function",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunOnFunc",
+      "signature": "void RunOnFunc(const Ptr<Func>& func, bool isDebug)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadOrCreateUnit",
+      "signature": "void LoadOrCreateUnit(Ptr<Constant>& constant, const Ptr<BlockGroup>& group)",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 30
+}

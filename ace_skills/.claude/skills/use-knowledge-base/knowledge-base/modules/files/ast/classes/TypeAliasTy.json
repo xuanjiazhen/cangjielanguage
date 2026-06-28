@@ -1,0 +1,42 @@
+{
+  "moduleId": "ast",
+  "className": "TypeAliasTy",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Types.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Ty"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "String",
+      "signature": "std::string String() const override",
+      "description": "Return the unique name of a ty. U: ImportManager, Sema, AST2CHIR, CHIR, HLIRCodeGen, LLVMCodeGen.",
+      "visibility": "private",
+      "line": 961,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeAliasTy",
+      "signature": "TypeAliasTy(const TypeAliasTy&) = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 962,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 964,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 939
+}

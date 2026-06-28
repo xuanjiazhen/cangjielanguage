@@ -1,0 +1,33 @@
+{
+  "moduleId": "ast",
+  "className": "QualifiedType",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "Represents a Nested Type with scope like obja.objb.c,",
+  "baseClasses": [
+    "Type"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ConverVector",
+      "signature": "return ConverVector(typeArguments)",
+      "description": "",
+      "visibility": "private",
+      "line": 803,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFieldPos",
+      "signature": "Position GetFieldPos() const",
+      "description": "Get the field Position of the QualifiedType.",
+      "visibility": "private",
+      "line": 810,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 782
+}

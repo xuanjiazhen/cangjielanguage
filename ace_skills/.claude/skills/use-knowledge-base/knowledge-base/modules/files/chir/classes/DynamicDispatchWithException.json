@@ -1,0 +1,82 @@
+{
+  "moduleId": "chir",
+  "className": "DynamicDispatchWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "An expression for virtual function call, including Invoke and InvokeStatic",
+  "baseClasses": [
+    "FuncCallWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "PrivateTypeConverterNoInvokeOriginal",
+    "CHIRSerializer"
+  ],
+  "methods": [
+    {
+      "name": "GetMethodName",
+      "signature": "const std::string& GetMethodName() const",
+      "description": "Retrieves the method name of this Invoke operation",
+      "visibility": "public",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMethodType",
+      "signature": "FuncType* GetMethodType() const",
+      "description": "Retrieves the method type of this Invoke operation",
+      "visibility": "public",
+      "line": 413,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "const std::vector<GenericType*>& GetGenericTypeParams() const",
+      "description": "",
+      "visibility": "public",
+      "line": 415,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethodOffset",
+      "signature": "size_t GetVirtualMethodOffset(CHIRBuilder* builder = nullptr) const",
+      "description": "Retrieves the method's offset in vtable",
+      "visibility": "public",
+      "line": 421,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstSrcParentCustomTypeOfMethod",
+      "signature": "ClassType* GetInstSrcParentCustomTypeOfMethod(CHIRBuilder& builder) const",
+      "description": "Retrieves base class's instantiated type, base class is the one in which method first appears",
+      "visibility": "public",
+      "line": 431,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethodAttr",
+      "signature": "AttributeInfo GetVirtualMethodAttr(CHIRBuilder& builder) const",
+      "description": "Retrieves virtual method's attribute",
+      "visibility": "public",
+      "line": 441,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetVirtualMethodInfo",
+      "signature": "std::vector<VTableSearchRes> GetVirtualMethodInfo(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 393
+}

@@ -1,0 +1,99 @@
+{
+  "moduleId": "chir",
+  "className": "TypeCast",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Cast a src type to target type.  Cangjie Code: var x: Int32 = 1 var y: Int64 = Int64(x)  // x is Int32, cast to Int64",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Get the source value of this operation",
+      "visibility": "public",
+      "line": 1186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Get the source type of this operation",
+      "visibility": "public",
+      "line": 1189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Get the target type of this operation",
+      "visibility": "public",
+      "line": 1192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "Get the overflow strategy of this cast operation",
+      "visibility": "public",
+      "line": 1195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TypeCast",
+      "signature": "~TypeCast() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 1203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCast",
+      "signature": "explicit TypeCast(Value* operand, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeCast",
+      "signature": "explicit TypeCast(Value* operand, Cangjie::OverflowStrategy overflow, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "TypeCast* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1209,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1178
+}

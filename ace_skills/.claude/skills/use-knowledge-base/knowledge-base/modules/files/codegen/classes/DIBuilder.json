@@ -1,0 +1,555 @@
+{
+  "moduleId": "codegen",
+  "className": "DIBuilder",
+  "type": "class",
+  "headerFile": "src/CodeGen/DIBuilder.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "LLVMDIBuilder"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DIBuilder",
+      "signature": "explicit DIBuilder(CGModule& cgMod)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Finalize",
+      "signature": "void Finalize()",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGlobalVar",
+      "signature": "void CreateGlobalVar(const CHIR::GlobalVar& variable)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateAnonymousTypeForGenericType",
+      "signature": "void CreateAnonymousTypeForGenericType(llvm::GlobalVariable* typeTemplate, const CHIR::Type& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSubprogram",
+      "signature": "void SetSubprogram(const CHIR::Func* func, llvm::Function* function)",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FinalizeSubProgram",
+      "signature": "void FinalizeSubProgram(llvm::Function& function)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDeclare",
+      "signature": "void EmitDeclare(const CHIR::Debug& debugNode, llvm::BasicBlock& curBB, bool pointerWrapper = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDILoc",
+      "signature": "llvm::DILocation* CreateDILoc(const CHIRExprWrapper& chirNode, const bool removable = false)",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDILoc",
+      "signature": "llvm::DILocation* CreateDILoc(llvm::DIScope* currentScope, const CHIR::Position& position)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCompileUnit",
+      "signature": "void CreateCompileUnit(const std::string& pkgName)",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNameSpace",
+      "signature": "void CreateNameSpace(const std::string& pkgName)",
+      "description": "",
+      "visibility": "public",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDIType",
+      "signature": "llvm::DIType* CreateDIType(const CHIR::Type& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateScope",
+      "signature": "llvm::DIScope* GetOrCreateScope(const CHIR::DebugLocation& position, llvm::BasicBlock& currentBB)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDefaultParamLocation",
+      "signature": "llvm::DILocation* HandleDefaultParamLocation(const CHIRExprWrapper& chirNode, llvm::DIScope* scope)",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateFile",
+      "signature": "llvm::DIFile* GetOrCreateFile(const CHIR::DebugLocation& position)",
+      "description": "",
+      "visibility": "private",
+      "line": 89,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateType",
+      "signature": "llvm::DIType* GetOrCreateType(const CHIR::Type& ty, bool isReadOnly = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParameter",
+      "signature": "void CreateParameter(const CHIR::Debug& debugNode, llvm::BasicBlock& curBB, bool pointerWrapper)",
+      "description": "",
+      "visibility": "private",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateUnitType",
+      "signature": "llvm::DIType* CreateUnitType()",
+      "description": "",
+      "visibility": "private",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateRefType",
+      "signature": "llvm::DIType* CreateRefType()",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePointerType",
+      "signature": "llvm::DIType* CreatePointerType(llvm::DIType* diType, uint64_t sizeInBits = 64uL)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateObjectClassType",
+      "signature": "llvm::DIType* GetOrCreateObjectClassType()",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateClosureType",
+      "signature": "llvm::DIType* CreateClosureType(const CHIR::Type& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVarFuncType",
+      "signature": "llvm::DIType* CreateVarFuncType(const CHIR::FuncType& funcTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateFuncType",
+      "signature": "llvm::DISubroutineType* CreateFuncType(const CHIR::FuncType* func, bool isImported = false, bool hasThis = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateDefaultFunctionType",
+      "signature": "llvm::DISubroutineType* CreateDefaultFunctionType()",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTupleType",
+      "signature": "llvm::DIType* CreateTupleType(const CHIR::TupleType& tupleTy, const CHIR::Type* boxTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateArrayType",
+      "signature": "llvm::DIType* CreateArrayType(const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateVArrayType",
+      "signature": "llvm::DIType* CreateVArrayType(const CHIR::VArrayType& vArrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCPointerType",
+      "signature": "llvm::DIType* CreateCPointerType(const CHIR::CPointerType& ptrTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCStringType",
+      "signature": "llvm::DIType* CreateCStringType(const CHIR::CStringType& cStringType)",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeInfoMember",
+      "signature": "llvm::DIType* CreateTypeInfoMember(llvm::DICompositeType* fwdDecl, llvm::DIFile* diFile)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateClassType",
+      "signature": "llvm::DIType* CreateClassType(const CHIR::ClassType& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGenericClassType",
+      "signature": "llvm::DIType* CreateGenericClassType(const CHIR::ClassType& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateCapturedVars",
+      "signature": "llvm::DIType* CreateCapturedVars(const CHIR::ClassType& classTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateStructType",
+      "signature": "llvm::DIType* CreateStructType(const CHIR::StructType& structTy, const CHIR::Type* boxTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnumType",
+      "signature": "llvm::DIType* CreateEnumType(const CHIR::EnumType& enumTy, const CHIR::Type* boxTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrCreateEnumCtorType",
+      "signature": "llvm::DICompositeType* GetOrCreateEnumCtorType(const CHIR::EnumType& enumTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBoxSelfOptionType",
+      "signature": "llvm::DICompositeType* CreateBoxSelfOptionType(const CHIR::EnumType& enumTy, CodeGenDIVector16& enumMembers)",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTrivial",
+      "signature": "llvm::DICompositeType* CreateTrivial(const CHIR::EnumType& enumTy, CodeGenDIVector16& enumMembers)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateEnumWithNonRefArgsType",
+      "signature": "llvm::DICompositeType* CreateEnumWithNonRefArgsType(const CHIR::EnumType& enumTy, CodeGenDIVector16& enumMembers)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBasicTypeSize",
+      "signature": "uint64_t GetBasicTypeSize(const CHIR::Type& ty) const",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTypeSize",
+      "signature": "uint64_t GetTypeSize(llvm::Type* llvmType) const",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSizeInBits",
+      "signature": "uint64_t GetSizeInBits(llvm::DIType* type) const",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateInterfaceType",
+      "signature": "llvm::DIType* CreateInterfaceType(const CHIR::ClassType& interfaceTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGenericType",
+      "signature": "llvm::DIType* CreateGenericType(const CHIR::GenericType& genericTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetClassSize",
+      "signature": "uint64_t GetClassSize(llvm::Type* classLayout) const",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "typeName",
+      "signature": "std::string typeName(funcName)",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateRawArrayName",
+      "signature": "return GenerateRawArrayName(StaticCast<const CHIR::RawArrayType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 187,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTupleName",
+      "signature": "return GenerateTupleName(StaticCast<const CHIR::TupleType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateFuncName",
+      "signature": "return GenerateFuncName(StaticCast<const CHIR::FuncType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateVArrayName",
+      "signature": "return GenerateVArrayName(StaticCast<const CHIR::VArrayType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCPointerName",
+      "signature": "return GenerateCPointerName(StaticCast<const CHIR::CPointerType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateCustomTypeName",
+      "signature": "return GenerateCustomTypeName(StaticCast<const CHIR::CustomType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGenericTypeName",
+      "signature": "return GenerateGenericTypeName(StaticCast<const CHIR::GenericType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeName",
+      "signature": "return GenerateTypeName(*StaticCast<const CHIR::RefType&>(type) .GetBaseType())",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeName",
+      "signature": "typeName << GenerateTypeName(*type.GetElementType() )",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "suffix",
+      "signature": "std::string suffix(type.GetDims() , '>')",
+      "description": "",
+      "visibility": "private",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateTypeName",
+      "signature": "typeName << GenerateTypeName(*StaticCast<const CHIR::VArrayType&>(type) .GetElementType())",
+      "description": "",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateClosureTypeName",
+      "signature": "return GenerateClosureTypeName(StaticCast<const CHIR::ClassType&>(type) )",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 43
+}

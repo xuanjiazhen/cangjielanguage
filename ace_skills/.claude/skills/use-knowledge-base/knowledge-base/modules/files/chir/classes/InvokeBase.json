@@ -1,0 +1,51 @@
+{
+  "moduleId": "chir",
+  "className": "InvokeBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "DynamicDispatchBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InvokeBase",
+      "signature": "explicit InvokeBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeBase",
+      "signature": "explicit InvokeBase(const Invoke* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 83,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeBase",
+      "signature": "explicit InvokeBase(const InvokeWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObject",
+      "signature": "Value* GetObject() const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 79
+}

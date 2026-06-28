@@ -1,0 +1,84 @@
+{
+  "moduleId": "codegen",
+  "className": "PackageGeneratorImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/CodeGen/EmitPackageIR.cpp"
+  ],
+  "description": "",
+  "baseClasses": [
+    "IRGeneratorImpl"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "EmitIR",
+      "signature": "void EmitIR() override",
+      "description": "",
+      "visibility": "public",
+      "line": 422,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddCGModule",
+        "Clear",
+        "GenSubCHIRPackages",
+        "GetGlobalOptions",
+        "GetLocalizedSymbols",
+        "InitIncrementalGen",
+        "SplitCHIRPackage",
+        "begin",
+        "chirSplitter",
+        "end",
+        "recorder"
+      ]
+    },
+    {
+      "name": "taskQueueInitIncrementalGen",
+      "signature": "Utils::TaskQueue taskQueueInitIncrementalGen(threadNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 446,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearOldIRDumpFiles",
+      "signature": "ClearOldIRDumpFiles(globalOptions.output, cgPkgCtx.GetCurrentPkgName() )",
+      "description": "",
+      "visibility": "private",
+      "line": 467,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenSubCHIRPackage",
+      "signature": "GenSubCHIRPackage(*cgMod)",
+      "description": "",
+      "visibility": "private",
+      "line": 472,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "taskQueueCHIRIR2LLVMIR",
+      "signature": "Utils::TaskQueue taskQueueCHIRIR2LLVMIR(threadNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DumpIR",
+      "signature": "DumpIR(*cgMod->GetLLVMModule() )",
+      "description": "",
+      "visibility": "private",
+      "line": 483,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 413
+}

@@ -1,0 +1,126 @@
+{
+  "moduleId": "basic",
+  "className": "CompilerDiagnosticHandler",
+  "type": "class",
+  "headerFile": "include/cangjie/Basic/DiagnosticEngine.h",
+  "implFiles": [],
+  "description": "CompilerDiagObserver is the default DiagObserver of the compiler, and the diagnostic message will output to stdout or stderr.",
+  "baseClasses": [
+    "DiagnosticHandler"
+  ],
+  "nestedTypes": [
+    "hashFunc",
+    "equalFunc"
+  ],
+  "methods": [
+    {
+      "name": "EmitCategoryDiagnostics",
+      "signature": "void EmitCategoryDiagnostics(DiagCategory cate)",
+      "description": "",
+      "visibility": "public",
+      "line": 487,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitCategoryDiagnosticInfos",
+      "signature": "void EmitCategoryDiagnosticInfos(DiagCategory cate, std::vector<DiagnosticInfo>& diagOut)",
+      "description": "",
+      "visibility": "public",
+      "line": 488,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnoseGroup",
+      "signature": "void EmitDiagnoseGroup()",
+      "description": "",
+      "visibility": "public",
+      "line": 489,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnosesInJson",
+      "signature": "void EmitDiagnosesInJson() noexcept",
+      "description": "",
+      "visibility": "public",
+      "line": 490,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EmitDiagnose",
+      "signature": "void EmitDiagnose(Diagnostic d)",
+      "description": "",
+      "visibility": "public",
+      "line": 529,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDiagnosticInfo",
+      "signature": "DiagnosticInfo GetDiagnosticInfo(Diagnostic d)",
+      "description": "",
+      "visibility": "public",
+      "line": 530,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveDiagnostics",
+      "signature": "bool SaveDiagnostics(const Diagnostic& d)",
+      "description": "Save all diagnostic to a structure. For deduplication or some tools may need read from it.",
+      "visibility": "public",
+      "line": 535,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CanBeEmitted",
+      "signature": "bool CanBeEmitted(const DiagCategory& d)",
+      "description": "The current strategy is that diagnostic will not be reported if preceding stage have some errors, but it will have some improper circumstance if the error has no relationship with previous stage error. Consider delete this strategy in the future.",
+      "visibility": "public",
+      "line": 542,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleDiagnose",
+      "signature": "void HandleDiagnose(Diagnostic& d) override",
+      "description": "",
+      "visibility": "public",
+      "line": 543,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CacheTheCountInJsonFormat",
+      "signature": "void CacheTheCountInJsonFormat()",
+      "description": "",
+      "visibility": "public",
+      "line": 561,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CompilerDiagnosticHandler",
+      "signature": "~CompilerDiagnosticHandler() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 562,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCategoryDiagnosticsSortedByRange",
+      "signature": "std::vector<Diagnostic> GetCategoryDiagnosticsSortedByRange(DiagCategory cate) const",
+      "description": "Get all diagnostics of the diag category, and they are sorted by range(Sorted by begin position in ascending order. If the begins are the same, sorted by end position in ascending order.)",
+      "visibility": "private",
+      "line": 576,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 481
+}

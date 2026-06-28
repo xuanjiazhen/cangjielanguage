@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ToCHIR - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / ToCHIR</div>
+<h1>ToCHIR</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/CHIR.h</div><h2>嵌套类型</h2><p>Phase</p><h2>Public 方法 (5)</h2><div class="mi pub" id="ComputeAnnotations">
+<span class="nm">ComputeAnnotations</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Compute Annotation values, and save the results for AOP checkings. Only AST2CHIR and necessary CHIR opt&#x27;s are executed.</div>
+<div class="sig">bool ComputeAnnotations(std::vector&lt;const AST::Decl*&gt;&amp;&amp; annoOnly)</div>
+
+</div><div class="mi pub" id="GetVarInitDepMap">
+<span class="nm">GetVarInitDepMap</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">VarInitDepMap GetVarInitDepMap() const</div>
+
+</div><div class="mi pub" id="Run">
+<span class="nm">Run</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool Run()</div>
+
+</div><div class="mi pub" id="builderTaskQueue">
+<span class="nm">builderTaskQueue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Utils::TaskQueue builderTaskQueue(threadNum)</div>
+
+</div><div class="mi pub" id="~ToCHIR">
+<span class="nm">~ToCHIR</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~ToCHIR() = default</div>
+
+</div><h2>Private 方法 (47)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CFFIFuncWrapper">
+<span class="nm">CFFIFuncWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CFFIFuncWrapper()</div>
+
+</div><div class="mi priv" id="Canonicalization">
+<span class="nm">Canonicalization</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Canonicalization()</div>
+
+</div><div class="mi priv" id="CollectDevirtualizationInfo">
+<span class="nm">CollectDevirtualizationInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">DevirtualizationInfo CollectDevirtualizationInfo()</div>
+
+</div><div class="mi priv" id="Devirtualization">
+<span class="nm">Devirtualization</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void Devirtualization(DevirtualizationInfo&amp; devirtInfo)</div>
+
+</div><div class="mi priv" id="DoCFFIFuncWrapper">
+<span class="nm">DoCFFIFuncWrapper</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Value*, Apply*&gt; DoCFFIFuncWrapper(T&amp; curFunc, bool isForeign, bool isExternal = true)</div>
+
+</div><div class="mi priv" id="DoClosureConversion">
+<span class="nm">DoClosureConversion</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DoClosureConversion()</div>
+
+</div><div class="mi priv" id="DumpCHIRToFile">
+<span class="nm">DumpCHIRToFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DumpCHIRToFile(const std::string&amp; suffix, bool needCheckFlag = true)</div>
+
+</div><div class="mi priv" id="EraseDebugExpr">
+<span class="nm">EraseDebugExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EraseDebugExpr()</div>
+
+</div><div class="mi priv" id="FlatForInExpr">
+<span class="nm">FlatForInExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void FlatForInExpr()</div>
+
+</div><div class="mi priv" id="IsAllApply">
+<span class="nm">IsAllApply</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">template &lt;typename T&gt; bool IsAllApply(const T* curFunc)</div>
+
+</div><div class="mi priv" id="NothingTypeExprElimination">
+<span class="nm">NothingTypeExprElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void NothingTypeExprElimination()</div>
+
+</div><div class="mi priv" id="OptimizeFuncReturnType">
+<span class="nm">OptimizeFuncReturnType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void OptimizeFuncReturnType()</div>
+
+</div><div class="mi priv" id="PerformPlugin">
+<span class="nm">PerformPlugin</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool PerformPlugin(CHIR::Package&amp; package)</div>
+
+</div><div class="mi priv" id="RecordCHIRExprNum">
+<span class="nm">RecordCHIRExprNum</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RecordCHIRExprNum(const std::string&amp; suffix)</div>
+
+</div><div class="mi priv" id="RecordCodeInfoAtTheBegin">
+<span class="nm">RecordCodeInfoAtTheBegin</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RecordCodeInfoAtTheBegin()</div>
+
+</div><div class="mi priv" id="RecordCodeInfoAtTheEnd">
+<span class="nm">RecordCodeInfoAtTheEnd</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RecordCodeInfoAtTheEnd()</div>
+
+</div><div class="mi priv" id="RedundantGetOrThrowElimination">
+<span class="nm">RedundantGetOrThrowElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RedundantGetOrThrowElimination()</div>
+
+</div><div class="mi priv" id="RedundantLoadElimination">
+<span class="nm">RedundantLoadElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RedundantLoadElimination()</div>
+
+</div><div class="mi priv" id="ReplaceSrcCodeImportedValueWithSymbol">
+<span class="nm">ReplaceSrcCodeImportedValueWithSymbol</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReplaceSrcCodeImportedValueWithSymbol()</div>
+
+</div><div class="mi priv" id="ReportUnusedCode">
+<span class="nm">ReportUnusedCode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedCode()</div>
+
+</div><div class="mi priv" id="RulesChecking">
+<span class="nm">RulesChecking</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RulesChecking()</div>
+
+</div><div class="mi priv" id="RunAnalysisForCJLint">
+<span class="nm">RunAnalysisForCJLint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunAnalysisForCJLint()</div>
+
+</div><div class="mi priv" id="RunAnnotationChecks">
+<span class="nm">RunAnnotationChecks</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunAnnotationChecks()</div>
+
+</div><div class="mi priv" id="RunArrayLambdaOpt">
+<span class="nm">RunArrayLambdaOpt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunArrayLambdaOpt()</div>
+
+</div><div class="mi priv" id="RunArrayListConstStartOpt">
+<span class="nm">RunArrayListConstStartOpt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunArrayListConstStartOpt()</div>
+
+</div><div class="mi priv" id="RunConstantAnalysis">
+<span class="nm">RunConstantAnalysis</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunConstantAnalysis()</div>
+
+</div><div class="mi priv" id="RunConstantEvaluation">
+<span class="nm">RunConstantEvaluation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunConstantEvaluation()</div>
+
+</div><div class="mi priv" id="RunConstantPropagation">
+<span class="nm">RunConstantPropagation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunConstantPropagation()</div>
+
+</div><div class="mi priv" id="RunFunctionInline">
+<span class="nm">RunFunctionInline</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunFunctionInline(DevirtualizationInfo&amp; devirtInfo)</div>
+
+</div><div class="mi priv" id="RunGetRefToArrayElemOpt">
+<span class="nm">RunGetRefToArrayElemOpt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunGetRefToArrayElemOpt()</div>
+
+</div><div class="mi priv" id="RunIRChecker">
+<span class="nm">RunIRChecker</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunIRChecker(const Phase&amp; phase)</div>
+
+</div><div class="mi priv" id="RunMergingBlocks">
+<span class="nm">RunMergingBlocks</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunMergingBlocks(const std::string&amp; firstName, const std::string&amp; secondName)</div>
+
+</div><div class="mi priv" id="RunNativeFFIChecks">
+<span class="nm">RunNativeFFIChecks</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunNativeFFIChecks()</div>
+
+</div><div class="mi priv" id="RunOptimizationPass">
+<span class="nm">RunOptimizationPass</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunOptimizationPass()</div>
+
+</div><div class="mi priv" id="RunRangePropagation">
+<span class="nm">RunRangePropagation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunRangePropagation()</div>
+
+</div><div class="mi priv" id="RunRedundantFutureOpt">
+<span class="nm">RunRedundantFutureOpt</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunRedundantFutureOpt()</div>
+
+</div><div class="mi priv" id="RunSanitizerCoverage">
+<span class="nm">RunSanitizerCoverage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunSanitizerCoverage()</div>
+
+</div><div class="mi priv" id="RunUnitUnify">
+<span class="nm">RunUnitUnify</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunUnitUnify()</div>
+
+</div><div class="mi priv" id="RunUnreachableMarkBlockRemoval">
+<span class="nm">RunUnreachableMarkBlockRemoval</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunUnreachableMarkBlockRemoval()</div>
+
+</div><div class="mi priv" id="RunVarInitChecking">
+<span class="nm">RunVarInitChecking</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool RunVarInitChecking()</div>
+
+</div><div class="mi priv" id="TranslateToCHIR">
+<span class="nm">TranslateToCHIR</span> <span class="tag tag-priv">private</span>
+<div class='desc'>\param annoOnly pass the decls of which only annoFactoryFuncs are to be translated, during computing annotations stage. Empty in normal AST2CHIR translation.</div>
+<div class="sig">bool TranslateToCHIR(std::vector&lt;const AST::Decl*&gt;&amp;&amp; annoOnly)</div>
+
+</div><div class="mi priv" id="UnreachableBlockElimination">
+<span class="nm">UnreachableBlockElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UnreachableBlockElimination()</div>
+
+</div><div class="mi priv" id="UnreachableBlockReporter">
+<span class="nm">UnreachableBlockReporter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UnreachableBlockReporter()</div>
+
+</div><div class="mi priv" id="UnreachableBranchReporter">
+<span class="nm">UnreachableBranchReporter</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UnreachableBranchReporter()</div>
+
+</div><div class="mi priv" id="UselessAllocateElimination">
+<span class="nm">UselessAllocateElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UselessAllocateElimination()</div>
+
+</div><div class="mi priv" id="UselessExprElimination">
+<span class="nm">UselessExprElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UselessExprElimination()</div>
+
+</div><div class="mi priv" id="UselessFuncElimination">
+<span class="nm">UselessFuncElimination</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UselessFuncElimination(const std::string&amp; passName)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

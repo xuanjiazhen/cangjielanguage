@@ -1,0 +1,139 @@
+{
+  "moduleId": "parse",
+  "className": "FFIParserImpl",
+  "type": "class",
+  "headerFile": "src/Parse/NativeFFI/FFIParserImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~FFIParserImpl",
+      "signature": "~FFIParserImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotationsConflict",
+      "signature": "void CheckAnnotationsConflict(const PtrVector<Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotations",
+      "signature": "void CheckAnnotations(const PtrVector<Annotation>& annos, ScopeKind scopeKind) const",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForeignNameAnnotation",
+      "signature": "void CheckForeignNameAnnotation(Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckZeroOrSingleStringLitArgAnnotation",
+      "signature": "void CheckZeroOrSingleStringLitArgAnnotation(const AST::Annotation &anno, const std::string &annotationName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNoArgAnnotation",
+      "signature": "void CheckNoArgAnnotation(const AST::Annotation &anno, const std::string &annotationName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckClassLikeSignature",
+      "signature": "void CheckClassLikeSignature(AST::ClassLikeDecl& decl, const PtrVector<Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncSignature",
+      "signature": "void CheckFuncSignature(AST::FuncDecl& decl, const PtrVector<Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Java",
+      "signature": "JFFIParserImpl Java() const",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ObjC",
+      "signature": "OCFFIParserImpl ObjC() const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForeignNameAnnoArgs",
+      "signature": "void CheckForeignNameAnnoArgs(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForeignNameAnnoTarget",
+      "signature": "void CheckForeignNameAnnoTarget(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForeignGetterSetterNameAnnoArgs",
+      "signature": "void CheckForeignGetterSetterNameAnnoArgs(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckForeignGetterSetterNameAnnoTarget",
+      "signature": "void CheckForeignGetterSetterNameAnnoTarget(const Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

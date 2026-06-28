@@ -1,0 +1,528 @@
+{
+  "moduleId": "sema",
+  "className": "SemanticUsageCollector",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/Desugar/AfterTypeCheck/SemanticUsageCollector.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IterateToplevelDecls",
+      "signature": "IterateToplevelDecls(*pkg, [this](auto& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(*vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectForDecl",
+      "signature": "CollectForDecl(*md->desugarDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(*fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*id)",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotationUsage",
+      "signature": "CollectAnnotationUsage(*id, info.usages[id])",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectRelation",
+      "signature": "CollectRelation(*id)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*pd)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectForDecl",
+      "signature": "CollectForDecl(*member)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl.outerDecl->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseOfParentByTy",
+      "signature": "CollectUseOfParentByTy(*decl.outerDecl->ty, usage, nameUsage)",
+      "description": "",
+      "visibility": "private",
+      "line": 119,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseOfParentByTy",
+      "signature": "CollectUseOfParentByTy(*currentTypeDecl->ty, usage, nameUsage)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(target.outerDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseOfParentByTy",
+      "signature": "CollectUseOfParentByTy(*accessedTy, usage, nameUsage)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ed)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectForEnumAndStructTypeUse",
+      "signature": "CollectForEnumAndStructTypeUse(node, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseOfUnqualifedMember",
+      "signature": "CollectUseOfUnqualifedMember(*target, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ma->baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseOfQualifedMember",
+      "signature": "CollectUseOfQualifedMember(*ma, *target, usage, nameUsage)",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!vd.rawMangleName.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*vd.type, info.usages[&vd].apiUsages)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(&type, [this, &usage](auto node)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseInfo",
+      "signature": "return CollectUseInfo(*node, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(fd.funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(fd.funcBody->paramLists.size() == 1 && !fd.rawMangleName.empty())",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(param->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*param->type, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*fd.funcBody->retType, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectGenericUsage",
+      "signature": "CollectGenericUsage(*fd.funcBody->generic, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!id.rawMangleName.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*type, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectGenericUsage",
+      "signature": "CollectGenericUsage(*id.generic, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(fd->funcBody->paramLists.size() == 1)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(param->type)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAPIUsage",
+      "signature": "CollectAPIUsage(*param->type, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!id.rawMangleName.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(id.ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!decl || !decl->rawMangleName.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(target && !target->rawMangleName.empty() )",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(*it, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 300,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(const_cast<VarDecl&>(vd) , usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 310,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotationUsage",
+      "signature": "CollectAnnotationUsage(vd, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(fd.funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(fd.funcBody->paramLists.size() == 1 && !fd.rawMangleName.empty())",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(param)",
+      "description": "",
+      "visibility": "private",
+      "line": 321,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(*param->assignment, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 323,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotationUsage",
+      "signature": "CollectAnnotationUsage(*param, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 325,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectNameUsage",
+      "signature": "CollectNameUsage(*fd.funcBody->body, usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 329,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddUsedBySpecificMemberVars",
+      "signature": "AddUsedBySpecificMemberVars(fd, fd.TestAttr(Attribute::STATIC) )",
+      "description": "",
+      "visibility": "private",
+      "line": 332,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAnnotationUsage",
+      "signature": "CollectAnnotationUsage(fd.propDecl ? *StaticCast<Decl>(fd.propDecl) : StaticCast<Decl>(fd), usage)",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(&node, ExtendBoxMarker::GetMarkExtendBoxFunc(tyMgr) ).Walk()",
+      "description": "",
+      "visibility": "private",
+      "line": 341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(nodePtr, [this, &usage](auto n)",
+      "description": "",
+      "visibility": "private",
+      "line": 353,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectUseInfo",
+      "signature": "return CollectUseInfo(*n, usage.bodyUsages)",
+      "description": "",
+      "visibility": "private",
+      "line": 358,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ctor.outerDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 364,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(member)",
+      "description": "",
+      "visibility": "private",
+      "line": 367,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

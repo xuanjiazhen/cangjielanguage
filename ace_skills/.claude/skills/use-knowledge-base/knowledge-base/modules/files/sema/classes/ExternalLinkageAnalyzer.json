@@ -1,0 +1,282 @@
+{
+  "moduleId": "sema",
+  "className": "ExternalLinkageAnalyzer",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/CheckFunctionLinkage.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "IterateToplevelDecls",
+      "signature": "IterateToplevelDecls(pkg, [this](auto& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalyzeExternalLinkageBySrcExportedDecl",
+      "signature": "AnalyzeExternalLinkageBySrcExportedDecl()",
+      "description": "",
+      "visibility": "public",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddSrcExportedDecl",
+        "CanBeSrcExported",
+        "GetNextWalkerID",
+        "GetRealTarget",
+        "GetTarget",
+        "IsInternalSrcExportedFunction",
+        "MarkFunctionAsExternalLinkage",
+        "SetTargetLinkage",
+        "VisitAction",
+        "Walk",
+        "begin",
+        "emplace",
+        "empty",
+        "erase",
+        "walker"
+      ]
+    },
+    {
+      "name": "AnalyzeExternalLinkageByExportedTy",
+      "signature": "AnalyzeExternalLinkageByExportedTy()",
+      "description": "",
+      "visibility": "public",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddExportedTy",
+        "GetDeclPtrOfTy",
+        "HandleMemberDeclsByTy",
+        "IsFunc",
+        "IsGeneric",
+        "IsTyCorrect",
+        "SetFuncTargetLinkage",
+        "SetVarTargetLinkage",
+        "as_const",
+        "begin",
+        "emplace",
+        "empty",
+        "erase",
+        "get"
+      ]
+    },
+    {
+      "name": "AnalyzeExternalLinkageBySrcExportedExpr",
+      "signature": "AnalyzeExternalLinkageBySrcExportedExpr()",
+      "description": "",
+      "visibility": "public",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddSrcExportedDecl",
+        "CanBeSrcExported",
+        "GetNextWalkerID",
+        "GetRealTarget",
+        "GetTarget",
+        "IsInternalSrcExportedFunction",
+        "MarkFunctionAsExternalLinkage",
+        "SetTargetLinkage",
+        "VisitAction",
+        "Walk",
+        "begin",
+        "empty",
+        "erase",
+        "walker"
+      ]
+    },
+    {
+      "name": "PerformPublicType",
+      "signature": "void PerformPublicType(const OwnedPtr<Decl>& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddAnnotationTargetExpr",
+        "AddExportedTy",
+        "AddSrcExportedDecl",
+        "CanBeSrcExported",
+        "GetAllSuperDecls",
+        "HandleMemberDeclInTopLevelDecl",
+        "IterateAllMembersInStruct",
+        "TestAttr",
+        "get"
+      ]
+    },
+    {
+      "name": "HandleMemberDeclInTopLevelDecl",
+      "signature": "void HandleMemberDeclInTopLevelDecl(Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddExportedTy",
+        "AddSrcExportedDecl",
+        "CanBeSrcExported",
+        "HasAnno",
+        "IsExportedDecl",
+        "IsInstMemberVarInGenericDecl",
+        "IsMemberInMemLayout",
+        "MarkFunctionAsExternalLinkage",
+        "TestAttr",
+        "as_const",
+        "get"
+      ]
+    },
+    {
+      "name": "AnalyzeExternalLinkageBySrcExportedDecl",
+      "signature": "void AnalyzeExternalLinkageBySrcExportedDecl()",
+      "description": "",
+      "visibility": "private",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalyzeExternalLinkageByExportedTy",
+      "signature": "void AnalyzeExternalLinkageByExportedTy()",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AnalyzeExternalLinkageBySrcExportedExpr",
+      "signature": "void AnalyzeExternalLinkageBySrcExportedExpr()",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleMemberDeclsByTy",
+      "signature": "void HandleMemberDeclsByTy(const InheritableDecl& id)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetMemberDecls",
+        "IsExportedDecl",
+        "IsMemberInMemLayout",
+        "MarkFunctionAsExternalLinkage",
+        "SetFuncTargetLinkage",
+        "SetPropTargetLinkage",
+        "SetVarTargetLinkage",
+        "TestAnyAttr",
+        "TestAttr",
+        "get"
+      ]
+    },
+    {
+      "name": "SetFuncTargetLinkage",
+      "signature": "SetFuncTargetLinkage(*fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddExportedTy",
+        "AddSrcExportedDecl",
+        "CanBeSrcExported",
+        "IsGlobalOrMember",
+        "MarkFunctionLinkage",
+        "SetPropTargetLinkage",
+        "as_const"
+      ]
+    },
+    {
+      "name": "SetVarTargetLinkage",
+      "signature": "SetVarTargetLinkage(*vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddExportedTy",
+        "AddSrcExportedDecl",
+        "HasAnno",
+        "IsGlobalOrMember",
+        "IsInstMemberVarInGenericDecl",
+        "IsMemberVarShouldBeSrcExported",
+        "TestAttr",
+        "as_const"
+      ]
+    },
+    {
+      "name": "AddExportedTy",
+      "signature": "AddExportedTy(target->ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetFuncTargetLinkage",
+      "signature": "void SetFuncTargetLinkage(FuncDecl& fd, bool byTy = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetPropTargetLinkage",
+      "signature": "void SetPropTargetLinkage(PropDecl& pd, bool byTy = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 262,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "AddSrcExportedDecl",
+        "HasAnno",
+        "IsInDeclWithAttribute",
+        "MarkFunctionLinkage",
+        "SetVarTargetLinkage",
+        "as_const",
+        "count",
+        "get"
+      ]
+    },
+    {
+      "name": "SetVarTargetLinkage",
+      "signature": "void SetVarTargetLinkage(VarDecl& vd, bool byTy = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddSrcExportedExpr",
+      "signature": "AddSrcExportedExpr(arg->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 223
+}

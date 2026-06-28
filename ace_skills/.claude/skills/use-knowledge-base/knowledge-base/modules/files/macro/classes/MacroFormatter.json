@@ -1,0 +1,58 @@
+{
+  "moduleId": "macro",
+  "className": "MacroFormatter",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/MacroCommon.h",
+  "implFiles": [],
+  "description": "Helper class to convert Tokens to string.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PushIntoLines",
+      "signature": "PushIntoLines()",
+      "description": "",
+      "visibility": "public",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Produce",
+      "signature": "const std::string Produce(bool hasComment = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PushIntoLines",
+      "signature": "void PushIntoLines()",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LinesToString",
+      "signature": "void LinesToString(bool hasComment)",
+      "description": "",
+      "visibility": "private",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SeeCurlyBracket",
+      "signature": "bool SeeCurlyBracket(const TokenVector& lineOfTk, const TokenKind& tk) const",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 64
+}

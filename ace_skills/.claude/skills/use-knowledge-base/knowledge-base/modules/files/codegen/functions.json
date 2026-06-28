@@ -1,0 +1,2512 @@
+{
+  "moduleId": "codegen",
+  "functionCount": 358,
+  "functions": [
+    {
+      "name": "AddAttributeForWrapper",
+      "signature": "void AddAttributeForWrapper(const IRBuilder2& builder, const CHIR::FuncType& funcTy,\n    const llvm::FunctionType* varFuncTy, llvm::Function* func, llvm::CallBase& callInst, const bool sret)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 29
+    },
+    {
+      "name": "GenerateWrapperFuncBody",
+      "signature": "void GenerateWrapperFuncBody(IRBuilder2& builder, const CHIR::FuncType& funcTy, llvm::FunctionType* varFuncTy,\n    llvm::Function* function, const bool sret)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 90
+    },
+    {
+      "name": "GetIndirectCFuncCallWrapper",
+      "signature": "llvm::Function* GetIndirectCFuncCallWrapper(IRBuilder2& builder, const CHIR::FuncType& funcTy, llvm::Type* funcPtrType)",
+      "description": "On cjnative backend, invoking CFunc requires a stub, but indirect invocations cannot be detected. Therefore, in this scenario, we add a wrapper function for the CFunc variable to ensure that the stub function is still used.",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 132
+    },
+    {
+      "name": "UpdateCFuncCalleeAndArgs",
+      "signature": "llvm::Function* UpdateCFuncCalleeAndArgs(IRBuilder2& builder, const CHIR::FuncType& funcTy, llvm::Value* callee, std::vector<CGValue*>& args)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 176
+    },
+    {
+      "name": "HasAddrSpace",
+      "signature": "inline bool HasAddrSpace(const CGValue* cgVal, unsigned int addrSpace)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 199
+    },
+    {
+      "name": "AddAttrForIntTypeArgOnMacMx",
+      "signature": "inline void AddAttrForIntTypeArgOnMacMx(llvm::CallBase& callRet, llvm::Function& callee, unsigned argIdx)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 208
+    },
+    {
+      "name": "CreateCFuncCallOrInvoke",
+      "signature": "llvm::Value* CreateCFuncCallOrInvoke(IRBuilder2& irBuilder, llvm::Function& callee,\n    const std::vector<CGValue*>& argsVal, const CHIR::Type& chirRetTy, bool isSRet)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 221
+    },
+    {
+      "name": "HandleVarargTypePromotion",
+      "signature": "CGValue* HandleVarargTypePromotion(IRBuilder2& irBuilder, CGValue* argVal)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 275
+    },
+    {
+      "name": "HandleForeignFuncCall",
+      "signature": "void HandleForeignFuncCall(IRBuilder2& irBuilder, const CHIR::FuncType& chirFuncTy, std::vector<CGValue*>& argsVal)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 298
+    },
+    {
+      "name": "HandleApplyCFunc",
+      "signature": "llvm::Value* HandleApplyCFunc(IRBuilder2& irBuilder, const CHIRApplyWrapper& apply, const CHIR::FuncType& chirFuncTy, const CGValue& callee)",
+      "description": "",
+      "file": "src/CodeGen/Base/ApplyImpl.cpp",
+      "line": 318
+    },
+    {
+      "name": "HandleBaseIsOne",
+      "signature": "void HandleBaseIsOne(IRBuilder2& irBuilder, llvm::Argument* base)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 22
+    },
+    {
+      "name": "HandleExponentIsZero",
+      "signature": "void HandleExponentIsZero(IRBuilder2& irBuilder, const llvm::Argument* base, llvm::Argument* exponent)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 34
+    },
+    {
+      "name": "HandleExponentIsPositive",
+      "signature": "void HandleExponentIsPositive(IRBuilder2& irBuilder, llvm::Argument* base, llvm::Argument* exponent, llvm::Function* fastPowerFunc)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 45
+    },
+    {
+      "name": "CreateFastPowerCallForFloat64PowerFloat64",
+      "signature": "llvm::Value* CreateFastPowerCallForFloat64PowerFloat64(IRBuilder2& irBuilder, const CGValue* leftVal, const CGValue* rightVal)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 67
+    },
+    {
+      "name": "CreateFastPowerCallForFloat64PowerInt64",
+      "signature": "llvm::Value* CreateFastPowerCallForFloat64PowerInt64(IRBuilder2& irBuilder, CGValue* leftVal, CGValue* rightVal)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 85
+    },
+    {
+      "name": "CreateFastPowerCallForInt64PowerUInt64",
+      "signature": "llvm::Value* CreateFastPowerCallForInt64PowerUInt64(IRBuilder2& irBuilder, const CGValue* leftVal, const CGValue* rightVal)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 97
+    },
+    {
+      "name": "GenerateIntegerConvExpr",
+      "signature": "llvm::Value* GenerateIntegerConvExpr(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binOp, llvm::Value* srcValue)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 156
+    },
+    {
+      "name": "GenerateOverShiftCheck",
+      "signature": "llvm::Value* GenerateOverShiftCheck(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binOp, const CGValue* lValue, const CGValue* rValue)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 214
+    },
+    {
+      "name": "GenerateArithmeticOperation",
+      "signature": "llvm::Value* GenerateArithmeticOperation(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 276
+    },
+    {
+      "name": "GenerateBitwiseOperation",
+      "signature": "llvm::Value* GenerateBitwiseOperation(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 334
+    },
+    {
+      "name": "GenerateBinaryExpOperation",
+      "signature": "llvm::Value* GenerateBinaryExpOperation(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "line": 362
+    },
+    {
+      "name": "CGType",
+      "signature": ": CGType(cgMod, cgCtx, chirType, CGTypeKind::CG_REF)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGBoxType.cpp",
+      "line": 13
+    },
+    {
+      "name": "ContainsRefType",
+      "signature": "bool ContainsRefType(const llvm::Type& llvmType)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGEnumType.cpp",
+      "line": 20
+    },
+    {
+      "name": "IsSized",
+      "signature": "bool IsSized(CGModule& cgMod, const CHIR::TupleType& chirType)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGTupleType.cpp",
+      "line": 17
+    },
+    {
+      "name": "HasGenericTypeArg",
+      "signature": "bool HasGenericTypeArg(const CHIR::Type& type)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGType.cpp",
+      "line": 41
+    },
+    {
+      "name": "GetTypeArgsQualifiedNameForReflect",
+      "signature": "std::string GetTypeArgsQualifiedNameForReflect(CGModule& cgMod, const std::vector<CHIR::Type*>& typeArgs, bool forNameFieldOfTi)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGType.cpp",
+      "line": 944
+    },
+    {
+      "name": "GetTypeQualifiedNameOfCustomTypeForReflect",
+      "signature": "std::string GetTypeQualifiedNameOfCustomTypeForReflect(CGModule& cgMod, const CHIR::CustomType& type, bool forNameFieldOfTi)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGType.cpp",
+      "line": 956
+    },
+    {
+      "name": "GetTypeQualifiedNameForReflect",
+      "signature": "std::string GetTypeQualifiedNameForReflect(CGModule& cgMod, const CHIR::Type& t, bool forNameFieldOfTi = false)",
+      "description": "",
+      "file": "src/CodeGen/Base/CGTypes/CGType.cpp",
+      "line": 981
+    },
+    {
+      "name": "HandleNonOverflowBinaryExpression",
+      "signature": "llvm::Value* HandleNonOverflowBinaryExpression(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/BinaryExprDispatcher.cpp",
+      "line": 21
+    },
+    {
+      "name": "HandleBinaryExpression",
+      "signature": "llvm::Value* HandleBinaryExpression(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/BinaryExprDispatcher.cpp",
+      "line": 60
+    },
+    {
+      "name": "HandleConstantExpression",
+      "signature": "llvm::Value* HandleConstantExpression(IRBuilder2& irBuilder, const CHIR::Constant& chirConst)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/ConstantExprDispatcher.cpp",
+      "line": 15
+    },
+    {
+      "name": "HandleLiteralValue",
+      "signature": "llvm::Value* HandleLiteralValue(IRBuilder2& irBuilder, const CHIR::LiteralValue& chirLiteral)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/ConstantExprDispatcher.cpp",
+      "line": 19
+    },
+    {
+      "name": "HandleLoadExpr",
+      "signature": "llvm::Value* HandleLoadExpr(IRBuilder2& irBuilder, const CHIR::Load& load)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 21
+    },
+    {
+      "name": "HandleStoreExpr",
+      "signature": "llvm::Value* HandleStoreExpr(IRBuilder2& irBuilder, const CHIR::Store& store)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 46
+    },
+    {
+      "name": "GetElementRefOfOptionLikeT",
+      "signature": "llvm::Value* GetElementRefOfOptionLikeT(IRBuilder2& irBuilder, const CHIR::EnumType& chirEnumType, bool isAntiOptionLike, llvm::Value* enumValue)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 85
+    },
+    {
+      "name": "HandleGetElementRef",
+      "signature": "llvm::Value* HandleGetElementRef(IRBuilder2& irBuilder, const CHIR::GetElementRef& getEleRef)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 111
+    },
+    {
+      "name": "HandleStoreElementRef",
+      "signature": "void HandleStoreElementRef(IRBuilder2& irBuilder, const CHIR::StoreElementRef& storeElementRef)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 163
+    },
+    {
+      "name": "HandleMemoryExpression",
+      "signature": "llvm::Value* HandleMemoryExpression(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "line": 204
+    },
+    {
+      "name": "HandleApplyExpr",
+      "signature": "llvm::Value* HandleApplyExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 33
+    },
+    {
+      "name": "HandleInvokeExpr",
+      "signature": "llvm::Value* HandleInvokeExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 39
+    },
+    {
+      "name": "HandleInvokeStaticExpr",
+      "signature": "llvm::Value* HandleInvokeStaticExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 45
+    },
+    {
+      "name": "HandleDebugExpr",
+      "signature": "llvm::Value* HandleDebugExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 51
+    },
+    {
+      "name": "HandleFieldExpr",
+      "signature": "llvm::Value* HandleFieldExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 83
+    },
+    {
+      "name": "HandleTypecastExpr",
+      "signature": "llvm::Value* HandleTypecastExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 113
+    },
+    {
+      "name": "HandleTupleExpr",
+      "signature": "llvm::Value* HandleTupleExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 119
+    },
+    {
+      "name": "HandleVArrayExpr",
+      "signature": "llvm::Value* HandleVArrayExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 130
+    },
+    {
+      "name": "HandleVArrayBuilderExpr",
+      "signature": "llvm::Value* HandleVArrayBuilderExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 136
+    },
+    {
+      "name": "HandleIntrinsicExpr",
+      "signature": "llvm::Value* HandleIntrinsicExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 142
+    },
+    {
+      "name": "HandleRawArrayLiteralInitExpr",
+      "signature": "llvm::Value* HandleRawArrayLiteralInitExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 148
+    },
+    {
+      "name": "HandleRawArrayAllocateExpr",
+      "signature": "llvm::Value* HandleRawArrayAllocateExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 154
+    },
+    {
+      "name": "HandleRawArrayInitByValueExpr",
+      "signature": "llvm::Value* HandleRawArrayInitByValueExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 160
+    },
+    {
+      "name": "HandleInstanceOfExpr",
+      "signature": "llvm::Value* HandleInstanceOfExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 166
+    },
+    {
+      "name": "HandleSpawnExpr",
+      "signature": "llvm::Value* HandleSpawnExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 172
+    },
+    {
+      "name": "HandleGetExceptionExpr",
+      "signature": "llvm::Value* HandleGetExceptionExpr(IRBuilder2& irBuilder, const CHIR::Expression&)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 178
+    },
+    {
+      "name": "HandleTransformToGenericExpr",
+      "signature": "llvm::Value* HandleTransformToGenericExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 183
+    },
+    {
+      "name": "HandleBoxExpr",
+      "signature": "llvm::Value* HandleBoxExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 213
+    },
+    {
+      "name": "HandleUnBoxExpr",
+      "signature": "llvm::Value* HandleUnBoxExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 264
+    },
+    {
+      "name": "HandleTransformToConcreteExpr",
+      "signature": "llvm::Value* HandleTransformToConcreteExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 301
+    },
+    {
+      "name": "HandleUnBoxToRefExpr",
+      "signature": "llvm::Value* HandleUnBoxToRefExpr(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 367
+    },
+    {
+      "name": "HandleGetRTTI",
+      "signature": "llvm::Value* HandleGetRTTI(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 381
+    },
+    {
+      "name": "HandleGetRTTIStatic",
+      "signature": "llvm::Value* HandleGetRTTIStatic(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 389
+    },
+    {
+      "name": "HandleOthersExpression",
+      "signature": "llvm::Value* HandleOthersExpression(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "line": 400
+    },
+    {
+      "name": "HandleExitExpression",
+      "signature": "llvm::Value* HandleExitExpression(IRBuilder2& irBuilder, const CHIR::Exit& exitExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/TerminatorExprDispatcher.cpp",
+      "line": 29
+    },
+    {
+      "name": "HandleTerminatorExpression",
+      "signature": "llvm::Value* HandleTerminatorExpression(IRBuilder2& irBuilder, const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/TerminatorExprDispatcher.cpp",
+      "line": 79
+    },
+    {
+      "name": "HandleNegExpression",
+      "signature": "llvm::Value* HandleNegExpression(IRBuilder2& irBuilder, llvm::Value* value)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/UnaryExprDispatcher.cpp",
+      "line": 17
+    },
+    {
+      "name": "HandleNonOverflowUnaryExpression",
+      "signature": "llvm::Value* HandleNonOverflowUnaryExpression(IRBuilder2& irBuilder, const CHIRUnaryExprWrapper& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/UnaryExprDispatcher.cpp",
+      "line": 25
+    },
+    {
+      "name": "HandleUnaryExpression",
+      "signature": "llvm::Value* HandleUnaryExpression(IRBuilder2& irBuilder, const CHIRUnaryExprWrapper& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/ExprDispatcher/UnaryExprDispatcher.cpp",
+      "line": 46
+    },
+    {
+      "name": "GetCGIntrinsicKind",
+      "signature": "CGIntrinsicKind GetCGIntrinsicKind(CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 26
+    },
+    {
+      "name": "HandleSyscallIntrinsicArguments",
+      "signature": "std::vector<CGValue*> HandleSyscallIntrinsicArguments(const IRBuilder2& irBuilder, const std::vector<CHIR::Value*>& nodeArgs)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 85
+    },
+    {
+      "name": "GenerateExceptionCatchIntrinsics",
+      "signature": "llvm::Value* GenerateExceptionCatchIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 96
+    },
+    {
+      "name": "GenerateArrayIndex",
+      "signature": "llvm::Value* GenerateArrayIndex(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic, bool isChecked)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 109
+    },
+    {
+      "name": "GenerateVarrayIntrinsics",
+      "signature": "llvm::Value* GenerateVarrayIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 132
+    },
+    {
+      "name": "GenerateArrayGetElemRef",
+      "signature": "llvm::Value* GenerateArrayGetElemRef(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic, bool isChecked)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 172
+    },
+    {
+      "name": "ArrayMemCpyOrCopyTo",
+      "signature": "void ArrayMemCpyOrCopyTo(IRBuilder2& irBuilder, const ArrayCopyToInfo& arrayCopyToInfo)",
+      "description": "Create a memcpy or copyto by the specified ArrayCopyToInfo. Since the restriction of `memcpy` and `copyto`, we have to split the array as small chunks if the array size >= 2G, and `memcpy` or `copyto` each chunk. var iterator = 0 while (iterator + 2G ) < copylen) { copyTo(src,                 // address of the source array (i8Ptr) dst,                 // address of the destination array (i8Ptr) srcArrPtr,           // address of the source array (arrayTypePtr) dstArrPtr,           // address of the destination array (arrayTypePtr) 2G,                  // size to memcpy or copyto elemType,            // array element type srcIndex + iterator, // start index of source array dstIndex + iterator) // start index of destination array iterator += 2G } copyTo(src, dst, srcArrPtr, dstArrPtr, elemType, copylen - iterator, srcIndex + iterator ,dstIndex + iterator)",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 215
+    },
+    {
+      "name": "CallArrayIntrinsicCopyTo",
+      "signature": "void CallArrayIntrinsicCopyTo(IRBuilder2& irBuilder, const ArrayPosition& dst, const ArrayPosition& src,\n    llvm::Value* copyLen, const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 271
+    },
+    {
+      "name": "GenerateArrayCopyTo",
+      "signature": "void GenerateArrayCopyTo(IRBuilder2& irBuilder, const std::vector<CHIR::Value*>& nodeArgs)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 290
+    },
+    {
+      "name": "CallArrayIntrinsicCopy",
+      "signature": "llvm::Value* CallArrayIntrinsicCopy(IRBuilder2& irBuilder, const CGValue& srcArr, const CGType& elemType, const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 316
+    },
+    {
+      "name": "IsVArrayPtrType",
+      "signature": "inline bool IsVArrayPtrType(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 339
+    },
+    {
+      "name": "InstrumentPointerOps",
+      "signature": "inline void InstrumentPointerOps(IRBuilder2& irBuilder, const std::string& instFunc, llvm::Value* ptr, llvm::Value* typeSize)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 344
+    },
+    {
+      "name": "InsertAsanInstrument",
+      "signature": "inline void InsertAsanInstrument([[maybe_unused]] const CGModule& cgMod, [[maybe_unused]] IRBuilder2& irBuilder,\n    [[maybe_unused]] const CHIRIntrinsicWrapper& intrinsic, [[maybe_unused]] llvm::Value* gep,\n    [[maybe_unused]] const std::string& asanFunc)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 356
+    },
+    {
+      "name": "GenerateVectorIntrinsics",
+      "signature": "llvm::Value* GenerateVectorIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 373
+    },
+    {
+      "name": "GenerateMathIntrinsics",
+      "signature": "llvm::Value* GenerateMathIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 395
+    },
+    {
+      "name": "GenerateInteropIntrinsics",
+      "signature": "llvm::Value* GenerateInteropIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 404
+    },
+    {
+      "name": "ConvertCStringToCPointer",
+      "signature": "llvm::Value* ConvertCStringToCPointer(const IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 411
+    },
+    {
+      "name": "HandleValuePtr",
+      "signature": "inline llvm::Value* HandleValuePtr(IRBuilder2& irBuilder, llvm::Value* valPtr)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 417
+    },
+    {
+      "name": "GetPointerToWithSpecificAddrspace",
+      "signature": "inline llvm::Type* GetPointerToWithSpecificAddrspace(llvm::Type* srcType, unsigned dstAddrspace)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 431
+    },
+    {
+      "name": "CPointerGetAddress",
+      "signature": "llvm::Value* CPointerGetAddress(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 437
+    },
+    {
+      "name": "CPointerRead",
+      "signature": "llvm::Value* CPointerRead(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 448
+    },
+    {
+      "name": "CPointerWrite",
+      "signature": "llvm::Value* CPointerWrite(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 482
+    },
+    {
+      "name": "CPointerAdd",
+      "signature": "llvm::Value* CPointerAdd(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 526
+    },
+    {
+      "name": "BitCast",
+      "signature": "llvm::Value* BitCast(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 551
+    },
+    {
+      "name": "GenerateBuiltinCall",
+      "signature": "llvm::Value* GenerateBuiltinCall(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 560
+    },
+    {
+      "name": "GenerateArraySyscall",
+      "signature": "llvm::Value* GenerateArraySyscall(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 626
+    },
+    {
+      "name": "GeneratePreInitializeIntrinsics",
+      "signature": "llvm::Value* GeneratePreInitializeIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 674
+    },
+    {
+      "name": "GenerateRuntimeIntrinsics",
+      "signature": "llvm::Value* GenerateRuntimeIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 684
+    },
+    {
+      "name": "GenerateSyncIntrinsics",
+      "signature": "llvm::Value* GenerateSyncIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 690
+    },
+    {
+      "name": "GenerateStackTraceIntrinsics",
+      "signature": "llvm::Value* GenerateStackTraceIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 696
+    },
+    {
+      "name": "GenerateThreadInfoIntrinsics",
+      "signature": "llvm::Value* GenerateThreadInfoIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 702
+    },
+    {
+      "name": "GenerateFutureIntrinsics",
+      "signature": "llvm::Value* GenerateFutureIntrinsics(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 708
+    },
+    {
+      "name": "GenerateReflectIntrinsic",
+      "signature": "llvm::Value* GenerateReflectIntrinsic(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 714
+    },
+    {
+      "name": "GenerateCPointerInit",
+      "signature": "llvm::Value* GenerateCPointerInit(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 738
+    },
+    {
+      "name": "GenerateCStringInit",
+      "signature": "llvm::Value* GenerateCStringInit(const IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 751
+    },
+    {
+      "name": "GenerateInout",
+      "signature": "llvm::Value* GenerateInout(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 757
+    },
+    {
+      "name": "GenerateExclusiveScope",
+      "signature": "llvm::Value* GenerateExclusiveScope(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 780
+    },
+    {
+      "name": "GenerateIntrinsic",
+      "signature": "llvm::Value* GenerateIntrinsic(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "line": 790
+    },
+    {
+      "name": "IsOverflowIntrinsic",
+      "signature": "inline bool IsOverflowIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 62
+    },
+    {
+      "name": "IsArrayIntrinsic",
+      "signature": "inline bool IsArrayIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 68
+    },
+    {
+      "name": "IsVectorIntrinsic",
+      "signature": "inline bool IsVectorIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 77
+    },
+    {
+      "name": "IsPreInitializeIntrinsic",
+      "signature": "inline bool IsPreInitializeIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 82
+    },
+    {
+      "name": "IsSourceIntrinsic",
+      "signature": "inline bool IsSourceIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 88
+    },
+    {
+      "name": "IsBuiltinIntrinsic",
+      "signature": "inline bool IsBuiltinIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 118
+    },
+    {
+      "name": "IsFutureIntrinsic",
+      "signature": "inline bool IsFutureIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 123
+    },
+    {
+      "name": "IsSyncIntrinsic",
+      "signature": "inline bool IsSyncIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 131
+    },
+    {
+      "name": "IsMathIntrinsic",
+      "signature": "inline bool IsMathIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 140
+    },
+    {
+      "name": "IsStackTraceIntrinsic",
+      "signature": "inline bool IsStackTraceIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 145
+    },
+    {
+      "name": "IsThreadInfoIntrinsic",
+      "signature": "inline bool IsThreadInfoIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 153
+    },
+    {
+      "name": "IsReflectIntrinsic",
+      "signature": "inline bool IsReflectIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 161
+    },
+    {
+      "name": "IsVArrayIntrinsic",
+      "signature": "inline bool IsVArrayIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 169
+    },
+    {
+      "name": "IsRuntimeIntrinsic",
+      "signature": "inline bool IsRuntimeIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 174
+    },
+    {
+      "name": "IsExceptionCatchIntrinsic",
+      "signature": "inline bool IsExceptionCatchIntrinsic(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "line": 180
+    },
+    {
+      "name": "GenObjTyMetaForVirtualCall",
+      "signature": "llvm::MDTuple* GenObjTyMetaForVirtualCall(IRBuilder2& irBuilder, const CHIR::Type& ty)",
+      "description": "",
+      "file": "src/CodeGen/Base/InvokeImpl.cpp",
+      "line": 27
+    },
+    {
+      "name": "VirtualCallCanBeHoisted",
+      "signature": "inline bool VirtualCallCanBeHoisted(IRBuilder2& irBuilder, const CHIRCallExpr& callExprWrapper)",
+      "description": "",
+      "file": "src/CodeGen/Base/InvokeImpl.cpp",
+      "line": 40
+    },
+    {
+      "name": "GenerateFuncPtrForNonAutoEnv",
+      "signature": "llvm::Value* GenerateFuncPtrForNonAutoEnv(IRBuilder2& irBuilder, llvm::Value* thisTI, CHIRInvokeExpr& invokeExpr)",
+      "description": "",
+      "file": "src/CodeGen/Base/InvokeImpl.cpp",
+      "line": 48
+    },
+    {
+      "name": "GenerateFuncPtrForAutoEnv",
+      "signature": "llvm::Value* GenerateFuncPtrForAutoEnv(IRBuilder2& irBuilder, CHIRInvokeWrapper& invoke)",
+      "description": "",
+      "file": "src/CodeGen/Base/InvokeImpl.cpp",
+      "line": 92
+    },
+    {
+      "name": "GenIRToUnboxResult",
+      "signature": "void GenIRToUnboxResult(IRBuilder2& irBuilder, const CHIRInvokeWrapper& invoke)",
+      "description": "",
+      "file": "src/CodeGen/Base/InvokeImpl.cpp",
+      "line": 106
+    },
+    {
+      "name": "GenerateBooleanOperation",
+      "signature": "llvm::Value* GenerateBooleanOperation(IRBuilder2& irBuilder, const CHIRBinaryExprWrapper& binOp)",
+      "description": "",
+      "file": "src/CodeGen/Base/LogicalOpImpl.cpp",
+      "line": 20
+    },
+    {
+      "name": "IsIncOrDec",
+      "signature": "bool IsIncOrDec(const CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/OverflowDispatcher.cpp",
+      "line": 66
+    },
+    {
+      "name": "GenerateOverflowWrappingArithmeticOp",
+      "signature": "llvm::Value* GenerateOverflowWrappingArithmeticOp(IRBuilder2& irBuilder, const CHIR::ExprKind& kind, const CHIR::Type* ty, const std::vector<CGValue*>& argGenValues)",
+      "description": "",
+      "file": "src/CodeGen/Base/OverflowDispatcher.cpp",
+      "line": 84
+    },
+    {
+      "name": "GenerateOverflowApply",
+      "signature": "llvm::Value* GenerateOverflowApply(IRBuilder2& irBuilder, const CHIRIntrinsicWrapper& intrinsic)",
+      "description": "",
+      "file": "src/CodeGen/Base/OverflowDispatcher.cpp",
+      "line": 99
+    },
+    {
+      "name": "GenerateCheckSpawnResult",
+      "signature": "void GenerateCheckSpawnResult(IRBuilder2& irBuilder, llvm::Value* result)",
+      "description": "",
+      "file": "src/CodeGen/Base/SpawnExprImpl.cpp",
+      "line": 29
+    },
+    {
+      "name": "GenerateSpawnWithExecuteFuture",
+      "signature": "llvm::Value* GenerateSpawnWithExecuteFuture(IRBuilder2& irBuilder, const CHIRSpawnWrapper& spawn)",
+      "description": "",
+      "file": "src/CodeGen/Base/SpawnExprImpl.cpp",
+      "line": 46
+    },
+    {
+      "name": "GenerateSpawnWithExecuteClosure",
+      "signature": "llvm::Value* GenerateSpawnWithExecuteClosure(IRBuilder2& irBuilder, const CHIRSpawnWrapper& spawn)",
+      "description": "",
+      "file": "src/CodeGen/Base/SpawnExprImpl.cpp",
+      "line": 81
+    },
+    {
+      "name": "GenerateOptionLikeT",
+      "signature": "llvm::Value* GenerateOptionLikeT(IRBuilder2& irBuilder, const CHIR::Tuple& tuple)",
+      "description": "",
+      "file": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "line": 97
+    },
+    {
+      "name": "GenerateOptionLikeRef",
+      "signature": "llvm::Value* GenerateOptionLikeRef(IRBuilder2& irBuilder, const CHIR::Tuple& tuple)",
+      "description": "",
+      "file": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "line": 134
+    },
+    {
+      "name": "GenerateOptionLikeNonRef",
+      "signature": "llvm::Value* GenerateOptionLikeNonRef(IRBuilder2& irBuilder, const CHIR::Tuple& tuple)",
+      "description": "",
+      "file": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "line": 148
+    },
+    {
+      "name": "GenerateAssociatedNonRefEnum",
+      "signature": "llvm::Value* GenerateAssociatedNonRefEnum(IRBuilder2& irBuilder, const CHIR::Tuple& tuple)",
+      "description": "",
+      "file": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "line": 185
+    },
+    {
+      "name": "GenerateCommonEnum",
+      "signature": "llvm::Value* GenerateCommonEnum(IRBuilder2& irBuilder, const CHIR::Tuple& tuple)",
+      "description": "",
+      "file": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "line": 207
+    },
+    {
+      "name": "StringIntX",
+      "signature": "std::string StringIntX(Triple::ArchType archType, const CHIR::IntType& intTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 28
+    },
+    {
+      "name": "NeedsIntToUIntConversion",
+      "signature": "bool NeedsIntToUIntConversion(IRBuilder2& irBuilder, const CHIR::IntType& srcTy, const CHIR::Type::TypeKind typeKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 79
+    },
+    {
+      "name": "NeedsUIntToIntConversion",
+      "signature": "bool NeedsUIntToIntConversion(IRBuilder2& irBuilder, const CHIR::Type& srcTy, const CHIR::Type::TypeKind typeKind)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 96
+    },
+    {
+      "name": "GenerateIntegerToFloatConvExpr",
+      "signature": "llvm::Value* GenerateIntegerToFloatConvExpr(IRBuilder2& irBuilder, llvm::Value* srcValue, llvm::Type* targetType, const CHIR::IntType& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 111
+    },
+    {
+      "name": "GenerateFloatConvExpr",
+      "signature": "llvm::Value* GenerateFloatConvExpr(IRBuilder2& irBuilder, llvm::Value* srcValue, llvm::Type* targetType,\n    const CHIR::NumericType& srcTy, const CHIR::NumericType& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 120
+    },
+    {
+      "name": "IsUInt2Int",
+      "signature": "inline bool IsUInt2Int(const CHIR::IntType& srcTy, const CHIR::IntType& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 129
+    },
+    {
+      "name": "IsInt2UInt",
+      "signature": "inline bool IsInt2UInt(const CHIR::IntType& srcTy, const CHIR::IntType& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 134
+    },
+    {
+      "name": "IsInt2Int",
+      "signature": "inline bool IsInt2Int(const CHIR::IntType& srcTy, const CHIR::IntType& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 139
+    },
+    {
+      "name": "IsUInt2UInt",
+      "signature": "inline bool IsUInt2UInt(const CHIR::IntType& srcTy, const CHIR::IntType& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 144
+    },
+    {
+      "name": "GenerateCondCheckInfiniteOrNaN",
+      "signature": "llvm::Value* GenerateCondCheckInfiniteOrNaN(IRBuilder2& irBuilder, llvm::Value& srcValue, const CHIR::NumericType& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 190
+    },
+    {
+      "name": "GenerateCondCheckLowerBound",
+      "signature": "template <typename SrcT>\nllvm::Value* GenerateCondCheckLowerBound(IRBuilder2& irBuilder, const CGType& targetType, llvm::Value& srcValue, const SrcT& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 213
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<SrcT, CHIR::IntType>)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 219
+    },
+    {
+      "name": "GenerateCondCheckUpperBound",
+      "signature": "template <typename SrcT>\nllvm::Value* GenerateCondCheckUpperBound(IRBuilder2& irBuilder, const CGType& targetType, llvm::Value& srcValue, const SrcT& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 251
+    },
+    {
+      "name": "GenerateFloatToIntegerConvExpr",
+      "signature": "llvm::Value* GenerateFloatToIntegerConvExpr(IRBuilder2& irBuilder, const OverflowStrategy& strategy,\n    llvm::Value& origSrcValue, const CGType& targetType, const CHIR::FloatType& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 304
+    },
+    {
+      "name": "GenerateIntegerConversionExpr",
+      "signature": "llvm::Value* GenerateIntegerConversionExpr(IRBuilder2& irBuilder, const OverflowStrategy& strategy,\n    llvm::Value& srcValue, const CGType& targetType, const CHIR::IntType& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 371
+    },
+    {
+      "name": "GenerateUnicodeScalarValueCheck",
+      "signature": "void GenerateUnicodeScalarValueCheck(IRBuilder2& irBuilder, llvm::Value* srcValue, const CHIR::Type& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 397
+    },
+    {
+      "name": "GenerateIntegerToRuneTypeCast",
+      "signature": "llvm::Value* GenerateIntegerToRuneTypeCast(IRBuilder2& irBuilder, llvm::Value* srcValue, const CHIR::Type& srcTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 447
+    },
+    {
+      "name": "GenerateGenericTypeCast",
+      "signature": "llvm::Value* GenerateGenericTypeCast(IRBuilder2& irBuilder, const CGValue& cgSrcValue,\n    const CHIR::Type& srcTy, const CHIR::Type& targetTy)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 463
+    },
+    {
+      "name": "GenerateTypeCast",
+      "signature": "llvm::Value* GenerateTypeCast(IRBuilder2& irBuilder, const CHIRTypeCastWrapper& typeCast)",
+      "description": "",
+      "file": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "line": 586
+    },
+    {
+      "name": "GenerateConstantVArray",
+      "signature": "llvm::Value* GenerateConstantVArray(const IRBuilder2& irBuilder, const CHIR::VArray& varray, const std::string& serialized)",
+      "description": "",
+      "file": "src/CodeGen/Base/VArrayExprImpl.cpp",
+      "line": 28
+    },
+    {
+      "name": "CreateFunctionWrapperForNoBasePtrCases",
+      "signature": "llvm::Function* CreateFunctionWrapperForNoBasePtrCases(const CHIR::Value* chirFunc, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 24
+    },
+    {
+      "name": "CreateFunctionWrapperForNormalCases",
+      "signature": "void CreateFunctionWrapperForNormalCases(llvm::Function* function, llvm::Function* wrapperF, const CGFunctionType& cgType, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 37
+    },
+    {
+      "name": "CreateFunctionWrapper",
+      "signature": "llvm::Function* CreateFunctionWrapper(llvm::Function* function, const CGFunctionType* cgType, const CHIR::Value* chirFunc, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 82
+    },
+    {
+      "name": "CompareType",
+      "signature": "bool CompareType(llvm::Type* t1, llvm::Type* t2)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 214
+    },
+    {
+      "name": "EraseReplaceableInsts",
+      "signature": "void EraseReplaceableInsts(llvm::Function& function, const std::vector<llvm::Instruction*>& insts)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 236
+    },
+    {
+      "name": "GetNearestCommonAncestorOfBasicBlocks",
+      "signature": "llvm::BasicBlock* GetNearestCommonAncestorOfBasicBlocks(const std::set<llvm::BasicBlock*>& bbs)",
+      "description": "",
+      "file": "src/CodeGen/CGFunction.cpp",
+      "line": 254
+    },
+    {
+      "name": "SetCFFIStub",
+      "signature": "inline void SetCFFIStub(const CHIR::Value& func, llvm::Function* function)",
+      "description": "",
+      "file": "src/CodeGen/CGModule.cpp",
+      "line": 212
+    },
+    {
+      "name": "AddToGenericParamMapUnderExtendScope",
+      "signature": "void AddToGenericParamMapUnderExtendScope(const llvm::Function* function, std::unique_ptr<CGFunction>& cgFunc,\n    const CHIR::FuncBase& f, std::optional<size_t> outerTIIdx)",
+      "description": "",
+      "file": "src/CodeGen/CGModule.cpp",
+      "line": 229
+    },
+    {
+      "name": "AddToGenericParamMapWithOuterTI",
+      "signature": "void AddToGenericParamMapWithOuterTI(const llvm::Function* function, std::unique_ptr<CGFunction>& cgFunc,\n    const CHIR::Value& func, std::optional<size_t> outerTIIdx)",
+      "description": "",
+      "file": "src/CodeGen/CGModule.cpp",
+      "line": 252
+    },
+    {
+      "name": "GenTypeInfoFns",
+      "signature": "llvm::Function* GenTypeInfoFns(llvm::FunctionType* fieldFnType, CGModule& cgMod, const std::string& funcName,\n    const std::unordered_map<const CHIR::GenericType*, size_t>& outerGTIdxMap, const CHIR::Type& memberType,\n    const std::string& memberName)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypeInfo.cpp",
+      "line": 11
+    },
+    {
+      "name": "GenSuperFnOfTypeTemplate",
+      "signature": "llvm::Constant* GenSuperFnOfTypeTemplate(CGModule& cgMod, const std::string& funcName, const CHIR::Type& superType,\n    const std::vector<CHIR::GenericType*>& typeArgs)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypeInfo.cpp",
+      "line": 47
+    },
+    {
+      "name": "GenFieldsFnsOfTypeTemplate",
+      "signature": "llvm::Constant* GenFieldsFnsOfTypeTemplate(CGModule& cgMod, const std::string& funcPrefixName, const std::vector<llvm::Constant*>& fieldsFn)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypeInfo.cpp",
+      "line": 66
+    },
+    {
+      "name": "HandleShortcutBranch",
+      "signature": "inline void HandleShortcutBranch(IRBuilder2& irBuilder, llvm::Value* condition, const std::string& prefix)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypes/CJNativeCGExtensionDef.cpp",
+      "line": 38
+    },
+    {
+      "name": "IsSameRootPackage",
+      "signature": "bool IsSameRootPackage(const std::string& packageName1, const std::string& packageName2)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypes/CJNativeCGExtensionDef.cpp",
+      "line": 495
+    },
+    {
+      "name": "GetOrderedParentTypesRecusively",
+      "signature": "void GetOrderedParentTypesRecusively(CHIR::ClassType& type, std::list<const CHIR::ClassType*>& parents, CHIR::CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CGTypes/CJNativeCGExtensionDef.cpp",
+      "line": 550
+    },
+    {
+      "name": "GetSubCHIRPackageIdx",
+      "signature": "std::size_t GetSubCHIRPackageIdx(std::size_t splitNum)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "line": 36
+    },
+    {
+      "name": "FindTargetSubCHIRPackage",
+      "signature": "auto FindTargetSubCHIRPackage(const CHIR::Value& chirValue,\n    const std::set<SubCHIRPackage, SubCHIRPackageCmp>& subCHIRPackagesSet,\n    const std::map<std::string, std::size_t>& cache)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "line": 120
+    },
+    {
+      "name": "SplitSpecialFuncs",
+      "signature": "void SplitSpecialFuncs(CHIR::Func& globalInitFunc, CHIR::Func& globalInitLiteralFunc,\n    const std::vector<CHIR::Func*>& toAnyFuncs, std::set<SubCHIRPackage, SubCHIRPackageCmp>& subCHIRPackagesSet,\n    std::map<std::string, std::size_t>& cache)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "line": 133
+    },
+    {
+      "name": "SplitNormalFunc",
+      "signature": "void SplitNormalFunc(const std::multimap<std::size_t, CHIR::Func*>& sortedChirFuncs,\n    std::set<SubCHIRPackage, SubCHIRPackageCmp>& subCHIRPackagesSet, std::map<std::string, std::size_t>& cache)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "line": 154
+    },
+    {
+      "name": "SplitForeign",
+      "signature": "void SplitForeign(const CHIR::Package& chirPkg, std::set<SubCHIRPackage, SubCHIRPackageCmp>& subCHIRPackagesSet,\n    std::map<std::string, std::size_t>& cache)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "line": 169
+    },
+    {
+      "name": "IsStructPtrTy",
+      "signature": "inline bool IsStructPtrTy(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 29
+    },
+    {
+      "name": "GetArgType",
+      "signature": "inline llvm::Type* GetArgType(const llvm::Function* func, unsigned idx)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 42
+    },
+    {
+      "name": "IsMetCType",
+      "signature": "bool IsMetCType(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 48
+    },
+    {
+      "name": "GetCGType",
+      "signature": "CGType* GetCGType(CGModule& cgMod, const llvm::Type& llvmTy)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 66
+    },
+    {
+      "name": "FillWithMemory",
+      "signature": "static inline void FillWithMemory(std::vector<WordClass>& wordClasses)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 479
+    },
+    {
+      "name": "UnifyWordClass",
+      "signature": "static void UnifyWordClass(std::vector<WordClass>::iterator wordi, WordClass newClass)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 484
+    },
+    {
+      "name": "AsBits",
+      "signature": "static inline size_t AsBits(size_t bytes)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "line": 504
+    },
+    {
+      "name": "IsClassForBoxType",
+      "signature": "inline bool IsClassForBoxType(const std::string& className)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeGenMetadata.cpp",
+      "line": 24
+    },
+    {
+      "name": "GetEnumKindName",
+      "signature": "std::string GetEnumKindName(CGModule& cgMod, const CHIR::EnumDef& ed)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeGenMetadata.cpp",
+      "line": 28
+    },
+    {
+      "name": "GetSRetMode",
+      "signature": "uint8_t GetSRetMode(const CHIR::Type& retTy, const CodeGen::CGFunction& cgFunc)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeGenMetadata.cpp",
+      "line": 51
+    },
+    {
+      "name": "DoSimpleCast",
+      "signature": "llvm::Value* DoSimpleCast(IRBuilder2& irBuilder, const CGValue& srcValue, const CGType& destType)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 26
+    },
+    {
+      "name": "CreateSRetGeneric",
+      "signature": "llvm::Value* CreateSRetGeneric(IRBuilder2& irBuilder, const CGType& returnCGType, const CHIR::Type& retValType)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 180
+    },
+    {
+      "name": "ConvertArgsType",
+      "signature": "void ConvertArgsType(llvm::IRBuilder<>& irBuilder, const llvm::Function* func, std::vector<llvm::Value*>& args)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 379
+    },
+    {
+      "name": "IsLoadExprForAllocatedGenericRef",
+      "signature": "bool IsLoadExprForAllocatedGenericRef(const CHIR::Expression& chirExpr)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 728
+    },
+    {
+      "name": "CreateArrayMemSet",
+      "signature": "void CreateArrayMemSet(IRBuilder2& irBuilder, const ByteArrayInfo& arrInfo, llvm::Value* value)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1260
+    },
+    {
+      "name": "InitByteArrayData",
+      "signature": "void InitByteArrayData(IRBuilder2& irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value, llvm::Type* arrayType)",
+      "description": "Initialize an array with `memset`. Since the restriction of `memset`, we have to split the array as small chunks if the array size >= 2GB, and initialize each chunk. -------------- Pseudocode in Cangjie ------------- var iterator = 0 while(iterator + 2GB) < arrayLen) { memset(arrayPtr, // address of the array 2GB,       // size to memset iterator, // start index to memset of the array value)    // value to fill into the array iterator += 2GB } memset(arrayPtr, arrayLen - iterator, iterator, value)",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1290
+    },
+    {
+      "name": "InitArrayDataUG",
+      "signature": "void InitArrayDataUG(IRBuilder2& irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value,\n    llvm::Type* arrayType, const CHIR::RawArrayType& arrTy)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1339
+    },
+    {
+      "name": "InitArrayData",
+      "signature": "void InitArrayData(IRBuilder2& irBuilder, llvm::Value* arrPtr, llvm::Value* arrayLen, llvm::Value* value, llvm::Type* arrayType)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1381
+    },
+    {
+      "name": "GetOptionLikeNonRefAssociatedValue",
+      "signature": "llvm::Value* GetOptionLikeNonRefAssociatedValue(IRBuilder2& irBuilder, const CHIR::Type& enumType,\n    const CHIR::Type& associatedValueType, llvm::Value* enumValueWithTI)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1577
+    },
+    {
+      "name": "GetCommonEnumAssociatedValue",
+      "signature": "llvm::Value* GetCommonEnumAssociatedValue(IRBuilder2& irBuilder, const CHIR::Field& field, const CGValue& cgEnum)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1593
+    },
+    {
+      "name": "GetZeroSizeEnumAssociatedValue",
+      "signature": "llvm::Value* GetZeroSizeEnumAssociatedValue(IRBuilder2& irBuilder, const CHIR::Field& field, const CGValue& cgEnum)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1652
+    },
+    {
+      "name": "GetAssociatedNonRefEnumAssociatedValue",
+      "signature": "llvm::Value* GetAssociatedNonRefEnumAssociatedValue(IRBuilder2& irBuilder, const CHIR::Field& field, const CGValue& cgEnum)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "line": 1662
+    },
+    {
+      "name": "IsPlatformDependent",
+      "signature": "bool IsPlatformDependent(CHIR::IntrinsicKind intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 37
+    },
+    {
+      "name": "GenerateIntrinsicFunctionDecl",
+      "signature": "inline llvm::Function* GenerateIntrinsicFunctionDecl(IRBuilder2& irBuilder, llvm::Type* retType, const std::string& name, const std::vector<CGValue*>& parameters,\n    const std::vector<std::string>& attributes)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 522
+    },
+    {
+      "name": "GetGCIntrinsicAlloc",
+      "signature": "llvm::Function* GetGCIntrinsicAlloc(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 692
+    },
+    {
+      "name": "CreateImplicitUsedFuncCall",
+      "signature": "inline void CreateImplicitUsedFuncCall(IRBuilder2& irBuilder, const std::string& funcMangledName, const std::vector<llvm::Value*>& args)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 810
+    },
+    {
+      "name": "CreateExceptionAndThrow",
+      "signature": "inline void CreateExceptionAndThrow(IRBuilder2& irBuilder, const std::string& exceptionClassName, const std::string& exceptionInitFuncName)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 819
+    },
+    {
+      "name": "GetRealUUIDForAutoEnvClass",
+      "signature": "llvm::Value* GetRealUUIDForAutoEnvClass(IRBuilder2& irBuilder, llvm::Value* obj)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "line": 1488
+    },
+    {
+      "name": "GenerateTupleTypeCast",
+      "signature": "llvm::Value* GenerateTupleTypeCast(IRBuilder2& irBuilder, const CGValue& srcCGValue, const CGType& targetCGType)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/CJNativeTypeCastImpl.cpp",
+      "line": 13
+    },
+    {
+      "name": "CreatePrintStackTraceCall",
+      "signature": "void CreatePrintStackTraceCall(IRBuilder2& irBuilder, llvm::Value* exceptionValue)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 24
+    },
+    {
+      "name": "GenerateEntryFunction",
+      "signature": "llvm::Function* GenerateEntryFunction(CGModule& cgMod, llvm::Function& userMain)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 203
+    },
+    {
+      "name": "EmitMain",
+      "signature": "void EmitMain(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 250
+    },
+    {
+      "name": "GetGVResetCallBack",
+      "signature": "llvm::Function* GetGVResetCallBack(CGModule& cgMod, llvm::FunctionType* callBackFuncType)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 294
+    },
+    {
+      "name": "CollectDependentPackages",
+      "signature": "void CollectDependentPackages(llvm::Function& func, std::vector<std::string>& giList)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 313
+    },
+    {
+      "name": "CallDependentPackageGlobalResetCall",
+      "signature": "void CallDependentPackageGlobalResetCall(IRBuilder2 & irBuilder)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 342
+    },
+    {
+      "name": "CreatePackageInitFlagResetFunction",
+      "signature": "llvm::Function* CreatePackageInitFlagResetFunction(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 358
+    },
+    {
+      "name": "RegisterExceptionRaiser",
+      "signature": "void RegisterExceptionRaiser(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 399
+    },
+    {
+      "name": "CreatePackageInitResetFunction",
+      "signature": "void CreatePackageInitResetFunction(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 423
+    },
+    {
+      "name": "CreateLLVMUsedGVs",
+      "signature": "void CreateLLVMUsedGVs(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 494
+    },
+    {
+      "name": "ReplaceFunction",
+      "signature": "void ReplaceFunction(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 517
+    },
+    {
+      "name": "InlineFunction",
+      "signature": "void InlineFunction(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 607
+    },
+    {
+      "name": "GetReadOnlyArrayKlassInfo",
+      "signature": "llvm::Constant* GetReadOnlyArrayKlassInfo(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 675
+    },
+    {
+      "name": "InitializeCjStringLiteral",
+      "signature": "void InitializeCjStringLiteral(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 705
+    },
+    {
+      "name": "TraverseAndGenerateCallSetFrom",
+      "signature": "void TraverseAndGenerateCallSetFrom(std::set<llvm::CallGraphNode*>& ret, llvm::CallGraphNode* root)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 784
+    },
+    {
+      "name": "GenerateBinarySectionInfo",
+      "signature": "void GenerateBinarySectionInfo(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "line": 804
+    },
+    {
+      "name": "RemovePathPrefix",
+      "signature": "std::string RemovePathPrefix(const std::string& absolutePath, const std::vector<std::string>& removedPathPrefix)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 26
+    },
+    {
+      "name": "GenerateLinkageName",
+      "signature": "std::string GenerateLinkageName(const CHIR::GlobalVar& variable)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 57
+    },
+    {
+      "name": "GetOptionLikeArgTy",
+      "signature": "const CHIR::Type* GetOptionLikeArgTy(const CHIR::EnumType& enumTy, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 76
+    },
+    {
+      "name": "IsBoxSelf",
+      "signature": "bool IsBoxSelf(const CHIR::Type& ty, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 85
+    },
+    {
+      "name": "IsParaInitFunc",
+      "signature": "bool IsParaInitFunc(const CHIR::Value& chirFunc)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 101
+    },
+    {
+      "name": "GetOuterTypeOfMemberFunc",
+      "signature": "static const CHIR::Type* GetOuterTypeOfMemberFunc(const CHIR::Func& func)",
+      "description": "",
+      "file": "src/CodeGen/DIBuilder.cpp",
+      "line": 208
+    },
+    {
+      "name": "EmitBasicBlockIR",
+      "signature": "void EmitBasicBlockIR(CGModule& cgMod, const CHIR::Block& chirBB)",
+      "description": "",
+      "file": "src/CodeGen/EmitBasicBlockIR.cpp",
+      "line": 139
+    },
+    {
+      "name": "EmitExpressionIR",
+      "signature": "void EmitExpressionIR(CGModule& cgMod, std::vector<CHIR::Expression*> chirExprs)",
+      "description": "",
+      "file": "src/CodeGen/EmitExpressionIR.cpp",
+      "line": 118
+    },
+    {
+      "name": "NeedProcessParamOnDemand",
+      "signature": "inline bool NeedProcessParamOnDemand(const CGModule& cgMod, const CHIR::FuncType& chirFuncTy, size_t index)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 29
+    },
+    {
+      "name": "ProcessParamOnDemand",
+      "signature": "inline llvm::Value* ProcessParamOnDemand(CGModule& cgMod, CHIR::Type& chirParamTy, llvm::Function::arg_iterator& arg, IRBuilder2& builder)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 33
+    },
+    {
+      "name": "InitIRBuilder",
+      "signature": "inline void InitIRBuilder(std::unique_ptr<IRBuilder2>& builder, CGModule& cgMod, const CHIR::Func& chirFunc, llvm::Function& llvmFunc)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 46
+    },
+    {
+      "name": "HandleCFuncParams",
+      "signature": "void HandleCFuncParams(CGModule& cgMod, const CHIR::Func& chirFunc, llvm::Function& llvmFunc)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 59
+    },
+    {
+      "name": "HandleFuncParams",
+      "signature": "void HandleFuncParams(CGModule& cgMod, const CHIR::Func& chirFunc, const CGFunction& cgFunc)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 102
+    },
+    {
+      "name": "BuildCFunc",
+      "signature": "inline void BuildCFunc(CGModule& cgMod, const CHIR::Value& chirFunc, const CGFunction& cgFunc, IRBuilder2& builder)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 119
+    },
+    {
+      "name": "BuildCJFunc",
+      "signature": "void BuildCJFunc(CGModule& cgMod, const CHIR::Func& chirFunc, const CGFunction& cgFunc)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 156
+    },
+    {
+      "name": "EmitFunctionIR",
+      "signature": "void EmitFunctionIR(CGModule& cgMod, CHIR::Func& chirFunc)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 232
+    },
+    {
+      "name": "EmitImportedCFuncIR",
+      "signature": "void EmitImportedCFuncIR(CGModule& cgMod, const std::vector<CHIR::ImportedFunc*>& importedCFuncs)",
+      "description": "",
+      "file": "src/CodeGen/EmitFunctionIR.cpp",
+      "line": 247
+    },
+    {
+      "name": "EmitGlobalVariableIR",
+      "signature": "void EmitGlobalVariableIR(CGModule& cgMod, const std::vector<CHIR::GlobalVar*>& chirGVs)",
+      "description": "",
+      "file": "src/CodeGen/EmitGlobalVariableIR.cpp",
+      "line": 78
+    },
+    {
+      "name": "DumpIRIfNeeded",
+      "signature": "static inline void DumpIRIfNeeded(const CGModule& cgMod, const std::string& suffix, size_t& subDirNum)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 56
+    },
+    {
+      "name": "GenerateExtensionDefs",
+      "signature": "void GenerateExtensionDefs(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 68
+    },
+    {
+      "name": "TopologicalSortStaticGIs",
+      "signature": "std::vector<llvm::Constant*> TopologicalSortStaticGIs(const CGContext& cgCtx, std::vector<llvm::Constant*> content)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 109
+    },
+    {
+      "name": "GenerateStaticGIs",
+      "signature": "void GenerateStaticGIs(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 138
+    },
+    {
+      "name": "KeepSomeTypesManually",
+      "signature": "void KeepSomeTypesManually(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 174
+    },
+    {
+      "name": "RecordCodeInfoInCodeGen",
+      "signature": "void RecordCodeInfoInCodeGen(const std::string& suffix, const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 207
+    },
+    {
+      "name": "TransformFFIs",
+      "signature": "void TransformFFIs(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 249
+    },
+    {
+      "name": "SpecifyPackageInitFunc",
+      "signature": "void SpecifyPackageInitFunc(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 259
+    },
+    {
+      "name": "SetSymbolLinkageType",
+      "signature": "void SetSymbolLinkageType(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 269
+    },
+    {
+      "name": "EmitTIOrTTForCustomDefs",
+      "signature": "void EmitTIOrTTForCustomDefs(CGModule& cgMod)",
+      "description": "generate TypeInfo or TypeTemplate for every CustomDef in sub package",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 296
+    },
+    {
+      "name": "EmitCJSDKVersion",
+      "signature": "void EmitCJSDKVersion(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 331
+    },
+    {
+      "name": "GenSubCHIRPackage",
+      "signature": "void GenSubCHIRPackage(CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 344
+    },
+    {
+      "name": "SaturatingIntegerValue",
+      "signature": "llvm::Value* SaturatingIntegerValue(IRBuilder2& irBuilder, const std::vector<llvm::Value*>& values, llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 497
+    },
+    {
+      "name": "GenerateMainRetVal",
+      "signature": "llvm::Value* GenerateMainRetVal(IRBuilder2& irBuilder, llvm::Value* userMainRetVal)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 525
+    },
+    {
+      "name": "CreateMainFunc",
+      "signature": "llvm::Function* CreateMainFunc(const CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 539
+    },
+    {
+      "name": "GenPackageModules",
+      "signature": "std::vector<std::unique_ptr<llvm::Module>> GenPackageModules(DefaultCompilerInstance& compilerInstance, bool enableIncrement)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 588
+    },
+    {
+      "name": "SavePackageModule",
+      "signature": "bool SavePackageModule(const llvm::Module& module, const std::string& bcFilePath)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 607
+    },
+    {
+      "name": "ClearPackageModules",
+      "signature": "void ClearPackageModules(std::vector<std::unique_ptr<llvm::Module>>& packageModules)",
+      "description": "",
+      "file": "src/CodeGen/EmitPackageIR.cpp",
+      "line": 612
+    },
+    {
+      "name": "HasNoUse",
+      "signature": "inline bool HasNoUse(const llvm::Value& value)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 24
+    },
+    {
+      "name": "TryPropagateLocalConstantVars",
+      "signature": "void TryPropagateLocalConstantVars(llvm::Module& module)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 29
+    },
+    {
+      "name": "EraseUselessLoad",
+      "signature": "void EraseUselessLoad(llvm::Function* function)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 71
+    },
+    {
+      "name": "EraseTmpMetadata",
+      "signature": "void EraseTmpMetadata(llvm::Function* function)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 79
+    },
+    {
+      "name": "EraseUnreachableBBs",
+      "signature": "void EraseUnreachableBBs(llvm::Function* function)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 85
+    },
+    {
+      "name": "EraseUselessAlloca",
+      "signature": "void EraseUselessAlloca(llvm::Function* function)",
+      "description": "",
+      "file": "src/CodeGen/EraseUselessIRs.cpp",
+      "line": 135
+    },
+    {
+      "name": "AddAttributeAtIndex",
+      "signature": "inline void AddAttributeAtIndex(llvm::CallBase* callBase, unsigned idx, llvm::Attribute attr)",
+      "description": "Attribute adder for llvm::CallBase",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 18
+    },
+    {
+      "name": "AddParamAttr",
+      "signature": "inline void AddParamAttr(llvm::CallBase* callBase, unsigned paramIdx, llvm::Attribute attr)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 27
+    },
+    {
+      "name": "AddRetAttr",
+      "signature": "inline void AddRetAttr(llvm::CallBase* callBase, llvm::Attribute attr)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 36
+    },
+    {
+      "name": "AddSRetAttribute",
+      "signature": "inline void AddSRetAttribute(llvm::CallBase* call)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 45
+    },
+    {
+      "name": "SetZExtAttrForCFunc",
+      "signature": "inline void SetZExtAttrForCFunc(llvm::CallBase& call)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 56
+    },
+    {
+      "name": "AddFnAttr",
+      "signature": "inline void AddFnAttr(llvm::Function* func, llvm::Attribute attr)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 80
+    },
+    {
+      "name": "AddByValAttribute",
+      "signature": "inline void AddByValAttribute(llvm::Argument* value, uint64_t align = 8)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 119
+    },
+    {
+      "name": "ShouldReturnVoid",
+      "signature": "inline bool ShouldReturnVoid(const CHIR::Func& func)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 132
+    },
+    {
+      "name": "SetSRetAttrForStructReturnType",
+      "signature": "inline void SetSRetAttrForStructReturnType(const CHIR::FuncType& chirFuncTy, llvm::Function& llvmFunc)",
+      "description": "",
+      "file": "src/CodeGen/IRAttribute.h",
+      "line": 145
+    },
+    {
+      "name": "func",
+      "signature": "for capturedVar with var of CHIR is like: func(%1: env)",
+      "description": "",
+      "file": "src/CodeGen/IRBuilder.cpp",
+      "line": 259
+    },
+    {
+      "name": "AllowFunctionBodyBeReplaced",
+      "signature": "inline bool AllowFunctionBodyBeReplaced(const llvm::Function& func)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 41
+    },
+    {
+      "name": "IsFileInitFuncName",
+      "signature": "inline bool IsFileInitFuncName(const std::string& funcName)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 46
+    },
+    {
+      "name": "CopyGlobalVariableTo",
+      "signature": "llvm::GlobalVariable* CopyGlobalVariableTo(llvm::Module& destModule, const std::string& name, const llvm::GlobalVariable& gv)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 51
+    },
+    {
+      "name": "UpdateCompileUnitWith",
+      "signature": "void UpdateCompileUnitWith(const llvm::Function& function, llvm::DICompileUnit& newCU)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 67
+    },
+    {
+      "name": "DeleteFuncBody",
+      "signature": "void DeleteFuncBody(llvm::Function* func)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 75
+    },
+    {
+      "name": "IsGVForExtensionDefs",
+      "signature": "bool IsGVForExtensionDefs(const llvm::GlobalVariable& gv)",
+      "description": "",
+      "file": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "line": 87
+    },
+    {
+      "name": "GetGenericArgsFromCHIRTypeHelper",
+      "signature": "void GetGenericArgsFromCHIRTypeHelper(const Cangjie::CHIR::Type& type, std::vector<size_t> path, std::vector<Cangjie::CodeGen::GenericTypeAndPath>& res)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 57
+    },
+    {
+      "name": "GetIntMaxOrMin",
+      "signature": "int64_t GetIntMaxOrMin(IRBuilder2& irBuilder, const CHIR::IntType& ty, bool isMax)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 80
+    },
+    {
+      "name": "UnwindGenericRelateType",
+      "signature": "std::vector<llvm::Metadata*> UnwindGenericRelateType(llvm::LLVMContext& llvmCtx, const CHIR::Type& ty)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 87
+    },
+    {
+      "name": "GetUIntMax",
+      "signature": "uint64_t GetUIntMax(IRBuilder2& irBuilder, const CHIR::IntType& ty)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 111
+    },
+    {
+      "name": "GetTypeName",
+      "signature": "std::string GetTypeName(const CGType* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 117
+    },
+    {
+      "name": "ConstantValueToString",
+      "signature": "std::string ConstantValueToString(const CHIR::Constant& expr)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 153
+    },
+    {
+      "name": "IsReferenceType",
+      "signature": "bool IsReferenceType(const CHIR::Type& ty, CGModule& cgMod)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 237
+    },
+    {
+      "name": "IsAllConstantValue",
+      "signature": "bool IsAllConstantValue(const std::vector<CGValue*>& args)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 249
+    },
+    {
+      "name": "SaveToBitcodeFile",
+      "signature": "bool SaveToBitcodeFile(const llvm::Module& module, const std::string& bcFilePath)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 256
+    },
+    {
+      "name": "GetTypeSize",
+      "signature": "uint64_t GetTypeSize(const CGModule& cgMod, llvm::Type& ty)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 275
+    },
+    {
+      "name": "GetTypeAlignment",
+      "signature": "uint64_t GetTypeAlignment(const CGModule& cgMod, const CHIR::Type& ty)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 289
+    },
+    {
+      "name": "IsZeroSizedTypeInC",
+      "signature": "bool IsZeroSizedTypeInC(const CGModule& cgMod, const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 303
+    },
+    {
+      "name": "IsTypeContainsRef",
+      "signature": "bool IsTypeContainsRef(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 314
+    },
+    {
+      "name": "CollectLinkNameUsedInMetaInsert",
+      "signature": "void CollectLinkNameUsedInMetaInsert(std::queue<const llvm::MDNode*>& queueMD, const llvm::MDOperand& op, std::unordered_set<std::string>& ctxSet)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 331
+    },
+    {
+      "name": "CollectLinkNameUsedInMeta",
+      "signature": "void CollectLinkNameUsedInMeta(const llvm::NamedMDNode* n, std::unordered_set<std::string>& ctxSet)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 347
+    },
+    {
+      "name": "GetTypeDefFromImplicitUsedFuncParam",
+      "signature": "CHIR::CustomTypeDef* GetTypeDefFromImplicitUsedFuncParam(const CGModule& cgModule, const std::string& funcName, const size_t paramIndex)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 369
+    },
+    {
+      "name": "IsGetElementRefOfClass",
+      "signature": "bool IsGetElementRefOfClass(const CHIR::Expression& expr, CHIR::CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 382
+    },
+    {
+      "name": "IsCHIRWrapper",
+      "signature": "bool IsCHIRWrapper(const std::string& chirFuncName)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 397
+    },
+    {
+      "name": "CHIRLinkage2LLVMLinkage",
+      "signature": "llvm::GlobalValue::LinkageTypes CHIRLinkage2LLVMLinkage(Linkage chirLinkage)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 406
+    },
+    {
+      "name": "AddLinkageTypeMetadata",
+      "signature": "void AddLinkageTypeMetadata(llvm::GlobalObject& globalObject, llvm::GlobalValue::LinkageTypes linkageType, bool markByMD)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 422
+    },
+    {
+      "name": "GetLinkageTypeOfGlobalObject",
+      "signature": "llvm::GlobalValue::LinkageTypes GetLinkageTypeOfGlobalObject(const llvm::GlobalObject& globalObject)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 450
+    },
+    {
+      "name": "FixedCGTypeOfFuncArg",
+      "signature": "CGType* FixedCGTypeOfFuncArg(CGModule& cgMod, const CHIR::Value& chirFuncArg, llvm::Value& llvmValue)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 475
+    },
+    {
+      "name": "ClearOldIRDumpFiles",
+      "signature": "void ClearOldIRDumpFiles(const std::string& output, const std::string& pkgName)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 491
+    },
+    {
+      "name": "GenDumpPath",
+      "signature": "std::string GenDumpPath(const std::string& output, const std::string& pkgName, const std::string& subName,\n    const std::string& srcFileName, const std::string& suffix)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 509
+    },
+    {
+      "name": "DumpIR",
+      "signature": "void DumpIR(const llvm::Module& llvmModule, const std::string& filePath)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 523
+    },
+    {
+      "name": "GetLLVMStructType",
+      "signature": "llvm::StructType* GetLLVMStructType(CGModule& cgMod, const std::vector<CHIR::Type*>& elementTypes, const std::string& name)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 544
+    },
+    {
+      "name": "GetGenericArgsFromCHIRType",
+      "signature": "std::vector<GenericTypeAndPath> GetGenericArgsFromCHIRType(const CHIR::Type& type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 566
+    },
+    {
+      "name": "GetTypeInnerType",
+      "signature": "CHIR::Type* GetTypeInnerType(const CHIR::Type& type, const GenericTypeAndPath& gtAndPath)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 574
+    },
+    {
+      "name": "IsThisArgOfStructMethod",
+      "signature": "bool IsThisArgOfStructMethod(const CHIR::Value& chirValue)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 589
+    },
+    {
+      "name": "IsModifiableClass",
+      "signature": "bool IsModifiableClass(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 606
+    },
+    {
+      "name": "IsSizeTrustedInCompileUnit",
+      "signature": "bool IsSizeTrustedInCompileUnit(CGModule& cgMod, const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 616
+    },
+    {
+      "name": "ReplaceDelimiterAfterOrgName",
+      "signature": "void ReplaceDelimiterAfterOrgName(std::string& packageName)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.cpp",
+      "line": 643
+    },
+    {
+      "name": "GenNameForBB",
+      "signature": "inline std::string GenNameForBB(const std::string& name, [[maybe_unused]] uint64_t extraInfo = 0)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 40
+    },
+    {
+      "name": "In",
+      "signature": "template <typename T> inline bool In(const T element, const std::unordered_set<T>& set)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 45
+    },
+    {
+      "name": "NotIn",
+      "signature": "template <typename T> inline bool NotIn(T element, const std::vector<T>& container)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 50
+    },
+    {
+      "name": "Vec2TupleHelper",
+      "signature": "auto Vec2TupleHelper(const std::vector<T>& v, std::index_sequence<Indices...>)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 58
+    },
+    {
+      "name": "SetStructTypeBody",
+      "signature": "inline void SetStructTypeBody(llvm::StructType* structType, const std::vector<llvm::Type*>& bodyVec)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 68
+    },
+    {
+      "name": "GetClassObjLayoutName",
+      "signature": "inline std::string GetClassObjLayoutName(const std::string& className)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 76
+    },
+    {
+      "name": "SetGCCangjie",
+      "signature": "inline void SetGCCangjie(llvm::Function* func)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 81
+    },
+    {
+      "name": "MangleName",
+      "signature": "inline std::string MangleName(const std::string& str)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 86
+    },
+    {
+      "name": "GetMangledNameOfCompilerAddedClass",
+      "signature": "inline std::string GetMangledNameOfCompilerAddedClass(const std::string& className)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 91
+    },
+    {
+      "name": "GetCodeGenTypeName",
+      "signature": "inline std::string GetCodeGenTypeName(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 109
+    },
+    {
+      "name": "GetPointerToWithSpecificAddrSpace",
+      "signature": "inline llvm::Type* GetPointerToWithSpecificAddrSpace(const CGType* srcType, unsigned dstAddrSpace)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 120
+    },
+    {
+      "name": "GetPointerElementType",
+      "signature": "inline llvm::Type* GetPointerElementType(const llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 126
+    },
+    {
+      "name": "IsStructPtrType",
+      "signature": "inline bool IsStructPtrType(llvm::Type* type)",
+      "description": "Check if",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 135
+    },
+    {
+      "name": "DeRef",
+      "signature": "inline const CHIR::Type* DeRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 144
+    },
+    {
+      "name": "IsGenericRef",
+      "signature": "inline bool IsGenericRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 153
+    },
+    {
+      "name": "IsTrivialEnum",
+      "signature": "inline bool IsTrivialEnum(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 158
+    },
+    {
+      "name": "IsStructRef",
+      "signature": "inline bool IsStructRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 163
+    },
+    {
+      "name": "IsStaticStruct",
+      "signature": "inline bool IsStaticStruct(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 168
+    },
+    {
+      "name": "IsDynamicStruct",
+      "signature": "inline bool IsDynamicStruct(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 173
+    },
+    {
+      "name": "IsDynamicStructRef",
+      "signature": "inline bool IsDynamicStructRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 178
+    },
+    {
+      "name": "IsClassRef",
+      "signature": "inline bool IsClassRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 187
+    },
+    {
+      "name": "IsStaticClass",
+      "signature": "inline bool IsStaticClass(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 192
+    },
+    {
+      "name": "IsDynamicClass",
+      "signature": "inline bool IsDynamicClass(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 197
+    },
+    {
+      "name": "IsDynamicClassRef",
+      "signature": "inline bool IsDynamicClassRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 202
+    },
+    {
+      "name": "IsVArrayRef",
+      "signature": "inline bool IsVArrayRef(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 211
+    },
+    {
+      "name": "IsUnitOrNothing",
+      "signature": "inline bool IsUnitOrNothing(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 216
+    },
+    {
+      "name": "IsAtomicIntrinsic",
+      "signature": "inline bool IsAtomicIntrinsic(const CHIR::IntrinsicKind& intrinsicKind)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 225
+    },
+    {
+      "name": "IsPassedByReference",
+      "signature": "inline bool IsPassedByReference(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 232
+    },
+    {
+      "name": "NameFunctionParam",
+      "signature": "inline void NameFunctionParam(llvm::Function* function, std::vector<std::string> paramName)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 238
+    },
+    {
+      "name": "IsFuncPtrType",
+      "signature": "inline bool IsFuncPtrType(llvm::Type* type)",
+      "description": "Check if",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 251
+    },
+    {
+      "name": "IsLitStructPtrType",
+      "signature": "inline bool IsLitStructPtrType(llvm::Type* type)",
+      "description": "A literal struct pointer type looks like: {} . For now, this type means a cFunc pointer type with a incomplete parameter or return type.",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 260
+    },
+    {
+      "name": "IsFPType",
+      "signature": "inline bool IsFPType(llvm::Type* type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 304
+    },
+    {
+      "name": "IsObject",
+      "signature": "inline bool IsObject(const CHIR::ClassDef& classDef)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 310
+    },
+    {
+      "name": "IsNonPublicCFunc",
+      "signature": "inline bool IsNonPublicCFunc(const CHIR::FuncType& funcTy, const CHIR::Value& func)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 315
+    },
+    {
+      "name": "IsCommonStruct",
+      "signature": "inline bool IsCommonStruct(const CHIR::Type& ty)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 325
+    },
+    {
+      "name": "IsCFunc",
+      "signature": "inline bool IsCFunc(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 330
+    },
+    {
+      "name": "IsCStruct",
+      "signature": "inline bool IsCStruct(const CHIR::Type& chirTy)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 338
+    },
+    {
+      "name": "AlignedUpTo",
+      "signature": "inline size_t AlignedUpTo(size_t offset, size_t align)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 355
+    },
+    {
+      "name": "GetCjStringDataLiteralName",
+      "signature": "inline std::string GetCjStringDataLiteralName(const std::string& cjStr)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 377
+    },
+    {
+      "name": "GetCjStringLiteralName",
+      "signature": "inline std::string GetCjStringLiteralName(const std::string& cjStr)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 382
+    },
+    {
+      "name": "GetConstantTupleName",
+      "signature": "inline std::string GetConstantTupleName(const std::string& string)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 387
+    },
+    {
+      "name": "GetConstantArrayName",
+      "signature": "inline std::string GetConstantArrayName(const std::string& string)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 392
+    },
+    {
+      "name": "IsCoreFutureClass",
+      "signature": "inline bool IsCoreFutureClass(const CHIR::ClassDef& classDef)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 412
+    },
+    {
+      "name": "IsSyncRelatedClass",
+      "signature": "inline bool IsSyncRelatedClass(const CHIR::ClassDef& classDef)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 417
+    },
+    {
+      "name": "IsWeakRefClass",
+      "signature": "inline bool IsWeakRefClass(const CHIR::ClassDef& classDef)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 424
+    },
+    {
+      "name": "IsExternalDefinedType",
+      "signature": "inline bool IsExternalDefinedType(const CHIR::Type& type)",
+      "description": "",
+      "file": "src/CodeGen/Utils/CGUtils.h",
+      "line": 429
+    }
+  ]
+}

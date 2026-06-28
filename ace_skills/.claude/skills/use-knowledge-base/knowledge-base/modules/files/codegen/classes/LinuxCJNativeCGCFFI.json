@@ -1,0 +1,51 @@
+{
+  "moduleId": "codegen",
+  "className": "LinuxCJNativeCGCFFI",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeCGCFFI.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGCFFI"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(idx < paramTys.size() && paramTys[idx])",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnType",
+      "signature": "llvm::Type* GetReturnType(CHIR::Type& chirTy, std::vector<llvm::Type*>& params)",
+      "description": "Get the codegen return type. If it needs to be passed through parameter (sret), it will be emplace in",
+      "visibility": "protected",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cgType)",
+      "description": "",
+      "visibility": "protected",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStructReturnType",
+      "signature": "virtual llvm::Type* GetStructReturnType(CHIR::StructType& chirTy, std::vector<llvm::Type*>& params) = 0",
+      "description": "",
+      "visibility": "protected",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 108
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plugin - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / Plugin</div>
+<h1>Plugin</h1><div class="desc-badge">编译器插件系统，支持用户自定义的语义分析扩展</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">4</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">5</div><div class="l">类</div></div>
+<div class="stat"><div class="n">16</div><div class="l">函数</div></div>
+</div><h2>类 (5)</h2><div class="card">
+<h3><a href="../../class/sema/DiagConfig.html">DiagConfig</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/Plugin/PluginCustomAnnoChecker.h</div></div><div class="card">
+<h3><a href="../../class/sema/JsonObject.html">JsonObject</a></h3>
+<div class="desc">Represents a JSON object containing multiple key-value pairs</div>
+<div class="meta">0 方法 · src/Sema/Plugin/ParseJson.h</div></div><div class="card">
+<h3><a href="../../class/sema/JsonPair.html">JsonPair</a></h3>
+<div class="desc">Represents a key-value pair in a JSON object</div>
+<div class="meta">0 方法 · src/Sema/Plugin/ParseJson.h</div></div><div class="card">
+<h3><a href="../../class/sema/PluginCustomAnnoChecker.html">PluginCustomAnnoChecker</a></h3>
+<div class="desc">检查器</div>
+<div class="meta">17 方法 · src/Sema/Plugin/PluginCustomAnnoChecker.h</div></div><div class="card">
+<h3><a href="../../class/sema/PluginCustomAnnoInfo.html">PluginCustomAnnoInfo</a></h3>
+<div class="desc">Structure to hold custom annotation information</div>
+<div class="meta">0 方法 · src/Sema/Plugin/PluginCustomAnnoChecker.h</div></div><h2>函数 (16)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ClearAnnoInfoOfDepPkg.html">ClearAnnoInfoOfDepPkg</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearAnnoInfoOfDepPkg(ImportManager&amp; importManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FormatSyscapsString.html">FormatSyscapsString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string FormatSyscapsString(const std::string&amp; scopeSyscap, const SysCapSet&amp; syscapSet)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJsonObject.html">GetJsonObject</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;JsonObject&gt; GetJsonObject(Ptr&lt;JsonObject&gt; root, const std::string&amp; key, const size_t index)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetJsonString.html">GetJsonString</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::string&gt; GetJsonString(Ptr&lt;JsonObject&gt; root, const std::string&amp; key)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetModuleName.html">GetModuleName</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string GetModuleName(const std::string&amp; fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MarkTargetAsExternalWeak.html">MarkTargetAsExternalWeak</a></span>
+<div class="desc"></div>
+<div class="sig">void MarkTargetAsExternalWeak(Ptr&lt;Node&gt; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseCheckingHide.html">ParseCheckingHide</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseCheckingHide(const Expr&amp; e, PluginCustomAnnoInfo&amp; apilevel, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseJsonArray.html">ParseJsonArray</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseJsonArray(size_t&amp; pos, const std::vector&lt;uint8_t&gt;&amp; in, Ptr&lt;JsonPair&gt; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseJsonNumber.html">ParseJsonNumber</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">uint64_t ParseJsonNumber(size_t&amp; pos, const std::vector&lt;uint8_t&gt;&amp; in)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseJsonObject.html">ParseJsonObject</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">OwnedPtr&lt;JsonObject&gt; ParseJsonObject(size_t&amp; pos, const std::vector&lt;uint8_t&gt;&amp; in)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseJsonString.html">ParseJsonString</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">std::string ParseJsonString(size_t&amp; pos, const std::vector&lt;uint8_t&gt;&amp; in)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseLevel.html">ParseLevel</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseLevel(const Expr&amp; e, PluginCustomAnnoInfo&amp; apilevel, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseSince.html">ParseSince</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseSince(const Expr&amp; e, PluginCustomAnnoInfo&amp; apilevel, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ParseSysCap.html">ParseSysCap</a></span>
+<div class="desc">语法解析</div>
+<div class="sig">void ParseSysCap(const Expr&amp; e, PluginCustomAnnoInfo&amp; apilevel, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Str2LevelType.html">Str2LevelType</a></span>
+<div class="desc"></div>
+<div class="sig">LevelType Str2LevelType(std::string s)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">*     public let syscap: String
+ *     public let throwexception: Bool
+ *     public let workerthread: Bool
+ *     publi</div></div><h2>源文件 (4)</h2><div class="fl"><div class="fi">src/Sema/Plugin/ParseJson.cpp</div><div class="fi">src/Sema/Plugin/ParseJson.h</div><div class="fi">src/Sema/Plugin/PluginCustomAnnoChecker.cpp</div><div class="fi">src/Sema/Plugin/PluginCustomAnnoChecker.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

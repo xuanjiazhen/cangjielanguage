@@ -1,0 +1,64 @@
+{
+  "moduleId": "chir",
+  "className": "Allocate",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Allocate memory whit specific type  Cangjie Code: var x = 1 // allocate 8 Bytes memory",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "ExprTypeConverter"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const",
+      "description": "which type this `Allocate` allocates",
+      "visibility": "public",
+      "line": 487,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 492,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Allocate",
+      "signature": "~Allocate() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 495,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Allocate",
+      "signature": "explicit Allocate(Type* ty, Block* parent) : Expression(ExprKind::ALLOCATE,",
+      "description": "",
+      "visibility": "private",
+      "line": 498,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Allocate* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 502,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 476
+}

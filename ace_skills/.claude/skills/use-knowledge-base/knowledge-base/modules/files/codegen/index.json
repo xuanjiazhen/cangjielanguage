@@ -1,0 +1,1771 @@
+{
+  "moduleId": "codegen",
+  "generatedAt": "2026-03-21T12:58:18.680997+00:00",
+  "fileCount": 81,
+  "totalClasses": 96,
+  "totalFreeFunctions": 383,
+  "files": [
+    {
+      "path": "src/CodeGen/Base/ApplyImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddAttributeForWrapper",
+        "GenerateWrapperFuncBody",
+        "GetIndirectCFuncCallWrapper",
+        "UpdateCFuncCalleeAndArgs",
+        "HasAddrSpace",
+        "AddAttrForIntTypeArgOnMacMx",
+        "CreateCFuncCallOrInvoke",
+        "HandleVarargTypePromotion",
+        "HandleForeignFuncCall",
+        "HandleApplyCFunc"
+      ],
+      "includes": [
+        "Base/ApplyImpl.h",
+        "Base/CHIRExprWrapper.h",
+        "CJNative/CGCFFI.h",
+        "IRAttribute.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ArithmeticOpImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleBaseIsOne",
+        "HandleExponentIsZero",
+        "HandleExponentIsPositive",
+        "CreateFastPowerCallForFloat64PowerFloat64",
+        "CreateFastPowerCallForFloat64PowerInt64",
+        "CreateFastPowerCallForInt64PowerUInt64",
+        "GenerateIntegerConvExpr",
+        "GenerateOverShiftCheck",
+        "GenerateArithmeticOperation",
+        "GenerateArithmeticOperation",
+        "GenerateBitwiseOperation",
+        "GenerateBinaryExpOperation",
+        "GenerateBinaryExpOperation"
+      ],
+      "includes": [
+        "Base/ArithmeticOpImpl.h",
+        "llvm/IR/Module.h",
+        "Base/CHIRExprWrapper.h",
+        "IRBuilder.h",
+        "Utils/BlockScopeImpl.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGArrayType.h",
+      "description": "",
+      "classes": [
+        "CGArrayType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGBoxType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CGType"
+      ],
+      "includes": [
+        "Base/CGTypes/CGBoxType.h",
+        "CGModule.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGBoxType.h",
+      "description": "",
+      "classes": [
+        "CGBoxType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGCPointerType.h",
+      "description": "",
+      "classes": [
+        "CGCPointerType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGCStringType.h",
+      "description": "",
+      "classes": [
+        "CGCStringType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGContext.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGClassType.h",
+      "description": "",
+      "classes": [
+        "CGClassType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGCustomType.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGCustomType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CGType"
+      ],
+      "includes": [
+        "Base/CGTypes/CGCustomType.h",
+        "Base/CGTypes/CGEnumType.h",
+        "CGModule.h",
+        "CJNative/CGTypeInfo.h",
+        "DIBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGCustomType.h",
+      "description": "",
+      "classes": [
+        "CGCustomType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGEnumType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "ContainsRefType"
+      ],
+      "includes": [
+        "Base/CGTypes/CGEnumType.h",
+        "CGContext.h",
+        "CGModule.h",
+        "CJNative/CGTypeInfo.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGEnumType.h",
+      "description": "",
+      "classes": [
+        "CGEnumType",
+        "OptionLikeInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGCustomType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGFunctionType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CGType"
+      ],
+      "includes": [
+        "Base/CGTypes/CGFunctionType.h",
+        "Base/CGTypes/CGGenericType.h",
+        "CGContext.h",
+        "CGModule.h",
+        "CJNative/CGCFFI.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGFunctionType.h",
+      "description": "",
+      "classes": [
+        "CGFunctionType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGGenericType.h",
+      "description": "",
+      "classes": [
+        "CGGenericType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGContext.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGPrimitiveType.h",
+      "description": "",
+      "classes": [
+        "CGPrimitiveType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGContext.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGRefType.h",
+      "description": "",
+      "classes": [
+        "CGRefType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGContext.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGStructType.h",
+      "description": "",
+      "classes": [
+        "CGStructType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGCustomType.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGThisType.h",
+      "description": "",
+      "classes": [
+        "CGThisType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGContext.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGTupleType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsSized"
+      ],
+      "includes": [
+        "Base/CGTypes/CGTupleType.h",
+        "Base/CGTypes/CGStructType.h",
+        "CGContext.h",
+        "CGModule.h",
+        "Utils/CGUtils.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGTupleType.h",
+      "description": "",
+      "classes": [
+        "CGTupleType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGType.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HasGenericTypeArg",
+        "GetTypeArgsQualifiedNameForReflect",
+        "GetTypeQualifiedNameOfCustomTypeForReflect",
+        "GetTypeQualifiedNameForReflect"
+      ],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "llvm/IR/Constant.h",
+        "llvm/IR/Constants.h",
+        "llvm/IR/DerivedTypes.h",
+        "Base/CGTypes/CGBoxType.h",
+        "Base/CGTypes/CGCPointerType.h",
+        "Base/CGTypes/CGCStringType.h",
+        "Base/CGTypes/CGClassType.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/CGTypes/CGFunctionType.h",
+        "Base/CGTypes/CGGenericType.h",
+        "Base/CGTypes/CGPrimitiveType.h",
+        "Base/CGTypes/CGRefType.h",
+        "Base/CGTypes/CGStructType.h",
+        "Base/CGTypes/CGThisType.h",
+        "Base/CGTypes/CGTupleType.h",
+        "Base/CGTypes/CGVArrayType.h",
+        "CGContext.h",
+        "CGContextImpl.h",
+        "CGModule.h",
+        "CJNative/CGTypes/CGExtensionDef.h",
+        "IRBuilder.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/Mangle/CHIRTypeManglingUtils.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGType.h",
+      "description": "",
+      "classes": [
+        "CGType",
+        "TypeExtraInfo",
+        "TypeExtraInfoHasher",
+        "CGTIType",
+        "CGTypeMgr"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/DebugInfoMetadata.h",
+        "llvm/IR/DerivedTypes.h",
+        "cangjie/Basic/UGTypeKind.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CGTypes/CGVArrayType.h",
+      "description": "",
+      "classes": [
+        "CGVArrayType"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/CHIRExprWrapper.h",
+      "description": "",
+      "classes": [
+        "CHIRExprWrapper",
+        "CHIRCallExpr",
+        "CHIRApplyWrapper",
+        "CHIRInvokeExpr",
+        "CHIRInvokeWrapper",
+        "CHIRInvokeStaticWrapper",
+        "CHIRUnaryExprWrapper",
+        "CHIRBinaryExprWrapper",
+        "CHIRSpawnWrapper",
+        "CHIRTypeCastWrapper",
+        "CHIRIntrinsicWrapper",
+        "CHIRAllocateWrapper",
+        "CHIRRawArrayAllocateWrapper"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Basic/Print.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/BinaryExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleNonOverflowBinaryExpression",
+        "HandleBinaryExpression"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/ArithmeticOpImpl.h",
+        "Base/LogicalOpImpl.h",
+        "Base/OverflowDispatcher.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/ConstantExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleConstantExpression",
+        "HandleLiteralValue"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "CGModule.h",
+        "DIBuilder.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleLoadExpr",
+        "HandleStoreExpr",
+        "GetElementRefOfOptionLikeT",
+        "HandleGetElementRef",
+        "HandleStoreElementRef",
+        "HandleMemoryExpression"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/AllocateImpl.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Annotation.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleApplyExpr",
+        "HandleInvokeExpr",
+        "HandleInvokeStaticExpr",
+        "HandleDebugExpr",
+        "HandleFieldExpr",
+        "HandleTypecastExpr",
+        "HandleTupleExpr",
+        "HandleVArrayExpr",
+        "HandleVArrayBuilderExpr",
+        "HandleIntrinsicExpr",
+        "HandleRawArrayLiteralInitExpr",
+        "HandleRawArrayAllocateExpr",
+        "HandleRawArrayInitByValueExpr",
+        "HandleInstanceOfExpr",
+        "HandleSpawnExpr",
+        "HandleGetExceptionExpr",
+        "HandleTransformToGenericExpr",
+        "HandleBoxExpr",
+        "HandleUnBoxExpr",
+        "HandleTransformToConcreteExpr",
+        "HandleUnBoxToRefExpr",
+        "HandleGetRTTI",
+        "HandleGetRTTIStatic",
+        "HandleOthersExpression"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/ApplyImpl.h",
+        "Base/ArrayImpl.h",
+        "Base/CGTypes/CGType.h",
+        "Base/CHIRExprWrapper.h",
+        "Base/InstanceOfImpl.h",
+        "Base/IntrinsicsDispatcher.h",
+        "Base/InvokeImpl.h",
+        "Base/SpawnExprImpl.h",
+        "Base/TupleExprImpl.h",
+        "Base/TypeCastImpl.h",
+        "Base/VArrayExprImpl.h",
+        "CGModule.h",
+        "IRAttribute.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/TerminatorExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleExitExpression",
+        "HandleTerminatorExpression"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/AllocateImpl.h",
+        "Base/ApplyImpl.h",
+        "Base/ArrayImpl.h",
+        "Base/CGTypes/CGType.h",
+        "Base/CHIRExprWrapper.h",
+        "Base/IntrinsicsDispatcher.h",
+        "Base/InvokeImpl.h",
+        "Base/SpawnExprImpl.h",
+        "Base/TypeCastImpl.h",
+        "CGModule.h",
+        "CJNative/CGCFFI.h",
+        "Utils/BlockScopeImpl.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/ExprDispatcher/UnaryExprDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleNegExpression",
+        "HandleNonOverflowUnaryExpression",
+        "HandleUnaryExpression"
+      ],
+      "includes": [
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/CHIRExprWrapper.h",
+        "Base/OverflowDispatcher.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/IntrinsicsDispatcher.cpp",
+      "description": "",
+      "classes": [
+        "ArrayPosition"
+      ],
+      "freeFunctions": [
+        "GetCGIntrinsicKind",
+        "HandleSyscallIntrinsicArguments",
+        "GenerateExceptionCatchIntrinsics",
+        "GenerateArrayIndex",
+        "GenerateVarrayIntrinsics",
+        "GenerateArrayGetElemRef",
+        "ArrayMemCpyOrCopyTo",
+        "CallArrayIntrinsicCopyTo",
+        "GenerateArrayCopyTo",
+        "CallArrayIntrinsicCopy",
+        "IsVArrayPtrType",
+        "InstrumentPointerOps",
+        "InsertAsanInstrument",
+        "GenerateVectorIntrinsics",
+        "GenerateMathIntrinsics",
+        "GenerateInteropIntrinsics",
+        "ConvertCStringToCPointer",
+        "HandleValuePtr",
+        "GetPointerToWithSpecificAddrspace",
+        "CPointerGetAddress",
+        "CPointerRead",
+        "CPointerWrite",
+        "CPointerAdd",
+        "BitCast",
+        "GenerateBuiltinCall",
+        "GenerateArraySyscall",
+        "GeneratePreInitializeIntrinsics",
+        "GenerateRuntimeIntrinsics",
+        "GenerateSyncIntrinsics",
+        "GenerateStackTraceIntrinsics",
+        "GenerateThreadInfoIntrinsics",
+        "GenerateFutureIntrinsics",
+        "GenerateReflectIntrinsic",
+        "GenerateCPointerInit",
+        "GenerateCStringInit",
+        "GenerateInout",
+        "GenerateExclusiveScope",
+        "GenerateIntrinsic"
+      ],
+      "includes": [
+        "Base/IntrinsicsDispatcher.h",
+        "Base/OverflowDispatcher.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/IntrinsicKind.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/CHIR/Utils/ToStringUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/IntrinsicsDispatcher.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsOverflowIntrinsic",
+        "IsArrayIntrinsic",
+        "IsVectorIntrinsic",
+        "IsPreInitializeIntrinsic",
+        "IsSourceIntrinsic",
+        "IsBuiltinIntrinsic",
+        "IsFutureIntrinsic",
+        "IsSyncIntrinsic",
+        "IsMathIntrinsic",
+        "IsStackTraceIntrinsic",
+        "IsThreadInfoIntrinsic",
+        "IsReflectIntrinsic",
+        "IsVArrayIntrinsic",
+        "IsRuntimeIntrinsic",
+        "IsExceptionCatchIntrinsic"
+      ],
+      "includes": [
+        "llvm/IR/Value.h",
+        "CGModule.h",
+        "IRBuilder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/InvokeImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenObjTyMetaForVirtualCall",
+        "VirtualCallCanBeHoisted",
+        "GenerateFuncPtrForNonAutoEnv",
+        "GenerateFuncPtrForAutoEnv",
+        "GenIRToUnboxResult"
+      ],
+      "includes": [
+        "Base/InvokeImpl.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/LogicalOpImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateBooleanOperation"
+      ],
+      "includes": [
+        "Base/LogicalOpImpl.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/OverflowDispatcher.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsIncOrDec",
+        "GenerateOverflowWrappingArithmeticOp",
+        "GenerateOverflowApply"
+      ],
+      "includes": [
+        "Base/OverflowDispatcher.h",
+        "Base/ArithmeticOpImpl.h",
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/IntrinsicsDispatcher.h",
+        "Base/LogicalOpImpl.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/SpawnExprImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateCheckSpawnResult",
+        "GenerateSpawnWithExecuteFuture",
+        "GenerateSpawnWithExecuteClosure"
+      ],
+      "includes": [
+        "Base/SpawnExprImpl.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/TupleExprImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateOptionLikeT",
+        "GenerateOptionLikeRef",
+        "GenerateOptionLikeNonRef",
+        "GenerateAssociatedNonRefEnum",
+        "GenerateCommonEnum"
+      ],
+      "includes": [
+        "Base/TupleExprImpl.h",
+        "Base/CGTypes/CGEnumType.h",
+        "CGModule.h",
+        "CJNative/CGTypes/EnumCtorTIOrTTGenerator.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/TypeCastImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "StringIntX",
+        "NeedsIntToUIntConversion",
+        "NeedsUIntToIntConversion",
+        "GenerateIntegerToFloatConvExpr",
+        "GenerateFloatConvExpr",
+        "IsUInt2Int",
+        "IsInt2UInt",
+        "IsInt2Int",
+        "IsUInt2UInt",
+        "GenerateCondCheckInfiniteOrNaN",
+        "GenerateCondCheckLowerBound",
+        "constexpr",
+        "GenerateCondCheckUpperBound",
+        "constexpr",
+        "GenerateFloatToIntegerConvExpr",
+        "GenerateIntegerConversionExpr",
+        "GenerateUnicodeScalarValueCheck",
+        "GenerateIntegerToRuneTypeCast",
+        "GenerateGenericTypeCast",
+        "GenerateTypeCast"
+      ],
+      "includes": [
+        "Base/TypeCastImpl.h",
+        "Base/CGTypes/CGEnumType.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Base/VArrayExprImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateConstantVArray"
+      ],
+      "includes": [
+        "Base/VArrayExprImpl.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGContext.h",
+      "description": "",
+      "classes": [
+        "CallBaseToReplaceInfo",
+        "VirtualCallInfo4LICM",
+        "CGContext",
+        "PartialOrderPair"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/DerivedTypes.h",
+        "llvm/IR/InstrTypes.h",
+        "llvm/IR/Instructions.h",
+        "llvm/IR/LLVMContext.h",
+        "llvm/IR/Metadata.h",
+        "llvm/IR/Value.h",
+        "Base/CGTypes/CGType.h",
+        "Base/CHIRExprWrapper.h",
+        "CGPkgContext.h",
+        "CJNative/CHIRSplitter.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGContextImpl.h",
+      "description": "",
+      "classes": [
+        "CGContextImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/LLVMContext.h",
+        "llvm/IR/Type.h",
+        "Base/CGTypes/CGType.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGFunction.cpp",
+      "description": "",
+      "classes": [
+        "Compare"
+      ],
+      "freeFunctions": [
+        "CreateFunctionWrapperForNoBasePtrCases",
+        "CreateFunctionWrapperForNormalCases",
+        "CreateFunctionWrapper",
+        "CompareType",
+        "EraseReplaceableInsts",
+        "GetNearestCommonAncestorOfBasicBlocks"
+      ],
+      "includes": [
+        "llvm/Analysis/LoopInfo.h",
+        "llvm/IR/Dominators.h",
+        "Base/CGTypes/CGFunctionType.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "LICMOptimizer.h",
+        "Utils/BlockScopeImpl.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/AttributeInfo.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGModule.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "SetCFFIStub",
+        "AddToGenericParamMapUnderExtendScope",
+        "AddToGenericParamMapWithOuterTI"
+      ],
+      "includes": [
+        "CGModule.h",
+        "llvm/IR/Attributes.h",
+        "llvm/IR/Dominators.h",
+        "llvm/IR/Function.h",
+        "llvm/IR/Verifier.h",
+        "llvm/Support/Host.h",
+        "Base/CGTypes/CGFunctionType.h",
+        "Base/CGTypes/CGType.h",
+        "CJNative/CGTypes/CGExtensionDef.h",
+        "CJNative/CJNativeCGCFFI.h",
+        "DIBuilder.h",
+        "IRAttribute.h",
+        "IRBuilder.h",
+        "IncrementalGen/IncrementalGen.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/AttributeInfo.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGModule.h",
+      "description": "",
+      "classes": [
+        "CGValue",
+        "CGModule",
+        "CGFunction"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/IRBuilder.h",
+        "llvm/IR/Module.h",
+        "llvm/IR/CJStructTypeGCInfo.h",
+        "llvm/Support/Host.h",
+        "llvm/Transforms/Utils/Local.h",
+        "Base/CGTypes/CGArrayType.h",
+        "CGContext.h",
+        "cangjie/Basic/UGTypeKind.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CGPkgContext.h",
+      "description": "",
+      "classes": [
+        "CGPkgContext"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/Module.h",
+        "cangjie/CHIR/IR/CHIRBuilder.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/IncrementalCompilation/CachedMangleMap.h",
+        "cangjie/Option/Option.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CGCFFI.h",
+      "description": "",
+      "classes": [
+        "CGCFFI"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "IRBuilder.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CGTypeInfo.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenTypeInfoFns",
+        "GenSuperFnOfTypeTemplate",
+        "GenFieldsFnsOfTypeTemplate",
+        "GenFieldsFnsOfTypeTemplate"
+      ],
+      "includes": [
+        "CJNative/CGTypeInfo.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CGTypes/CGExtensionDef.h",
+      "description": "",
+      "classes": [
+        "CGExtensionDef",
+        "InnerTiInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CGTypes/CJNativeCGExtensionDef.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HandleShortcutBranch",
+        "IsSameRootPackage",
+        "GetOrderedParentTypesRecusively",
+        "GetOrderedParentTypesRecusively"
+      ],
+      "includes": [
+        "CJNative/CGTypes/CGExtensionDef.h",
+        "Base/CGTypes/CGCustomType.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/CustomTypeDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CGTypes/EnumCtorTIOrTTGenerator.h",
+      "description": "",
+      "classes": [
+        "EnumCtorLayout",
+        "EnumCtorTIOrTTGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/CGTypes/CGType.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CHIRSplitter.cpp",
+      "description": "",
+      "classes": [
+        "SubCHIRPackageCmp"
+      ],
+      "freeFunctions": [
+        "GetSubCHIRPackageIdx",
+        "FindTargetSubCHIRPackage",
+        "SplitSpecialFuncs",
+        "SplitNormalFunc",
+        "SplitForeign"
+      ],
+      "includes": [
+        "CJNative/CHIRSplitter.h",
+        "llvm/IR/Module.h",
+        "llvm/IRReader/IRReader.h",
+        "llvm/Support/SourceMgr.h",
+        "Base/CGTypes/CGEnumType.h",
+        "CGPkgContext.h",
+        "Utils/CGUtils.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/CHIR/Utils/CHIRCasting.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CHIRSplitter.h",
+      "description": "",
+      "classes": [
+        "ChirTypeDefCmp",
+        "ChirValueCmp",
+        "SubCHIRPackage",
+        "CHIRSplitter",
+        "SubCHIRPackagesCache"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeCGCFFI.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsStructPtrTy",
+        "GetArgType",
+        "IsMetCType",
+        "GetCGType",
+        "FillWithMemory",
+        "UnifyWordClass",
+        "AsBits"
+      ],
+      "includes": [
+        "CJNative/CJNativeCGCFFI.h",
+        "CGModule.h",
+        "IRAttribute.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/Utils/Casting.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeCGCFFI.h",
+      "description": "",
+      "classes": [
+        "ABIArgInfo",
+        "LinuxCJNativeCGCFFI",
+        "LinuxAmd64CJNativeCGCFFI",
+        "LinuxAarch64CJNativeCGCFFI",
+        "MacAArch64CJNativeCGCFFI",
+        "WindowsAmd64CJNativeCGCFFI",
+        "LinuxOhosArm32CJNativeCGCFFI"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "CGContext.h",
+        "CJNative/CGCFFI.h",
+        "IRBuilder.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeGenMetadata.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsClassForBoxType",
+        "GetEnumKindName",
+        "GetSRetMode"
+      ],
+      "includes": [
+        "CJNative/CJNativeMetadata.h",
+        "Base/CGTypes/CGEnumType.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeGenOverflow.cpp",
+      "description": "",
+      "classes": [
+        "OverflowCalcAllocaInsts",
+        "StructInfo",
+        "OverflowHandler"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "Base/OverflowDispatcher.h",
+        "Base/ArithmeticOpImpl.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "Base/TypeCastImpl.h",
+        "IRBuilder.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeIRBuilder.cpp",
+      "description": "",
+      "classes": [
+        "ByteArrayInfo"
+      ],
+      "freeFunctions": [
+        "DoSimpleCast",
+        "CreateSRetGeneric",
+        "ConvertArgsType",
+        "IsLoadExprForAllocatedGenericRef",
+        "CreateArrayMemSet",
+        "InitByteArrayData",
+        "InitArrayDataUG",
+        "InitArrayData",
+        "GetOptionLikeNonRefAssociatedValue",
+        "GetCommonEnumAssociatedValue",
+        "GetZeroSizeEnumAssociatedValue",
+        "GetAssociatedNonRefEnumAssociatedValue"
+      ],
+      "includes": [
+        "IRBuilder.h",
+        "llvm/IR/Value.h",
+        "llvm/Support/Alignment.h",
+        "Base/CGTypes/CGClassType.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/CGTypes/CGFunctionType.h",
+        "Base/CGTypes/CGType.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRAttribute.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeIntrinsicsCall.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsPlatformDependent",
+        "GenerateIntrinsicFunctionDecl",
+        "GetGCIntrinsicAlloc",
+        "CreateImplicitUsedFuncCall",
+        "CreateExceptionAndThrow",
+        "GetRealUUIDForAutoEnvClass"
+      ],
+      "includes": [
+        "IRBuilder.h",
+        "Base/CGTypes/CGArrayType.h",
+        "Base/CGTypes/CGType.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "IRAttribute.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/Type.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeMetadata.h",
+      "description": "",
+      "classes": [
+        "MetadataVector",
+        "MetadataTypeItem",
+        "MetadataInfo",
+        "StructMetadataInfo",
+        "ClassMetadataInfo",
+        "EnumMetadataInfo",
+        "GVMetadataInfo",
+        "GFMetadataInfo",
+        "PkgMetadataInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "CGContext.h",
+        "CGModule.h",
+        "CJNative/CHIRSplitter.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/CJNativeTypeCastImpl.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GenerateTupleTypeCast"
+      ],
+      "includes": [
+        "Base/TypeCastImpl.h",
+        "IRBuilder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/CJNative/EmitPackageIR.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "CreatePrintStackTraceCall",
+        "GenerateEntryFunction",
+        "EmitMain",
+        "GetGVResetCallBack",
+        "CollectDependentPackages",
+        "CallDependentPackageGlobalResetCall",
+        "CreatePackageInitFlagResetFunction",
+        "RegisterExceptionRaiser",
+        "CreatePackageInitResetFunction",
+        "CreateLLVMUsedGVs",
+        "ReplaceFunction",
+        "InlineFunction",
+        "GetReadOnlyArrayKlassInfo",
+        "InitializeCjStringLiteral",
+        "TraverseAndGenerateCallSetFrom",
+        "GenerateBinarySectionInfo"
+      ],
+      "includes": [
+        "llvm/Analysis/CallGraph.h",
+        "llvm/IR/Verifier.h",
+        "llvm/Transforms/Utils/Cloning.h",
+        "Base/CGTypes/CGType.h",
+        "DIBuilder.h",
+        "IRAttribute.h",
+        "IRBuilder.h",
+        "Utils/BlockScopeImpl.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/DIBuilder.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "RemovePathPrefix",
+        "GenerateLinkageName",
+        "GetOptionLikeArgTy",
+        "IsBoxSelf",
+        "IsParaInitFunc",
+        "GetOuterTypeOfMemberFunc"
+      ],
+      "includes": [
+        "DIBuilder.h",
+        "Base/CGTypes/CGType.h",
+        "Utils/CGUtils.h",
+        "cangjie/Basic/SourceManager.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/Utils/CastingTemplate.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/DIBuilder.h",
+      "description": "",
+      "classes": [
+        "DIBuilder"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/DIBuilder.h",
+        "Base/CGTypes/CGClassType.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "CJNative/CGTypes/EnumCtorTIOrTTGenerator.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/DebugLocation.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Type/ClassDef.h",
+        "cangjie/CHIR/IR/Type/EnumDef.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EmitBasicBlockIR.cpp",
+      "description": "",
+      "classes": [
+        "BasicBlockGeneratorImpl"
+      ],
+      "freeFunctions": [
+        "EmitBasicBlockIR"
+      ],
+      "includes": [
+        "EmitBasicBlockIR.h",
+        "CGModule.h",
+        "CJNative/CJNativeCGCFFI.h",
+        "EmitExpressionIR.h",
+        "IRBuilder.h",
+        "IRGenerator.h",
+        "Utils/BlockScopeImpl.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EmitExpressionIR.cpp",
+      "description": "",
+      "classes": [
+        "ExpressionGeneratorImpl"
+      ],
+      "freeFunctions": [
+        "EmitExpressionIR"
+      ],
+      "includes": [
+        "EmitExpressionIR.h",
+        "Base/CHIRExprWrapper.h",
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "IRGenerator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EmitFunctionIR.cpp",
+      "description": "",
+      "classes": [
+        "FunctionGeneratorImpl"
+      ],
+      "freeFunctions": [
+        "NeedProcessParamOnDemand",
+        "ProcessParamOnDemand",
+        "InitIRBuilder",
+        "HandleCFuncParams",
+        "HandleCFuncParams",
+        "HandleFuncParams",
+        "BuildCFunc",
+        "BuildCJFunc",
+        "EmitFunctionIR",
+        "EmitFunctionIR",
+        "EmitImportedCFuncIR"
+      ],
+      "includes": [
+        "EmitFunctionIR.h",
+        "Base/CGTypes/CGEnumType.h",
+        "CGModule.h",
+        "CJNative/CJNativeCGCFFI.h",
+        "DIBuilder.h",
+        "EmitBasicBlockIR.h",
+        "IRAttribute.h",
+        "IRBuilder.h",
+        "IRGenerator.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EmitGlobalVariableIR.cpp",
+      "description": "",
+      "classes": [
+        "GlobalVariableGeneratorImpl"
+      ],
+      "freeFunctions": [
+        "EmitGlobalVariableIR"
+      ],
+      "includes": [
+        "EmitGlobalVariableIR.h",
+        "Base/ExprDispatcher/ExprDispatcher.h",
+        "CGModule.h",
+        "DIBuilder.h",
+        "EmitExpressionIR.h",
+        "IRBuilder.h",
+        "IRGenerator.h",
+        "cangjie/CHIR/IR/Value/Value.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EmitPackageIR.cpp",
+      "description": "",
+      "classes": [
+        "PackageGeneratorImpl"
+      ],
+      "freeFunctions": [
+        "DumpIRIfNeeded",
+        "GenerateExtensionDefs",
+        "TopologicalSortStaticGIs",
+        "GenerateStaticGIs",
+        "KeepSomeTypesManually",
+        "RecordCodeInfoInCodeGen",
+        "TransformFFIs",
+        "SpecifyPackageInitFunc",
+        "SetSymbolLinkageType",
+        "EmitTIOrTTForCustomDefs",
+        "EmitCJSDKVersion",
+        "GenSubCHIRPackage",
+        "SaturatingIntegerValue",
+        "GenerateMainRetVal",
+        "CreateMainFunc",
+        "GenPackageModules",
+        "SavePackageModule",
+        "ClearPackageModules"
+      ],
+      "includes": [
+        "cangjie/CodeGen/EmitPackageIR.h",
+        "llvm/IR/Verifier.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Base/CGTypes/CGPrimitiveType.h",
+        "CGModule.h",
+        "CJNative/CGTypes/CGExtensionDef.h",
+        "CJNative/CGTypes/EnumCtorTIOrTTGenerator.h",
+        "CJNative/CJNativeMetadata.h",
+        "CJNative/CHIRSplitter.h",
+        "DIBuilder.h",
+        "EmitFunctionIR.h",
+        "EmitGlobalVariableIR.h",
+        "IRBuilder.h",
+        "IRGenerator.h",
+        "Utils/CGCommonDef.h",
+        "Utils/CGUtils.h",
+        "cangjie/CHIR/IR/Package.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Frontend/CompilerInstance.h",
+        "cangjie/FrontendTool/IncrementalCompilerInstance.h",
+        "cangjie/Utils/ProfileRecorder.h",
+        "cangjie/Utils/TaskQueue.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/EraseUselessIRs.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "HasNoUse",
+        "TryPropagateLocalConstantVars",
+        "EraseUselessLoad",
+        "EraseTmpMetadata",
+        "EraseUnreachableBBs",
+        "EraseUselessAlloca"
+      ],
+      "includes": [
+        "llvm/Transforms/Utils/BasicBlockUtils.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/Utils/ProfileRecorder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/IRAttribute.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AddAttributeAtIndex",
+        "AddAttributeAtIndex",
+        "AddParamAttr",
+        "AddParamAttr",
+        "AddRetAttr",
+        "AddRetAttr",
+        "AddSRetAttribute",
+        "SetZExtAttrForCFunc",
+        "AddAttributeAtIndex",
+        "AddAttributeAtIndex",
+        "AddFnAttr",
+        "AddFnAttr",
+        "AddParamAttr",
+        "AddParamAttr",
+        "AddRetAttr",
+        "AddRetAttr",
+        "AddSRetAttribute",
+        "AddByValAttribute",
+        "ShouldReturnVoid",
+        "SetSRetAttrForStructReturnType"
+      ],
+      "includes": [
+        "llvm/IR/Function.h",
+        "llvm/IR/InstrTypes.h",
+        "Utils/CGUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/IRBuilder.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "func",
+        "func"
+      ],
+      "includes": [
+        "llvm/IR/DerivedTypes.h",
+        "Base/CGTypes/CGType.h",
+        "CGModule.h",
+        "DIBuilder.h",
+        "IRBuilder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/IRBuilder.h",
+      "description": "",
+      "classes": [
+        "IRBuilder2",
+        "CodeGenFieldInfo",
+        "TemporarilySetDebugLocInThisScope"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/IRBuilder.h",
+        "Base/CHIRExprWrapper.h",
+        "CGModule.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/IRGenerator.h",
+      "description": "",
+      "classes": [
+        "IRGeneratorImpl",
+        "IRGenerator"
+      ],
+      "freeFunctions": [],
+      "includes": []
+    },
+    {
+      "path": "src/CodeGen/IncrementalGen/IncrementalGen.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "AllowFunctionBodyBeReplaced",
+        "IsFileInitFuncName",
+        "CopyGlobalVariableTo",
+        "UpdateCompileUnitWith",
+        "DeleteFuncBody",
+        "IsGVForExtensionDefs"
+      ],
+      "includes": [
+        "IncrementalGen/IncrementalGen.h",
+        "llvm/IR/DIBuilder.h",
+        "llvm/IR/IRBuilder.h",
+        "llvm/IRReader/IRReader.h",
+        "llvm/Support/SourceMgr.h",
+        "llvm/Transforms/Utils/Cloning.h",
+        "Utils/CGCommonDef.h",
+        "Utils/Constants.h",
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Basic/StringConvertor.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/IncrementalGen/IncrementalGen.h",
+      "description": "",
+      "classes": [
+        "IncrementalGen"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/Transforms/Utils/ValueMapper.h",
+        "cangjie/IncrementalCompilation/CachedMangleMap.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/LICMOptimizer.h",
+      "description": "",
+      "classes": [
+        "LICMOptimizer",
+        "DTAndLoopInfo"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/Analysis/LoopInfo.h",
+        "llvm/Analysis/MemorySSA.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Utils/BlockScopeImpl.h",
+      "description": "",
+      "classes": [
+        "CodeGenBlockScope",
+        "CodeGenFunctionScope",
+        "CodeGenUnwindBlockScope"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/Value.h",
+        "IRBuilder.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Utils/CGCommonDef.h",
+      "description": "",
+      "classes": [
+        "IntrinsicFuncInfo",
+        "GenericTypeAndPath"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "llvm/IR/GlobalObject.h",
+        "llvm/IR/Intrinsics.h",
+        "Utils/Constants.h",
+        "cangjie/Basic/Linkage.h",
+        "cangjie/CHIR/IR/IntrinsicKind.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/Utils/LLVMReflectionIntrinsics.def"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Utils/CGUtils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetGenericArgsFromCHIRTypeHelper",
+        "GetIntMaxOrMin",
+        "UnwindGenericRelateType",
+        "GetUIntMax",
+        "GetTypeName",
+        "ConstantValueToString",
+        "IsReferenceType",
+        "IsAllConstantValue",
+        "SaveToBitcodeFile",
+        "GetTypeSize",
+        "GetTypeSize",
+        "GetTypeAlignment",
+        "GetTypeAlignment",
+        "IsZeroSizedTypeInC",
+        "IsTypeContainsRef",
+        "CollectLinkNameUsedInMetaInsert",
+        "CollectLinkNameUsedInMeta",
+        "GetTypeDefFromImplicitUsedFuncParam",
+        "IsGetElementRefOfClass",
+        "IsCHIRWrapper",
+        "CHIRLinkage2LLVMLinkage",
+        "AddLinkageTypeMetadata",
+        "GetLinkageTypeOfGlobalObject",
+        "FixedCGTypeOfFuncArg",
+        "ClearOldIRDumpFiles",
+        "GenDumpPath",
+        "DumpIR",
+        "GetLLVMStructType",
+        "GetGenericArgsFromCHIRType",
+        "GetTypeInnerType",
+        "IsThisArgOfStructMethod",
+        "IsModifiableClass",
+        "IsSizeTrustedInCompileUnit",
+        "ReplaceDelimiterAfterOrgName"
+      ],
+      "includes": [
+        "Utils/CGUtils.h",
+        "llvm/Bitcode/BitcodeWriter.h",
+        "llvm/IR/InstrTypes.h",
+        "llvm/IR/Type.h",
+        "llvm/Support/Casting.h",
+        "Base/CGTypes/CGEnumType.h",
+        "Utils/CGCommonDef.h",
+        "CGModule.h",
+        "IRBuilder.h",
+        "cangjie/Basic/Linkage.h",
+        "cangjie/Basic/StringConvertor.h",
+        "cangjie/CHIR/IR/Expression/Terminator.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/IR/Type/Type.h",
+        "cangjie/CHIR/IR/Value/Value.h",
+        "cangjie/Option/Option.h",
+        "cangjie/Utils/CheckUtils.h"
+      ]
+    },
+    {
+      "path": "src/CodeGen/Utils/CGUtils.h",
+      "description": "",
+      "classes": [
+        "ArrayCopyToInfo"
+      ],
+      "freeFunctions": [
+        "GenNameForBB",
+        "In",
+        "NotIn",
+        "Vec2TupleHelper",
+        "SetStructTypeBody",
+        "GetClassObjLayoutName",
+        "SetGCCangjie",
+        "MangleName",
+        "GetMangledNameOfCompilerAddedClass",
+        "GetCodeGenTypeName",
+        "GetPointerToWithSpecificAddrSpace",
+        "GetPointerElementType",
+        "IsStructPtrType",
+        "HasNoUse",
+        "DeRef",
+        "IsGenericRef",
+        "IsTrivialEnum",
+        "IsStructRef",
+        "IsStaticStruct",
+        "IsDynamicStruct",
+        "IsDynamicStructRef",
+        "IsClassRef",
+        "IsStaticClass",
+        "IsDynamicClass",
+        "IsDynamicClassRef",
+        "IsVArrayRef",
+        "IsUnitOrNothing",
+        "IsAtomicIntrinsic",
+        "IsPassedByReference",
+        "NameFunctionParam",
+        "IsFuncPtrType",
+        "IsLitStructPtrType",
+        "IsFPType",
+        "IsObject",
+        "IsNonPublicCFunc",
+        "IsCommonStruct",
+        "IsCFunc",
+        "IsCStruct",
+        "AlignedUpTo",
+        "AlignedUpTo",
+        "GetCjStringDataLiteralName",
+        "GetCjStringLiteralName",
+        "GetConstantTupleName",
+        "GetConstantArrayName",
+        "IsCoreFutureClass",
+        "IsSyncRelatedClass",
+        "IsWeakRefClass",
+        "IsExternalDefinedType"
+      ],
+      "includes": [
+        "llvm/IR/Attributes.h",
+        "llvm/IR/Function.h",
+        "llvm/IR/IRBuilder.h",
+        "llvm/IR/InstrTypes.h",
+        "llvm/IR/Module.h",
+        "llvm/IR/Type.h",
+        "Base/CGTypes/CGFunctionType.h",
+        "Utils/CGCommonDef.h",
+        "cangjie/CHIR/IR/CHIRContext.h",
+        "cangjie/CHIR/IR/Type/StructDef.h",
+        "cangjie/CHIR/Utils/Utils.h",
+        "cangjie/Mangle/CHIRTypeManglingUtils.h",
+        "cangjie/Utils/ConstantsUtils.h",
+        "cangjie/Utils/Utils.h"
+      ]
+    }
+  ]
+}

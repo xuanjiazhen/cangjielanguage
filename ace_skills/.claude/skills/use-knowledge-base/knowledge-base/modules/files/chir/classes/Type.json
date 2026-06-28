@@ -1,0 +1,276 @@
+{
+  "moduleId": "chir",
+  "className": "Type",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "Definitions of all of the base types for the Type system.  The instances of the Type class are immutable: once they are created,they are never changed",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TypeKind"
+  ],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ToSrcCodeString",
+      "signature": "virtual std::string ToSrcCodeString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "",
+      "visibility": "public",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SatisfyCType",
+      "signature": "bool SatisfyCType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAutoEnv",
+      "signature": "bool IsAutoEnv() const",
+      "description": "if this is a class type for representing the context of a closure, return true",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAutoEnvBase",
+      "signature": "bool IsAutoEnvBase() const",
+      "description": "if this is a abstract class type for representing the context of a closure, return true",
+      "visibility": "public",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAutoEnvInstBase",
+      "signature": "bool IsAutoEnvInstBase() const",
+      "description": "",
+      "visibility": "public",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAutoEnvGenericBase",
+      "signature": "bool IsAutoEnvGenericBase() const",
+      "description": "",
+      "visibility": "public",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsString",
+      "signature": "bool IsString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassRef",
+      "signature": "bool IsClassRef(bool nullable = false) const",
+      "description": "",
+      "visibility": "public",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsConstant",
+      "signature": "bool IsConstant() const",
+      "description": "",
+      "visibility": "public",
+      "line": 307,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsAny",
+      "signature": "bool IsAny() const",
+      "description": "",
+      "visibility": "public",
+      "line": 309,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCJFunc",
+      "signature": "bool IsCJFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCFunc",
+      "signature": "bool IsCFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 312,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCType",
+      "signature": "bool IsCType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStructArray",
+      "signature": "bool IsStructArray() const",
+      "description": "",
+      "visibility": "public",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsBuiltinType",
+      "signature": "bool IsBuiltinType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 324,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFunc",
+      "signature": "IsFunc()",
+      "description": "",
+      "visibility": "public",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValueType",
+      "signature": "return IsValueType() || IsGeneric()",
+      "description": "",
+      "visibility": "public",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsClassOrArray",
+      "signature": "return IsClassOrArray() || IsBox() || IsThis()",
+      "description": "",
+      "visibility": "public",
+      "line": 338,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StripAllRefs",
+      "signature": "Type* StripAllRefs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsReferenceTypeWithRefDims",
+      "signature": "bool IsReferenceTypeWithRefDims(size_t dims) const",
+      "description": "",
+      "visibility": "public",
+      "line": 343,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsValueOrGenericTypeWithRefDims",
+      "signature": "bool IsValueOrGenericTypeWithRefDims(size_t dims) const",
+      "description": "",
+      "visibility": "public",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "virtual size_t Hash() const",
+      "description": "Get hash value",
+      "visibility": "public",
+      "line": 361,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "VisitTypeRecursively",
+      "signature": "void VisitTypeRecursively(const std::function<bool(const Type&) >& visitor) const",
+      "description": "visit type, its type args, its type args' type args recursively",
+      "visibility": "public",
+      "line": 385,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclareAndExtendMethods",
+      "signature": "virtual std::vector<FuncBase*> GetDeclareAndExtendMethods(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetExtends",
+      "signature": "virtual const std::vector<ExtendDef*>& GetExtends(CHIRBuilder* builder = nullptr) const",
+      "description": "",
+      "visibility": "public",
+      "line": 395,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "IsBoxRefTypeOf",
+      "signature": "bool IsBoxRefTypeOf(const Type& baseType) const",
+      "description": "",
+      "visibility": "public",
+      "line": 412,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Type",
+      "signature": "explicit Type(TypeKind kind)",
+      "description": "",
+      "visibility": "protected",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 79
+}

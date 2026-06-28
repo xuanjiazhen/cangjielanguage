@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interpreter - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / Interpreter</div>
+<h1>Interpreter</h1><div class="desc-badge">CHIR 解释器，用于编译期常量求值和宏展开</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">19</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">47</div><div class="l">类</div></div>
+<div class="stat"><div class="n">38</div><div class="l">函数</div></div>
+</div><h2>类 (47)</h2><div class="card">
+<h3><a href="../../class/chir/Arena.html">Arena</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · include/cangjie/CHIR/Interpreter/InterpreterArena.h</div></div><div class="card">
+<h3><a href="../../class/chir/BCHIRInterpreter.html">BCHIRInterpreter</a></h3>
+<div class="desc"></div>
+<div class="meta">65 方法 · include/cangjie/CHIR/Interpreter/BCHIRInterpreter.h</div></div><div class="card">
+<h3><a href="../../class/chir/BCHIRLinker.html">BCHIRLinker</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 · include/cangjie/CHIR/Interpreter/BCHIRLinker.h</div></div><div class="card">
+<h3><a href="../../class/chir/BCHIRPrinter.html">BCHIRPrinter</a></h3>
+<div class="desc">打印输出</div>
+<div class="meta">21 方法 · include/cangjie/CHIR/Interpreter/BCHIRPrinter.h</div></div><div class="card">
+<h3><a href="../../class/chir/Bchir.html">Bchir</a></h3>
+<div class="desc"></div>
+<div class="meta">71 方法 · include/cangjie/CHIR/Interpreter/BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/CHIR2BCHIR.html">CHIR2BCHIR</a></h3>
+<div class="desc"></div>
+<div class="meta">49 方法 · include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/ClassInfo.html">ClassInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/CodePosition.html">CodePosition</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/ConstEvalPass.html">ConstEvalPass</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 · include/cangjie/CHIR/Interpreter/ConstEval.h</div></div><div class="card">
+<h3><a href="../../class/chir/Context.html">Context</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/ControlState.html">ControlState</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterStack.h</div></div><div class="card">
+<h3><a href="../../class/chir/Definition.html">Definition</a></h3>
+<div class="desc"></div>
+<div class="meta">20 方法 · include/cangjie/CHIR/Interpreter/BCHIR.h</div></div><div class="card">
+<h3><a href="../../class/chir/DefinitionPrinter.html">DefinitionPrinter</a></h3>
+<div class="desc">打印输出</div>
+<div class="meta">15 方法 · include/cangjie/CHIR/Interpreter/BCHIRPrinter.h</div></div><div class="card">
+<h3><a href="../../class/chir/Env.html">Env</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Interpreter/InterpreterEnv.h</div></div><div class="card">
+<h3><a href="../../class/chir/IArray.html">IArray</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IArrayPtr.html">IArrayPtr</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IBool.html">IBool</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IException.html">IException</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIRResult.h</div></div><div class="card">
+<h3><a href="../../class/chir/IFloat16.html">IFloat16</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IFloat32.html">IFloat32</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IFloat64.html">IFloat64</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IFunc.html">IFunc</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IInt16.html">IInt16</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IInt32.html">IInt32</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IInt64.html">IInt64</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IInt8.html">IInt8</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IIntNat.html">IIntNat</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IInvalid.html">IInvalid</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/INotRun.html">INotRun</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIRResult.h</div></div><div class="card">
+<h3><a href="../../class/chir/INullptr.html">INullptr</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IObject.html">IObject</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IObjectPtr.html">IObjectPtr</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IPointer.html">IPointer</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IRune.html">IRune</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/ISuccess.html">ISuccess</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIRResult.h</div></div><div class="card">
+<h3><a href="../../class/chir/ITuple.html">ITuple</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/ITuplePtr.html">ITuplePtr</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUInt16.html">IUInt16</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUInt32.html">IUInt32</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUInt64.html">IUInt64</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUInt8.html">IUInt8</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUIntNat.html">IUIntNat</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IUnit.html">IUnit</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/InterpreterValue.h</div></div><div class="card">
+<h3><a href="../../class/chir/IVal2CHIR.html">IVal2CHIR</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/Interpreter/ConstEval.h</div></div><div class="card">
+<h3><a href="../../class/chir/IValUtils.html">IValUtils</a></h3>
+<div class="desc"></div>
+<div class="meta">25 方法 · include/cangjie/CHIR/Interpreter/InterpreterValueUtils.h</div></div><div class="card">
+<h3><a href="../../class/chir/InterpreterStack.html">InterpreterStack</a></h3>
+<div class="desc">explicit stacks for the interpreter</div>
+<div class="meta">21 方法 · include/cangjie/CHIR/Interpreter/InterpreterStack.h</div></div><div class="card">
+<h3><a href="../../class/chir/SClassInfo.html">SClassInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Interpreter/BCHIR.h</div></div><h2>函数 (38)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddClassInfo.html">AddClassInfo</a></span>
+<div class="desc"></div>
+<div class="sig">static void AddClassInfo(std::string&amp;&amp; classMangledName, Bchir::SClassInfo&amp;&amp; classInfo, Bchir&amp; bchir, bool isIncremental</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectMethods.html">CollectMethods</a></span>
+<div class="desc"></div>
+<div class="sig">static void CollectMethods(const CustomTypeDef&amp; chirClass, Bchir::SClassInfo&amp; classInfo)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DefaultFunctionKind2String.html">DefaultFunctionKind2String</a></span>
+<div class="desc"></div>
+<div class="sig">static std::string DefaultFunctionKind2String(Bchir::DefaultFunctionKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetOpCodeArgSize.html">GetOpCodeArgSize</a></span>
+<div class="desc"></div>
+<div class="sig">uint32_t inline GetOpCodeArgSize(OpCode opCode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetOpCodeLabel.html">GetOpCodeLabel</a></span>
+<div class="desc"></div>
+<div class="sig">std::string inline GetOpCodeLabel(OpCode opCode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsOverflowAfterExp.html">IsOverflowAfterExp</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; static bool IsOverflowAfterExp(T x, T y, Cangjie::OverflowStrategy strategy, T* res)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MangleMethodName.html">MangleMethodName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string MangleMethodName(const std::string&amp; methodName, const FuncType&amp; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/OpHasExceptionHandler.html">OpHasExceptionHandler</a></span>
+<div class="desc"></div>
+<div class="sig">constexpr bool inline OpHasExceptionHandler(OpCode opCode)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RunInterpreter.html">RunInterpreter</a></span>
+<div class="desc"></div>
+<div class="sig"> RunInterpreter(package, bchirPackages, initFuncsForConstVar,
+        [this](auto&amp; package, auto&amp; interpreter, auto&amp; lin</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(OmitFirstArg)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_EXP || op == OpCode::BIN_EXP_EXC)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_ADD || op == OpCode::BIN_ADD_EXC)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;Type, IInt8&gt; || std::is_same_v&lt;Type, IInt16&gt; || std::is_same_v&lt;Type, IInt32&gt; ||
+        std:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_LSHIFT || op == OpCode::BIN_LSHIFT_EXC)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_EXP)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;T, IFloat64&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::UN_NEG)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_ADD)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::UN_NOT)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_EQUAL || op == OpCode::BIN_NOTEQ || op == OpCode::BIN_LT || op == OpCode::BIN_GT ||
+     </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_EQUAL)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::BIN_EQUAL)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(isLiteral)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(isExc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(op == OpCode::INTRINSIC0)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(ForConstEval)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(StoreMangledName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(StoreCodePos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(StoreMangledName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(StoreCodePos)</div></div><h2>源文件 (19)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/Interpreter/BCHIR.h</div><div class="fi">include/cangjie/CHIR/Interpreter/BCHIRInterpreter.h</div><div class="fi">include/cangjie/CHIR/Interpreter/BCHIRLinker.h</div><div class="fi">include/cangjie/CHIR/Interpreter/BCHIRPrinter.h</div><div class="fi">include/cangjie/CHIR/Interpreter/BCHIRResult.h</div><div class="fi">include/cangjie/CHIR/Interpreter/CHIR2BCHIR.h</div><div class="fi">include/cangjie/CHIR/Interpreter/ConstEval.h</div><div class="fi">include/cangjie/CHIR/Interpreter/InterpreterArena.h</div><div class="fi">include/cangjie/CHIR/Interpreter/InterpreterEnv.h</div><div class="fi">include/cangjie/CHIR/Interpreter/InterpreterStack.h</div><div class="fi">include/cangjie/CHIR/Interpreter/InterpreterValue.h</div><div class="fi">include/cangjie/CHIR/Interpreter/InterpreterValueUtils.h</div><div class="fi">include/cangjie/CHIR/Interpreter/OpCodes.h</div><div class="fi">include/cangjie/CHIR/Interpreter/Utils.h</div><div class="fi">src/CHIR/Interpreter/BCHIRInterpreter.cpp</div><div class="fi">src/CHIR/Interpreter/BCHIRLinker.cpp</div><div class="fi">src/CHIR/Interpreter/BCHIRPrinter.cpp</div><div class="fi">src/CHIR/Interpreter/CHIR2BCHIR.cpp</div><div class="fi">src/CHIR/Interpreter/ConstEval.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

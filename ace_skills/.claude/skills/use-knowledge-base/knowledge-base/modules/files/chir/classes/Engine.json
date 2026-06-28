@@ -1,0 +1,58 @@
+{
+  "moduleId": "chir",
+  "className": "Engine",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/Engine.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Engine",
+      "signature": "Engine() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IterateSingleUnitToFixpoint",
+      "signature": "IterateSingleUnitToFixpoint(func->GetEntryBlock() , entrySets.get())",
+      "description": "",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IterateSingleUnitToFixpoint",
+      "signature": "IterateSingleUnitToFixpoint(lambda->GetEntryBlock() , lambdaEntrySets)",
+      "description": "",
+      "visibility": "public",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "worklistSet",
+      "signature": "std::unordered_set<Block*> worklistSet(worklist.begin() , worklist.end())",
+      "description": "",
+      "visibility": "public",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "temp",
+      "signature": "std::vector<Block*> temp(worklist.begin() , worklist.end())",
+      "description": "",
+      "visibility": "public",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 66
+}

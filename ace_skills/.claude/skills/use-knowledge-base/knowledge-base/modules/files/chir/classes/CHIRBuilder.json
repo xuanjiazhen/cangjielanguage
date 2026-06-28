@@ -1,0 +1,258 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRBuilder",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/CHIRBuilder.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "CHIRBuilder",
+      "signature": "explicit CHIRBuilder(CHIRContext& context, size_t threadIdx = 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CHIRBuilder",
+      "signature": "~CHIRBuilder()",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBlockGroup",
+      "signature": "BlockGroup* CreateBlockGroup(Func& func)",
+      "description": "",
+      "visibility": "public",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateBlock",
+      "signature": "Block* CreateBlock(BlockGroup* parentGroup)",
+      "description": "",
+      "visibility": "public",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitBlock",
+      "signature": "std::pair<Block*, Block*> SplitBlock(const Expression& separator)",
+      "description": "",
+      "visibility": "public",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParameter",
+      "signature": "Parameter* CreateParameter(Type* ty, const DebugLocation& loc, Func& parentFunc)",
+      "description": "",
+      "visibility": "public",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateParameter",
+      "signature": "Parameter* CreateParameter(Type* ty, const DebugLocation& loc, Lambda& parentLambda)",
+      "description": "",
+      "visibility": "public",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "StoreAllocatedPtrInFuncOrLambda(*bg, expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "StoreAllocatedPtrInFuncOrLambda(*bg, res)",
+      "description": "",
+      "visibility": "public",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "StoreAllocatedPtrInFuncOrLambda(*bg, expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(resultTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(parentBlock)",
+      "description": "",
+      "visibility": "public",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "StoreAllocatedPtrInFuncOrLambda(*bg, expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "StoreAllocatedPtrInFuncOrLambda(*bg, res)",
+      "description": "",
+      "visibility": "public",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(resultTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(parentBlock)",
+      "description": "",
+      "visibility": "public",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreatePackage",
+      "signature": "Package* CreatePackage(const std::string& name)",
+      "description": "",
+      "visibility": "public",
+      "line": 295,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurPackage",
+      "signature": "Package* GetCurPackage() const",
+      "description": "",
+      "visibility": "public",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same_v<T, ImportedFunc>)",
+      "description": "",
+      "visibility": "public",
+      "line": 304,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(importDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 311,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllCustomTypes",
+      "signature": "std::unordered_set<CustomType*> GetAllCustomTypes() const",
+      "description": "",
+      "visibility": "public",
+      "line": 371,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllGenericTypes",
+      "signature": "std::unordered_set<GenericType*> GetAllGenericTypes() const",
+      "description": "",
+      "visibility": "public",
+      "line": 372,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnableIRCheckerAfterPlugin",
+      "signature": "void EnableIRCheckerAfterPlugin()",
+      "description": "",
+      "visibility": "public",
+      "line": 374,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DisableIRCheckerAfterPlugin",
+      "signature": "void DisableIRCheckerAfterPlugin()",
+      "description": "",
+      "visibility": "public",
+      "line": 375,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsEnableIRCheckerAfterPlugin",
+      "signature": "bool IsEnableIRCheckerAfterPlugin() const",
+      "description": "",
+      "visibility": "public",
+      "line": 376,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CHIRBuilder",
+      "signature": "CHIRBuilder() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StoreAllocatedPtrInFuncOrLambda",
+      "signature": "void StoreAllocatedPtrInFuncOrLambda(BlockGroup& bg, Base* ptr = nullptr)",
+      "description": "",
+      "visibility": "private",
+      "line": 379,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

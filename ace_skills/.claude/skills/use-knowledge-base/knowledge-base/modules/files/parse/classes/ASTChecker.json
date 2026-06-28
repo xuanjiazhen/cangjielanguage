@@ -1,0 +1,67 @@
+{
+  "moduleId": "parse",
+  "className": "ASTChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/Parse/ASTChecker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CheckAST",
+      "signature": "void CheckAST(Node& node)",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAST",
+      "signature": "void CheckAST(const std::vector<OwnedPtr<Package>>& pkgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBeginEnd",
+      "signature": "void CheckBeginEnd(Ptr<Node> node)",
+      "description": "",
+      "visibility": "public",
+      "line": 92,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBeginEnd",
+      "signature": "void CheckBeginEnd(const std::vector<OwnedPtr<Package>>& pkgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectInfo",
+      "signature": "void CollectInfo(Ptr<Node> node, const std::string& subInfo)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInheritableDecl",
+      "signature": "void CheckInheritableDecl(Ptr<Node> node)",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 87
+}

@@ -1,0 +1,762 @@
+{
+  "moduleId": "sema",
+  "className": "ConstEvaluationChecker",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/ConstEvaluationChecker.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~ConstEvaluationChecker",
+      "signature": "~ConstEvaluationChecker() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(&node, [this, &res](auto node)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(anno)",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarDecl",
+      "signature": "return ChkVarDecl(StaticCast<VarDecl&>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarWithPatternDecl",
+      "signature": "return ChkVarWithPatternDecl(StaticCast<VarWithPatternDecl&>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFuncDecl",
+      "signature": "return ChkFuncDecl(StaticCast<FuncDecl&>(decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstWalker",
+      "signature": "ConstWalker(&vd, [this](auto node)",
+      "description": "",
+      "visibility": "private",
+      "line": 263,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagDefineVarInConstFunction",
+      "signature": "DiagDefineVarInConstFunction(diag, vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*vd.initializer, !vd.isConst)",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarDeclAbstract",
+      "signature": "return ChkVarDeclAbstract(vd)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Walker",
+      "signature": "Walker(vpd.irrefutablePattern.get() , [](auto node)",
+      "description": "",
+      "visibility": "private",
+      "line": 296,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkVarDeclAbstract",
+      "signature": "return ChkVarDeclAbstract(vpd)",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstWalker",
+      "signature": "ConstWalker(&fb, [this](auto node)",
+      "description": "",
+      "visibility": "private",
+      "line": 313,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(target)",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(fb.paramLists.size() == 1 && fb.paramLists.front())",
+      "description": "",
+      "visibility": "private",
+      "line": 328,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstFunc",
+      "signature": "DiagExpectConstFunc(diag, fd)",
+      "description": "",
+      "visibility": "private",
+      "line": 348,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 393,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagNoConstInit",
+      "signature": "DiagNoConstInit(diag, StaticCast<const FuncDecl&>(*decl) )",
+      "description": "",
+      "visibility": "private",
+      "line": 397,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(sd.body)",
+      "description": "",
+      "visibility": "private",
+      "line": 406,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 411,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cd.body)",
+      "description": "",
+      "visibility": "private",
+      "line": 425,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 440,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagCannotDefineConstInit",
+      "signature": "DiagCannotDefineConstInit(diag, constInits, vars)",
+      "description": "",
+      "visibility": "private",
+      "line": 448,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cd.body)",
+      "description": "",
+      "visibility": "private",
+      "line": 454,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 459,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ed.extendedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 475,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 477,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(sd.body)",
+      "description": "",
+      "visibility": "private",
+      "line": 487,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cd.body)",
+      "description": "",
+      "visibility": "private",
+      "line": 491,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkDesugarExpr",
+      "signature": "return ChkDesugarExpr(expr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 506,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, expr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 510,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(expr.desugarExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 518,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ma.baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 522,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(arg && arg->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 525,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*expr.desugarExpr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 531,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkCallExpr",
+      "signature": "return ChkCallExpr(StaticCast<CallExpr>(*expr.desugarExpr) , isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 536,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDesugaredMultipleAssignment",
+      "signature": "return CheckDesugaredMultipleAssignment(*block, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 541,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*expr.desugarExpr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 543,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, expr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 547,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, le, true)",
+      "description": "",
+      "visibility": "private",
+      "line": 574,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, le, false)",
+      "description": "",
+      "visibility": "private",
+      "line": 578,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(expr.expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 587,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*expr.expr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 588,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(expr.leftExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 594,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*expr.leftExpr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 595,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(child)",
+      "description": "",
+      "visibility": "private",
+      "line": 604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, ret, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 616,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkInnerExpr",
+      "signature": "return ChkInnerExpr(ret, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 619,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, al, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 628,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkChildren",
+      "signature": "return ChkChildren(al, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 631,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, re, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 644,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, re, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 665,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ce.baseFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 671,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(arg)",
+      "description": "",
+      "visibility": "private",
+      "line": 677,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(arg->expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 678,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(le.funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 686,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkFuncBody",
+      "signature": "return ChkFuncBody(*le.funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 687,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(be.leftExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 692,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(be.rightExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 693,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ie.condExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 701,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ie.thenBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 702,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mc.exprOrDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 720,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mco.matchExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 730,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mco.exprOrDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 731,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mc)",
+      "description": "",
+      "visibility": "private",
+      "line": 749,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(mco)",
+      "description": "",
+      "visibility": "private",
+      "line": 753,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, te, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 762,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(te.tryBlock)",
+      "description": "",
+      "visibility": "private",
+      "line": 765,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(cb)",
+      "description": "",
+      "visibility": "private",
+      "line": 768,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ma.baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 779,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, ma, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 799,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(se.baseExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 805,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, se, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 811,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(idx)",
+      "description": "",
+      "visibility": "private",
+      "line": 819,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, block, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 828,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(node)",
+      "description": "",
+      "visibility": "private",
+      "line": 833,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 839,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ae.leftValue)",
+      "description": "",
+      "visibility": "private",
+      "line": 847,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ae.rightExpr)",
+      "description": "",
+      "visibility": "private",
+      "line": 848,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ChkExpr",
+      "signature": "return ChkExpr(*ae.rightExpr, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 850,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, ae, isWeak)",
+      "description": "",
+      "visibility": "private",
+      "line": 852,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ide.expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 858,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectConstExpr",
+      "signature": "DiagExpectConstExpr(diag, ide, true)",
+      "description": "",
+      "visibility": "private",
+      "line": 862,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 164
+}

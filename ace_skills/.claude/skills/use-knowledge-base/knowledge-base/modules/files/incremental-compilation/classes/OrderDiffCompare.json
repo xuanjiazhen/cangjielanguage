@@ -1,0 +1,60 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "OrderDiffCompare",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/IncrementalCompilation/ASTDiff.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGlobalOrStaticVar",
+      "signature": "return IsGlobalOrStaticVar(decl) || decl.astKind == ASTKind::VAR_WITH_PATTERN_DECL",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(md.count(b) == 1)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindRecompileDeclsFromOrder",
+      "signature": "FindRecompileDeclsFromOrder(old, gvidMap, maxids, md, res)",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindRecompileDeclsFromFileMove",
+      "signature": "FindRecompileDeclsFromFileMove(cur, oldNames, exc, res)",
+      "description": "",
+      "visibility": "private",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 17
+}

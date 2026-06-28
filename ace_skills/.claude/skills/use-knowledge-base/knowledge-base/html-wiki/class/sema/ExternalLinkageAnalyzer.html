@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExternalLinkageAnalyzer - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / ExternalLinkageAnalyzer</div>
+<h1>ExternalLinkageAnalyzer</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/CheckFunctionLinkage.cpp</div><h2>Public 方法 (4)</h2><div class="mi pub" id="AnalyzeExternalLinkageByExportedTy">
+<span class="nm">AnalyzeExternalLinkageByExportedTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AnalyzeExternalLinkageByExportedTy()</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>GetDeclPtrOfTy</span>, <span>HandleMemberDeclsByTy</span>, <span>IsFunc</span>, <span>IsGeneric</span>, <span>IsTyCorrect</span>, <span>SetFuncTargetLinkage</span>, <span>SetVarTargetLinkage</span>, <span>as_const</span>, <span>begin</span>, <span>emplace</span>, <span>empty</span>, <span>erase</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi pub" id="AnalyzeExternalLinkageBySrcExportedDecl">
+<span class="nm">AnalyzeExternalLinkageBySrcExportedDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AnalyzeExternalLinkageBySrcExportedDecl()</div>
+<span class="cr">调用 → <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>GetNextWalkerID</span>, <a href="../../function/sema/GetRealTarget.html">GetRealTarget</a>, <span>GetTarget</span>, <a href="../../function/sema/IsInternalSrcExportedFunction.html">IsInternalSrcExportedFunction</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>SetTargetLinkage</span>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <span>begin</span>, <span>emplace</span>, <span>empty</span>, <span>erase</span>, <span>walker</span></span>
+</div><div class="mi pub" id="AnalyzeExternalLinkageBySrcExportedExpr">
+<span class="nm">AnalyzeExternalLinkageBySrcExportedExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">AnalyzeExternalLinkageBySrcExportedExpr()</div>
+<span class="cr">调用 → <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>GetNextWalkerID</span>, <a href="../../function/sema/GetRealTarget.html">GetRealTarget</a>, <span>GetTarget</span>, <a href="../../function/sema/IsInternalSrcExportedFunction.html">IsInternalSrcExportedFunction</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>SetTargetLinkage</span>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <span>begin</span>, <span>empty</span>, <span>erase</span>, <span>walker</span></span>
+</div><div class="mi pub" id="IterateToplevelDecls">
+<span class="nm">IterateToplevelDecls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">IterateToplevelDecls(pkg, [this](auto&amp; decl)</div>
+
+</div><h2>Private 方法 (13)</h2><div class="mi priv" id="AddExportedTy">
+<span class="nm">AddExportedTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">AddExportedTy(target-&gt;ty)</div>
+
+</div><div class="mi priv" id="AddSrcExportedExpr">
+<span class="nm">AddSrcExportedExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">AddSrcExportedExpr(arg-&gt;expr)</div>
+
+</div><div class="mi priv" id="AnalyzeExternalLinkageByExportedTy">
+<span class="nm">AnalyzeExternalLinkageByExportedTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AnalyzeExternalLinkageByExportedTy()</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>GetDeclPtrOfTy</span>, <span>HandleMemberDeclsByTy</span>, <span>IsFunc</span>, <span>IsGeneric</span>, <span>IsTyCorrect</span>, <span>SetFuncTargetLinkage</span>, <span>SetVarTargetLinkage</span>, <span>as_const</span>, <span>begin</span>, <span>emplace</span>, <span>empty</span>, <span>erase</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="AnalyzeExternalLinkageBySrcExportedDecl">
+<span class="nm">AnalyzeExternalLinkageBySrcExportedDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AnalyzeExternalLinkageBySrcExportedDecl()</div>
+<span class="cr">调用 → <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>GetNextWalkerID</span>, <a href="../../function/sema/GetRealTarget.html">GetRealTarget</a>, <span>GetTarget</span>, <a href="../../function/sema/IsInternalSrcExportedFunction.html">IsInternalSrcExportedFunction</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>SetTargetLinkage</span>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <span>begin</span>, <span>emplace</span>, <span>empty</span>, <span>erase</span>, <span>walker</span></span>
+</div><div class="mi priv" id="AnalyzeExternalLinkageBySrcExportedExpr">
+<span class="nm">AnalyzeExternalLinkageBySrcExportedExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AnalyzeExternalLinkageBySrcExportedExpr()</div>
+<span class="cr">调用 → <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>GetNextWalkerID</span>, <a href="../../function/sema/GetRealTarget.html">GetRealTarget</a>, <span>GetTarget</span>, <a href="../../function/sema/IsInternalSrcExportedFunction.html">IsInternalSrcExportedFunction</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>SetTargetLinkage</span>, <span>VisitAction</span>, <a href="../../function/chir/Walk.html">Walk</a>, <span>begin</span>, <span>empty</span>, <span>erase</span>, <span>walker</span></span>
+</div><div class="mi priv" id="HandleMemberDeclInTopLevelDecl">
+<span class="nm">HandleMemberDeclInTopLevelDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMemberDeclInTopLevelDecl(Decl&amp; decl)</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>HasAnno</span>, <span>IsExportedDecl</span>, <a href="../../function/ast/IsInstMemberVarInGenericDecl.html">IsInstMemberVarInGenericDecl</a>, <a href="../../function/sema/IsMemberInMemLayout.html">IsMemberInMemLayout</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>TestAttr</span>, <span>as_const</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="HandleMemberDeclsByTy">
+<span class="nm">HandleMemberDeclsByTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void HandleMemberDeclsByTy(const InheritableDecl&amp; id)</div>
+<span class="cr">调用 → <span>GetMemberDecls</span>, <span>IsExportedDecl</span>, <a href="../../function/sema/IsMemberInMemLayout.html">IsMemberInMemLayout</a>, <a href="../../function/sema/MarkFunctionAsExternalLinkage.html">MarkFunctionAsExternalLinkage</a>, <span>SetFuncTargetLinkage</span>, <span>SetPropTargetLinkage</span>, <span>SetVarTargetLinkage</span>, <span>TestAnyAttr</span>, <span>TestAttr</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="PerformPublicType">
+<span class="nm">PerformPublicType</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PerformPublicType(const OwnedPtr&lt;Decl&gt;&amp; decl)</div>
+<span class="cr">调用 → <span>AddAnnotationTargetExpr</span>, <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <span>GetAllSuperDecls</span>, <span>HandleMemberDeclInTopLevelDecl</span>, <a href="../../function/sema/IterateAllMembersInStruct.html">IterateAllMembersInStruct</a>, <span>TestAttr</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="SetFuncTargetLinkage">
+<span class="nm">SetFuncTargetLinkage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetFuncTargetLinkage(*fd)</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <a href="../../function/ast/IsGlobalOrMember.html">IsGlobalOrMember</a>, <a href="../../function/sema/MarkFunctionLinkage.html">MarkFunctionLinkage</a>, <span>SetPropTargetLinkage</span>, <span>as_const</span></span>
+</div><div class="mi priv" id="SetFuncTargetLinkage">
+<span class="nm">SetFuncTargetLinkage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetFuncTargetLinkage(FuncDecl&amp; fd, bool byTy = false)</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <a href="../../function/ast/CanBeSrcExported.html">CanBeSrcExported</a>, <a href="../../function/ast/IsGlobalOrMember.html">IsGlobalOrMember</a>, <a href="../../function/sema/MarkFunctionLinkage.html">MarkFunctionLinkage</a>, <span>SetPropTargetLinkage</span>, <span>as_const</span></span>
+</div><div class="mi priv" id="SetPropTargetLinkage">
+<span class="nm">SetPropTargetLinkage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetPropTargetLinkage(PropDecl&amp; pd, bool byTy = false)</div>
+<span class="cr">调用 → <span>AddSrcExportedDecl</span>, <span>HasAnno</span>, <a href="../../function/ast/IsInDeclWithAttribute.html">IsInDeclWithAttribute</a>, <a href="../../function/sema/MarkFunctionLinkage.html">MarkFunctionLinkage</a>, <span>SetVarTargetLinkage</span>, <span>as_const</span>, <span>count</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="SetVarTargetLinkage">
+<span class="nm">SetVarTargetLinkage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SetVarTargetLinkage(*vd)</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <span>HasAnno</span>, <a href="../../function/ast/IsGlobalOrMember.html">IsGlobalOrMember</a>, <a href="../../function/ast/IsInstMemberVarInGenericDecl.html">IsInstMemberVarInGenericDecl</a>, <a href="../../function/ast/IsMemberVarShouldBeSrcExported.html">IsMemberVarShouldBeSrcExported</a>, <span>TestAttr</span>, <span>as_const</span></span>
+</div><div class="mi priv" id="SetVarTargetLinkage">
+<span class="nm">SetVarTargetLinkage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetVarTargetLinkage(VarDecl&amp; vd, bool byTy = false)</div>
+<span class="cr">调用 → <span>AddExportedTy</span>, <span>AddSrcExportedDecl</span>, <span>HasAnno</span>, <a href="../../function/ast/IsGlobalOrMember.html">IsGlobalOrMember</a>, <a href="../../function/ast/IsInstMemberVarInGenericDecl.html">IsInstMemberVarInGenericDecl</a>, <a href="../../function/ast/IsMemberVarShouldBeSrcExported.html">IsMemberVarShouldBeSrcExported</a>, <span>TestAttr</span>, <span>as_const</span></span>
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

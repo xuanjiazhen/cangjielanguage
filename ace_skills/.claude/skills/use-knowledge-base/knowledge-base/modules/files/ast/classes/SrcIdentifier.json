@@ -1,0 +1,51 @@
+{
+  "moduleId": "ast",
+  "className": "SrcIdentifier",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Identifier.h",
+  "implFiles": [],
+  "description": "A source identifier differs from its base class \\ref Identifier in that it can be a rawIdentifier (i.e. surrounded by a pair of backquotes).",
+  "baseClasses": [
+    "Identifier"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "SrcIdentifier",
+      "signature": "SrcIdentifier() : Identifier",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcIdentifier",
+      "signature": "explicit SrcIdentifier(std::string s) : Identifier",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcIdentifier",
+      "signature": "SrcIdentifier(const SrcIdentifier& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 198,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SrcIdentifier",
+      "signature": "SrcIdentifier(SrcIdentifier&& other) = default",
+      "description": "",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 156
+}

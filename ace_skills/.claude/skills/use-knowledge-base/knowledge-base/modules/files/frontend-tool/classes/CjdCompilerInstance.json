@@ -1,0 +1,33 @@
+{
+  "moduleId": "frontend-tool",
+  "className": "CjdCompilerInstance",
+  "type": "class",
+  "headerFile": "include/cangjie/FrontendTool/CjdCompilerInstance.h",
+  "implFiles": [],
+  "description": "Compiler instance that compiles .cj.d file. This ci skips all stages after sema, except that it still produces a cjo file in CjoAndBchirSaving.",
+  "baseClasses": [
+    "DefaultCompilerInstance"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CjdCompilerInstance",
+      "signature": "~CjdCompilerInstance() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "recorder",
+      "signature": "Utils::ProfileRecorder recorder(\"Main Stage\", \"Save results\")",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 22
+}

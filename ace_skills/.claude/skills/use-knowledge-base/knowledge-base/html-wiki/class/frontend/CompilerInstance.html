@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompilerInstance - Frontend (前端协调) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html" class="active">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/frontend.html">Frontend (前端协调)</a> / CompilerInstance</div>
+<h1>CompilerInstance</h1><p>The base compiler instance, holds the data which has full compile lifetime.</p><div class="meta">模块: <a href="../../module/frontend.html">Frontend (前端协调)</a> · 文件: include/cangjie/Frontend/CompilerInstance.h</div><h2>嵌套类型</h2><p>CompileStrategy, MacroExpansion, MacroEvaluation, TypeChecker, GenericInstantiationManager, FullCompileStrategy, IncrementalCompileStrategy, CHIRInfo, SrcCodeChangeState, SrcCodeCacheInfo</p><h2>Public 方法 (38)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="CalculateASTCache">
+<span class="nm">CalculateASTCache</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool CalculateASTCache()</div>
+
+</div><div class="mi pub" id="Compile">
+<span class="nm">Compile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform compile to some</div>
+<div class="sig">virtual bool Compile(CompileStage stage = CompileStage::CHIR)</div>
+
+</div><div class="mi pub" id="CompilerInstance">
+<span class="nm">CompilerInstance</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CompilerInstance(CompilerInvocation&amp; invocation, DiagnosticEngine&amp; diag)</div>
+
+</div><div class="mi pub" id="DeserializeCHIR">
+<span class="nm">DeserializeCHIR</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool DeserializeCHIR()</div>
+
+</div><div class="mi pub" id="DumpMacro">
+<span class="nm">DumpMacro</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Dump the expanded macro for debugging.</div>
+<div class="sig">virtual void DumpMacro()</div>
+
+</div><div class="mi pub" id="DumpSymbols">
+<span class="nm">DumpSymbols</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Dump the symbols for debugging.</div>
+<div class="sig">virtual void DumpSymbols()</div>
+
+</div><div class="mi pub" id="DumpTokens">
+<span class="nm">DumpTokens</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Dump the parsed tokens for debugging.</div>
+<div class="sig">virtual bool DumpTokens()</div>
+
+</div><div class="mi pub" id="Errorln">
+<span class="nm">Errorln</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Errorln(&quot;close plugin dynamic library failed.&quot;)</div>
+
+</div><div class="mi pub" id="FreeCHIRData">
+<span class="nm">FreeCHIRData</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Manually destruct chirData</div>
+<div class="sig">void FreeCHIRData()</div>
+
+</div><div class="mi pub" id="GenerateCHIRForPkg">
+<span class="nm">GenerateCHIRForPkg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool GenerateCHIRForPkg(AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="GetASTContextByPackage">
+<span class="nm">GetASTContextByPackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get ASTContext by Package.</div>
+<div class="sig">ASTContext* GetASTContextByPackage(Ptr&lt;AST::Package&gt; pkg) const</div>
+
+</div><div class="mi pub" id="GetAllCHIRPackages">
+<span class="nm">GetAllCHIRPackages</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;CHIR::Package*&gt; GetAllCHIRPackages() const</div>
+
+</div><div class="mi pub" id="GetCHIRContext">
+<span class="nm">GetCHIRContext</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get the CHIRContext</div>
+<div class="sig">CHIR::CHIRContext&amp; GetCHIRContext()</div>
+
+</div><div class="mi pub" id="GetConstAnalysisWrapper">
+<span class="nm">GetConstAnalysisWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">const CHIR::ConstAnalysisWrapper&amp; GetConstAnalysisWrapper() const</div>
+
+</div><div class="mi pub" id="GetSourceManager">
+<span class="nm">GetSourceManager</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get Source Manager.</div>
+<div class="sig">SourceManager&amp; GetSourceManager()</div>
+
+</div><div class="mi pub" id="GetSourcePackages">
+<span class="nm">GetSourcePackages</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get raw ptrs of source Packages after Compile.</div>
+<div class="sig">std::vector&lt;Ptr&lt;AST::Package&gt;&gt; GetSourcePackages()</div>
+
+</div><div class="mi pub" id="ImportPackages">
+<span class="nm">ImportPackages</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Import all packages from other libs.</div>
+<div class="sig">bool ImportPackages()</div>
+
+</div><div class="mi pub" id="InitCompilerInstance">
+<span class="nm">InitCompilerInstance</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Initialize the compilation flow by 1) check pre-conditions 2) set the action functions in compilation flow</div>
+<div class="sig">virtual bool InitCompilerInstance()</div>
+
+</div><div class="mi pub" id="PerformCHIRCompilation">
+<span class="nm">PerformCHIRCompilation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">virtual bool PerformCHIRCompilation()</div>
+
+</div><div class="mi pub" id="PerformConditionCompile">
+<span class="nm">PerformConditionCompile</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform conditonal compilation.</div>
+<div class="sig">virtual bool PerformConditionCompile()</div>
+
+</div><div class="mi pub" id="PerformDesugarAfterSema">
+<span class="nm">PerformDesugarAfterSema</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform desugar after sema.</div>
+<div class="sig">virtual bool PerformDesugarAfterSema()</div>
+
+</div><div class="mi pub" id="PerformGenericInstantiation">
+<span class="nm">PerformGenericInstantiation</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform generic instantiation.</div>
+<div class="sig">virtual bool PerformGenericInstantiation()</div>
+
+</div><div class="mi pub" id="PerformImportPackage">
+<span class="nm">PerformImportPackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform import package.</div>
+<div class="sig">virtual bool PerformImportPackage()</div>
+
+</div><div class="mi pub" id="PerformIncrementalScopeAnalysis">
+<span class="nm">PerformIncrementalScopeAnalysis</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform AST diff to get incremental compilation scope.</div>
+<div class="sig">virtual bool PerformIncrementalScopeAnalysis()</div>
+
+</div><div class="mi pub" id="PerformMacroExpand">
+<span class="nm">PerformMacroExpand</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform macro expand.</div>
+<div class="sig">virtual bool PerformMacroExpand()</div>
+
+</div><div class="mi pub" id="PerformMangling">
+<span class="nm">PerformMangling</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform Mangle.</div>
+<div class="sig">virtual bool PerformMangling()</div>
+
+</div><div class="mi pub" id="PerformOverflowStrategy">
+<span class="nm">PerformOverflowStrategy</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform overflow strategy.</div>
+<div class="sig">virtual bool PerformOverflowStrategy()</div>
+
+</div><div class="mi pub" id="PerformParse">
+<span class="nm">PerformParse</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform parse.</div>
+<div class="sig">virtual bool PerformParse()</div>
+
+</div><div class="mi pub" id="PerformPluginLoad">
+<span class="nm">PerformPluginLoad</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool PerformPluginLoad()</div>
+
+</div><div class="mi pub" id="PerformSema">
+<span class="nm">PerformSema</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Perform typecheck and other semantic check jobs.</div>
+<div class="sig">virtual bool PerformSema()</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo() = default</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(SrcCodeCacheInfo&amp;&amp; info) = default</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(const SrcCodeCacheInfo&amp; info) = default</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(const std::string&amp; code) : code(code)</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(std::string&amp;&amp; code) : code(std::move(code))</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(SrcCodeChangeState state, const std::string&amp; code) : state(state), code(code)</div>
+
+</div><div class="mi pub" id="SrcCodeCacheInfo">
+<span class="nm">SrcCodeCacheInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SrcCodeCacheInfo(SrcCodeChangeState state, std::string&amp;&amp; code) : state(state), code(std::move(code))</div>
+
+</div><div class="mi pub" id="UpdateAndWriteCachedInfoToDisk">
+<span class="nm">UpdateAndWriteCachedInfoToDisk</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool UpdateAndWriteCachedInfoToDisk()</div>
+
+</div></div><h2>Protected 方法 (7)</h2><div class="mi prot" id="AddSourceToMember">
+<span class="nm">AddSourceToMember</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void AddSourceToMember()</div>
+
+</div><div class="mi prot" id="CacheCompileArgs">
+<span class="nm">CacheCompileArgs</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void CacheCompileArgs()</div>
+
+</div><div class="mi prot" id="CacheSemaUsage">
+<span class="nm">CacheSemaUsage</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void CacheSemaUsage(SemanticInfo&amp;&amp; info)</div>
+
+</div><div class="mi prot" id="ManglingHelpFunction">
+<span class="nm">ManglingHelpFunction</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void ManglingHelpFunction(const BaseMangler&amp; baseMangler)</div>
+
+</div><div class="mi prot" id="MergePackages">
+<span class="nm">MergePackages</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void MergePackages()</div>
+
+</div><div class="mi prot" id="ModularizeCompilation">
+<span class="nm">ModularizeCompilation</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">bool ModularizeCompilation()</div>
+
+</div><div class="mi prot" id="UpdateMangleNameForCachedInfo">
+<span class="nm">UpdateMangleNameForCachedInfo</span> <span class="tag tag-prot">protected</span>
+
+<div class="sig">void UpdateMangleNameForCachedInfo()</div>
+
+</div><h2>Private 方法 (5)</h2><div class="mi priv" id="DetectCangjieHome">
+<span class="nm">DetectCangjieHome</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool DetectCangjieHome()</div>
+
+</div><div class="mi priv" id="DetectCangjieModules">
+<span class="nm">DetectCangjieModules</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool DetectCangjieModules()</div>
+
+</div><div class="mi priv" id="ShouldWriteCacheFile">
+<span class="nm">ShouldWriteCacheFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool ShouldWriteCacheFile() const</div>
+
+</div><div class="mi priv" id="UpdateCachedInfo">
+<span class="nm">UpdateCachedInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">virtual void UpdateCachedInfo()</div>
+
+</div><div class="mi priv" id="WriteCachedInfo">
+<span class="nm">WriteCachedInfo</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool WriteCachedInfo()</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

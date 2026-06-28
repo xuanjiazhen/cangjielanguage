@@ -1,0 +1,209 @@
+{
+  "moduleId": "frontend-tool",
+  "className": "DefaultCIImpl",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/FrontendTool/DefaultCompilerInstance.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DefaultCIImpl",
+      "signature": "explicit DefaultCIImpl(DefaultCompilerInstance& ref) : ci",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DefaultCIImpl",
+      "signature": "~DefaultCIImpl()",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformCodeGen",
+      "signature": "bool PerformCodeGen()",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CodegenOnePackage",
+        "GetSourcePackages",
+        "RearrangeImportedPackageDependence",
+        "recorder"
+      ]
+    },
+    {
+      "name": "PerformCjoSaving",
+      "signature": "bool PerformCjoSaving()",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetSourcePackages",
+        "SaveCjo",
+        "recorder"
+      ]
+    },
+    {
+      "name": "PerformResultsSaving",
+      "signature": "bool PerformResultsSaving()",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetSourcePackages",
+        "SaveCjo",
+        "recorder"
+      ]
+    },
+    {
+      "name": "DumpDepPackage",
+      "signature": "void DumpDepPackage()",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveCjo",
+      "signature": "bool SaveCjo(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CreateNewFileInfo",
+        "Errorln",
+        "ExportAST",
+        "FileExist",
+        "Instance",
+        "IsEmpty",
+        "Remove",
+        "Start",
+        "Stop",
+        "ToCjoFileName",
+        "WriteBufferToASTFile",
+        "close",
+        "end",
+        "file",
+        "find",
+        "is_open"
+      ]
+    },
+    {
+      "name": "SaveCjo",
+      "signature": "bool SaveCjo(const std::vector<Ptr<Package>>& pkgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RearrangeImportedPackageDependence",
+      "signature": "void RearrangeImportedPackageDependence()",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetAllImportedPackages",
+        "ResolveDependence",
+        "push_back",
+        "recorder"
+      ]
+    },
+    {
+      "name": "CodegenOnePackage",
+      "signature": "bool CodegenOnePackage(AST::Package& pkg, bool enableIncrement)",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "EmitLLVMSimilarBytecode",
+        "Errorln",
+        "ExecuteSignalTestCallbackFunc",
+        "IsEmpty"
+      ]
+    },
+    {
+      "name": "EmitLLVMSimilarBytecode",
+      "signature": "bool EmitLLVMSimilarBytecode(AST::Package& pkg, bool enableIncrement)",
+      "description": "",
+      "visibility": "private",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GenPackageModules",
+        "GenerateBCFilePathAndUpdateToInvocation",
+        "GenerateFileName",
+        "RunAndWaitForAllTasksCompleted",
+        "SavePackageModule",
+        "UpdateCachedDirName",
+        "emplace_back",
+        "empty",
+        "recorder",
+        "size",
+        "taskQueueSaveBitcode",
+        "to_string"
+      ]
+    },
+    {
+      "name": "GenerateFileName",
+      "signature": "std::string GenerateFileName(const std::string& fullPackageName, const std::string& idx) const",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "GetFileNameWithoutExtension",
+        "ToCjoFileName",
+        "empty"
+      ]
+    },
+    {
+      "name": "GenerateBCFilePathAndUpdateToInvocation",
+      "signature": "std::string DefaultCIImpl::GenerateBCFilePathAndUpdateToInvocation(const TempFileKind& kind, const std::string& pkgName, const std::string& idx)",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false,
+      "calls": [
+        "CreateDirs",
+        "CreateNewFileInfo",
+        "Errorln",
+        "FileExist",
+        "GenerateFileName",
+        "GetDirPath",
+        "Instance",
+        "IsDeleted",
+        "Remove",
+        "emplace_back"
+      ]
+    }
+  ],
+  "line": 35
+}

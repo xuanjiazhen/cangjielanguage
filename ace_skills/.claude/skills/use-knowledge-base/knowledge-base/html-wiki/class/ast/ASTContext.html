@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTContext - AST (抽象语法树) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html" class="active">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/ast.html">AST (抽象语法树)</a> / ASTContext</div>
+<h1>ASTContext</h1><p>AST Context for sema and codegen.</p><div class="meta">模块: <a href="../../module/ast.html">AST (抽象语法树)</a> · 文件: include/cangjie/AST/ASTContext.h</div><h2>Public 方法 (21)</h2><div class="mi pub" id="ASTContext">
+<span class="nm">ASTContext</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">ASTContext(DiagnosticEngine&amp; diag, AST::Package&amp; pkg)</div>
+
+</div><div class="mi pub" id="AddDeclName">
+<span class="nm">AddDeclName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void AddDeclName(const Names&amp; names, AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="ClearTypeCheckCache">
+<span class="nm">ClearTypeCheckCache</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ClearTypeCheckCache(const AST::Node&amp; root)</div>
+
+</div><div class="mi pub" id="DeleteCurrentInvertedIndexes">
+<span class="nm">DeleteCurrentInvertedIndexes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DeleteCurrentInvertedIndexes(Ptr&lt;const AST::Node&gt; node)</div>
+
+</div><div class="mi pub" id="DeleteDesugarExpr">
+<span class="nm">DeleteDesugarExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Delete desugar expr do two things: 1. Recursively delete inverted indexes of the sub symbols of the symbol. 2. Reset the desugar expr.</div>
+<div class="sig">void DeleteDesugarExpr(OwnedPtr&lt;AST::Expr&gt;&amp; desugar)</div>
+
+</div><div class="mi pub" id="DeleteInvertedIndexes">
+<span class="nm">DeleteInvertedIndexes</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void DeleteInvertedIndexes(Ptr&lt;AST::Node&gt; root)</div>
+
+</div><div class="mi pub" id="FindEnumConstructor">
+<span class="nm">FindEnumConstructor</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Find an enum constructor. @details This function finds a constructor for an enum type with the specified name and argument size</div>
+<div class="sig">const std::vector&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; FindEnumConstructor(const std::string&amp; name, size_t argSize) const</div>
+
+</div><div class="mi pub" id="GetDeclsByName">
+<span class="nm">GetDeclsByName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;AST::Decl&gt;&gt; GetDeclsByName(const Names&amp; names) const</div>
+
+</div><div class="mi pub" id="GetOuterVarDeclAbstract">
+<span class="nm">GetOuterVarDeclAbstract</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Get the outer variable declaration abstract. @details This function retrieves the abstract of a variable declaration from the outer scope</div>
+<div class="sig">AST::VarDeclAbstract&amp; GetOuterVarDeclAbstract(AST::VarDecl&amp; vd) const</div>
+
+</div><div class="mi pub" id="GetPackageName">
+<span class="nm">GetPackageName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::string GetPackageName(Ptr&lt;AST::Node&gt; node)</div>
+
+</div><div class="mi pub" id="HasTargetTy">
+<span class="nm">HasTargetTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasTargetTy(Ptr&lt;const AST::Node&gt; node) const</div>
+
+</div><div class="mi pub" id="InsertEnumConstructor">
+<span class="nm">InsertEnumConstructor</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Insert an enum constructor. @details This function inserts a constructor for an enum type with the specified name, argument size, and declaration</div>
+<div class="sig">void InsertEnumConstructor(const std::string&amp; name, size_t argSize, AST::Decl&amp; decl, bool enableMacroInLsp)</div>
+
+</div><div class="mi pub" id="IsEnumConstructor">
+<span class="nm">IsEnumConstructor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsEnumConstructor(const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="Mem2Decls">
+<span class="nm">Mem2Decls</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::set&lt;Ptr&lt;AST::Decl&gt;&gt; Mem2Decls(const AST::MemSig&amp; memSig)</div>
+
+</div><div class="mi pub" id="RemoveDeclByName">
+<span class="nm">RemoveDeclByName</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemoveDeclByName(const Names&amp; names, const AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="RemoveTypeCheckCache">
+<span class="nm">RemoveTypeCheckCache</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void RemoveTypeCheckCache(const AST::Node&amp; node)</div>
+
+</div><div class="mi pub" id="Reset">
+<span class="nm">Reset</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Reset a AST context.</div>
+<div class="sig">void Reset()</div>
+
+</div><div class="mi pub" id="SkipSynForCorrectTy">
+<span class="nm">SkipSynForCorrectTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SkipSynForCorrectTy(const AST::Node&amp; node)</div>
+
+</div><div class="mi pub" id="SkipSynForCorrectTyRec">
+<span class="nm">SkipSynForCorrectTyRec</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SkipSynForCorrectTyRec(const AST::Node&amp; root)</div>
+
+</div><div class="mi pub" id="StoreOuterVarWithPatternDecl">
+<span class="nm">StoreOuterVarWithPatternDecl</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Store outer variable with pattern declaration. @details This function stores a variable declaration from the outer scope that includes a pattern</div>
+<div class="sig">void StoreOuterVarWithPatternDecl(const AST::VarDecl&amp; vd, AST::VarWithPatternDecl&amp; vpd)</div>
+
+</div><div class="mi pub" id="~ASTContext">
+<span class="nm">~ASTContext</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~ASTContext() = default</div>
+
+</div><h2>Private 方法 (1)</h2><div class="mi priv" id="IsNodeInOriginalMacroCallNodes">
+<span class="nm">IsNodeInOriginalMacroCallNodes</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsNodeInOriginalMacroCallNodes(AST::Decl&amp; decl) const</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "moduleId": "chir",
+  "className": "WrapMutFunc",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/GenerateVTable/WrapMutFunc.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "WrapMutFunc",
+      "signature": "WrapMutFunc(CHIRBuilder& b)",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Run",
+      "signature": "void Run(CustomTypeDef& customTypeDef)",
+      "description": "Create wrapper func for mut method",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetWrappers",
+      "signature": "std::unordered_map<std::string, FuncBase*>&& GetWrappers()",
+      "description": "Return cache info, map<mangled name, func pointer>",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMutFuncWrapper",
+      "signature": "void CreateMutFuncWrapper(FuncBase* rawFunc, CustomTypeDef& curDef, ClassType& srcClassTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

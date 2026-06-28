@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optimization - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / Optimization</div>
+<h1>Optimization</h1><div class="desc-badge">CHIR 优化 pass，包括去虚化、内联、常量传播、死代码消除等</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">29</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">22</div><div class="l">类</div></div>
+<div class="stat"><div class="n">51</div><div class="l">函数</div></div>
+</div><h2>类 (22)</h2><div class="card">
+<h3><a href="../../class/chir/ArrayLambdaOpt.html">ArrayLambdaOpt</a></h3>
+<div class="desc">CHIR Opt Pass: optimize CHIR IR from lambda function init to value init.</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/Optimization/ArrayLambdaOpt.h</div></div><div class="card">
+<h3><a href="../../class/chir/ArrayListConstStartOpt.html">ArrayListConstStartOpt</a></h3>
+<div class="desc">CHIR Opt Pass: optimization for cangjie array list loop and start point. 1. inline special func with array loop function. 2. replace start point call with const zero.</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Optimization/ArrayListConstStartOpt.h</div></div><div class="card">
+<h3><a href="../../class/chir/BlockGroupCopyHelper.html">BlockGroupCopyHelper</a></h3>
+<div class="desc">helper class for copying blockgroup, do instantiation if instMap is set from apply using in two pass now: 1. devirtalizaion 2. function inline</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Optimization/BlockGroupCopyHelper.h</div></div><div class="card">
+<h3><a href="../../class/chir/BuiltinOpInfo.html">BuiltinOpInfo</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 · src/CHIR/Optimization/Devirtualization.cpp</div></div><div class="card">
+<h3><a href="../../class/chir/ConstPropagation.html">ConstPropagation</a></h3>
+<div class="desc">CHIR Opt Pass: do optimization with analysis results of const value analysis.</div>
+<div class="meta">11 方法 · include/cangjie/CHIR/Optimization/ConstPropagation.h</div></div><div class="card">
+<h3><a href="../../class/chir/DeadCodeElimination.html">DeadCodeElimination</a></h3>
+<div class="desc">CHIR Opt Pass: summary of useless code elimination pass.</div>
+<div class="meta">32 方法 · include/cangjie/CHIR/Optimization/DeadCodeElimination.h</div></div><div class="card">
+<h3><a href="../../class/chir/Devirtualization.html">Devirtualization</a></h3>
+<div class="desc">去虚拟化优化 pass，将可确定目标类型的虚调用改为直接调用</div>
+<div class="meta">12 方法 · include/cangjie/CHIR/Optimization/Devirtualization.h</div></div><div class="card">
+<h3><a href="../../class/chir/FuncSig.html">FuncSig</a></h3>
+<div class="desc">function signature to determine a certain function.</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Optimization/Devirtualization.h</div></div><div class="card">
+<h3><a href="../../class/chir/FunctionInline.html">FunctionInline</a></h3>
+<div class="desc">CHIR Opt Pass: do function inline for CHIR IR.</div>
+<div class="meta">8 方法 · include/cangjie/CHIR/Optimization/FunctionInline.h</div></div><div class="card">
+<h3><a href="../../class/chir/GetRefToArrayElem.html">GetRefToArrayElem</a></h3>
+<div class="desc">CHIR Opt Pass: ARRAY_GET_UNCHECKED intrinsic optimization.</div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Optimization/GetRefToArrayElem.h</div></div><div class="card">
+<h3><a href="../../class/chir/LambdaInline.html">LambdaInline</a></h3>
+<div class="desc">inline lambda expression if meet condition as blow: 1. only have one consumer as a callee to apply expression. 2. only have one consumer as a parameter to apply expression, which will not escape in new function</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Optimization/LambdaInline.h</div></div><div class="card">
+<h3><a href="../../class/chir/MergeBlocks.html">MergeBlocks</a></h3>
+<div class="desc">CHIR Opt Pass: do block merge for CHIR IR.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/Optimization/MergeBlocks.h</div></div><div class="card">
+<h3><a href="../../class/chir/OptFuncRetType.html">OptFuncRetType</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Optimization/OptFuncRetType.h</div></div><div class="card">
+<h3><a href="../../class/chir/RangePropagation.html">RangePropagation</a></h3>
+<div class="desc">CHIR Opt Pass: do optimization with analysis results of range analysis.</div>
+<div class="meta">9 方法 · include/cangjie/CHIR/Optimization/RangePropagation.h</div></div><div class="card">
+<h3><a href="../../class/chir/RedundantFutureRemoval.html">RedundantFutureRemoval</a></h3>
+<div class="desc">CHIR Opt Pass: replace future object with closure call in spawn expression.</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Optimization/RedundantFutureRemoval.h</div></div><div class="card">
+<h3><a href="../../class/chir/RedundantGetOrThrowElimination.html">RedundantGetOrThrowElimination</a></h3>
+<div class="desc">CHIR Opt Pass: replace GetOrThrow function with value directly.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/Optimization/RedundantGetOrThrowElimination.h</div></div><div class="card">
+<h3><a href="../../class/chir/RedundantLoadElimination.html">RedundantLoadElimination</a></h3>
+<div class="desc">CHIR Opt Pass: replace redundant load expr with exact value itself.</div>
+<div class="meta">3 方法 · include/cangjie/CHIR/Optimization/RedundantLoadElimination.h</div></div><div class="card">
+<h3><a href="../../class/chir/RewriteInfo.html">RewriteInfo</a></h3>
+<div class="desc">rewrite info if a invoke can be de-virtualize</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Optimization/ConstPropagation.h</div></div><div class="card">
+<h3><a href="../../class/chir/RewriteInfo.html">RewriteInfo</a></h3>
+<div class="desc">rewrite info if a invoke can be de-virtualize</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Optimization/Devirtualization.h</div></div><div class="card">
+<h3><a href="../../class/chir/RewriteInfo.html">RewriteInfo</a></h3>
+<div class="desc">rewrite info if a invoke can be de-virtualize</div>
+<div class="meta">0 方法 · include/cangjie/CHIR/Optimization/RangePropagation.h</div></div><div class="card">
+<h3><a href="../../class/chir/UnitUnify.html">UnitUnify</a></h3>
+<div class="desc">unify all used units to one in a function. eliminate side effects for unit variables  before pass: %0: Unit = Apply(@_CN7default3fooEv) %1: Void = Apply(@_CN7default3foo2Ev, %0) %2: Void = Apply(@_CN7default3foo3Ev, %0) after pass: %3: Unit = Constant(unit) %0: Unit = Apply(@_CN7default3fooEv) %1: Void = Apply(@_CN7default3foo2Ev, %3)  // change used unit to const value %3 %2: Void = Apply(@_CN7default3foo3Ev, %3)  // change used unit to const value %3</div>
+<div class="meta">4 方法 · include/cangjie/CHIR/Optimization/UnitUnify.h</div></div><div class="card">
+<h3><a href="../../class/chir/UselessAllocateElimination.html">UselessAllocateElimination</a></h3>
+<div class="desc">CHIR Opt Pass: delete all useless allocation in CHIR IR.</div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Optimization/UselessAllocateElimination.h</div></div><h2>函数 (51)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AllUsersIsExprKind.html">AllUsersIsExprKind</a></span>
+<div class="desc"></div>
+<div class="sig">bool AllUsersIsExprKind(const std::vector&lt;Expression*&gt;&amp; users, const ExprKind&amp; kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuildOrphanTypeReplaceTable.html">BuildOrphanTypeReplaceTable</a></span>
+<div class="desc"></div>
+<div class="sig">void BuildOrphanTypeReplaceTable(const Cangjie::CHIR::Type* mayBeGeneric, const std::unordered_map&lt;const GenericType*, T</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuiltinOpCreateNewApply.html">BuiltinOpCreateNewApply</a></span>
+<div class="desc">创建</div>
+<div class="sig">Ptr&lt;Apply&gt; BuiltinOpCreateNewApply(CHIRBuilder&amp; builder, const Invoke&amp; oriInvoke, Ptr&lt;FuncBase&gt; func,
+    const Ptr&lt;Valu</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BuiltinOpCreateNewBinary.html">BuiltinOpCreateNewBinary</a></span>
+<div class="desc">创建</div>
+<div class="sig">Ptr&lt;BinaryExpression&gt; BuiltinOpCreateNewBinary(CHIRBuilder&amp; builder, const Invoke&amp; oriInvoke, ExprKind kind,
+    const P</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CalculateThreshold.html">CalculateThreshold</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t CalculateThreshold(const Value&amp; callee, const Cangjie::GlobalOptions::OptimizationLevel&amp; optLevel)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckLambdaUsingForMultiThread.html">CheckLambdaUsingForMultiThread</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckLambdaUsingForMultiThread(const Lambda&amp; lambda)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckSingleBool.html">CheckSingleBool</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;bool&gt; CheckSingleBool(const ValueRange&amp; vr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckSingleSInt.html">CheckSingleSInt</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;SInt&gt; CheckSingleSInt(const ValueRange&amp; vr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CheckUsersOfExpr.html">CheckUsersOfExpr</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckUsersOfExpr(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ClearRemovedFuncParamDftValHostFunc.html">ClearRemovedFuncParamDftValHostFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void ClearRemovedFuncParamDftValHostFunc(Package&amp; package)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CopyBlock.html">CopyBlock</a></span>
+<div class="desc">A simple Clone call to a block is not correct to copy it, because it may contains self reference e.g. #1 %1 = Constant(1) %2 = Add(%1, %1) after a Clone call, we get #2 %3 = Constant(1) %4 = Add(%1, %1) --- wrong! should be Add(%3, %3) It is also possible that successors of #1 has usage of %1, in this case the generated CHIR is still wrong. Just in this usage, such error should not present. This operation has O(n^2) complexity.</div>
+<div class="sig">Block* CopyBlock(CHIRBuilder&amp; builder, Block&amp; block)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CountFuncSize.html">CountFuncSize</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t CountFuncSize(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateInstFuncMangleName.html">CreateInstFuncMangleName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">static std::string CreateInstFuncMangleName(const std::string&amp; oriIdentifer, const Apply&amp; apply, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateNullReturnValue.html">CreateNullReturnValue</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateNullReturnValue(CHIRBuilder&amp; builder, Block* parent, const BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/DumpForDebug.html">DumpForDebug</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpForDebug(const Ptr&lt;Expression&gt; expr, const Ptr&lt;Func&gt; func, bool isDebug)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FindFunctionInVtable.html">FindFunctionInVtable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">FuncBase* FindFunctionInVtable(const ClassType* parentTy, const std::vector&lt;VirtualMethodInfo&gt;&amp; infos,
+    const Devirtu</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FixCastProblemAfterInst.html">FixCastProblemAfterInst</a></span>
+<div class="desc"></div>
+<div class="sig">void FixCastProblemAfterInst(std::vector&lt;Block*&gt;&amp; blocks, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FunctionWithLambdaArg.html">FunctionWithLambdaArg</a></span>
+<div class="desc"></div>
+<div class="sig">static bool FunctionWithLambdaArg(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAllGlobalFuncs.html">GetAllGlobalFuncs</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;FuncBase*&gt; GetAllGlobalFuncs(const Package&amp; package)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetBranchTargetSucc.html">GetBranchTargetSucc</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;Block*&gt; GetBranchTargetSucc(const Branch&amp; branch)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetEntryBlock.html">GetEntryBlock</a></span>
+<div class="desc"></div>
+<div class="sig">Block* GetEntryBlock(const BlockGroup&amp; oldBG, std::vector&lt;Block*&gt;&amp; blocks)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetEntryBlock.html">GetEntryBlock</a></span>
+<div class="desc"></div>
+<div class="sig">static Block* GetEntryBlock(const BlockGroup&amp; oldBG, std::vector&lt;Block*&gt;&amp; blocks)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetExitBlocks.html">GetExitBlocks</a></span>
+<div class="desc"></div>
+<div class="sig">static std::vector&lt;Block*&gt; GetExitBlocks(std::vector&lt;Block*&gt;&amp; blocks)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetExprSize.html">GetExprSize</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t GetExprSize(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncIdent.html">GetFuncIdent</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetFuncIdent(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetMultiBranchTargetSucc.html">GetMultiBranchTargetSucc</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;Block*&gt; GetMultiBranchTargetSucc(const MultiBranch&amp; branch)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetVArraySizeList.html">GetVArraySizeList</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;size_t&gt; GetVArraySizeList(const Ptr&lt;Type&gt;&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HandleFuncWithNothingParamter.html">HandleFuncWithNothingParamter</a></span>
+<div class="desc"></div>
+<div class="sig">bool HandleFuncWithNothingParamter(CHIRBuilder&amp; builder, const BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/HandleNothingTerminator.html">HandleNothingTerminator</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename TApply&gt; void HandleNothingTerminator(CHIRBuilder&amp; builder, TApply* expr, BlockGroup&amp; funcBody)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InBlackList.html">InBlackList</a></span>
+<div class="desc"></div>
+<div class="sig">static bool InBlackList(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InWhiteList.html">InWhiteList</a></span>
+<div class="desc"></div>
+<div class="sig">bool InWhiteList(const Func&amp; func, const std::vector&lt;FuncInfo&gt;&amp; whiteList)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InWhiteList.html">InWhiteList</a></span>
+<div class="desc"></div>
+<div class="sig">static bool InWhiteList(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsExternalDecl.html">IsExternalDecl</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsExternalDecl(const Value&amp; v)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsHotSpotCall.html">IsHotSpotCall</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsHotSpotCall(const Func&amp; callee)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MergeForInCondBlock.html">MergeForInCondBlock</a></span>
+<div class="desc"></div>
+<div class="sig">void MergeForInCondBlock(CHIRBuilder&amp; builder, Block&amp; block)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MergeGotoOnlyBlock.html">MergeGotoOnlyBlock</a></span>
+<div class="desc"></div>
+<div class="sig">void MergeGotoOnlyBlock(Block&amp; block)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MergeIntoPredecessor.html">MergeIntoPredecessor</a></span>
+<div class="desc"></div>
+<div class="sig">void MergeIntoPredecessor(Block&amp; block)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ModifyApplyCalleeInfo.html">ModifyApplyCalleeInfo</a></span>
+<div class="desc"></div>
+<div class="sig">static void ModifyApplyCalleeInfo(const LocalVar&amp; loadResult, Value&amp; storeValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NeedUnify.html">NeedUnify</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedUnify(const Expression&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/OnlyCalledOnce.html">OnlyCalledOnce</a></span>
+<div class="desc"></div>
+<div class="sig">static bool OnlyCalledOnce(const Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RecordFieldEffectMap.html">RecordFieldEffectMap</a></span>
+<div class="desc"></div>
+<div class="sig">GlobalVar* RecordFieldEffectMap(const Ptr&lt;const Field&gt;&amp; field)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RecordLoadEffectMap.html">RecordLoadEffectMap</a></span>
+<div class="desc"></div>
+<div class="sig">GlobalVar* RecordLoadEffectMap(const Ptr&lt;const Load&gt;&amp; load)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReflectPackageIsUsed.html">ReflectPackageIsUsed</a></span>
+<div class="desc"></div>
+<div class="sig">bool ReflectPackageIsUsed(const Package&amp; package)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RemoveOldRetValue.html">RemoveOldRetValue</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveOldRetValue(LocalVar&amp; oldRet)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceFuncArgs.html">ReplaceFuncArgs</a></span>
+<div class="desc"></div>
+<div class="sig">static void ReplaceFuncArgs(std::vector&lt;Parameter*&gt;&amp; src, std::vector&lt;Value*&gt;&amp; dst, const std::vector&lt;Block*&gt;&amp; newBlocks</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SkipCP.html">SkipCP</a></span>
+<div class="desc"></div>
+<div class="sig">static bool SkipCP(const Expression&amp; expr, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SkipMergeBlock.html">SkipMergeBlock</a></span>
+<div class="desc"></div>
+<div class="sig">static bool SkipMergeBlock(const Block&amp; bl, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*   public func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/g.html">g</a></span>
+<div class="desc"></div>
+<div class="sig">*   func g(x: LambdaType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">* func goo(a: I)</div></div><h2>源文件 (29)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/Optimization/ArrayLambdaOpt.h</div><div class="fi">include/cangjie/CHIR/Optimization/ArrayListConstStartOpt.h</div><div class="fi">include/cangjie/CHIR/Optimization/BlockGroupCopyHelper.h</div><div class="fi">include/cangjie/CHIR/Optimization/ConstPropagation.h</div><div class="fi">include/cangjie/CHIR/Optimization/DeadCodeElimination.h</div><div class="fi">include/cangjie/CHIR/Optimization/Devirtualization.h</div><div class="fi">include/cangjie/CHIR/Optimization/FunctionInline.h</div><div class="fi">include/cangjie/CHIR/Optimization/GetRefToArrayElem.h</div><div class="fi">include/cangjie/CHIR/Optimization/LambdaInline.h</div><div class="fi">include/cangjie/CHIR/Optimization/MergeBlocks.h</div><div class="fi">include/cangjie/CHIR/Optimization/OptFuncRetType.h</div><div class="fi">include/cangjie/CHIR/Optimization/RangePropagation.h</div><div class="fi">include/cangjie/CHIR/Optimization/RedundantFutureRemoval.h</div><div class="fi">include/cangjie/CHIR/Optimization/RedundantGetOrThrowElimination.h</div><div class="fi">include/cangjie/CHIR/Optimization/RedundantLoadElimination.h</div><div class="fi">include/cangjie/CHIR/Optimization/UnitUnify.h</div><div class="fi">include/cangjie/CHIR/Optimization/UselessAllocateElimination.h</div><div class="fi">src/CHIR/Optimization/ArrayListConstStartOpt.cpp</div><div class="fi">src/CHIR/Optimization/BlockGroupCopyHelper.cpp</div><div class="fi">src/CHIR/Optimization/ConstPropagation.cpp</div><div class="fi">src/CHIR/Optimization/DeadCodeElimination.cpp</div><div class="fi">src/CHIR/Optimization/Devirtualization.cpp</div><div class="fi">src/CHIR/Optimization/FunctionInline.cpp</div><div class="fi">src/CHIR/Optimization/LambdaInline.cpp</div><div class="fi">src/CHIR/Optimization/MergeBlocks.cpp</div><div class="fi">src/CHIR/Optimization/OptFuncRetType.cpp</div><div class="fi">src/CHIR/Optimization/RangePropagation.cpp</div><div class="fi">src/CHIR/Optimization/RedundantLoadElimination.cpp</div><div class="fi">src/CHIR/Optimization/UnitUnify.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

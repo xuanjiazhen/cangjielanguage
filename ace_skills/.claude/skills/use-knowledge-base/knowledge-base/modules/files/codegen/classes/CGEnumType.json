@@ -1,0 +1,219 @@
+{
+  "moduleId": "codegen",
+  "className": "CGEnumType",
+  "type": "class",
+  "headerFile": "src/CodeGen/Base/CGTypes/CGEnumType.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CGCustomType"
+  ],
+  "nestedTypes": [
+    "CGTypeMgr",
+    "CGEnum",
+    "IRBuilder2",
+    "CGEnumTypeKind",
+    "OptionLikeInfo"
+  ],
+  "methods": [
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(optionLikeInfo != nullptr, \"cgEnumType is not OptionLike\")",
+      "description": "",
+      "visibility": "public",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(optionLikeInfo != nullptr, \"cgEnumType is not OptionLike\")",
+      "description": "",
+      "visibility": "public",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsOptionLikeNonRef",
+      "signature": "return IsOptionLikeNonRef() || IsOptionLikeT() || IsZeroSizeEnum() || IsAllAssociatedValuesAreNonRef()",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEnumTypeName",
+      "signature": "std::string GetEnumTypeName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsFnsOfTypeTemplateForOptionLikeT",
+      "signature": "llvm::Constant* GenFieldsFnsOfTypeTemplateForOptionLikeT(CGModule& cgMod, const std::string& funcPrefixName)",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenLLVMType",
+      "signature": "llvm::Type* GenLLVMType() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenContainedCGTypes",
+      "signature": "void GenContainedCGTypes() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGEnumType",
+      "signature": "CGEnumType() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CGEnumType",
+      "signature": "explicit CGEnumType(CGModule& cgMod, CGContext& cgCtx, const CHIR::Type& chirType)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateCGEnumTypeKind",
+      "signature": "CGEnumTypeKind CalculateCGEnumTypeKind()",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSizeAndAlign",
+      "signature": "void CalculateSizeAndAlign() override",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsNumOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsNumOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsOfTypeInfo",
+      "signature": "llvm::Constant* GenFieldsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenOffsetsOfTypeInfo",
+      "signature": "llvm::Constant* GenOffsetsOfTypeInfo() override",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsNumOfTypeTemplate",
+      "signature": "llvm::Constant* GenFieldsNumOfTypeTemplate() override",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenFieldsFnsOfTypeTemplate",
+      "signature": "llvm::Constant* GenFieldsFnsOfTypeTemplate() override",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenZeroSizeEnumLLVMType",
+      "signature": "llvm::Type* GenZeroSizeEnumLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenTrivialLLVMType",
+      "signature": "llvm::Type* GenTrivialLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 146,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenOptionLikeRefLLVMType",
+      "signature": "llvm::Type* GenOptionLikeRefLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 147,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenOptionLikeNonRefLLVMType",
+      "signature": "llvm::Type* GenOptionLikeNonRefLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenAssociatedNonRefEnumLLVMType",
+      "signature": "llvm::Type* GenAssociatedNonRefEnumLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenCommonEnumLLVMType",
+      "signature": "llvm::Type* GenCommonEnumLLVMType()",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

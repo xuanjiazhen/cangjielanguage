@@ -1,0 +1,24 @@
+{
+  "moduleId": "ast",
+  "className": "ArrayExpr",
+  "type": "struct",
+  "headerFile": "include/cangjie/AST/Node.h",
+  "implFiles": [],
+  "description": "An ArrayExpr node represents a 'RawArray' or a 'VArray' constructing expressions. For RawArray it can be: ``` RawArray<Int32>() RawArray<Int32>(n, 9) RawArray<Int32>(5, (i) => {i 2}) RawArray<Int32>(Collection/List) ``` For VArray it can be: ``` VArray<Int32, $3>(repeat: 1) VArray<Int64, $3>({i => i}) ```",
+  "baseClasses": [
+    "Expr"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2647,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 2636
+}

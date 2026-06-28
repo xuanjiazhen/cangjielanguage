@@ -1,0 +1,4150 @@
+{
+  "moduleId": "chir",
+  "functionCount": 592,
+  "functions": [
+    {
+      "name": "AST2CHIRNodeMap",
+      "signature": "public: AST2CHIRNodeMap()",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 24
+    },
+    {
+      "name": "Has",
+      "signature": "bool Has(const Cangjie::AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 29
+    },
+    {
+      "name": "Set",
+      "signature": "void Set(const Cangjie::AST::Node& node, T& chirNode)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 33
+    },
+    {
+      "name": "Get",
+      "signature": "T* Get(const Cangjie::AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 38
+    },
+    {
+      "name": "TryGet",
+      "signature": "T* TryGet(const Cangjie::AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 45
+    },
+    {
+      "name": "Erase",
+      "signature": "void Erase(const Cangjie::AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/AST2CHIRNodeMap.h",
+      "line": 59
+    },
+    {
+      "name": "DepsUnit",
+      "signature": "explicit DepsUnit(T ele)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+      "line": 126
+    },
+    {
+      "name": "AddDeps",
+      "signature": "void AddDeps(DepsUnit& unit)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+      "line": 130
+    },
+    {
+      "name": "AddUsers",
+      "signature": "void AddUsers(DepsUnit& unit)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/GlobalDeclAnalysis.h",
+      "line": 137
+    },
+    {
+      "name": "GetBlockByAST",
+      "signature": "Ptr<Block> GetBlockByAST(const AST::Block& block)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 645
+    },
+    {
+      "name": "CreateBlock",
+      "signature": "Block* CreateBlock()",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 651
+    },
+    {
+      "name": "TryCreateWithOV",
+      "signature": "Expression* TryCreateWithOV(Block* parent, bool mayThrowE, OverflowStrategy ofs, Args&&... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 675
+    },
+    {
+      "name": "TryCreateCastWithOV",
+      "signature": "Expression* TryCreateCastWithOV(Block* parent, bool mayThrowE, OverflowStrategy ofs, Args&&... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 685
+    },
+    {
+      "name": "TryCreateExceptionTerminator",
+      "signature": "TEx* TryCreateExceptionTerminator(Block& parent, Args&&... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 695
+    },
+    {
+      "name": "Visit",
+      "signature": "Ptr<Value> Visit(const AST::Node& node)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 807
+    },
+    {
+      "name": "GetCurrentFunc",
+      "signature": "Func* GetCurrentFunc()",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 850
+    },
+    {
+      "name": "match",
+      "signature": "* match(sel)",
+      "description": "",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 1052
+    },
+    {
+      "name": "CreateWrappedTypeCast",
+      "signature": "TypeCast* CreateWrappedTypeCast(Type* ty, Value* operand, Block* parent)",
+      "description": "Create a typecast or some equivalent expressions that represent a typecast.",
+      "file": "include/cangjie/CHIR/AST2CHIR/TranslateASTNode/Translator.h",
+      "line": 1085
+    },
+    {
+      "name": "MapJoin",
+      "signature": "bool MapJoin(FullStatePool<Domain>& lhs, const FullStatePool<Domain>& rhs)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/ActiveStatePool.h",
+      "line": 138
+    },
+    {
+      "name": "Join",
+      "signature": "virtual bool Join(const Domain& rhs)",
+      "description": "merge two abstract domain",
+      "file": "include/cangjie/CHIR/Analysis/Analysis.h",
+      "line": 38
+    },
+    {
+      "name": "IsBottom",
+      "signature": "virtual bool IsBottom()",
+      "description": "whether abstract domain is bottom",
+      "file": "include/cangjie/CHIR/Analysis/Analysis.h",
+      "line": 48
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString()",
+      "description": "create string from this abstract domain",
+      "file": "include/cangjie/CHIR/Analysis/Analysis.h",
+      "line": 57
+    },
+    {
+      "name": "SignExtend64",
+      "signature": "template <class T>\nint64_t SignExtend64(T val)",
+      "description": "Sign extend \\p val to a new width \\p width",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 22
+    },
+    {
+      "name": "IsPowerOf2",
+      "signature": "template <typename T>\nbool IsPowerOf2(T val)",
+      "description": "whether a value is power of 2.",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 33
+    },
+    {
+      "name": "Count",
+      "signature": "static inline size_t Count(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 69
+    },
+    {
+      "name": "Clz",
+      "signature": "template <typename T> size_t Clz(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 125
+    },
+    {
+      "name": "Clo",
+      "signature": "template <typename T> size_t Clo(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 134
+    },
+    {
+      "name": "Ctz",
+      "signature": "template <typename T> size_t Ctz(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 205
+    },
+    {
+      "name": "Cto",
+      "signature": "template <typename T> size_t Cto(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 214
+    },
+    {
+      "name": "Popcnt",
+      "signature": "template <typename T> unsigned Popcnt(T val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Arithmetic.h",
+      "line": 261
+    },
+    {
+      "name": "LambdaState",
+      "signature": " LambdaState(LambdaState&& rhs)",
+      "description": "move constructor of lambda state",
+      "file": "include/cangjie/CHIR/Analysis/Engine.h",
+      "line": 47
+    },
+    {
+      "name": "IsTop",
+      "signature": "bool IsTop()",
+      "description": "judge whether abstract domain is top.",
+      "file": "include/cangjie/CHIR/Analysis/FlatSet.h",
+      "line": 85
+    },
+    {
+      "name": "SetToBound",
+      "signature": "void SetToBound(bool isTop)",
+      "description": "set to top or bottom",
+      "file": "include/cangjie/CHIR/Analysis/FlatSet.h",
+      "line": 103
+    },
+    {
+      "name": "GetElem",
+      "signature": "std::optional<T> GetElem()",
+      "description": "get elem value",
+      "file": "include/cangjie/CHIR/Analysis/FlatSet.h",
+      "line": 109
+    },
+    {
+      "name": "UpdateElem",
+      "signature": "void UpdateElem(T ele)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/FlatSet.h",
+      "line": 119
+    },
+    {
+      "name": "Gen",
+      "signature": "inline void Gen(const size_t index)",
+      "description": "set state of input index to generate.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 90
+    },
+    {
+      "name": "Kill",
+      "signature": "inline void Kill(const size_t index)",
+      "description": "set state of input index to kill.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 96
+    },
+    {
+      "name": "GenAll",
+      "signature": "void GenAll()",
+      "description": "set all states to generate.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 102
+    },
+    {
+      "name": "KillAll",
+      "signature": "void KillAll()",
+      "description": "set all states to kill.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 109
+    },
+    {
+      "name": "PropagateFrom",
+      "signature": "inline void PropagateFrom(const size_t from, const size_t to)",
+      "description": "propagate state from index from to index to.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 116
+    },
+    {
+      "name": "IsTrueAt",
+      "signature": "inline bool IsTrueAt(const size_t index)",
+      "description": "check whether state of input index is generate.",
+      "file": "include/cangjie/CHIR/Analysis/GenKillAnalysis.h",
+      "line": 122
+    },
+    {
+      "name": "FromUnsigned",
+      "signature": "constexpr IntWidth FromUnsigned(unsigned v)",
+      "description": "Build an IntWidth from bitness \\p v",
+      "file": "include/cangjie/CHIR/Analysis/SInt.h",
+      "line": 26
+    },
+    {
+      "name": "VectorJoin",
+      "signature": "bool VectorJoin(std::vector<Domain>& lhs, const std::vector<Domain>& rhs)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Analysis/Utils.h",
+      "line": 68
+    },
+    {
+      "name": "ToRange",
+      "signature": "template <typename T> Cangjie::Range ToRange(const T& loc)",
+      "description": "from cangjie position to range",
+      "file": "include/cangjie/CHIR/Analysis/Utils.h",
+      "line": 92
+    },
+    {
+      "name": "CutOffHighBits",
+      "signature": "template <typename T> T CutOffHighBits(T srcNum, Type::TypeKind destTypeKind)",
+      "description": "cut from long type value to small type with high bits cut off. @tparam T type to cut",
+      "file": "include/cangjie/CHIR/Analysis/Utils.h",
+      "line": 142
+    },
+    {
+      "name": "IsTrackedGV",
+      "signature": "template <typename TDomain> inline bool IsTrackedGV(const GlobalVar& /* gv */)",
+      "description": "check if global var need analyse. @tparam TDomain specific value domain",
+      "file": "include/cangjie/CHIR/Analysis/ValueAnalysis.h",
+      "line": 701
+    },
+    {
+      "name": "HandleNonNullLiteralValue",
+      "signature": "template <typename TDomain> inline TDomain HandleNonNullLiteralValue(const LiteralValue* /* literal */)",
+      "description": "handle literal value of CHIR IR. @tparam TDomain specific value domain",
+      "file": "include/cangjie/CHIR/Analysis/ValueAnalysis.h",
+      "line": 711
+    },
+    {
+      "name": "JsonName",
+      "signature": "*     public const JsonName(public let name: String)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/AnnoInfo.h",
+      "line": 22
+    },
+    {
+      "name": "Worker",
+      "signature": "* Worker(*         @JsonName[\"worker_name\"]\n *         public let name: String,\n *         @JsonName[\"worker_age\"]\n *         public let age: Int64\n *)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/AnnoInfo.h",
+      "line": 26
+    },
+    {
+      "name": "foo",
+      "signature": "*\n * Cangjie Code:\n *      func foo()",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Expression/Expression.h",
+      "line": 856
+    },
+    {
+      "name": "goo",
+      "signature": "*          static func goo()",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Expression/Expression.h",
+      "line": 1066
+    },
+    {
+      "name": "init",
+      "signature": "*\n * Cangjie Code:\n *      public init(size: Int64, repeat!: T)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Expression/Expression.h",
+      "line": 1599
+    },
+    {
+      "name": "VisitDef",
+      "signature": "virtual R VisitDef(CustomTypeDef& o, Args... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 66
+    },
+    {
+      "name": "InitCustomTypeDefTable",
+      "signature": "private:\n    static Dispatcher InitCustomTypeDefTable()",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 80
+    },
+    {
+      "name": "VisitExpr",
+      "signature": "virtual R VisitExpr(Expression& o, Args... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 103
+    },
+    {
+      "name": "InitExprVTable",
+      "signature": "private:\n    static Dispatcher InitExprVTable()",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 132
+    },
+    {
+      "name": "VisitValue",
+      "signature": "virtual R VisitValue(Value& o, Args... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 168
+    },
+    {
+      "name": "VisitValueDefaultImpl",
+      "signature": "protected:\n    virtual R VisitValueDefaultImpl([[maybe_unused]] Value& o, [[maybe_unused]] Args... args)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 176
+    },
+    {
+      "name": "InitValueVTable",
+      "signature": "private:\n    static Dispatcher InitValueVTable()",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+      "line": 184
+    },
+    {
+      "name": "HashCombine",
+      "signature": "template <typename T> inline void HashCombine(size_t& hashVal, const T& val)",
+      "description": "HashCombine is a function used to create hash with fewer collisions.",
+      "file": "include/cangjie/CHIR/IR/Type/Type.h",
+      "line": 46
+    },
+    {
+      "name": "HashValue",
+      "signature": "template <typename T> inline void HashValue(std::size_t& hashVal, const T& val)",
+      "description": "",
+      "file": "include/cangjie/CHIR/IR/Type/Type.h",
+      "line": 53
+    },
+    {
+      "name": "GetOpCodeArgSize",
+      "signature": "uint32_t inline GetOpCodeArgSize(OpCode opCode)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Interpreter/OpCodes.h",
+      "line": 43
+    },
+    {
+      "name": "GetOpCodeLabel",
+      "signature": "std::string inline GetOpCodeLabel(OpCode opCode)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Interpreter/OpCodes.h",
+      "line": 48
+    },
+    {
+      "name": "OpHasExceptionHandler",
+      "signature": "constexpr bool inline OpHasExceptionHandler(OpCode opCode)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Interpreter/OpCodes.h",
+      "line": 53
+    },
+    {
+      "name": "MangleMethodName",
+      "signature": "std::string MangleMethodName(const std::string& methodName, const FuncType& funcTy)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Interpreter/Utils.h",
+      "line": 32
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(OmitFirstArg)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Interpreter/Utils.h",
+      "line": 37
+    },
+    {
+      "name": "IsInstanceOf",
+      "signature": "static bool IsInstanceOf(const CHIR::Value& value)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/CHIRCasting.h",
+      "line": 107
+    },
+    {
+      "name": "AddElement",
+      "signature": "void AddElement(const T& element)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 44
+    },
+    {
+      "name": "AddElements",
+      "signature": "void AddElements(const std::vector<T>& elements)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 53
+    },
+    {
+      "name": "HasElement",
+      "signature": "bool HasElement(const T& element)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 59
+    },
+    {
+      "name": "InitDeps",
+      "signature": "void InitDeps(const T& root)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 83
+    },
+    {
+      "name": "AddDep",
+      "signature": "void AddDep(const T& root, const T& dep)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 89
+    },
+    {
+      "name": "GetDep",
+      "signature": "std::vector<T> GetDep(const T& root)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 108
+    },
+    {
+      "name": "IsSemanticAbstractInstance",
+      "signature": "inline bool IsSemanticAbstractInstance(const AST::FuncDecl& func)",
+      "description": "Checks if a function is semantically abstract and an instance",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 193
+    },
+    {
+      "name": "IsEnumOption",
+      "signature": "inline bool IsEnumOption(const AST::EnumDecl& enumDecl)",
+      "description": "Checks if an enum declaration is an enum option",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 246
+    },
+    {
+      "name": "GetOutputPath",
+      "signature": "inline std::string GetOutputPath(const std::string& output, const std::string& fullPkgName, const std::string suffix = \"_trans/\")",
+      "description": "Constructs the output path based on the output directory and package name",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 259
+    },
+    {
+      "name": "SetSkipPrintWarning",
+      "signature": "inline void SetSkipPrintWarning(Value& value)",
+      "description": "Sets a value to skip print warnings",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 303
+    },
+    {
+      "name": "MergeEffectMap",
+      "signature": "inline void MergeEffectMap(const OptEffectCHIRMap& from, OptEffectCHIRMap& to)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Utils.h",
+      "line": 307
+    },
+    {
+      "name": "Walk",
+      "signature": "VisitResult Walk(const Expression& expr, VisitBlockGroupActionFunc pre, VisitBlockGroupActionFunc post)",
+      "description": "",
+      "file": "include/cangjie/CHIR/Utils/Visitor/Visitor.h",
+      "line": 43
+    },
+    {
+      "name": "BuildPackageAccessLevel",
+      "signature": "static Package::AccessLevel BuildPackageAccessLevel(const AST::AccessLevel& level)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIR.cpp",
+      "line": 492
+    },
+    {
+      "name": "Errorln",
+      "signature": "void Errorln(const std::string& info)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 18
+    },
+    {
+      "name": "CheckPrimitiveType",
+      "signature": "bool CheckPrimitiveType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 22
+    },
+    {
+      "name": "CheckTypeArgs",
+      "signature": "bool CheckTypeArgs(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 50
+    },
+    {
+      "name": "CheckTupleType",
+      "signature": "bool CheckTupleType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 65
+    },
+    {
+      "name": "CheckFuncType",
+      "signature": "bool CheckFuncType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 80
+    },
+    {
+      "name": "CheckMethodType",
+      "signature": "bool CheckMethodType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 95
+    },
+    {
+      "name": "CheckStructType",
+      "signature": "bool CheckStructType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 110
+    },
+    {
+      "name": "CheckClassType",
+      "signature": "bool CheckClassType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 123
+    },
+    {
+      "name": "CheckInterfaceType",
+      "signature": "bool CheckInterfaceType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 136
+    },
+    {
+      "name": "CheckEnumType",
+      "signature": "bool CheckEnumType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 149
+    },
+    {
+      "name": "CheckRawArrayType",
+      "signature": "bool CheckRawArrayType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 162
+    },
+    {
+      "name": "CheckVArrayType",
+      "signature": "bool CheckVArrayType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 172
+    },
+    {
+      "name": "CheckCPointerType",
+      "signature": "bool CheckCPointerType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 182
+    },
+    {
+      "name": "CheckType",
+      "signature": "bool CheckType(const Cangjie::AST::Ty& astTy, const Type& chirTy)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 190
+    },
+    {
+      "name": "CheckClass",
+      "signature": "bool CheckClass(const Cangjie::AST::ClassDecl& decl, const ClassDef& classDef)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 222
+    },
+    {
+      "name": "CheckInterface",
+      "signature": "bool CheckInterface(const ClassDef& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 251
+    },
+    {
+      "name": "GetParentCustomTypeDef",
+      "signature": "const CustomTypeDef* GetParentCustomTypeDef(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 260
+    },
+    {
+      "name": "CheckInheritDeclGlobalMember",
+      "signature": "bool CheckInheritDeclGlobalMember(const Cangjie::AST::Decl& decl, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 270
+    },
+    {
+      "name": "CheckAbstractMethod",
+      "signature": "bool CheckAbstractMethod(const Cangjie::AST::Decl& decl, const CustomTypeDef& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 312
+    },
+    {
+      "name": "CheckLocalVar",
+      "signature": "bool CheckLocalVar(const Cangjie::AST::Decl& decl, const CustomTypeDef& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 362
+    },
+    {
+      "name": "CheckInheritDeclMembers",
+      "signature": "bool CheckInheritDeclMembers(const Cangjie::AST::InheritableDecl& decl, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 384
+    },
+    {
+      "name": "CheckClassLike",
+      "signature": "bool CheckClassLike(const Cangjie::AST::ClassLikeDecl& decl, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 435
+    },
+    {
+      "name": "CheckEnum",
+      "signature": "bool CheckEnum(const Cangjie::AST::EnumDecl& decl, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 460
+    },
+    {
+      "name": "CheckStruct",
+      "signature": "bool CheckStruct(const Cangjie::AST::StructDecl& decl, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 470
+    },
+    {
+      "name": "CheckFunc",
+      "signature": "bool CheckFunc(const Cangjie::AST::FuncDecl& decl, const Value& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 480
+    },
+    {
+      "name": "CheckVar",
+      "signature": "bool CheckVar(const Cangjie::AST::VarDecl& decl, const Value& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 508
+    },
+    {
+      "name": "AST2CHIRCheckCustomTypeDef",
+      "signature": "bool AST2CHIRCheckCustomTypeDef(const AST::Node& astNode, const CustomTypeDef& chirNode, const AST2CHIRNodeMap<Value>& globalCache)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 526
+    },
+    {
+      "name": "AST2CHIRCheckValue",
+      "signature": "bool AST2CHIRCheckValue(const AST::Node& astNode, const Value& chirNode)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/AST2CHIRChecker.cpp",
+      "line": 553
+    },
+    {
+      "name": "GetFuncLinkage",
+      "signature": "Linkage GetFuncLinkage(const GlobalOptions& opts, const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 45
+    },
+    {
+      "name": "IsLocalConstFuncInStaticMember",
+      "signature": "bool IsLocalConstFuncInStaticMember(const AST::FuncDecl& astFunc)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 60
+    },
+    {
+      "name": "SetGlobalVarLinkageType",
+      "signature": "void SetGlobalVarLinkageType(Value& var, const AST::VarDecl& decl, bool isLiftedLocalConst, bool isWin)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 68
+    },
+    {
+      "name": "ConvertImportedFunctionType",
+      "signature": "void ConvertImportedFunctionType(ImportedFunc& fn, const AST::FuncDecl& funcDecl, CHIRType& chirType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 768
+    },
+    {
+      "name": "SetCustomTypeDefAttr",
+      "signature": "static void SetCustomTypeDefAttr(CustomTypeDef& def, const AST::Decl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1013
+    },
+    {
+      "name": "ParentIsOtherExtendGrandParent",
+      "signature": "static bool ParentIsOtherExtendGrandParent(const ClassType& parent, ExtendDef& curDef, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1182
+    },
+    {
+      "name": "CollectCommonMatchedDecls",
+      "signature": "std::vector<Ptr<const AST::Decl>> CollectCommonMatchedDecls(const std::vector<std::vector<Ptr<const AST::Decl>>>& declContainers)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1406
+    },
+    {
+      "name": "CollectMethodNames",
+      "signature": "static std::unordered_set<std::string> CollectMethodNames(const ExtendDef& extend)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1484
+    },
+    {
+      "name": "ProcessExtends",
+      "signature": "static std::vector<ExtendDef*> ProcessExtends(std::vector<ExtendDef*>&& extends)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1496
+    },
+    {
+      "name": "ProcessExtendsByCommonDecl",
+      "signature": "static std::vector<ExtendDef*> ProcessExtendsByCommonDecl(std::vector<ExtendDef*>&& extends,\n    const std::vector<Ptr<const AST::Decl>>& commonDecls)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1538
+    },
+    {
+      "name": "RemoveUnusedCJMPExtends",
+      "signature": "void RemoveUnusedCJMPExtends(CHIR::Package& chirPkg, const std::vector<Ptr<const AST::Decl>>& commonDecls)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1557
+    },
+    {
+      "name": "ConvertSpecificMemberMethods",
+      "signature": " ConvertSpecificMemberMethods(package, builder, [this, &commonGenericTy2specificGenericTy](Type& type)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/ASTPackage2CHIR.cpp",
+      "line": 1641
+    },
+    {
+      "name": "ShouldSkipSelf",
+      "signature": "bool ShouldSkipSelf(const AST::FuncDecl& func,\n    const std::vector<const AST::FuncDecl*>& localConstFuncs, const int64_t& funcStack)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.cpp",
+      "line": 17
+    },
+    {
+      "name": "ShouldSkipChildren",
+      "signature": "bool ShouldSkipChildren(const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.cpp",
+      "line": 51
+    },
+    {
+      "name": "foo1",
+      "signature": "*  func foo1()",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.cpp",
+      "line": 86
+    },
+    {
+      "name": "foo2",
+      "signature": "*  func foo2()",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.cpp",
+      "line": 92
+    },
+    {
+      "name": "DoesStaticInitDependOnStaticVar",
+      "signature": "static bool DoesStaticInitDependOnStaticVar(const Ptr<const AST::FuncDecl>& staticInit,\n    Ptr<Cangjie::AST::VarDecl> &staticVar)",
+      "description": "Static member variable is a dependency if it's initialized in another file. This is required because of all direct initializers must be applied before static init, so files with direct initializers are dependencies for file with static init.",
+      "file": "src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp",
+      "line": 299
+    },
+    {
+      "name": "ReplaceCommonDependenciesWithSpecific",
+      "signature": "static void ReplaceCommonDependenciesWithSpecific(std::vector<Ptr<const AST::Decl>>& dependencies)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp",
+      "line": 346
+    },
+    {
+      "name": "SaveCJMPDependencies",
+      "signature": "static void SaveCJMPDependencies(Ptr<const AST::Decl> decl, std::vector<Ptr<const AST::Decl>>& dependencies)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp",
+      "line": 355
+    },
+    {
+      "name": "RestoreCJMPDependencies",
+      "signature": "static void RestoreCJMPDependencies(Ptr<const AST::Decl> decl, std::vector<Ptr<const AST::Decl>>& dependencies)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalDeclAnalysis.cpp",
+      "line": 362
+    },
+    {
+      "name": "GetPackageInitFuncName",
+      "signature": "inline std::string GetPackageInitFuncName(const std::string& pkgName, const std::string& suffix = \"\")",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 20
+    },
+    {
+      "name": "GetFileInitFuncName",
+      "signature": "inline std::string GetFileInitFuncName(const std::string& pkgName, const std::string& fileName, const std::string_view suffix)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 37
+    },
+    {
+      "name": "GetGVInitFuncName",
+      "signature": "inline std::string GetGVInitFuncName(const std::string& gvName, const std::string& pkgName)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 48
+    },
+    {
+      "name": "GetVarInitName",
+      "signature": "inline std::string GetVarInitName(const AST::VarDecl& var)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 54
+    },
+    {
+      "name": "FlattenPatternName",
+      "signature": "void FlattenPatternName(const AST::Pattern& pattern, std::string& name)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 62
+    },
+    {
+      "name": "GenerateWildcardVarIdent",
+      "signature": "inline std::string GenerateWildcardVarIdent(const AST::Pattern& pattern)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 90
+    },
+    {
+      "name": "GetGVInitNameForPattern",
+      "signature": "std::string GetGVInitNameForPattern(const AST::VarWithPatternDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 95
+    },
+    {
+      "name": "packageName",
+      "signature": " packageName(pkg.fullPackageName)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 121
+    },
+    {
+      "name": "IsSimpleLiteralValue",
+      "signature": "static bool IsSimpleLiteralValue(const AST::Expr& node)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 200
+    },
+    {
+      "name": "GetBlockWithInitializers",
+      "signature": "static Ptr<Block> GetBlockWithInitializers(const BlockGroup& blockGroup)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 232
+    },
+    {
+      "name": "NeedInitGlobalVarByInitFunc",
+      "signature": "bool NeedInitGlobalVarByInitFunc(const AST::VarDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 244
+    },
+    {
+      "name": "CanInitBeGenerated",
+      "signature": "inline bool CanInitBeGenerated(const AST::VarDeclAbstract& varDecl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 259
+    },
+    {
+      "name": "DropExitNodeOfInitializer",
+      "signature": "inline Ptr<Block> DropExitNodeOfInitializer(const Func& packageInit)",
+      "description": "Looking for a Block with Attribute::INITIALIZER, remove its Exit node.",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 266
+    },
+    {
+      "name": "DoNotGenerateInitForImport",
+      "signature": "bool DoNotGenerateInitForImport(AST::PackageDecl& dep)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 649
+    },
+    {
+      "name": "pkg_init_suffix",
+      "signature": "func pkg_init_suffix()",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 704
+    },
+    {
+      "name": "FindApplyIn",
+      "signature": "static Ptr<Apply> FindApplyIn(const Block& block, FuncBase& applyCallee)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/GlobalVarInitializer.cpp",
+      "line": 749
+    },
+    {
+      "name": "IsObjCMirror",
+      "signature": "bool IsObjCMirror(const ClassDef& classDef)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/MarkClassHasInited.cpp",
+      "line": 17
+    },
+    {
+      "name": "IsJavaMirror",
+      "signature": "bool IsJavaMirror(const ClassDef& classDef)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/MarkClassHasInited.cpp",
+      "line": 21
+    },
+    {
+      "name": "IsMirror",
+      "signature": "bool IsMirror(const ClassDef& classDef)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/MarkClassHasInited.cpp",
+      "line": 26
+    },
+    {
+      "name": "builder",
+      "signature": ": builder(builder)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/MarkClassHasInited.cpp",
+      "line": 34
+    },
+    {
+      "name": "GetIdentifierToPrint",
+      "signature": "static const std::string& GetIdentifierToPrint(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateAnnotation.cpp",
+      "line": 15
+    },
+    {
+      "name": "IsArrayEleTypePrimitive",
+      "signature": "bool IsArrayEleTypePrimitive(const CHIR::Type& type)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateArrayLit.cpp",
+      "line": 14
+    },
+    {
+      "name": "CollectInstantiatedFuncNodes",
+      "signature": "static void CollectInstantiatedFuncNodes(std::vector<Ptr<AST::Node>>& nodes, const AST::FuncDecl& genericFunc, const GenericInstantiationManager& gim)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateBlock.cpp",
+      "line": 11
+    },
+    {
+      "name": "IsUnnecessarySuperCall",
+      "signature": "static bool IsUnnecessarySuperCall(const AST::Node& node)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateBlock.cpp",
+      "line": 24
+    },
+    {
+      "name": "CollectBlockBodyNodes",
+      "signature": "static std::vector<Ptr<AST::Node>> CollectBlockBodyNodes(const AST::Block& block, const GenericInstantiationManager* gim)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateBlock.cpp",
+      "line": 39
+    },
+    {
+      "name": "IsNonConstructorMemberFunc",
+      "signature": "static bool IsNonConstructorMemberFunc(const AST::FuncDecl* func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 18
+    },
+    {
+      "name": "IsCallRegularInit",
+      "signature": "static bool IsCallRegularInit(const AST::CallExpr& expr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 48
+    },
+    {
+      "name": "IsCtorCall",
+      "signature": "static bool IsCtorCall(const AST::CallExpr& expr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 708
+    },
+    {
+      "name": "runInCommon",
+      "signature": "public func runInCommon()",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 799
+    },
+    {
+      "name": "CanActualFuncBeMovedInSpecific",
+      "signature": "inline bool CanActualFuncBeMovedInSpecific(const Type& thisType, CHIRBuilder& builder)",
+      "description": "public common interface I { common func foo6(): Unit { println(\"I::foo6 common\") } }  public common interface I2 <: I {}  public struct A <: I2 {}  public func runInCommon() { let a = A() // NOTE: foo6 call MUST NOT be devirtualized // `Invoke` should be generated instead of `Apply` // Because of implementation can be moved to more close parent(I2) a.foo6() }  // NOTE: More precise check: there is common class parent that is child of those providing current implementation.",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 810
+    },
+    {
+      "name": "IsCallingConstructor",
+      "signature": "static bool IsCallingConstructor(const AST::CallExpr& expr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 964
+    },
+    {
+      "name": "f",
+      "signature": "func f()",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateCallExpr.cpp",
+      "line": 1173
+    },
+    {
+      "name": "DeclaredInDifferentFiles",
+      "signature": "inline bool DeclaredInDifferentFiles(const AST::Decl& d1, const AST::Decl& d2)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateClassDecl.cpp",
+      "line": 263
+    },
+    {
+      "name": "SkipConstructorInSpecificMerging",
+      "signature": "bool SkipConstructorInSpecificMerging(EnumDef& enumDef, const AST::Decl& newCtor)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateEnumDecl.cpp",
+      "line": 16
+    },
+    {
+      "name": "ForInClosedRange",
+      "signature": " ForInClosedRange(iter, cond)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp",
+      "line": 928
+    },
+    {
+      "name": "TranslateForInClosedRangeOne",
+      "signature": "Ptr<Value> TranslateForInClosedRangeOne(Translator& tr, const ForInExpr& forInExpr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateForInExpr.cpp",
+      "line": 1215
+    },
+    {
+      "name": "GetGenericDecl",
+      "signature": "static Ptr<AST::Decl> GetGenericDecl(const AST::Decl* instantiation)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 45
+    },
+    {
+      "name": "IsCopiedSrcFuncFromInterface",
+      "signature": "static bool IsCopiedSrcFuncFromInterface(const AST::Decl* decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 59
+    },
+    {
+      "name": "IsMemberFuncOfBox",
+      "signature": "static bool IsMemberFuncOfBox(const AST::Decl* decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 69
+    },
+    {
+      "name": "IsMemberFuncOfExtend",
+      "signature": "static bool IsMemberFuncOfExtend(const AST::Decl* decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 80
+    },
+    {
+      "name": "NeedCreateDebugForFirstParam",
+      "signature": "bool NeedCreateDebugForFirstParam(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 148
+    },
+    {
+      "name": "GetSuperInstanceVarSize",
+      "signature": "uint64_t GetSuperInstanceVarSize(const Type& thisType)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 291
+    },
+    {
+      "name": "HasDelegatedThisCall",
+      "signature": "bool HasDelegatedThisCall(const AST::FuncBody& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateFuncDecl.cpp",
+      "line": 303
+    },
+    {
+      "name": "PrintDebugMessage",
+      "signature": "void PrintDebugMessage(bool isDebug, const AST::Node& node)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 72
+    },
+    {
+      "name": "HasTypeOfNothing",
+      "signature": "inline bool HasTypeOfNothing(const AST::MatchExpr& matchExpr)",
+      "description": "Type of match expression may be type of expected target, we need to check all branch for real nothing typed control flow.",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 87
+    },
+    {
+      "name": "GetSourceExprByMatchExpr",
+      "signature": "inline SourceExpr GetSourceExprByMatchExpr(const AST::MatchExpr& matchExpr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 97
+    },
+    {
+      "name": "GetConstPatternVal",
+      "signature": "uint64_t GetConstPatternVal(const AST::ConstPattern& constPattern)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 207
+    },
+    {
+      "name": "GetRealEnumPattern",
+      "signature": "const AST::EnumPattern& GetRealEnumPattern(const AST::Pattern& pattern)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 228
+    },
+    {
+      "name": "IsOptimizableEnumPatterns",
+      "signature": "bool IsOptimizableEnumPatterns(const std::vector<OwnedPtr<AST::Pattern>>& patterns)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 238
+    },
+    {
+      "name": "WithoutEnumSubPattern",
+      "signature": "bool WithoutEnumSubPattern(const AST::MatchExpr& match)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMatchExpr.cpp",
+      "line": 645
+    },
+    {
+      "name": "InheritedChainHasCommon",
+      "signature": "bool InheritedChainHasCommon(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp",
+      "line": 19
+    },
+    {
+      "name": "FuncDeclIsOpen",
+      "signature": "bool FuncDeclIsOpen(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp",
+      "line": 32
+    },
+    {
+      "name": "IsInsideCFuncLambda",
+      "signature": "bool IsInsideCFuncLambda(const CHIR::Block& bl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateMemberAccess.cpp",
+      "line": 47
+    },
+    {
+      "name": "ShouldCreateAlloc",
+      "signature": "bool ShouldCreateAlloc(const AST::VarDecl& decl, const Cangjie::GlobalOptions& opts, bool rValueIsEmpty)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/TranslateVarDecl.cpp",
+      "line": 16
+    },
+    {
+      "name": "ShouldInGlobalTable",
+      "signature": "static bool ShouldInGlobalTable(const AST::Node& node)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/TranslateASTNode/Translator.cpp",
+      "line": 32
+    },
+    {
+      "name": "TranslateFunctionGenericUpperBounds",
+      "signature": "void TranslateFunctionGenericUpperBounds(CHIRType& chirTy, const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 33
+    },
+    {
+      "name": "AdjustVarInitType",
+      "signature": "FuncType* AdjustVarInitType(const FuncType& funcType, const AST::Decl& outerDecl, CHIRBuilder& builder, CHIRType& chirType)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 48
+    },
+    {
+      "name": "AdjustFuncType",
+      "signature": "FuncType* AdjustFuncType(FuncType& funcType, const AST::FuncDecl& funcDecl, CHIRBuilder& builder, CHIRType& chirType)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 67
+    },
+    {
+      "name": "GetDeclLoc",
+      "signature": "DebugLocation GetDeclLoc(const CHIRContext& cctx, const AST::Decl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 87
+    },
+    {
+      "name": "TranslateLocationWithoutScope",
+      "signature": "DebugLocation TranslateLocationWithoutScope(const CHIRContext& context, const Cangjie::Position& beginPos, const Cangjie::Position& endPos)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 93
+    },
+    {
+      "name": "GetGenericParamType",
+      "signature": "std::vector<GenericType*> GetGenericParamType(const AST::Decl& decl, CHIRType& chirType)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 101
+    },
+    {
+      "name": "GetNameOfDefinedPackage",
+      "signature": "std::string GetNameOfDefinedPackage(const AST::FuncDecl& funcDecl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 120
+    },
+    {
+      "name": "BuildAttr",
+      "signature": "AttributeInfo BuildAttr(const AST::AttributePack& attr)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 131
+    },
+    {
+      "name": "BuildVarDeclAttr",
+      "signature": "AttributeInfo BuildVarDeclAttr(const AST::VarDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 142
+    },
+    {
+      "name": "IsStructMutFunction",
+      "signature": "bool IsStructMutFunction(const AST::FuncDecl& function)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 154
+    },
+    {
+      "name": "CollectFrozenFuncDecl",
+      "signature": "bool CollectFrozenFuncDecl(const AST::FuncDecl& funcDecl, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 169
+    },
+    {
+      "name": "IsLocalVarDecl",
+      "signature": "bool IsLocalVarDecl(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 174
+    },
+    {
+      "name": "IsSrcImportedDecl",
+      "signature": "bool IsSrcImportedDecl(const AST::Decl& decl, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 180
+    },
+    {
+      "name": "IsSrcCodeImportedGlobalDecl",
+      "signature": "bool IsSrcCodeImportedGlobalDecl(const AST::Decl& decl, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 209
+    },
+    {
+      "name": "IsSymbolImportedDecl",
+      "signature": "bool IsSymbolImportedDecl(const AST::Decl& decl, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 214
+    },
+    {
+      "name": "GetOuterDecl",
+      "signature": "AST::Decl* GetOuterDecl(const AST::Decl& decl)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 219
+    },
+    {
+      "name": "IsLocalFunc",
+      "signature": "bool IsLocalFunc(const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 228
+    },
+    {
+      "name": "IsOverflowOperator",
+      "signature": "bool IsOverflowOperator(const std::string& name)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 237
+    },
+    {
+      "name": "CanBeIntegerType",
+      "signature": "bool CanBeIntegerType(const Type& type)",
+      "description": "Check whether a type can be integer type. This may change when spec changes.",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 244
+    },
+    {
+      "name": "OverflowStrategyPrefix",
+      "signature": "std::string OverflowStrategyPrefix(OverflowStrategy ovf)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 270
+    },
+    {
+      "name": "SetCompileTimeValueFlagRecursivly",
+      "signature": "void SetCompileTimeValueFlagRecursivly(Func& initFunc)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 282
+    },
+    {
+      "name": "GetMemberVarByName",
+      "signature": "MemberVarInfo GetMemberVarByName(const CustomTypeDef& def, const std::string& varName)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 294
+    },
+    {
+      "name": "GetInstMemberTypeByName",
+      "signature": "Type* GetInstMemberTypeByName(const CustomType& rootType, const std::vector<std::string>& names, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 306
+    },
+    {
+      "name": "AddRefIfFuncIsMutOrClass",
+      "signature": "Type* AddRefIfFuncIsMutOrClass(Type& thisType, const AST::FuncDecl& funcDecl, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/AST2CHIR/Utils.cpp",
+      "line": 372
+    },
+    {
+      "name": "LogicalAnd",
+      "signature": "BoolDomain LogicalAnd(const BoolDomain& a, const BoolDomain& b)",
+      "description": "",
+      "file": "src/CHIR/Analysis/BoolDomain.cpp",
+      "line": 106
+    },
+    {
+      "name": "LogicalOr",
+      "signature": "BoolDomain LogicalOr(const BoolDomain& a, const BoolDomain& b)",
+      "description": "",
+      "file": "src/CHIR/Analysis/BoolDomain.cpp",
+      "line": 117
+    },
+    {
+      "name": "PreferFromBool",
+      "signature": "PreferredRangeType PreferFromBool(bool useUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ConstantRange.cpp",
+      "line": 12
+    },
+    {
+      "name": "GetPreferredRange",
+      "signature": "static ConstantRange GetPreferredRange(const ConstantRange& a, const ConstantRange& b, PreferredRangeType type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ConstantRange.cpp",
+      "line": 316
+    },
+    {
+      "name": "GetRuntimeTypeFromLambda",
+      "signature": "static Type* GetRuntimeTypeFromLambda(const Apply& apply, Type* type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/DevirtualizationInfo.cpp",
+      "line": 78
+    },
+    {
+      "name": "GetRuntimeTypeFromFunc",
+      "signature": "static Type* GetRuntimeTypeFromFunc(const Value* retVal, bool isInLambda = false)",
+      "description": "",
+      "file": "src/CHIR/Analysis/DevirtualizationInfo.cpp",
+      "line": 91
+    },
+    {
+      "name": "ArgIdxMap",
+      "signature": " ArgIdxMap(ArgIdxMap)",
+      "description": "",
+      "file": "src/CHIR/Analysis/GetOrThrowResultAnalysis.cpp",
+      "line": 17
+    },
+    {
+      "name": "SaveAllocateMap",
+      "signature": "void SaveAllocateMap(const BlockGroup& body, size_t& allocateIdx, std::unordered_map<const Value*, size_t>& allocateIdxMap)",
+      "description": "",
+      "file": "src/CHIR/Analysis/MaybeUninitAnalysis.cpp",
+      "line": 87
+    },
+    {
+      "name": "allocateIdxMap",
+      "signature": " allocateIdxMap(allocateIdxMap)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ReachingDefinitionAnalysis.cpp",
+      "line": 20
+    },
+    {
+      "name": "ToWidth",
+      "signature": "IntWidth ToWidth(const Type& ty)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SInt.cpp",
+      "line": 13
+    },
+    {
+      "name": "GetDigit",
+      "signature": "static unsigned GetDigit(char d, Radix radix)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SInt.cpp",
+      "line": 29
+    },
+    {
+      "name": "From",
+      "signature": "static RelationalOperation From(const ExprKind& op)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 188
+    },
+    {
+      "name": "SymbolicNeg",
+      "signature": "RelationalOperation SymbolicNeg(RelationalOperation a)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 209
+    },
+    {
+      "name": "IsSaturating",
+      "signature": "inline bool IsSaturating(Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 230
+    },
+    {
+      "name": "NumericBoundToSignedSymbolicBound",
+      "signature": "std::optional<ConstantRange> NumericBoundToSignedSymbolicBound(const ConstantRange& origin, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 241
+    },
+    {
+      "name": "ComputeAdd",
+      "signature": "SIntDomain ComputeAdd(const CHIRArithmeticBinopArgs& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 252
+    },
+    {
+      "name": "ComputeSub",
+      "signature": "SIntDomain ComputeSub(const CHIRArithmeticBinopArgs& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 278
+    },
+    {
+      "name": "ComputeMul",
+      "signature": "SIntDomain ComputeMul(const CHIRArithmeticBinopArgs& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 300
+    },
+    {
+      "name": "ComputeDiv",
+      "signature": "SIntDomain ComputeDiv(const CHIRArithmeticBinopArgs& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 310
+    },
+    {
+      "name": "ComputeMod",
+      "signature": "SIntDomain ComputeMod(const CHIRArithmeticBinopArgs& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 324
+    },
+    {
+      "name": "ToBool",
+      "signature": "bool ToBool(CompareResult r)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 334
+    },
+    {
+      "name": "Neg",
+      "signature": "CompareResult Neg(CompareResult a)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 338
+    },
+    {
+      "name": "Unless",
+      "signature": "CompareResult Unless(bool exp)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 350
+    },
+    {
+      "name": "Lt",
+      "signature": "CompareResult Lt(const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 355
+    },
+    {
+      "name": "Le",
+      "signature": "CompareResult Le(const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 360
+    },
+    {
+      "name": "Ge",
+      "signature": "CompareResult Ge(const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 365
+    },
+    {
+      "name": "Gt",
+      "signature": "CompareResult Gt(const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 370
+    },
+    {
+      "name": "UnlessBothUnordered",
+      "signature": "CompareResult UnlessBothUnordered(CompareResult a, CompareResult b)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 378
+    },
+    {
+      "name": "PartialCompare",
+      "signature": "CompareResult PartialCompare(RelationalOperation compare, const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 401
+    },
+    {
+      "name": "IsUnsignedCompareToZero",
+      "signature": "bool IsUnsignedCompareToZero(const ConstantRange& a)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 429
+    },
+    {
+      "name": "Compare",
+      "signature": "CompareResult Compare(RelationalOperation compare, const ConstantRange& a, const ConstantRange& b, bool isUnsigned)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 437
+    },
+    {
+      "name": "TrueOnSameSymbol",
+      "signature": "bool TrueOnSameSymbol(ExprKind op)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 585
+    },
+    {
+      "name": "ComputeArithmeticBinop",
+      "signature": "SIntDomain ComputeArithmeticBinop(CHIRArithmeticBinopArgs&& args)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 622
+    },
+    {
+      "name": "NCSameSignessInner",
+      "signature": "ConstantRange NCSameSignessInner(const ConstantRange& src, IntWidth dstSize, bool isUnsigned, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 769
+    },
+    {
+      "name": "NumericConversionWithSameSigness",
+      "signature": "ConstantRange NumericConversionWithSameSigness(const ConstantRange& src, IntWidth dstSize, bool isUnsigned, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 804
+    },
+    {
+      "name": "TruncWithUpperWrapped",
+      "signature": "ConstantRange TruncWithUpperWrapped(const ConstantRange& src, bool dstUnsigned, IntWidth dstSize)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 829
+    },
+    {
+      "name": "NCU2SInner",
+      "signature": "ConstantRange NCU2SInner(const ConstantRange& src, IntWidth dstSize, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 846
+    },
+    {
+      "name": "NumericConversionU2S",
+      "signature": "ConstantRange NumericConversionU2S(const ConstantRange& src, IntWidth dstSize, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 877
+    },
+    {
+      "name": "NumericConversionU2SSameWidth",
+      "signature": "ConstantRange NumericConversionU2SSameWidth(const ConstantRange& src)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 890
+    },
+    {
+      "name": "NCS2UInnerTrunc",
+      "signature": "ConstantRange NCS2UInnerTrunc(const ConstantRange& src, IntWidth dstSize, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 897
+    },
+    {
+      "name": "NCS2UInnerExtend",
+      "signature": "ConstantRange NCS2UInnerExtend(const ConstantRange& src, IntWidth dstSize, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 925
+    },
+    {
+      "name": "NumericConversionS2U",
+      "signature": "ConstantRange NumericConversionS2U(const ConstantRange& src, IntWidth dstSize, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 947
+    },
+    {
+      "name": "NumericConversion",
+      "signature": "ConstantRange NumericConversion(const ConstantRange& src, IntWidth dstSize, bool srcUnsigned, bool dstUnsigned, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 962
+    },
+    {
+      "name": "ComputeTypeCastNumericBound",
+      "signature": "ConstantRange ComputeTypeCastNumericBound(const SIntDomain& v, IntWidth dstSize, bool dstUnsigned, Cangjie::OverflowStrategy ov)",
+      "description": "",
+      "file": "src/CHIR/Analysis/SIntDomain.cpp",
+      "line": 974
+    },
+    {
+      "name": "GetRealGenericRetType",
+      "signature": "Type* GetRealGenericRetType(const Apply& apply, Type& genericType, const Func* calleeFunc, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Analysis/TypeAnalysis.cpp",
+      "line": 79
+    },
+    {
+      "name": "GetInnerTypeFromMemberAccess",
+      "signature": "template <class MemberAccess>\nstatic Type* GetInnerTypeFromMemberAccess(const MemberAccess& ma, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Analysis/TypeAnalysis.cpp",
+      "line": 348
+    },
+    {
+      "name": "CheckMemberDefineInWhichParent",
+      "signature": "static const CustomTypeDef* CheckMemberDefineInWhichParent(CustomType& type, size_t index)",
+      "description": "",
+      "file": "src/CHIR/Analysis/TypeAnalysis.cpp",
+      "line": 362
+    },
+    {
+      "name": "GetAllFathers",
+      "signature": "std::vector<ClassType*> GetAllFathers(ClassType* clsTy, CHIRBuilder* builder)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 19
+    },
+    {
+      "name": "IsUnsignedArithmetic",
+      "signature": "bool IsUnsignedArithmetic(const BinaryExpression& expr)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 52
+    },
+    {
+      "name": "GetRefName",
+      "signature": "std::string GetRefName(size_t index)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 58
+    },
+    {
+      "name": "GetObjName",
+      "signature": "std::string GetObjName(size_t index)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 63
+    },
+    {
+      "name": "GetObjChildName",
+      "signature": "std::string GetObjChildName(std::string parentName, size_t fieldIdx)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 68
+    },
+    {
+      "name": "ToPosition",
+      "signature": "Cangjie::Position ToPosition(const DebugLocation& loc)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 73
+    },
+    {
+      "name": "ToPosInfo",
+      "signature": "std::string ToPosInfo(const DebugLocation& loc, bool isPrintFileName)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 79
+    },
+    {
+      "name": "IsInitialisingMemberVar",
+      "signature": "std::optional<size_t> IsInitialisingMemberVar(const Func& func, const StoreElementRef& store)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 86
+    },
+    {
+      "name": "IsApplyToLambda",
+      "signature": "const Lambda* IsApplyToLambda(const Expression* expr)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 99
+    },
+    {
+      "name": "IsGetOrThrowFunction",
+      "signature": "bool IsGetOrThrowFunction(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 118
+    },
+    {
+      "name": "LeastCommonSuperClass",
+      "signature": "ClassType* LeastCommonSuperClass(ClassType* ty1, ClassType* ty2, CHIRBuilder* builder)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 132
+    },
+    {
+      "name": "IsStructEnum",
+      "signature": "bool IsStructEnum(const Ptr<Type>& type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 149
+    },
+    {
+      "name": "IsRefEnum",
+      "signature": "bool IsRefEnum(const Ptr<Type>& type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 157
+    },
+    {
+      "name": "TryGetInstanceVarInitFromApply",
+      "signature": "Func* TryGetInstanceVarInitFromApply(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 165
+    },
+    {
+      "name": "GetLambdaCapturedVarsRecursively",
+      "signature": "std::unordered_set<Value*> GetLambdaCapturedVarsRecursively(const Lambda& lambda)",
+      "description": "",
+      "file": "src/CHIR/Analysis/Utils.cpp",
+      "line": 181
+    },
+    {
+      "name": "CanAnalyse",
+      "signature": "bool CanAnalyse(const Ptr<Type>& type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 119
+    },
+    {
+      "name": "GetDefaultIntCache",
+      "signature": "const SIntDomain& GetDefaultIntCache(const Ptr<Type>& ty)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 127
+    },
+    {
+      "name": "IsBasicBinaryExpr",
+      "signature": "inline bool IsBasicBinaryExpr(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 146
+    },
+    {
+      "name": "GenerateTypeRangePrompt",
+      "signature": "std::string GenerateTypeRangePrompt(const Ptr<Type>& type)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 271
+    },
+    {
+      "name": "RaiseArithmeticOverflowError",
+      "signature": "void RaiseArithmeticOverflowError(const TBinary* expr, ExprKind kind, T leftVal, T rightVal, DiagAdapter& diag)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 291
+    },
+    {
+      "name": "CheckDivZero",
+      "signature": "template <typename T>\nbool CheckDivZero(ExprKind exprKind, const Ptr<const BinaryExpression>& binary, T rVal, DiagAdapter& diag)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 312
+    },
+    {
+      "name": "CheckSingleValueOverflow",
+      "signature": "SIntDomain CheckSingleValueOverflow(const CHIRArithmeticBinopArgs& args, const Ptr<const BinaryExpression>& expr, ExprKind exprKind, DiagAdapter& diag)",
+      "description": "",
+      "file": "src/CHIR/Analysis/ValueRangeAnalysis.cpp",
+      "line": 325
+    },
+    {
+      "name": "FlattenEffectMap",
+      "signature": "static void FlattenEffectMap(OptEffectCHIRMap& effectMap)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 56
+    },
+    {
+      "name": "IsDesugaredNoneStaticConstructor",
+      "signature": "static bool IsDesugaredNoneStaticConstructor(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 94
+    },
+    {
+      "name": "GetNoneStaticMemberVars",
+      "signature": "static std::unordered_set<std::string> GetNoneStaticMemberVars(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 104
+    },
+    {
+      "name": "GetRawMangledName",
+      "signature": "static std::string GetRawMangledName(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 113
+    },
+    {
+      "name": "GetRawMangledNameSet",
+      "signature": "static std::unordered_set<std::string> GetRawMangledNameSet(const std::unordered_set<Ptr<Value>>& set)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 123
+    },
+    {
+      "name": "UpdateOptEffectMapBecauseOfInit",
+      "signature": "static void UpdateOptEffectMapBecauseOfInit(OptEffectCHIRMap& oldMap, OptEffectStrMap& newMap)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 135
+    },
+    {
+      "name": "DropOutIllegalString",
+      "signature": "static void DropOutIllegalString(OptEffectStrMap& newMap)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 173
+    },
+    {
+      "name": "UpdateEffectMapToString",
+      "signature": "static void UpdateEffectMapToString(OptEffectCHIRMap& oldMap, OptEffectStrMap& newMap)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 193
+    },
+    {
+      "name": "EmitCHIR",
+      "signature": "void EmitCHIR(const std::string& outputPath, const CHIR::Package& package, ToCHIR::Phase phase, bool dump)",
+      "description": "",
+      "file": "src/CHIR/CHIR.cpp",
+      "line": 1055
+    },
+    {
+      "name": "IndexToString",
+      "signature": "std::string IndexToString(const size_t index)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 14
+    },
+    {
+      "name": "IsStructOrCStruct",
+      "signature": "bool IsStructOrCStruct(const Type& type, bool includeNormalStruct)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 31
+    },
+    {
+      "name": "IsOptionalCType",
+      "signature": "bool IsOptionalCType(const Type& type, bool includeNormalStruct)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 42
+    },
+    {
+      "name": "IsCType",
+      "signature": "bool IsCType(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 73
+    },
+    {
+      "name": "IsCTypeInVArray",
+      "signature": "bool IsCTypeInVArray(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 78
+    },
+    {
+      "name": "IsCTypeInInout",
+      "signature": "bool IsCTypeInInout(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 83
+    },
+    {
+      "name": "GetExpressionString",
+      "signature": "std::string GetExpressionString(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 91
+    },
+    {
+      "name": "CheckTypeMustBeRef",
+      "signature": "bool CheckTypeMustBeRef(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 104
+    },
+    {
+      "name": "ValueSymbolToString",
+      "signature": "std::string ValueSymbolToString(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 129
+    },
+    {
+      "name": "GenericTypeIsInContainer",
+      "signature": "bool GenericTypeIsInContainer(const Type& type, const std::vector<GenericType*>& container)",
+      "description": "generic type includes `T` and `class-A<U>`, we want to know `T` and `U` if is in container",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 142
+    },
+    {
+      "name": "IsUnreachableApply",
+      "signature": "bool IsUnreachableApply(const Type* thisType)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 154
+    },
+    {
+      "name": "FuncCanBeDynamicDispatch",
+      "signature": "bool FuncCanBeDynamicDispatch(const FuncBase& func)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 162
+    },
+    {
+      "name": "CalculateAllUpperBounds",
+      "signature": "std::vector<Type*> CalculateAllUpperBounds(const GenericType& genericType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 172
+    },
+    {
+      "name": "Generic1IsEqualOrSubTypeOfGeneric2",
+      "signature": "bool Generic1IsEqualOrSubTypeOfGeneric2(GenericType& generic1, const GenericType& generic2, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 209
+    },
+    {
+      "name": "VectorTypesToString",
+      "signature": "template<typename T>\nstd::string VectorTypesToString(const std::string& firstChar, const std::vector<T>& types, const std::string& lastChar)",
+      "description": "print a vector to string, format: firstChar + ty1, ty2 ... + lastChar for example, if we want to print instantiated type args, then it will be something like `<Int32, Bool, Rune>`, if we want to print parameter types, then it will be something like `(Int32, Bool, Rune)`",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 264
+    },
+    {
+      "name": "IsBoxRefType",
+      "signature": "bool IsBoxRefType(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 277
+    },
+    {
+      "name": "IsFuncTypeOrClosureBaseRefType",
+      "signature": "bool IsFuncTypeOrClosureBaseRefType(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 286
+    },
+    {
+      "name": "ConvertToNullLiteral",
+      "signature": "NullLiteral* ConvertToNullLiteral(const Value& value)",
+      "description": "if value is %0 of `%0 = Constant(null)`, then return `NullLiteral`, otherwise, return `nullptr`",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 302
+    },
+    {
+      "name": "GetOwnerFuncOrLambda",
+      "signature": "Value* GetOwnerFuncOrLambda(const BlockGroup& blockGroup)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 323
+    },
+    {
+      "name": "CollectFuncAndGenericTypesRecursively",
+      "signature": "void CollectFuncAndGenericTypesRecursively(const Value& func, std::vector<std::pair<const Value*, std::vector<GenericType*>>>& result)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 338
+    },
+    {
+      "name": "GetFuncIdentifier",
+      "signature": "std::string GetFuncIdentifier(const Value& func)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 354
+    },
+    {
+      "name": "isAllowedToHaveAbstractMethod",
+      "signature": "bool isAllowedToHaveAbstractMethod(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Checker/CHIRChecker.cpp",
+      "line": 364
+    },
+    {
+      "name": "CreateValue",
+      "signature": "AnnoInstanceValue CreateValue(const LiteralValue& v)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 24
+    },
+    {
+      "name": "CreateEnumValue",
+      "signature": "AnnoInstanceValue CreateEnumValue(const LocalVar& obj)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 53
+    },
+    {
+      "name": "CreateValueOfCustomTypeDef",
+      "signature": "AnnoInstanceValue CreateValueOfCustomTypeDef(const Value& v)",
+      "description": "create value of CustomTypeDef type, that is, struct/enum/class",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 67
+    },
+    {
+      "name": "GetValue",
+      "signature": "AnnoInstanceValue GetValue(const GlobalVar& gv)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 108
+    },
+    {
+      "name": "CreateAnnoInstFromConstEval",
+      "signature": "std::vector<AnnoInstance> CreateAnnoInstFromConstEval(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 172
+    },
+    {
+      "name": "CreateAnnoInstFromConstEvalRes",
+      "signature": "AnnoMap CreateAnnoInstFromConstEvalRes(ConstEvalResult& ev)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 202
+    },
+    {
+      "name": "IsConstEnumCtor",
+      "signature": "bool IsConstEnumCtor(const Decl& cons)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 382
+    },
+    {
+      "name": "ComputeAnnotations",
+      "signature": "OwnedPtr<ConstEvalResult> ComputeAnnotations(AST::Package& pkg, CompilerInstance& ci)",
+      "description": "",
+      "file": "src/CHIR/Checker/ComputeAnnotations.cpp",
+      "line": 699
+    },
+    {
+      "name": "Binpow",
+      "signature": "bool Binpow(int64_t a, uint64_t b, int64_t* res)",
+      "description": "",
+      "file": "src/CHIR/Checker/OverflowChecking.cpp",
+      "line": 148
+    },
+    {
+      "name": "IsNativeFIIType",
+      "signature": "bool IsNativeFIIType(Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/TypeCastCheck.cpp",
+      "line": 48
+    },
+    {
+      "name": "GetClassName",
+      "signature": "std::string GetClassName(Type& type)",
+      "description": "",
+      "file": "src/CHIR/Checker/TypeCastCheck.cpp",
+      "line": 61
+    },
+    {
+      "name": "GetKeyWordBySourceExpr",
+      "signature": "std::string GetKeyWordBySourceExpr(const Branch& branch)",
+      "description": "",
+      "file": "src/CHIR/Checker/UnreachableBranchCheck.cpp",
+      "line": 18
+    },
+    {
+      "name": "HasFuncCallWithNothingRetVal",
+      "signature": "bool HasFuncCallWithNothingRetVal(const Block& block)",
+      "description": "",
+      "file": "src/CHIR/Checker/VarInitCheck.cpp",
+      "line": 17
+    },
+    {
+      "name": "IsGetElemRefViaDefMember",
+      "signature": "std::optional<size_t> IsGetElemRefViaDefMember(const Expression& expr, const Parameter& thisArg)",
+      "description": "",
+      "file": "src/CHIR/Checker/VarInitCheck.cpp",
+      "line": 261
+    },
+    {
+      "name": "IsStoreViaDefMember",
+      "signature": "std::optional<size_t> IsStoreViaDefMember(const StoreElementRef& store, const Parameter& thisArg, bool shouldBeNested = false)",
+      "description": "",
+      "file": "src/CHIR/Checker/VarInitCheck.cpp",
+      "line": 300
+    },
+    {
+      "name": "TryUpdateExistingValue",
+      "signature": "template <typename T>\nvoid TryUpdateExistingValue(T* existing, const std::set<std::string>& newFeatures)",
+      "description": "",
+      "file": "src/CHIR/IR/CHIRBuilder.cpp",
+      "line": 116
+    },
+    {
+      "name": "DivideArray",
+      "signature": "static void DivideArray(size_t len, size_t threadNum, std::vector<std::vector<size_t>>& indexs)",
+      "description": "",
+      "file": "src/CHIR/IR/CHIRContext.cpp",
+      "line": 111
+    },
+    {
+      "name": "GetAllSuperClassDefs",
+      "signature": "void GetAllSuperClassDefs(const ClassDef& def, std::unordered_set<ClassDef*>& allSuperDefs)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 42
+    },
+    {
+      "name": "Expression",
+      "signature": ": Expression(kind, {lhs, rhs}, {}, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 513
+    },
+    {
+      "name": "thisType",
+      "signature": " thisType(funcCallCtx.thisType)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 797
+    },
+    {
+      "name": "FuncCall",
+      "signature": ": FuncCall(ExprKind::APPLY, callContext, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 818
+    },
+    {
+      "name": "virMethodCtx",
+      "signature": " virMethodCtx(callContext.virMethodCtx)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 876
+    },
+    {
+      "name": "DynamicDispatch",
+      "signature": ": DynamicDispatch(ExprKind::INVOKE, callContext, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 960
+    },
+    {
+      "name": "instantiatedTypeArgs",
+      "signature": " instantiatedTypeArgs(callContext.instTypeArgs)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 1445
+    },
+    {
+      "name": "genericTypeParams",
+      "signature": " genericTypeParams(genericTypeParams)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 1599
+    },
+    {
+      "name": "ForIn",
+      "signature": ": ForIn(ExprKind::FORIN_ITER, inductionVar, loopCondVar, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Expression.cpp",
+      "line": 1927
+    },
+    {
+      "name": "Terminator",
+      "signature": ": Terminator(kind, {}, {}, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 221
+    },
+    {
+      "name": "FuncCallWithException",
+      "signature": ": FuncCallWithException(ExprKind::APPLY_WITH_EXCEPTION, callContext, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 265
+    },
+    {
+      "name": "CheckVirFuncInvokeInfo",
+      "signature": "inline static void CheckVirFuncInvokeInfo(const InvokeCallContext& callContext)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 313
+    },
+    {
+      "name": "DynamicDispatchWithException",
+      "signature": ": DynamicDispatchWithException(ExprKind::INVOKE_WITH_EXCEPTION, callContext, sucBlock, errBlock, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 418
+    },
+    {
+      "name": "ExpressionWithException",
+      "signature": ": ExpressionWithException(ExprKind::TYPECAST_WITH_EXCEPTION, {operand}, {normal, exception}, parent)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 536
+    },
+    {
+      "name": "elementType",
+      "signature": " elementType(eleTy)",
+      "description": "",
+      "file": "src/CHIR/IR/Expression/Terminator.cpp",
+      "line": 636
+    },
+    {
+      "name": "GetIdentifierOfGenericTy",
+      "signature": "static inline std::string GetIdentifierOfGenericTy(const AST::GenericsTy& ty)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/CHIRType.cpp",
+      "line": 16
+    },
+    {
+      "name": "PrintParamTypes",
+      "signature": "static std::string PrintParamTypes(const std::vector<Type*>& paramTypes)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/EnumDef.cpp",
+      "line": 28
+    },
+    {
+      "name": "HashArgTypes",
+      "signature": "static size_t HashArgTypes(const std::vector<Type*>& argTys)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 25
+    },
+    {
+      "name": "PrintArgTys",
+      "signature": "static const std::string PrintArgTys(const std::string& prefix,\n    const std::vector<Type*>& argTys, const std::string& suffix, bool isSrcCodeString = false)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 34
+    },
+    {
+      "name": "CustomType",
+      "signature": ": CustomType(TypeKind::TYPE_CLASS, classDef, genericArgs)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 546
+    },
+    {
+      "name": "CollectGenericReplaceTable",
+      "signature": "static void CollectGenericReplaceTable(Type& mayBeGeneric, Type& instType, std::unordered_map<const GenericType*, Type*>& replaceTable)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 639
+    },
+    {
+      "name": "CollectReplaceTableForExtendedType",
+      "signature": "static bool CollectReplaceTableForExtendedType(Type& extendedType, Type& instCustomType,\n    std::unordered_map<const GenericType*, Type*>& replaceTable)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 669
+    },
+    {
+      "name": "GetFieldOfType",
+      "signature": "Type* GetFieldOfType(Type& baseTy, uint64_t index, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1297
+    },
+    {
+      "name": "CalculateGenericTyMappingImpl",
+      "signature": "static bool CalculateGenericTyMappingImpl(const Type& instType, const Type& genericType, std::unordered_map<const GenericType*, Type*>& replaceTable)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1332
+    },
+    {
+      "name": "TupleTypeIsEqualOrSub",
+      "signature": "static bool TupleTypeIsEqualOrSub(const TupleType& subType, const TupleType& parentType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1445
+    },
+    {
+      "name": "FuncTypeIsEqualOrSub",
+      "signature": "static bool FuncTypeIsEqualOrSub(const FuncType& subType, const FuncType& parentType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1460
+    },
+    {
+      "name": "GetAutoEnvGenericBase",
+      "signature": "static const ClassType* GetAutoEnvGenericBase(ClassType& type, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1481
+    },
+    {
+      "name": "ConvertClosureTypeToFuncType",
+      "signature": "static FuncType* ConvertClosureTypeToFuncType(ClassType& closureType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1490
+    },
+    {
+      "name": "ClosureTypeIsEqualOrSub",
+      "signature": "static bool ClosureTypeIsEqualOrSub(ClassType& subType, ClassType& parentType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/IR/Type/Type.cpp",
+      "line": 1499
+    },
+    {
+      "name": "LiteralValue",
+      "signature": ": LiteralValue(ty, ConstantValueKind::KIND_UNIT)",
+      "description": "",
+      "file": "src/CHIR/IR/Value/LiteralValue.cpp",
+      "line": 177
+    },
+    {
+      "name": "IsOverflowAfterExp",
+      "signature": "template <typename T> static bool IsOverflowAfterExp(T x, T y, Cangjie::OverflowStrategy strategy, T* res)",
+      "description": "",
+      "file": "src/CHIR/Interpreter/BCHIRInterpreter.cpp",
+      "line": 1156
+    },
+    {
+      "name": "DefaultFunctionKind2String",
+      "signature": "static std::string DefaultFunctionKind2String(Bchir::DefaultFunctionKind kind)",
+      "description": "",
+      "file": "src/CHIR/Interpreter/BCHIRPrinter.cpp",
+      "line": 25
+    },
+    {
+      "name": "CollectMethods",
+      "signature": "static void CollectMethods(const CustomTypeDef& chirClass, Bchir::SClassInfo& classInfo)",
+      "description": "",
+      "file": "src/CHIR/Interpreter/CHIR2BCHIR.cpp",
+      "line": 56
+    },
+    {
+      "name": "AddClassInfo",
+      "signature": "static void AddClassInfo(std::string&& classMangledName, Bchir::SClassInfo&& classInfo, Bchir& bchir, bool isIncremental)",
+      "description": "",
+      "file": "src/CHIR/Interpreter/CHIR2BCHIR.cpp",
+      "line": 71
+    },
+    {
+      "name": "RunInterpreter",
+      "signature": " RunInterpreter(package, bchirPackages, initFuncsForConstVar,\n        [this](auto& package, auto& interpreter, auto& linker)",
+      "description": "",
+      "file": "src/CHIR/Interpreter/ConstEval.cpp",
+      "line": 334
+    },
+    {
+      "name": "InWhiteList",
+      "signature": "bool InWhiteList(const Func& func, const std::vector<FuncInfo>& whiteList)",
+      "description": "",
+      "file": "src/CHIR/Optimization/ArrayListConstStartOpt.cpp",
+      "line": 29
+    },
+    {
+      "name": "FixCastProblemAfterInst",
+      "signature": "void FixCastProblemAfterInst(std::vector<Block*>& blocks, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Optimization/BlockGroupCopyHelper.cpp",
+      "line": 212
+    },
+    {
+      "name": "SkipCP",
+      "signature": "static bool SkipCP(const Expression& expr, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/Optimization/ConstPropagation.cpp",
+      "line": 156
+    },
+    {
+      "name": "DumpForDebug",
+      "signature": "void DumpForDebug(const Ptr<Expression> expr, const Ptr<Func> func, bool isDebug)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 26
+    },
+    {
+      "name": "AllUsersIsExprKind",
+      "signature": "bool AllUsersIsExprKind(const std::vector<Expression*>& users, const ExprKind& kind)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 43
+    },
+    {
+      "name": "CheckUsersOfExpr",
+      "signature": "bool CheckUsersOfExpr(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 56
+    },
+    {
+      "name": "GetFuncIdent",
+      "signature": "std::string GetFuncIdent(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 93
+    },
+    {
+      "name": "ClearRemovedFuncParamDftValHostFunc",
+      "signature": "void ClearRemovedFuncParamDftValHostFunc(Package& package)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 103
+    },
+    {
+      "name": "ReflectPackageIsUsed",
+      "signature": "bool ReflectPackageIsUsed(const Package& package)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 117
+    },
+    {
+      "name": "IsExternalDecl",
+      "signature": "static bool IsExternalDecl(const Value& v)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 285
+    },
+    {
+      "name": "CreateNullReturnValue",
+      "signature": "void CreateNullReturnValue(CHIRBuilder& builder, Block* parent, const BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 549
+    },
+    {
+      "name": "HandleFuncWithNothingParamter",
+      "signature": "bool HandleFuncWithNothingParamter(CHIRBuilder& builder, const BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 561
+    },
+    {
+      "name": "HandleNothingTerminator",
+      "signature": "template <typename TApply> void HandleNothingTerminator(CHIRBuilder& builder, TApply* expr, BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 604
+    },
+    {
+      "name": "GetBranchTargetSucc",
+      "signature": "std::optional<Block*> GetBranchTargetSucc(const Branch& branch)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 743
+    },
+    {
+      "name": "GetMultiBranchTargetSucc",
+      "signature": "std::optional<Block*> GetMultiBranchTargetSucc(const MultiBranch& branch)",
+      "description": "",
+      "file": "src/CHIR/Optimization/DeadCodeElimination.cpp",
+      "line": 754
+    },
+    {
+      "name": "GetEntryBlock",
+      "signature": "Block* GetEntryBlock(const BlockGroup& oldBG, std::vector<Block*>& blocks)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 19
+    },
+    {
+      "name": "BuiltinOpCreateNewApply",
+      "signature": "Ptr<Apply> BuiltinOpCreateNewApply(CHIRBuilder& builder, const Invoke& oriInvoke, Ptr<FuncBase> func,\n    const Ptr<Value>& thisValue, const std::vector<Value*>& args)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 131
+    },
+    {
+      "name": "BuiltinOpCreateNewBinary",
+      "signature": "Ptr<BinaryExpression> BuiltinOpCreateNewBinary(CHIRBuilder& builder, const Invoke& oriInvoke, ExprKind kind,\n    const Ptr<Value>& thisValue, const std::vector<Value*>& args)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 143
+    },
+    {
+      "name": "CreateInstFuncMangleName",
+      "signature": "static std::string CreateInstFuncMangleName(const std::string& oriIdentifer, const Apply& apply, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 282
+    },
+    {
+      "name": "BuildOrphanTypeReplaceTable",
+      "signature": "void BuildOrphanTypeReplaceTable(const Cangjie::CHIR::Type* mayBeGeneric, const std::unordered_map<const GenericType*, Type*>& replaceTable)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 372
+    },
+    {
+      "name": "FindFunctionInVtable",
+      "signature": "FuncBase* FindFunctionInVtable(const ClassType* parentTy, const std::vector<VirtualMethodInfo>& infos,\n    const Devirtualization::FuncSig& method, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Optimization/Devirtualization.cpp",
+      "line": 380
+    },
+    {
+      "name": "InBlackList",
+      "signature": "static bool InBlackList(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 101
+    },
+    {
+      "name": "OnlyCalledOnce",
+      "signature": "static bool OnlyCalledOnce(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 133
+    },
+    {
+      "name": "IsHotSpotCall",
+      "signature": "static bool IsHotSpotCall(const Func& callee)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 147
+    },
+    {
+      "name": "FunctionWithLambdaArg",
+      "signature": "static bool FunctionWithLambdaArg(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 158
+    },
+    {
+      "name": "CalculateThreshold",
+      "signature": "static size_t CalculateThreshold(const Value& callee, const Cangjie::GlobalOptions::OptimizationLevel& optLevel)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 168
+    },
+    {
+      "name": "GetExprSize",
+      "signature": "static size_t GetExprSize(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 189
+    },
+    {
+      "name": "CountFuncSize",
+      "signature": "static size_t CountFuncSize(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 203
+    },
+    {
+      "name": "GetExitBlocks",
+      "signature": "static std::vector<Block*> GetExitBlocks(std::vector<Block*>& blocks)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 286
+    },
+    {
+      "name": "ReplaceFuncArgs",
+      "signature": "static void ReplaceFuncArgs(std::vector<Parameter*>& src, std::vector<Value*>& dst, const std::vector<Block*>& newBlocks)",
+      "description": "",
+      "file": "src/CHIR/Optimization/FunctionInline.cpp",
+      "line": 301
+    },
+    {
+      "name": "CheckLambdaUsingForMultiThread",
+      "signature": "bool CheckLambdaUsingForMultiThread(const Lambda& lambda)",
+      "description": "",
+      "file": "src/CHIR/Optimization/LambdaInline.cpp",
+      "line": 11
+    },
+    {
+      "name": "g",
+      "signature": "*   func g(x: LambdaType)",
+      "description": "",
+      "file": "src/CHIR/Optimization/LambdaInline.cpp",
+      "line": 49
+    },
+    {
+      "name": "MergeIntoPredecessor",
+      "signature": "void MergeIntoPredecessor(Block& block)",
+      "description": "",
+      "file": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "line": 30
+    },
+    {
+      "name": "MergeGotoOnlyBlock",
+      "signature": "void MergeGotoOnlyBlock(Block& block)",
+      "description": "",
+      "file": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "line": 50
+    },
+    {
+      "name": "CopyBlock",
+      "signature": "Block* CopyBlock(CHIRBuilder& builder, Block& block)",
+      "description": "A simple Clone call to a block is not correct to copy it, because it may contains self reference e.g. #1 %1 = Constant(1) %2 = Add(%1, %1) after a Clone call, we get #2 %3 = Constant(1) %4 = Add(%1, %1) --- wrong! should be Add(%3, %3) It is also possible that successors of #1 has usage of %1, in this case the generated CHIR is still wrong. Just in this usage, such error should not present. This operation has O(n^2) complexity.",
+      "file": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "line": 82
+    },
+    {
+      "name": "MergeForInCondBlock",
+      "signature": "void MergeForInCondBlock(CHIRBuilder& builder, Block& block)",
+      "description": "",
+      "file": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "line": 100
+    },
+    {
+      "name": "SkipMergeBlock",
+      "signature": "static bool SkipMergeBlock(const Block& bl, const GlobalOptions& opts)",
+      "description": "",
+      "file": "src/CHIR/Optimization/MergeBlocks.cpp",
+      "line": 125
+    },
+    {
+      "name": "GetAllGlobalFuncs",
+      "signature": "std::vector<FuncBase*> GetAllGlobalFuncs(const Package& package)",
+      "description": "",
+      "file": "src/CHIR/Optimization/OptFuncRetType.cpp",
+      "line": 16
+    },
+    {
+      "name": "RemoveOldRetValue",
+      "signature": "void RemoveOldRetValue(LocalVar& oldRet)",
+      "description": "",
+      "file": "src/CHIR/Optimization/OptFuncRetType.cpp",
+      "line": 34
+    },
+    {
+      "name": "CheckSingleBool",
+      "signature": "std::optional<bool> CheckSingleBool(const ValueRange& vr)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RangePropagation.cpp",
+      "line": 14
+    },
+    {
+      "name": "CheckSingleSInt",
+      "signature": "std::optional<SInt> CheckSingleSInt(const ValueRange& vr)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RangePropagation.cpp",
+      "line": 25
+    },
+    {
+      "name": "RecordLoadEffectMap",
+      "signature": "GlobalVar* RecordLoadEffectMap(const Ptr<const Load>& load)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RangePropagation.cpp",
+      "line": 169
+    },
+    {
+      "name": "RecordFieldEffectMap",
+      "signature": "GlobalVar* RecordFieldEffectMap(const Ptr<const Field>& field)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RangePropagation.cpp",
+      "line": 191
+    },
+    {
+      "name": "GetVArraySizeList",
+      "signature": "std::vector<size_t> GetVArraySizeList(const Ptr<Type>& type)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RangePropagation.cpp",
+      "line": 228
+    },
+    {
+      "name": "ModifyApplyCalleeInfo",
+      "signature": "static void ModifyApplyCalleeInfo(const LocalVar& loadResult, Value& storeValue)",
+      "description": "",
+      "file": "src/CHIR/Optimization/RedundantLoadElimination.cpp",
+      "line": 25
+    },
+    {
+      "name": "NeedUnify",
+      "signature": "bool NeedUnify(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Optimization/UnitUnify.cpp",
+      "line": 14
+    },
+    {
+      "name": "CreateAttr",
+      "signature": "AttributeInfo CreateAttr(const uint64_t attrs)",
+      "description": "",
+      "file": "src/CHIR/Serializer/CHIRDeserializer.cpp",
+      "line": 144
+    },
+    {
+      "name": "GetMangleNameFromIdentifier",
+      "signature": "std::string GetMangleNameFromIdentifier(std::string& identifier)",
+      "description": "",
+      "file": "src/CHIR/Serializer/CHIRDeserializer.cpp",
+      "line": 148
+    },
+    {
+      "name": "GetFeatures",
+      "signature": "std::set<std::string> GetFeatures(const PackageFormat::Value* val)",
+      "description": "",
+      "file": "src/CHIR/Serializer/CHIRDeserializer.cpp",
+      "line": 158
+    },
+    {
+      "name": "IsExpectedValueType",
+      "signature": "bool IsExpectedValueType(const Type& expectedValueType,\n    Type& curType, CHIRBuilder& builder, bool doCheck, std::unordered_set<Type*>& visited)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 19
+    },
+    {
+      "name": "IsRecursionType",
+      "signature": "bool IsRecursionType(Type& specifiedType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 55
+    },
+    {
+      "name": "GetTargetType",
+      "signature": "Type* GetTargetType(Type& baseType, const std::vector<uint64_t>& path, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 61
+    },
+    {
+      "name": "LeftIsBoxTypeOfRight",
+      "signature": "bool LeftIsBoxTypeOfRight(const Type& left, const Type& right)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 71
+    },
+    {
+      "name": "BoxStoreElementRefSrcValueIfNeed",
+      "signature": "void BoxStoreElementRefSrcValueIfNeed(StoreElementRef& ser, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 110
+    },
+    {
+      "name": "UnBoxGetElementRefResIfNeed",
+      "signature": "void UnBoxGetElementRefResIfNeed(GetElementRef& ger, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 124
+    },
+    {
+      "name": "BoxTupleOpIfNeed",
+      "signature": "void BoxTupleOpIfNeed(Tuple& tuple, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 155
+    },
+    {
+      "name": "InsertUnBoxAfterField",
+      "signature": "void InsertUnBoxAfterField(Field& field, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 187
+    },
+    {
+      "name": "CastEnumTypeToTupleWithBoxArg",
+      "signature": "void CastEnumTypeToTupleWithBoxArg(TypeCast& typecast, const std::vector<size_t>& path, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 202
+    },
+    {
+      "name": "FieldAndTypeCastNeedUnBox",
+      "signature": "bool FieldAndTypeCastNeedUnBox(Field& field, std::unordered_map<TypeCast*, std::vector<size_t>>& collected, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 216
+    },
+    {
+      "name": "UnBoxFieldResIfNeed",
+      "signature": "void UnBoxFieldResIfNeed(Field& field, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/BoxRecursionValueType.cpp",
+      "line": 305
+    },
+    {
+      "name": "IsCalleeOfApply",
+      "signature": "bool IsCalleeOfApply(const Expression& user, const Value& op)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 26
+    },
+    {
+      "name": "IsMutableVarType",
+      "signature": "bool IsMutableVarType(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 40
+    },
+    {
+      "name": "CollectNestedLambdaExpr",
+      "signature": "void CollectNestedLambdaExpr(const Lambda& root, std::vector<Lambda*>& nestedFuncs)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 53
+    },
+    {
+      "name": "GetAllGenericType",
+      "signature": "void GetAllGenericType(Type& type, std::vector<Type*>& result)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 67
+    },
+    {
+      "name": "SetAutoEnvImplDefAttr",
+      "signature": "void SetAutoEnvImplDefAttr(ClassDef& def)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 78
+    },
+    {
+      "name": "SetAutoEnvBaseDefAttr",
+      "signature": "void SetAutoEnvBaseDefAttr(ClassDef& def)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 86
+    },
+    {
+      "name": "SetLiftedLambdaAttr",
+      "signature": "void SetLiftedLambdaAttr(Func& func, Lambda& lambda)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 92
+    },
+    {
+      "name": "SetMemberMethodAttr",
+      "signature": "void SetMemberMethodAttr(Func& func, bool isConst)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 110
+    },
+    {
+      "name": "FuncTypeHasGenericT",
+      "signature": "bool FuncTypeHasGenericT(const FuncBase& func)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 123
+    },
+    {
+      "name": "IsCFuncOrInCFunc",
+      "signature": "bool IsCFuncOrInCFunc(const Lambda& srcFunc)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 140
+    },
+    {
+      "name": "NeedAddThisType",
+      "signature": "bool NeedAddThisType(const Value& srcFunc)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 161
+    },
+    {
+      "name": "GetFuncGenericTypeParamNum",
+      "signature": "size_t GetFuncGenericTypeParamNum(const Value& srcFunc)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 183
+    },
+    {
+      "name": "GetInstTypeParamsForCustomTypeDef",
+      "signature": "std::vector<Type*> GetInstTypeParamsForCustomTypeDef(const std::vector<Type*>& givInstTypes, const Value& srcFunc)",
+      "description": "`givInstTypes` store all instantiated info, we need to know what CustomTypeDef's generic params are instantiated. extend def is different with other CustomTypeDefs, let's view some cases case 1: class A<X, Y, Z> {} extend<T1, T2, T3> A<T2, T1, Option<T3>> {} if there is a type `A<Bool, Int32, Option<Unit>>`, we need to know T1 is Int32, T2 is Bool, T3 is Unit so return value is expected to be vector{Int32, Bool, Unit}  case 2: extend CPointer<Bool> {} there isn't generic type param in extend def, so if we meet type `CPointer<Bool>`, so return value is expected to be an empty vector  case 3: if extended type in extend def is not matched with input type, core dump will come that means if extend def is `extend CPointer<Bool> {}`, its extended type is `CPointer<Bool>`, but we set `CPointer<Int32>` as input(`givInstTypes` is {Int32, ...}), ir must be wrong",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 214
+    },
+    {
+      "name": "RemoveGetInstantiateValue",
+      "signature": "void RemoveGetInstantiateValue(std::vector<Expression*>& maybeGetInsValue)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 249
+    },
+    {
+      "name": "GetFuncTypeWithoutThisPtrFromAutoEnvType",
+      "signature": "FuncType* GetFuncTypeWithoutThisPtrFromAutoEnvType(ClassType& autoEnvType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 264
+    },
+    {
+      "name": "PrintMutableVarInfo",
+      "signature": "void PrintMutableVarInfo(const CHIR::Position& pos)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 275
+    },
+    {
+      "name": "PrintNestedFuncInfo",
+      "signature": "void PrintNestedFuncInfo(const CHIR::Position& pos)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 282
+    },
+    {
+      "name": "InstantiateAutoEnvBaseType",
+      "signature": "ClassType* InstantiateAutoEnvBaseType(ClassDef& autoEnvBaseDef, const FuncType& funcType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 289
+    },
+    {
+      "name": "LiftCustomDefType",
+      "signature": "void LiftCustomDefType(CustomTypeDef& def, TypeConverterForCC& converter)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 298
+    },
+    {
+      "name": "CreateVirtualFuncInAutoEnvBaseDef",
+      "signature": "void CreateVirtualFuncInAutoEnvBaseDef(ClassDef& autoEnvBaseDef,\n    const std::string& funcName, const std::vector<Type*>& paramsAndRetType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 311
+    },
+    {
+      "name": "GetMethodTypeInAutoEnvGenericDef",
+      "signature": "FuncType* GetMethodTypeInAutoEnvGenericDef(const ClassDef& def)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 338
+    },
+    {
+      "name": "GenerateSrcCodeIdentifier",
+      "signature": "std::string GenerateSrcCodeIdentifier(Value& memberVar)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 380
+    },
+    {
+      "name": "ReplaceEnvVarWithMemberVar",
+      "signature": "void ReplaceEnvVarWithMemberVar(const std::vector<Value*>& capturedValues,\n    Expression* firstExpr, Func& globalFunc, Value& curCalss, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 402
+    },
+    {
+      "name": "ReplaceThisTypeInApplyAndInvoke",
+      "signature": "void ReplaceThisTypeInApplyAndInvoke(Lambda& nestedFunc, const std::vector<GenericType*>& genericTypeParams, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 433
+    },
+    {
+      "name": "CreateGenericTypeParamForAutoEnvImplDef",
+      "signature": "std::vector<GenericType*> CreateGenericTypeParamForAutoEnvImplDef(const Value& srcFunc, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 453
+    },
+    {
+      "name": "CastTypeFromAutoEnvRefToFuncType",
+      "signature": "Value* CastTypeFromAutoEnvRefToFuncType(FuncType& srcFuncType, Value& autoEnvObj,\n    Expression& user, const std::vector<Type*>& genericTypeParams, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 463
+    },
+    {
+      "name": "PrintGlobalFuncInfo",
+      "signature": "void PrintGlobalFuncInfo(const CHIR::Position& pos)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 523
+    },
+    {
+      "name": "PrintImportedFuncInfo",
+      "signature": "void PrintImportedFuncInfo(const ImportedFunc& func)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 530
+    },
+    {
+      "name": "ApplyNeedConvertToInvoke",
+      "signature": "bool ApplyNeedConvertToInvoke(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 537
+    },
+    {
+      "name": "ApplyWithExceptionNeedConvertToInvokeWithException",
+      "signature": "bool ApplyWithExceptionNeedConvertToInvokeWithException(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 553
+    },
+    {
+      "name": "TypeCastNeedConvertToBox",
+      "signature": "bool TypeCastNeedConvertToBox(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 562
+    },
+    {
+      "name": "TypeCastNeedConvertToUnBox",
+      "signature": "bool TypeCastNeedConvertToUnBox(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 573
+    },
+    {
+      "name": "BoxNeedConvertToTypeCast",
+      "signature": "bool BoxNeedConvertToTypeCast(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 584
+    },
+    {
+      "name": "UnBoxNeedConvertToTypeCast",
+      "signature": "bool UnBoxNeedConvertToTypeCast(Expression& e)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 595
+    },
+    {
+      "name": "OperandNeedTypeCast",
+      "signature": "std::vector<size_t> OperandNeedTypeCast(const std::vector<Value*>& args, const std::vector<Type*>& paramTypes, size_t offset)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 606
+    },
+    {
+      "name": "GetFieldBaseType",
+      "signature": "Type* GetFieldBaseType(const Value& base)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 628
+    },
+    {
+      "name": "FieldRetValNeedWrapper",
+      "signature": "bool FieldRetValNeedWrapper(const Field& e, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 649
+    },
+    {
+      "name": "IsAutoEnvGenericType",
+      "signature": "bool IsAutoEnvGenericType(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 670
+    },
+    {
+      "name": "AddTypeCastForOperand",
+      "signature": "void AddTypeCastForOperand(const std::pair<Expression*, std::vector<size_t>>& e, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 744
+    },
+    {
+      "name": "ReplaceOperandWithAutoEnvWrapperClass",
+      "signature": "void ReplaceOperandWithAutoEnvWrapperClass(Value& op, Value& autoEnvWrapperClass, const std::unordered_set<Expression*>& skip)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 758
+    },
+    {
+      "name": "srcCodeImportedFuncs",
+      "signature": " srcCodeImportedFuncs(srcCodeImportedFuncs)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 777
+    },
+    {
+      "name": "zoo",
+      "signature": "*  func zoo(t:autoEnv_inst_Int64_Unit)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ClosureConversion.cpp",
+      "line": 1519
+    },
+    {
+      "name": "MoveBlocksToParentBG",
+      "signature": "void MoveBlocksToParentBG(const ForIn& expr)",
+      "description": "",
+      "file": "src/CHIR/Transformation/FlatForInExpr.cpp",
+      "line": 34
+    },
+    {
+      "name": "ReplaceExitWithGoto",
+      "signature": "void ReplaceExitWithGoto(CHIRBuilder& builder, const BlockGroup& src, Block& target)",
+      "description": "",
+      "file": "src/CHIR/Transformation/FlatForInExpr.cpp",
+      "line": 45
+    },
+    {
+      "name": "MoveExpressionAfterForIn",
+      "signature": "Block* MoveExpressionAfterForIn(CHIRBuilder& builder, ExprIt it, ExprIt end)",
+      "description": "Move expressions in this block after the ForIn to a new block. The new block will serve as the common block to jump to after the ForIn is executed in CFG.",
+      "file": "src/CHIR/Transformation/FlatForInExpr.cpp",
+      "line": 69
+    },
+    {
+      "name": "CalleeIsMutFuncFromParent",
+      "signature": "bool CalleeIsMutFuncFromParent(Type* thisType, FuncBase* callee, const Func& topLevelFunc)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/GenerateVTable.cpp",
+      "line": 24
+    },
+    {
+      "name": "IsPossiblyOverflowOperator",
+      "signature": "bool IsPossiblyOverflowOperator(const VirtualMethodInfo& info)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.cpp",
+      "line": 24
+    },
+    {
+      "name": "IsBuiltinOverflowOperator",
+      "signature": "bool IsBuiltinOverflowOperator(const CustomTypeDef& def, const VirtualMethodInfo& info)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.cpp",
+      "line": 37
+    },
+    {
+      "name": "ToExprKind",
+      "signature": "CHIR::ExprKind ToExprKind(const std::string& name)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/UpdateOperatorVTable.cpp",
+      "line": 56
+    },
+    {
+      "name": "FuncMayBeInVtable",
+      "signature": "bool FuncMayBeInVtable(const FuncBase& func)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/VTableGenerator.cpp",
+      "line": 54
+    },
+    {
+      "name": "UpdateInstanceAttr",
+      "signature": "void UpdateInstanceAttr(VTableInDef& vtable)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/VTableGenerator.cpp",
+      "line": 72
+    },
+    {
+      "name": "TypeIsMatched",
+      "signature": "bool TypeIsMatched(const Type& type1, const Type& type2)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/VTableGenerator.cpp",
+      "line": 87
+    },
+    {
+      "name": "CollectBrotherDefs",
+      "signature": "std::vector<CustomTypeDef*> CollectBrotherDefs(const ExtendDef& curExtend, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/VTableGenerator.cpp",
+      "line": 116
+    },
+    {
+      "name": "GetAllInstantiatedParentType2",
+      "signature": "void GetAllInstantiatedParentType2(ClassType& cur, ClassType& targetParent, CHIRBuilder& builder,\n    std::vector<ClassType*>& parents, std::unordered_map<const GenericType*, Type*>& replaceTable,\n    std::unordered_set<ClassType*>& visited, bool& stop)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapMutFunc.cpp",
+      "line": 20
+    },
+    {
+      "name": "GetTargetInheritanceList",
+      "signature": "std::vector<ClassType*> GetTargetInheritanceList(CustomTypeDef& curDef, ClassType& targetParent, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapMutFunc.cpp",
+      "line": 63
+    },
+    {
+      "name": "FuncTypeMatch",
+      "signature": "bool FuncTypeMatch(const FuncType& parentFuncType, const FuncType& curFuncType)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.cpp",
+      "line": 18
+    },
+    {
+      "name": "JudgeIfNeedVirtualWrapper",
+      "signature": "bool JudgeIfNeedVirtualWrapper(const VirtualMethodInfo& parentFuncInfo, const FuncBase& virtualFunc, const Type& selfTy, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.cpp",
+      "line": 30
+    },
+    {
+      "name": "TryDeleteVirtuallWrapperFunc",
+      "signature": "void TryDeleteVirtuallWrapperFunc(CustomTypeDef& customTypeDef, FuncBase& finalFunc, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.cpp",
+      "line": 75
+    },
+    {
+      "name": "foo_wrapper",
+      "signature": "public func foo_wrapper(a: Box<Bool>&)",
+      "description": "",
+      "file": "src/CHIR/Transformation/GenerateVTable/WrapVirtualFunc.cpp",
+      "line": 207
+    },
+    {
+      "name": "ReplaceCustomTypeDefVtable",
+      "signature": "void ReplaceCustomTypeDefVtable(CustomTypeDef& def, const std::unordered_map<Value*, Value*>& symbol)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 20
+    },
+    {
+      "name": "ReplaceCustomTypeDefAndExtendVtable",
+      "signature": "void ReplaceCustomTypeDefAndExtendVtable(CustomTypeDef& def, const std::unordered_map<Value*, Value*>& symbol)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 32
+    },
+    {
+      "name": "ReplaceParentAndSubClassVtable",
+      "signature": "void ReplaceParentAndSubClassVtable(CustomTypeDef& def, const std::unordered_map<Value*, Value*>& symbol,\n    const std::unordered_map<ClassDef*, std::unordered_set<CustomTypeDef*>>& subClasses)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 40
+    },
+    {
+      "name": "ReplaceMethodAndStaticVar",
+      "signature": "void ReplaceMethodAndStaticVar(const std::unordered_map<CustomTypeDef*, std::unordered_map<Value*, Value*>>& replaceTable,\n    const std::unordered_map<ClassDef*, std::unordered_set<CustomTypeDef*>>& subClasses)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 60
+    },
+    {
+      "name": "IsEmptyInitFunc",
+      "signature": "bool IsEmptyInitFunc(Func& func)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 94
+    },
+    {
+      "name": "RemoveFromPackage",
+      "signature": "void RemoveFromPackage(Package& package,\n    const std::unordered_set<Func*>& toBeRemovedFuncs, const std::unordered_set<GlobalVar*>& toBeRemovedVars)",
+      "description": "",
+      "file": "src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp",
+      "line": 123
+    },
+    {
+      "name": "CreateNonMemberApply",
+      "signature": "Ptr<Apply> CreateNonMemberApply(Ptr<Type> resultTy, Ptr<Value> callee, const std::vector<Value*>& args,\n    Ptr<Block> parent, CHIRBuilder& builder, DebugLocation loc = INVALID_LOCATION)",
+      "description": "",
+      "file": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "line": 24
+    },
+    {
+      "name": "CreateMemberApply",
+      "signature": "Ptr<Apply> CreateMemberApply(Ptr<Type> resultTy, Ptr<Value> callee, Ptr<Type> thisType,\n    const std::vector<Value*>& args, Ptr<Block> parent, CHIRBuilder& builder, DebugLocation loc = INVALID_LOCATION)",
+      "description": "",
+      "file": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "line": 29
+    },
+    {
+      "name": "GetStringSanConvFunc",
+      "signature": "std::optional<std::string> GetStringSanConvFunc(MemCmpType cmpType, const std::string& funcName)",
+      "description": "",
+      "file": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "line": 115
+    },
+    {
+      "name": "GetTraceCompareType",
+      "signature": "Type::TypeKind GetTraceCompareType(Type::TypeKind kind)",
+      "description": "",
+      "file": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "line": 132
+    },
+    {
+      "name": "GetTraceCompareSyscallName",
+      "signature": "std::string GetTraceCompareSyscallName(const BinaryExpression& binaryOp)",
+      "description": "",
+      "file": "src/CHIR/Transformation/SanitizerCoverage.cpp",
+      "line": 157
+    },
+    {
+      "name": "ReplaceAll",
+      "signature": "static void ReplaceAll(std::string& str, const std::string& o, const std::string& n)",
+      "description": "",
+      "file": "src/CHIR/Utils/CHIRPrinter.cpp",
+      "line": 24
+    },
+    {
+      "name": "PrintIndent",
+      "signature": "void PrintIndent(std::ostream& stream, size_t indent)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 23
+    },
+    {
+      "name": "GetGenericConstaintsStr",
+      "signature": "std::string GetGenericConstaintsStr(const std::vector<GenericType*>& genericTypeParams)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 29
+    },
+    {
+      "name": "GetBlockStr",
+      "signature": "std::string GetBlockStr(const Block& block, size_t indent)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 65
+    },
+    {
+      "name": "GetBlockGroupStr",
+      "signature": "std::string GetBlockGroupStr(const BlockGroup& blockGroup, size_t indent)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 107
+    },
+    {
+      "name": "GetGenericTypeParamsStr",
+      "signature": "std::string GetGenericTypeParamsStr(const std::vector<GenericType*>& genericTypeParams)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 136
+    },
+    {
+      "name": "GetGenericTypeParamsConstraintsStr",
+      "signature": "std::string GetGenericTypeParamsConstraintsStr(const std::vector<GenericType*>& genericTypeParams)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 155
+    },
+    {
+      "name": "GetLambdaStr",
+      "signature": "std::string GetLambdaStr(const Lambda& lambda, size_t indent)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 168
+    },
+    {
+      "name": "FuncSymbolStr",
+      "signature": "std::string FuncSymbolStr(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 211
+    },
+    {
+      "name": "GetFuncStr",
+      "signature": "std::string GetFuncStr(const Func& func, size_t indent)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 305
+    },
+    {
+      "name": "GetImportedValueStr",
+      "signature": "std::string GetImportedValueStr(const ImportedValue& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 315
+    },
+    {
+      "name": "GetImportedFuncStr",
+      "signature": "std::string GetImportedFuncStr(const ImportedFunc& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 336
+    },
+    {
+      "name": "GetExceptionsStr",
+      "signature": "std::string GetExceptionsStr(const std::vector<ClassType*>& exceptions)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 402
+    },
+    {
+      "name": "AddCommaOrNot",
+      "signature": "void AddCommaOrNot(std::stringstream& ss)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 422
+    },
+    {
+      "name": "PackageAccessLevelToString",
+      "signature": "std::string PackageAccessLevelToString(const Package::AccessLevel& level)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 429
+    },
+    {
+      "name": "CustomTypeKindToString",
+      "signature": "std::string CustomTypeKindToString(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 436
+    },
+    {
+      "name": "BoolToString",
+      "signature": "std::string BoolToString(bool flag)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 453
+    },
+    {
+      "name": "ThisTypeToString",
+      "signature": "StringWrapper ThisTypeToString(const Type* thisType)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 462
+    },
+    {
+      "name": "InstTypeArgsToString",
+      "signature": "std::string InstTypeArgsToString(const std::vector<Type*>& instTypeArgs)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 472
+    },
+    {
+      "name": "SuccessorsToString",
+      "signature": "std::string SuccessorsToString(const std::vector<Block*>& successors)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 489
+    },
+    {
+      "name": "ExprOperandsToString",
+      "signature": "std::string ExprOperandsToString(const std::vector<Value*>& args)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 514
+    },
+    {
+      "name": "ExprWithExceptionOperandsToString",
+      "signature": "std::string ExprWithExceptionOperandsToString(const std::vector<Value*>& args, const std::vector<Block*>& successors)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 528
+    },
+    {
+      "name": "OverflowToString",
+      "signature": "std::string OverflowToString(Cangjie::OverflowStrategy ofStrategy)",
+      "description": "",
+      "file": "src/CHIR/Utils/ToStringUtils.cpp",
+      "line": 539
+    },
+    {
+      "name": "CheckFuncName",
+      "signature": "bool CheckFuncName(const FuncBase& func, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 28
+    },
+    {
+      "name": "CheckParentTy",
+      "signature": "bool CheckParentTy(const FuncBase& func, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 32
+    },
+    {
+      "name": "CheckParametersTy",
+      "signature": "bool CheckParametersTy(const FuncBase& funcBase, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 56
+    },
+    {
+      "name": "CheckReturnTy",
+      "signature": "bool CheckReturnTy(const FuncBase& func, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 93
+    },
+    {
+      "name": "CheckPkgName",
+      "signature": "bool CheckPkgName(const FuncBase& func, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 103
+    },
+    {
+      "name": "IsExpectedFunction",
+      "signature": "bool IsExpectedFunction(const FuncBase& func, const FuncInfo& funcInfo)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 111
+    },
+    {
+      "name": "PrintOptInfo",
+      "signature": "void PrintOptInfo(const Expression& e, bool debug, const std::string& optName)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 117
+    },
+    {
+      "name": "GetFuncKindFromAST",
+      "signature": "FuncKind GetFuncKindFromAST(const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 129
+    },
+    {
+      "name": "IsVirtualFunction",
+      "signature": "bool IsVirtualFunction(const FuncBase& funcDecl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 169
+    },
+    {
+      "name": "IsInterfaceStaticMethod",
+      "signature": "bool IsInterfaceStaticMethod(const Func& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 230
+    },
+    {
+      "name": "TopologicalSort",
+      "signature": "std::deque<Block*> TopologicalSort(Block* entrybb)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 254
+    },
+    {
+      "name": "AddExpressionsToGlobalInitFunc",
+      "signature": "void AddExpressionsToGlobalInitFunc(const Func& initFunc, const std::vector<Expression*>& insertExpr)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 283
+    },
+    {
+      "name": "GetStaticMemberVars",
+      "signature": "std::vector<Ptr<AST::VarDecl>> GetStaticMemberVars(const AST::InheritableDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 303
+    },
+    {
+      "name": "GetNonStaticMemberVars",
+      "signature": "std::vector<Ptr<AST::VarDecl>> GetNonStaticMemberVars(const AST::InheritableDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 315
+    },
+    {
+      "name": "GetNonStaticSuperMemberVars",
+      "signature": "std::vector<Ptr<AST::VarDecl>> GetNonStaticSuperMemberVars(const AST::ClassLikeDecl& classLikeDecl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 327
+    },
+    {
+      "name": "IsCrossPackage",
+      "signature": "bool IsCrossPackage(const Cangjie::Position& pos, const std::string& currentPackage, DiagAdapter& diag)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 342
+    },
+    {
+      "name": "IsNestedBlockOf",
+      "signature": "bool IsNestedBlockOf(const BlockGroup* blockGroup, const BlockGroup* scope)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 352
+    },
+    {
+      "name": "CreateNewTypeWithArgs",
+      "signature": "Type* CreateNewTypeWithArgs(Type& oldType, const std::vector<Type*>& newArgs, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 365
+    },
+    {
+      "name": "ReplaceRawGenericArgType",
+      "signature": "Type* ReplaceRawGenericArgType(Type& type, const std::unordered_map<const GenericType*, Type*>& replaceTable, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 422
+    },
+    {
+      "name": "ReplaceThisTypeToConcreteType",
+      "signature": "Type* ReplaceThisTypeToConcreteType(Type& type, Type& concreteType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 447
+    },
+    {
+      "name": "ConvertRealFuncTypeToVirtualFuncType",
+      "signature": "FuncType* ConvertRealFuncTypeToVirtualFuncType(const FuncType& type, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 461
+    },
+    {
+      "name": "TypeCastIfNeeded",
+      "signature": "Value* TypeCastIfNeeded(Value& val, Type& expectedTy, CHIRBuilder& builder, Block& parentBlock, const DebugLocation& loc, bool needCheck)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 469
+    },
+    {
+      "name": "HasGenericInNonFuncScope",
+      "signature": "static bool HasGenericInNonFuncScope(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 491
+    },
+    {
+      "name": "TransformGenericIfNeeded",
+      "signature": "Ptr<Value> TransformGenericIfNeeded(Value& val, Type& expectedTy, CHIRBuilder& builder, Block& parentBlock, const DebugLocation& loc, bool needCheck)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 507
+    },
+    {
+      "name": "LeftTypeIsBoxOfRightType",
+      "signature": "bool LeftTypeIsBoxOfRightType(const Type& left, const Type& right)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 536
+    },
+    {
+      "name": "BoxIfNeeded",
+      "signature": "Ptr<Value> BoxIfNeeded(Value& val, Type& expectedTy, CHIRBuilder& builder, Block& parentBlock, const DebugLocation& loc, bool needCheck)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 550
+    },
+    {
+      "name": "TypeCastOrBoxIfNeeded",
+      "signature": "Ptr<Value> TypeCastOrBoxIfNeeded(Value& val, Type& expectedTy, CHIRBuilder& builder, Block& parentBlock, const DebugLocation& loc, bool needCheck)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 603
+    },
+    {
+      "name": "HasNothingType",
+      "signature": "bool HasNothingType(Type& type)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 617
+    },
+    {
+      "name": "ReplaceUsesWithWrapper",
+      "signature": "void ReplaceUsesWithWrapper(Value& curFunc, const Apply* apply, Value& wrapperFunc, bool isForeign)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 641
+    },
+    {
+      "name": "IsStaticInit",
+      "signature": "bool IsStaticInit(const AST::FuncDecl& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 663
+    },
+    {
+      "name": "IsSuperOrThisCall",
+      "signature": "bool IsSuperOrThisCall(const AST::CallExpr& expr)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 675
+    },
+    {
+      "name": "GetAllInstantiatedParentType",
+      "signature": "void GetAllInstantiatedParentType(ClassType& cur, CHIRBuilder& builder, std::vector<ClassType*>& parents,\n    std::set<std::pair<const Type*, const Type*>>* visited)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 713
+    },
+    {
+      "name": "GetInstMapFromCustomDefAndParent",
+      "signature": "void GetInstMapFromCustomDefAndParent(const CustomTypeDef& def, std::unordered_map<const GenericType*, CHIR::Type*>& instMap, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 748
+    },
+    {
+      "name": "CreateBoxTypeRef",
+      "signature": "Type* CreateBoxTypeRef(Type& baseTy, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 768
+    },
+    {
+      "name": "ConvertFuncParamsAndRetType",
+      "signature": "FuncType* ConvertFuncParamsAndRetType(FuncType& input, ConvertTypeFunc& convertor, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 779
+    },
+    {
+      "name": "CollectNonExtendParentDefs",
+      "signature": "void CollectNonExtendParentDefs(ClassDef& cur, std::unordered_set<const ClassDef*>& allParents)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 789
+    },
+    {
+      "name": "ParentDefIsFromExtend",
+      "signature": "bool ParentDefIsFromExtend(const CustomTypeDef& cur, const ClassDef& parent)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 805
+    },
+    {
+      "name": "GetOutDefDeclaredTypes",
+      "signature": "std::vector<Type*> GetOutDefDeclaredTypes(const Value& innerDef)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 836
+    },
+    {
+      "name": "GetMethodIdxInAutoEnvObject",
+      "signature": "size_t GetMethodIdxInAutoEnvObject(const std::string& methodName)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 895
+    },
+    {
+      "name": "GetExpectedInstType",
+      "signature": "Type* GetExpectedInstType(const GenericType& gType, const Type& extendedType, Type& instType)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 908
+    },
+    {
+      "name": "IsOptionLike",
+      "signature": "static bool IsOptionLike(const AST::EnumDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 930
+    },
+    {
+      "name": "GetSelectorType",
+      "signature": "Type::TypeKind GetSelectorType(const AST::EnumDecl& decl)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 946
+    },
+    {
+      "name": "IsEnumSelectorType",
+      "signature": "bool IsEnumSelectorType(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 956
+    },
+    {
+      "name": "GetExtendedInterfaceDefs",
+      "signature": "std::vector<ClassDef*> GetExtendedInterfaceDefs(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 982
+    },
+    {
+      "name": "CheckCustomTypeDefIsExpected",
+      "signature": "bool CheckCustomTypeDefIsExpected(const CustomTypeDef& def, const std::string& packageName, const std::string& defSrcCodeName)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 992
+    },
+    {
+      "name": "IsCoreAny",
+      "signature": "bool IsCoreAny(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1002
+    },
+    {
+      "name": "IsCoreObject",
+      "signature": "bool IsCoreObject(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1007
+    },
+    {
+      "name": "IsCoreOption",
+      "signature": "bool IsCoreOption(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1012
+    },
+    {
+      "name": "IsCoreFuture",
+      "signature": "bool IsCoreFuture(const CustomTypeDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1017
+    },
+    {
+      "name": "IsClosureConversionEnvClass",
+      "signature": "bool IsClosureConversionEnvClass(const ClassDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1022
+    },
+    {
+      "name": "IsCapturedClass",
+      "signature": "bool IsCapturedClass(const ClassDef& def)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1027
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1032
+    },
+    {
+      "name": "GetVisiableGenericTypes",
+      "signature": "void GetVisiableGenericTypes(const FuncBase& value, std::vector<GenericType*>& result)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1047
+    },
+    {
+      "name": "GetFuncParams",
+      "signature": "const std::vector<Parameter*>& GetFuncParams(const BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1126
+    },
+    {
+      "name": "GetReturnValue",
+      "signature": "LocalVar* GetReturnValue(const BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1136
+    },
+    {
+      "name": "GetFuncType",
+      "signature": "FuncType* GetFuncType(const BlockGroup& funcBody)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1146
+    },
+    {
+      "name": "IsStructOrExtendMethod",
+      "signature": "bool IsStructOrExtendMethod(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1156
+    },
+    {
+      "name": "IsConstructor",
+      "signature": "bool IsConstructor(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1176
+    },
+    {
+      "name": "GetCastOriginalTarget",
+      "signature": "Value* GetCastOriginalTarget(const Expression& expr)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1184
+    },
+    {
+      "name": "IsInstanceVarInit",
+      "signature": "bool IsInstanceVarInit(const Value& value)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1205
+    },
+    {
+      "name": "GetSuperTypesRecusively",
+      "signature": "std::vector<ClassType*> GetSuperTypesRecusively(Type& subType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1213
+    },
+    {
+      "name": "MeetAutoEnvBase",
+      "signature": "bool MeetAutoEnvBase(const Type& subType, const Type& superType)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1237
+    },
+    {
+      "name": "ParamTypeIsEquivalent",
+      "signature": "bool ParamTypeIsEquivalent(const Type& paramType, const Type& argType)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1243
+    },
+    {
+      "name": "GetInstParentType",
+      "signature": "ClassType* GetInstParentType(const std::vector<ClassType*>& candidate,\n    const FuncBase& callee, const std::vector<Value*>& args, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1258
+    },
+    {
+      "name": "GetInstParentCustomTyOfCallee",
+      "signature": "Type* GetInstParentCustomTyOfCallee(const Value& value, const std::vector<Value*>& args, const Type* thisType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1300
+    },
+    {
+      "name": "foo_Bool",
+      "signature": "*      func foo_Bool()",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1345
+    },
+    {
+      "name": "GetInstParentCustomTypeForApplyCallee",
+      "signature": "Type* GetInstParentCustomTypeForApplyCallee(const Apply& expr, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1392
+    },
+    {
+      "name": "GetInstParentCustomTypeForAweCallee",
+      "signature": "Type* GetInstParentCustomTypeForAweCallee(const ApplyWithException& expr, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1397
+    },
+    {
+      "name": "GetFuncIndexInVTable",
+      "signature": "std::vector<VTableSearchRes> GetFuncIndexInVTable(Type& root, const FuncCallType& funcCallType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1402
+    },
+    {
+      "name": "GetBuiltinTypeWithVTable",
+      "signature": "BuiltinType* GetBuiltinTypeWithVTable(BuiltinType& type, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1431
+    },
+    {
+      "name": "GetInstSubType",
+      "signature": "Type* GetInstSubType(Type& genericSubType, const ClassType& instParentType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1439
+    },
+    {
+      "name": "VirMethodTypeIsMatched",
+      "signature": "bool VirMethodTypeIsMatched(const FuncType& type1, const FuncType& type2)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1478
+    },
+    {
+      "name": "VirMethodParamTypeIsMatched",
+      "signature": "bool VirMethodParamTypeIsMatched(const Type& type1, const Type& type2)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1493
+    },
+    {
+      "name": "VirMethodReturnTypeIsMatched",
+      "signature": "bool VirMethodReturnTypeIsMatched(const Type& type1, const Type& type2)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1506
+    },
+    {
+      "name": "RemoveBoxTypeShellIfNeed",
+      "signature": "Type* RemoveBoxTypeShellIfNeed(Type& type)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1523
+    },
+    {
+      "name": "CreateBoxRefTypeIfNeed",
+      "signature": "Type* CreateBoxRefTypeIfNeed(Type& baseType, CHIRBuilder& builder)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1535
+    },
+    {
+      "name": "ReturnTypeShouldBeVoid",
+      "signature": "bool ReturnTypeShouldBeVoid(const FuncBase& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1565
+    },
+    {
+      "name": "GetRefDims",
+      "signature": "uint64_t GetRefDims(const Type& type)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1573
+    },
+    {
+      "name": "IsSTDFunction",
+      "signature": "bool IsSTDFunction(const FuncBase& func)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1587
+    },
+    {
+      "name": "GetNonDebugUsers",
+      "signature": "std::vector<Expression*> GetNonDebugUsers(const Value& val)",
+      "description": "",
+      "file": "src/CHIR/Utils/Utils.cpp",
+      "line": 1592
+    }
+  ]
+}

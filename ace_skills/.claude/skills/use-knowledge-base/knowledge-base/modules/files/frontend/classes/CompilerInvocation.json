@@ -1,0 +1,40 @@
+{
+  "moduleId": "frontend",
+  "className": "CompilerInvocation",
+  "type": "class",
+  "headerFile": "include/cangjie/Frontend/CompilerInvocation.h",
+  "implFiles": [],
+  "description": "All configuration for the compiler, options of all stages of translation.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~CompilerInvocation",
+      "signature": "~CompilerInvocation() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseArgs",
+      "signature": "bool ParseArgs(const std::vector<std::string>& args)",
+      "description": "Parse raw string arguments for compiler invocation.",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRuntimeLibPath",
+      "signature": "std::string GetRuntimeLibPath(const std::string& relativePath = \"../runtime/lib\")",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

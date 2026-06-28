@@ -1,0 +1,69 @@
+{
+  "moduleId": "sema",
+  "className": "InstCtxScope",
+  "type": "class",
+  "headerFile": "src/Sema/ExtraScopes.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TypeManager"
+  ],
+  "methods": [
+    {
+      "name": "InstCtxScope",
+      "signature": "explicit InstCtxScope(TypeChecker::TypeCheckerImpl& typeChecker)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InstCtxScope",
+      "signature": "~InstCtxScope()",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetRefDecl",
+      "signature": "void SetRefDecl(const AST::Decl& decl, Ptr<AST::Ty> instTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetRefDecl",
+      "signature": "bool SetRefDecl(ASTContext& ctx, AST::FuncDecl& fd, AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetRefDeclSimple",
+      "signature": "void SetRefDeclSimple(const AST::FuncDecl& fd, const AST::CallExpr& ce)",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstCtxScope",
+      "signature": "InstCtxScope(const InstCtxScope& other) = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 40
+}

@@ -1,0 +1,326 @@
+{
+  "moduleId": "incremental-compilation",
+  "generatedAt": "2026-03-21T12:58:18.766008+00:00",
+  "fileCount": 17,
+  "totalClasses": 38,
+  "totalFreeFunctions": 54,
+  "files": [
+    {
+      "path": "include/cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+      "description": "",
+      "classes": [
+        "ASTCacheCalculator"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/IncrementalCompilation/CompilationCache.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/IncrementalCompilation/CachedMangleMap.h",
+      "description": "",
+      "classes": [
+        "CachedMangleMap"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/IncrementalCompilation/CompilationCache.h",
+      "description": "",
+      "classes": [
+        "GlobalVarIndex",
+        "DeclCacheBase",
+        "MemberDeclCache",
+        "TopLevelDeclCache",
+        "NameUsage",
+        "UseInfo",
+        "SemaUsage",
+        "SemaRelation",
+        "SemanticInfo",
+        "CompilationCache"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+      "description": "",
+      "classes": [
+        "IncrementalCompilationLogger"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/Utils/FileUtil.h",
+        "cangjie/Utils/ConstantsUtils.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+      "description": "",
+      "classes": [
+        "IncreResult",
+        "IncrementalScopeAnalysisArgs"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/IncrementalCompilation/CompilationCache.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "include/cangjie/IncrementalCompilation/Utils.h",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "IsImported",
+        "IsInstance",
+        "IsUntyped",
+        "IsEnumConstructor",
+        "ToSorted",
+        "ToSorted",
+        "ToSortedPointers",
+        "ToSorted",
+        "ToSorted"
+      ],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/Utils/SipHash.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/ASTCacheCalculator.cpp",
+      "description": "",
+      "classes": [
+        "ASTCacheCalculatorImpl"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/Mangle/ASTMangler.h",
+        "cangjie/Utils/SafePointer.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/ASTDiff.cpp",
+      "description": "",
+      "classes": [
+        "OrderDiffCompare",
+        "ASTDiffImpl"
+      ],
+      "freeFunctions": [
+        "ASTDiff"
+      ],
+      "includes": [
+        "ASTDiff.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/IncrementalCompilation/CompilationCache.h",
+        "CompilationCacheSerialization.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/ASTDiff.h",
+      "description": "",
+      "classes": [
+        "CommonChange",
+        "TypeChange",
+        "ModifiedDecls",
+        "ASTDiffArgs",
+        "ASTDiffResult"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/AST/Node.h",
+        "cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+        "cangjie/Modules/ImportManager.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/CachedDataSerialization.cpp",
+      "description": "This file implements the serialization of cached data for incremental compilation. /",
+      "classes": [],
+      "freeFunctions": [
+        "Write",
+        "Write",
+        "WriteCachedAST",
+        "WriteImported",
+        "LoadCHIROptInfo",
+        "LoadVirtualFuncDep",
+        "LoadVarInitDep",
+        "LoadCCOutFunc",
+        "WriteCache",
+        "IsOOEAffectedDecl",
+        "IsOOEAffectedDecl"
+      ],
+      "includes": [
+        "CompilationCacheSerialization.h",
+        "flatbuffers/CachedASTFormat_generated.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/Basic/Version.h",
+        "cangjie/Parse/ASTHasher.h",
+        "cangjie/Utils/CheckUtils.h",
+        "cangjie/AST/ASTCasting.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/CompilationCacheSerialization.h",
+      "description": "",
+      "classes": [
+        "HashedASTWriter",
+        "HashedASTLoader"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/IncrementalCompilation/CompilationCache.h",
+        "cangjie/Modules/ASTSerialization.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/DependencySerialization.cpp",
+      "description": "This file implements the methods of serialize semantic dependency informations. /",
+      "classes": [],
+      "freeFunctions": [
+        "CreateNameUsages",
+        "CreateUseInfos",
+        "CreateUsages",
+        "CreateAddedRelations",
+        "CreateRelations",
+        "GetSetStrings",
+        "GetNameUsage",
+        "GetUseInfo"
+      ],
+      "includes": [
+        "CompilationCacheSerialization.h",
+        "flatbuffers/CachedASTFormat_generated.h",
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp",
+      "description": "",
+      "classes": [
+        "DumpInfo",
+        "ImportPackageWalker"
+      ],
+      "freeFunctions": [
+        "DumpDeclsToRecompile",
+        "DumpDeleted",
+        "GetName",
+        "OutputDeclInfo",
+        "PrintCHIROptEffectMap",
+        "MergeCHIROptEffectMap",
+        "DeleteRemovedNodesInCHIROptEffectMap",
+        "DeleteRecompiledNodesInCHIROptEffectMap",
+        "LoadCacheInfo",
+        "TerminateAnalysisAndRollback",
+        "IsCCOutFuncNeedToRecompileOrDelete",
+        "BuildMangleMapForCachedInfo",
+        "BuildMangleMapForCachedInfo",
+        "GetCgManglesForDelete"
+      ],
+      "includes": [
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+        "CompilationCacheSerialization.h",
+        "cangjie/IncrementalCompilation/IncrementalCompilationLogger.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/Parse/ASTHasher.h",
+        "ASTDiff.h",
+        "PollutionAnalyzer.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/PollutionAnalyzer.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "GetAllMembers",
+        "TruncatePrecedingNumber",
+        "TruncatePackage",
+        "TruncateGeneric",
+        "GetIdentifierFromTruncatedName",
+        "LookupSpecialBuiltinType"
+      ],
+      "includes": [
+        "PollutionAnalyzer.h",
+        "PollutionMapGen.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/Mangle/ASTMangler.h",
+        "cangjie/Sema/IncrementalUtils.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/PollutionAnalyzer.h",
+      "description": "",
+      "classes": [
+        "TypeMap",
+        "QualifiedUsage",
+        "Hasher",
+        "ChangePollutedMap",
+        "PollutionResult",
+        "PollutionAnalyseArgs",
+        "PollutionAnalyzer",
+        "PollutedCommonChangeRecord",
+        "PollutedTypeChangeRecord",
+        "PollutedOtherUseRecord"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h",
+        "cangjie/AST/Node.h",
+        "cangjie/AST/Utils.h",
+        "cangjie/AST/Walker.h",
+        "cangjie/IncrementalCompilation/ASTCacheCalculator.h",
+        "CompilationCacheSerialization.h",
+        "cangjie/IncrementalCompilation/Utils.h",
+        "cangjie/Parse/ASTHasher.h",
+        "ASTDiff.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/PollutionMapGen.h",
+      "description": "",
+      "classes": [
+        "PollutionMapGen"
+      ],
+      "freeFunctions": [],
+      "includes": [
+        "PollutionAnalyzer.h"
+      ]
+    },
+    {
+      "path": "src/IncrementalCompilation/Utils.cpp",
+      "description": "",
+      "classes": [],
+      "freeFunctions": [
+        "PrintDecl",
+        "IsVirtual",
+        "IsTyped",
+        "GetMembers",
+        "IsOOEAffectedDecl"
+      ],
+      "includes": [
+        "cangjie/IncrementalCompilation/Utils.h"
+      ]
+    }
+  ]
+}

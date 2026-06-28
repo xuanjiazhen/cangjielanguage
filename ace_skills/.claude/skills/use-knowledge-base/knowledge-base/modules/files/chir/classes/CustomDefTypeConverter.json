@@ -1,0 +1,61 @@
+{
+  "moduleId": "chir",
+  "className": "CustomDefTypeConverter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/PrivateTypeConverter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "virtual TypeConverter",
+    "CustomDefTypeFunctor<void(CustomTypeDef& o)>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VisitDefDefaultImpl",
+      "signature": "void VisitDefDefaultImpl(CustomTypeDef& o) final",
+      "description": "",
+      "visibility": "protected",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubDef",
+      "signature": "void VisitSubDef(StructDef& o) final",
+      "description": "",
+      "visibility": "protected",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubDef",
+      "signature": "void VisitSubDef(EnumDef& o) final",
+      "description": "",
+      "visibility": "protected",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubDef",
+      "signature": "void VisitSubDef(ClassDef& o) final",
+      "description": "",
+      "visibility": "protected",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitSubDef",
+      "signature": "void VisitSubDef(ExtendDef& o) final",
+      "description": "",
+      "visibility": "protected",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 261
+}

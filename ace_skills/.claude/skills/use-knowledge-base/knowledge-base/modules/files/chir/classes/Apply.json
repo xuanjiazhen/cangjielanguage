@@ -1,0 +1,101 @@
+{
+  "moduleId": "chir",
+  "className": "Apply",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "A non-virtual function call  Cangjie Code: func foo() {} foo()  // `foo` is global function, not virtual function",
+  "baseClasses": [
+    "FuncCall"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetCallee",
+      "signature": "Value* GetCallee() const",
+      "description": "Retrieves the callee of the application",
+      "visibility": "public",
+      "line": 875,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves a list of the application argument nodes",
+      "visibility": "public",
+      "line": 882,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSuperCall",
+      "signature": "bool IsSuperCall() const",
+      "description": "Checks if the call is a super call",
+      "visibility": "public",
+      "line": 889,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSuperCall",
+      "signature": "void SetSuperCall()",
+      "description": "Mark this Apply is `super()`",
+      "visibility": "public",
+      "line": 894,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstParentCustomTyOfCallee",
+      "signature": "Type* GetInstParentCustomTyOfCallee(CHIRBuilder& builder) const",
+      "description": "Retrieves the instantiated parent custom type of the callee",
+      "visibility": "public",
+      "line": 904,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 909,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Apply",
+      "signature": "~Apply() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 912,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Apply",
+      "signature": "explicit Apply(Value* callee, const FuncCallContext& callContext, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 915,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Apply* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 917,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 861
+}

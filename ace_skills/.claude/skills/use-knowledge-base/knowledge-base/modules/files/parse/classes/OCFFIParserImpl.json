@@ -1,0 +1,355 @@
+{
+  "moduleId": "parse",
+  "className": "OCFFIParserImpl",
+  "type": "class",
+  "headerFile": "src/Parse/NativeFFI/ObjC/OCFFIParserImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~OCFFIParserImpl",
+      "signature": "~OCFFIParserImpl() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAnnotation",
+      "signature": "void CheckAnnotation(const AST::Annotation& anno, ScopeKind scopeKind) const",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitAnnotation",
+      "signature": "void CheckInitAnnotation(AST::FuncDecl& fd) const",
+      "description": "Checks `@ObjCInit` annotation correctness within `fd` as a target",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOptionalAnnotation",
+      "signature": "void CheckOptionalAnnotation(AST::FuncDecl& fd) const",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorSignature",
+      "signature": "void CheckMirrorSignature(AST::ClassLikeDecl& decl, const PtrVector<AST::Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplSignature",
+      "signature": "void CheckImplSignature(AST::ClassLikeDecl& decl, const PtrVector<AST::Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorSignature",
+      "signature": "void CheckMirrorSignature(AST::FuncDecl& decl, const PtrVector<AST::Annotation>& annos) const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotHaveFinalizer",
+      "signature": "void DiagObjCMirrorCannotHaveFinalizer(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotHavePrivateMember",
+      "signature": "void DiagObjCMirrorCannotHavePrivateMember(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotHaveConstMember",
+      "signature": "void DiagObjCMirrorCannotHaveConstMember(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotHaveStaticInit",
+      "signature": "void DiagObjCMirrorCannotHaveStaticInit(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFieldCannotHaveInitializer",
+      "signature": "void DiagObjCMirrorFieldCannotHaveInitializer(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotHavePrimaryCtor",
+      "signature": "void DiagObjCMirrorCannotHavePrimaryCtor(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFieldCannotBeStatic",
+      "signature": "void DiagObjCMirrorFieldCannotBeStatic(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCImplCannotHaveStaticInit",
+      "signature": "void DiagObjCImplCannotHaveStaticInit(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCImplCannotBeGeneric",
+      "signature": "void DiagObjCImplCannotBeGeneric(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCInitFuncMustBeStatic",
+      "signature": "void DiagObjCInitFuncMustBeStatic(const AST::Node& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCInitFuncMustBeInMirrorClass",
+      "signature": "void DiagObjCInitFuncMustBeInMirrorClass(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCOptionalFuncMustBeInMirrorClass",
+      "signature": "void DiagObjCOptionalFuncMustBeInMirrorClass(const AST::FuncDecl& fd) const",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncCannotBeForeign",
+      "signature": "void DiagObjCMirrorFuncCannotBeForeign(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncCannotBeC",
+      "signature": "void DiagObjCMirrorFuncCannotBeC(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncCannotBeGeneric",
+      "signature": "void DiagObjCMirrorFuncCannotBeGeneric(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncCannotHaveBody",
+      "signature": "void DiagObjCMirrorFuncCannotHaveBody(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncMustHaveExplicitType",
+      "signature": "void DiagObjCMirrorFuncMustHaveExplicitType(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncCannotBeConst",
+      "signature": "void DiagObjCMirrorFuncCannotBeConst(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorFuncMustBeTopLevel",
+      "signature": "void DiagObjCMirrorFuncMustBeTopLevel(const AST::FuncDecl& node) const",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorAnnoArgs",
+      "signature": "void CheckMirrorAnnoArgs(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplAnnoArgs",
+      "signature": "void CheckImplAnnoArgs(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitAnnoArgs",
+      "signature": "void CheckInitAnnoArgs(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOptionalAnnoArgs",
+      "signature": "void CheckOptionalAnnoArgs(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMirrorAnnoTarget",
+      "signature": "void CheckMirrorAnnoTarget(const AST::Annotation& anno, ScopeKind scopeKind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImplAnnoTarget",
+      "signature": "void CheckImplAnnoTarget(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInitAnnoTarget",
+      "signature": "void CheckInitAnnoTarget(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOptionalAnnoTarget",
+      "signature": "void CheckOptionalAnnoTarget(const AST::Annotation& anno) const",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCMirrorCannotBeSealed",
+      "signature": "void DiagObjCMirrorCannotBeSealed(const AST::Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCImplCannotBeInterface",
+      "signature": "void DiagObjCImplCannotBeInterface(const AST::Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCImplCannotBeAbstract",
+      "signature": "void DiagObjCImplCannotBeAbstract(const AST::Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagObjCImplCannotBeSealed",
+      "signature": "void DiagObjCImplCannotBeSealed(const AST::Node& node) const",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

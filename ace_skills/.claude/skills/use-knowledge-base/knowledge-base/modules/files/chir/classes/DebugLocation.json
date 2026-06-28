@@ -1,0 +1,148 @@
+{
+  "moduleId": "chir",
+  "className": "DebugLocation",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/DebugLocation.h",
+  "implFiles": [],
+  "description": "A Debug location in source code",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DebugLocation",
+      "signature": "DebugLocation() : absPath(&INVALID_NAME), fileID(0), beginPos(",
+      "description": "",
+      "visibility": "public",
+      "line": 48,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DebugLocation",
+      "signature": "~DebugLocation() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBeginPos",
+      "signature": "Position GetBeginPos() const",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetBeginPos",
+      "signature": "void SetBeginPos(const Position& pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEndPos",
+      "signature": "Position GetEndPos() const",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetEndPos",
+      "signature": "void SetEndPos(const Position& pos)",
+      "description": "",
+      "visibility": "public",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInvalidPos",
+      "signature": "bool IsInvalidPos() const",
+      "description": "",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsInvalidMacroPos",
+      "signature": "bool IsInvalidMacroPos() const",
+      "description": "",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetScopeInfo",
+      "signature": "std::vector<int> GetScopeInfo() const",
+      "description": "",
+      "visibility": "public",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetScopeInfo",
+      "signature": "void SetScopeInfo(const std::vector<int>& scope)",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileID",
+      "signature": "unsigned GetFileID() const",
+      "description": "",
+      "visibility": "public",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAbsPath",
+      "signature": "const std::string& GetAbsPath() const",
+      "description": "",
+      "visibility": "public",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFileName",
+      "signature": "std::string GetFileName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Dump",
+      "signature": "void Dump() const",
+      "description": "",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 40
+}

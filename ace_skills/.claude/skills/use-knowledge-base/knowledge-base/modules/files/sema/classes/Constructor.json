@@ -1,0 +1,141 @@
+{
+  "moduleId": "sema",
+  "className": "Constructor",
+  "type": "class",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/PatternUsefulness.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::UNIT, 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::BOOLEAN, 0, boolCtor)",
+      "description": "",
+      "visibility": "public",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::NON_EXHAUSTIVE_LITERAL, 0, litCtor)",
+      "description": "",
+      "visibility": "public",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::NON_EXHAUSTIVE_ENUM, 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::TUPLE, numArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Invalid",
+      "signature": "return Invalid()",
+      "description": "",
+      "visibility": "public",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::ENUM, numArgs, EnumConstructor(decl.identifier, ty) )",
+      "description": "",
+      "visibility": "public",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::TYPE, 0, ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::WILDCARD, 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::OR, numArgs)",
+      "description": "",
+      "visibility": "public",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::MISSING, 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Constructor",
+      "signature": "return Constructor(ConstructorKind::INVALID, 0)",
+      "description": "",
+      "visibility": "public",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "public",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FromLitConstExpr",
+      "signature": "return FromLitConstExpr(static_cast<const LitConstExpr&>(expr) )",
+      "description": "",
+      "visibility": "public",
+      "line": 269,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 208
+}

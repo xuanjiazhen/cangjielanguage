@@ -1,0 +1,67 @@
+{
+  "moduleId": "sema",
+  "className": "MemberJNISignature",
+  "type": "struct",
+  "headerFile": "src/Sema/NativeFFI/Java/AfterTypeCheck/InteropLibBridge.h",
+  "implFiles": [],
+  "description": "method or field jni signature",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "classTypeSignature",
+      "signature": ": classTypeSignature(classTypeSignature) , name(name), signature(signature)",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(jobject)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(member.astKind == ASTKind::FUNC_DECL)",
+      "description": "",
+      "visibility": "private",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(jobject)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT_WITH_MSG",
+      "signature": "CJC_ASSERT_WITH_MSG(!jobject->inheritedTypes.empty() , \"JObject must inherit Cangjie Object\")",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(member.astKind == ASTKind::FUNC_DECL || member.astKind == ASTKind::PROP_DECL)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 24
+}

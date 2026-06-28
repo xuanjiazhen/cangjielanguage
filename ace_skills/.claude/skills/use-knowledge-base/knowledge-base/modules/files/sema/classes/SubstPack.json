@@ -1,0 +1,12 @@
+{
+  "moduleId": "sema",
+  "className": "SubstPack",
+  "type": "struct",
+  "headerFile": "include/cangjie/Sema/CommonTypeAlias.h",
+  "implFiles": [],
+  "description": "Maps possibly needed to instantiate any type.  Theoretically, there should be the following 3 levels of mapping: u2i map: map from universal ty var to instance ty var, should be applied first promote maps: map from ty var of supertype to types consisting of ty var of subtype, should be applied in order, after applying u2i map inst map: map from instance ty var to type argument, should be applied last  An example: open class A<T> { func foo<S>(x: T, y: S) {} } open class B<R> <: A<Option<R>> {} class C<U> <: B<Array<U>> {} let v = C<Int>().foo(Some([1]), 2).  For the instance of `foo` in the last line, the u2i map is: [T |-> T', R |-> R', U |-> U', S |-> S'] where T', R', U', S' are instance ty vars, which are placeholders for real type args.  The promote maps are: [[T' |-> Option<R'>], [R' |-> Array<U'>]]  The inst map is: [U' |-> Int]  foo's declared type is: (T, S)->Unit after applying u2i map: (T', S')->Unit after applying promote maps one by one (Option<R'>, S')->Unit (Option<Array<U'>>, S')->Unit after applying inst map: (Option<Array<Int>>, S')->Unit  Now only S' is left to be solved, the solution of which is obviously Int. Then we add this solution to inst map: [U' |-> Int, S' |-> Int]  So foo's instantiated type is: (Option<Array<Int>>, Int)->Unit  promote maps and inst map can be merged into one if needed, since there can't be loop in these substitutions. But u2i map shouldn't be merged with the rest, since its domain can overlap with the range of other substituions. e.g. func f<T>():Unit { f<T>() // here u2i map:[T |-> T'], inst map: [T' |-> T] }  In this struct, `inst` represents promote maps and inst map merged.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [],
+  "line": 147
+}

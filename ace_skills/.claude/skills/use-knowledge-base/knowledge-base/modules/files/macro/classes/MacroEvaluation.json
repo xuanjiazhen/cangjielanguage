@@ -1,0 +1,427 @@
+{
+  "moduleId": "macro",
+  "className": "MacroEvaluation",
+  "type": "class",
+  "headerFile": "include/cangjie/Macro/MacroEvaluation.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "InitThreadNum",
+      "signature": "InitThreadNum()",
+      "description": "",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMacroSrvProcess",
+      "signature": "CreateMacroSrvProcess()",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Evaluate",
+      "signature": "void Evaluate()",
+      "description": "Evaluate macro in runtime, used by compiled-macro evaluation",
+      "visibility": "public",
+      "line": 67,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacros",
+      "signature": "void EvalMacros()",
+      "description": "Help evaluate macro, need used by interpreted evaluation directly",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertTokensToString",
+      "signature": "std::string ConvertTokensToString(const TokenVector& tokens, int offset = 1)",
+      "description": "Convert tokens to string for .macrocall file",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMacroSrvProcess",
+      "signature": "void CreateMacroSrvProcess()",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExecuteEvalSrvTask",
+      "signature": "void ExecuteEvalSrvTask()",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendMacroDefTask",
+      "signature": "bool SendMacroDefTask(const std::unordered_set<std::string>& macroLibs) const",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendExitStgTask",
+      "signature": "void SendExitStgTask() const",
+      "description": "",
+      "visibility": "private",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WaitMacroDefResult",
+      "signature": "void WaitMacroDefResult() const",
+      "description": "",
+      "visibility": "private",
+      "line": 111,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendMacroCallTask",
+      "signature": "bool SendMacroCallTask(MacroCall& call) const",
+      "description": "",
+      "visibility": "private",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WaitMacroCallEvalResult",
+      "signature": "void WaitMacroCallEvalResult(MacroCall& call) const",
+      "description": "",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SendMacroCallsTask",
+      "signature": "bool SendMacroCallsTask(std::list<MacroCall*>& calls) const",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WaitMacroCallsEvalResult",
+      "signature": "bool WaitMacroCallsEvalResult(std::list<MacroCall*>& calls) const",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMacroExpand",
+      "signature": "std::unique_ptr<AST::MacroExpandDecl> CreateMacroExpand(const MacroMsgFormat::MacroCall& callFmt) const",
+      "description": "",
+      "visibility": "private",
+      "line": 120,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeSerializeMacroCall",
+      "signature": "void DeSerializeMacroCall(const MacroMsgFormat::MacroCall& callFmt)",
+      "description": "",
+      "visibility": "private",
+      "line": 121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SerializeAndNotifyResult",
+      "signature": "bool SerializeAndNotifyResult(MacroCall& macCall) const",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacroCallsAndWaitResult",
+      "signature": "bool EvalMacroCallsAndWaitResult()",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RunMacroSrv",
+      "signature": "void RunMacroSrv()",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExecMacroSrv",
+      "signature": "void ExecMacroSrv(pid_t pid) const",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindDef",
+      "signature": "bool FindDef(const std::vector<uint8_t>& msg) const",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacroCall",
+      "signature": "bool EvalMacroCall(std::vector<uint8_t>& msg)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ResetForNextEval",
+      "signature": "void ResetForNextEval()",
+      "description": "",
+      "visibility": "private",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetMacroDefDynamicFiles",
+      "signature": "std::unordered_set<std::string> GetMacroDefDynamicFiles()",
+      "description": "Obtain macro dynamic library from --macro-lib.",
+      "visibility": "private",
+      "line": 144,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveUsedMacros",
+      "signature": "void SaveUsedMacros(MacroCall& macCall)",
+      "description": "Save used macros for unused import.",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveUsedMacroPkgs",
+      "signature": "void SaveUsedMacroPkgs(const std::string packageName)",
+      "description": "Save used macro packages for init global variable.",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitGlobalVariable",
+      "signature": "void InitGlobalVariable()",
+      "description": "Init global variable before parallel compiled macro.",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvaluateWithRuntime",
+      "signature": "void EvaluateWithRuntime(MacroCall& macCall)",
+      "description": "Eval single macro with runtime.",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReleaseThreadHandle",
+      "signature": "void ReleaseThreadHandle(MacroCall& macCall)",
+      "description": "Release threadHandle when used parallel mode",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAttrTokens",
+      "signature": "bool CheckAttrTokens(std::vector<Token>& attrTokens, MacroCall& macCall)",
+      "description": "Check attribute for macrocall.",
+      "visibility": "private",
+      "line": 173,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasMacroCallInStrInterpolation",
+      "signature": "bool HasMacroCallInStrInterpolation(const std::string& str, MacroCall& macCall)",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDeprecatedMacrosUsage",
+      "signature": "void CheckDeprecatedMacrosUsage(MacroCall& macCall) const",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "NeedCreateMacroCallTree",
+      "signature": "bool NeedCreateMacroCallTree(MacroCall& macCall, bool reEval)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMacroCallTree",
+      "signature": "void CreateMacroCallTree(MacroCall& macCall, bool reEval = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateMacroCallsTree",
+      "signature": "void CreateMacroCallsTree(bool reEval = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalOneMacroCall",
+      "signature": "void EvalOneMacroCall(MacroCall& macCall)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacroCallsOnSingleThread",
+      "signature": "void EvalMacroCallsOnSingleThread()",
+      "description": "",
+      "visibility": "private",
+      "line": 188,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacroCallsOnMultiThread",
+      "signature": "void EvalMacroCallsOnMultiThread()",
+      "description": "",
+      "visibility": "private",
+      "line": 189,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThreadToEvalMacroCall",
+      "signature": "bool CreateThreadToEvalMacroCall(MacroCall& macCall)",
+      "description": "",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WaitForOneMacroCallEvalFinish",
+      "signature": "bool WaitForOneMacroCallEvalFinish(std::list<MacroCall*>& evalMacCalls)",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EvalMacroCalls",
+      "signature": "void EvalMacroCalls()",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReEvalAfterEvalMacroCalls",
+      "signature": "void ReEvalAfterEvalMacroCalls()",
+      "description": "ReEvaluate the macrocalls if there are new macrocalls after macro expansion.",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RefreshBuildInMacroPostionInfo",
+      "signature": "void RefreshBuildInMacroPostionInfo()",
+      "description": "Record the inner built-in macro. The expanded position info will use the outer macro's position info.",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FreeMacroInfoVecForMacroCall",
+      "signature": "void FreeMacroInfoVecForMacroCall(MacroCall& mc) const",
+      "description": "Release the memory allocated when using macro with context.",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessNewTokens",
+      "signature": "void ProcessNewTokens(MacroCall& macCall)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMacroLibs",
+      "signature": "void CollectMacroLibs()",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 45
+}

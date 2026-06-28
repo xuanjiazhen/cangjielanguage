@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRBuilder2 - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / IRBuilder2</div>
+<h1>IRBuilder2</h1><p>构建器</p><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a> · 文件: src/CodeGen/IRBuilder.h</div><h2>继承</h2><p><span>LLVMIRBuilder2</span></p><h2>嵌套类型</h2><p>CodeGenFieldInfo</p><h2>Public 方法 (131)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="AcquireRawData">
+<span class="nm">AcquireRawData</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- RawData related --------------------//</div>
+<div class="sig">llvm::Value* AcquireRawData(const CHIRIntrinsicWrapper&amp; intrinsic)</div>
+
+</div><div class="mi pub" id="AllocateArray">
+<span class="nm">AllocateArray</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* AllocateArray(const CHIR::RawArrayType&amp; rawArrayType, llvm::Value* length)</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(!GetInsertBlock() -&gt;getTerminator())</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(value-&gt;getType() -&gt;getPointerAddressSpace() == 1U)</div>
+
+</div><div class="mi pub" id="CJC_ASSERT">
+<span class="nm">CJC_ASSERT</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CJC_ASSERT(exceptionValue)</div>
+
+</div><div class="mi pub" id="CallArrayIntrinsicGetSize">
+<span class="nm">CallArrayIntrinsicGetSize</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Array related --------------------//</div>
+<div class="sig">llvm::Value* CallArrayIntrinsicGetSize(llvm::Value* array)</div>
+
+</div><div class="mi pub" id="CallArrayIntrinsicIndexCheck">
+<span class="nm">CallArrayIntrinsicIndexCheck</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Array related --------------------//</div>
+<div class="sig">void CallArrayIntrinsicIndexCheck(llvm::Value* array, llvm::Value* index)</div>
+
+</div><div class="mi pub" id="CallArrayIntrinsicInitWithContent">
+<span class="nm">CallArrayIntrinsicInitWithContent</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallArrayIntrinsicInitWithContent(const CHIR::RawArrayLiteralInit&amp; arrayLiteralInit)</div>
+
+</div><div class="mi pub" id="CallAtomicIntrinsics">
+<span class="nm">CallAtomicIntrinsics</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Atomic related --------------------//</div>
+<div class="sig">llvm::Value* CallAtomicIntrinsics(const CHIRIntrinsicWrapper&amp; intrinsic, const std::vector&lt;CGValue*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CallClassIntrinsicAlloc">
+<span class="nm">CallClassIntrinsicAlloc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallClassIntrinsicAlloc(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="CallClassIntrinsicAlloc">
+<span class="nm">CallClassIntrinsicAlloc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallClassIntrinsicAlloc(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallClassIntrinsicInstanceOf">
+<span class="nm">CallClassIntrinsicInstanceOf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallClassIntrinsicInstanceOf(llvm::Value* instance, const CHIR::Type* targetTy)</div>
+
+</div><div class="mi pub" id="CallExceptionIntrinsicGetExceptionValue">
+<span class="nm">CallExceptionIntrinsicGetExceptionValue</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallExceptionIntrinsicGetExceptionValue()</div>
+
+</div><div class="mi pub" id="CallExceptionIntrinsicThrow">
+<span class="nm">CallExceptionIntrinsicThrow</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Exception related --------------------//</div>
+<div class="sig">void CallExceptionIntrinsicThrow(llvm::Value* exceptionValue)</div>
+
+</div><div class="mi pub" id="CallExceptionIntrinsicThrow">
+<span class="nm">CallExceptionIntrinsicThrow</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Exception related --------------------//</div>
+<div class="sig">CallExceptionIntrinsicThrow(exceptionValue-&gt;GetRawValue() )</div>
+
+</div><div class="mi pub" id="CallGCRead">
+<span class="nm">CallGCRead</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCRead(std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCReadAgg">
+<span class="nm">CallGCReadAgg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCReadAgg(std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCReadGeneric">
+<span class="nm">CallGCReadGeneric</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCReadGeneric(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallGCReadStaticAgg">
+<span class="nm">CallGCReadStaticAgg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCReadStaticAgg(llvm::StructType* type, std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCReadStaticRef">
+<span class="nm">CallGCReadStaticRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCReadStaticRef(const std::vector&lt;llvm::Value*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CallGCReadWeakRef">
+<span class="nm">CallGCReadWeakRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCReadWeakRef(std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCWrite">
+<span class="nm">CallGCWrite</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCWrite(std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCWriteAgg">
+<span class="nm">CallGCWriteAgg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCWriteAgg(std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCWriteGenericPayload">
+<span class="nm">CallGCWriteGenericPayload</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCWriteGenericPayload(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallGCWriteStaticAgg">
+<span class="nm">CallGCWriteStaticAgg</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCWriteStaticAgg(llvm::StructType* type, std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CallGCWriteStaticRef">
+<span class="nm">CallGCWriteStaticRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallGCWriteStaticRef(const std::vector&lt;llvm::Value*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CallInteropIntrinsics">
+<span class="nm">CallInteropIntrinsics</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- FFI OHOS related --------------------//</div>
+<div class="sig">llvm::Value* CallInteropIntrinsics(const CHIRIntrinsicWrapper&amp; intrinsic, const std::vector&lt;CGValue*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicAllocaGeneric">
+<span class="nm">CallIntrinsicAllocaGeneric</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicAllocaGeneric(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicAssignGeneric">
+<span class="nm">CallIntrinsicAssignGeneric</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicAssignGeneric(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicFloatToIntegerSat">
+<span class="nm">CallIntrinsicFloatToIntegerSat</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallIntrinsicFloatToIntegerSat(llvm::Type&amp; destTy, llvm::Value&amp; srcValue, bool isSigned)</div>
+
+</div><div class="mi pub" id="CallIntrinsicForUninitialized">
+<span class="nm">CallIntrinsicForUninitialized</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- zeroValue related --------------------//</div>
+<div class="sig">llvm::Value* CallIntrinsicForUninitialized(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi pub" id="CallIntrinsicFuncRefEq">
+<span class="nm">CallIntrinsicFuncRefEq</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Func RefEq related --------------------//</div>
+<div class="sig">llvm::Value* CallIntrinsicFuncRefEq(std::vector&lt;CGValue*&gt; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicGCWriteGeneric">
+<span class="nm">CallIntrinsicGCWriteGeneric</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicGCWriteGeneric(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicGetFieldOffset">
+<span class="nm">CallIntrinsicGetFieldOffset</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicGetFieldOffset(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicGetTypeInfo">
+<span class="nm">CallIntrinsicGetTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicGetTypeInfo(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicIsNonNull">
+<span class="nm">CallIntrinsicIsNonNull</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallIntrinsicIsNonNull(llvm::Value* value)</div>
+
+</div><div class="mi pub" id="CallIntrinsicIsNull">
+<span class="nm">CallIntrinsicIsNull</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallIntrinsicIsNull(llvm::Value* value)</div>
+
+</div><div class="mi pub" id="CallIntrinsicIsSubtype">
+<span class="nm">CallIntrinsicIsSubtype</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicIsSubtype(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicIsTupleTypeOf">
+<span class="nm">CallIntrinsicIsTupleTypeOf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicIsTupleTypeOf(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicIsTypeEqualTo">
+<span class="nm">CallIntrinsicIsTypeEqualTo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicIsTypeEqualTo(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicMTable">
+<span class="nm">CallIntrinsicMTable</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicMTable(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicMethodOuterType">
+<span class="nm">CallIntrinsicMethodOuterType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CallIntrinsicMethodOuterType(const std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallIntrinsicNull">
+<span class="nm">CallIntrinsicNull</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallIntrinsicNull() const</div>
+
+</div><div class="mi pub" id="CallIntrinsicRef2Null">
+<span class="nm">CallIntrinsicRef2Null</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallIntrinsicRef2Null(llvm::Value* value)</div>
+
+</div><div class="mi pub" id="CallMathIntrinsics">
+<span class="nm">CallMathIntrinsics</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Math related --------------------//</div>
+<div class="sig">llvm::Value* CallMathIntrinsics(const CHIRIntrinsicWrapper&amp; intrinsic, std::vector&lt;llvm::Value*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallPostThrowExceptionIntrinsic">
+<span class="nm">CallPostThrowExceptionIntrinsic</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallPostThrowExceptionIntrinsic(llvm::Value* exceptionValue)</div>
+
+</div><div class="mi pub" id="CallRuntimeIntrinsics">
+<span class="nm">CallRuntimeIntrinsics</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallRuntimeIntrinsics(const CHIRIntrinsicWrapper&amp; syscall, const std::vector&lt;CGValue*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallSetLocation">
+<span class="nm">CallSetLocation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CallSetLocation()</div>
+
+</div><div class="mi pub" id="CallStackTraceIntrinsic">
+<span class="nm">CallStackTraceIntrinsic</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Fill Or Get StackTrace related --------------------//</div>
+<div class="sig">llvm::Value* CallStackTraceIntrinsic(const CHIRIntrinsicWrapper&amp; syscall, std::vector&lt;CGValue*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallSyncIntrinsics">
+<span class="nm">CallSyncIntrinsics</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Sync related --------------------//</div>
+<div class="sig">llvm::Value* CallSyncIntrinsics(const CHIRIntrinsicWrapper&amp; intrinsic, const std::vector&lt;CGValue*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallThreadInfoIntrinsic">
+<span class="nm">CallThreadInfoIntrinsic</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- ThreadInfo related --------------//</div>
+<div class="sig">llvm::Value* CallThreadInfoIntrinsic(const CHIRIntrinsicWrapper&amp; syscall, std::vector&lt;CGValue*&gt;&amp; parameters)</div>
+
+</div><div class="mi pub" id="CallVArrayIntrinsicIndexCheck">
+<span class="nm">CallVArrayIntrinsicIndexCheck</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- VArray related --------------------//</div>
+<div class="sig">void CallVArrayIntrinsicIndexCheck(const CGValue* arrayPtr, std::vector&lt;llvm::Value*&gt;&amp; index)</div>
+
+</div><div class="mi pub" id="CreateBoxedValueForValueType">
+<span class="nm">CreateBoxedValueForValueType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateBoxedValueForValueType(const CHIR::Debug&amp; debugNode, const CGValue&amp; cgValue)</div>
+
+</div><div class="mi pub" id="CreateCJMemSetStructWith0">
+<span class="nm">CreateCJMemSetStructWith0</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Since `llvm.memset` will be optimized if the llvm finds that the object to be memset-ed is completely initialized later. The FE and BE conventions use a customized `llvm.cj_memset`, and the BE will ensure that it can be retained.</div>
+<div class="sig">llvm::CallInst* CreateCJMemSetStructWith0(llvm::AllocaInst* addr)</div>
+
+</div><div class="mi pub" id="CreateCallOrInvoke">
+<span class="nm">CreateCallOrInvoke</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::CallBase* CreateCallOrInvoke(llvm::FunctionType* fTy, llvm::Value* callee, std::vector&lt;llvm::Value*&gt; args)</div>
+
+</div><div class="mi pub" id="CreateCallOrInvoke">
+<span class="nm">CreateCallOrInvoke</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::CallBase* CreateCallOrInvoke(llvm::Function* callee, const llvm::ArrayRef&lt;llvm::Value*&gt; args = llvm::None)</div>
+
+</div><div class="mi pub" id="CreateCopyTo">
+<span class="nm">CreateCopyTo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateCopyTo(ArrayCopyToInfo arrayCopyToInfo)</div>
+
+</div><div class="mi pub" id="CreateEPrintlnCall">
+<span class="nm">CreateEPrintlnCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateEPrintlnCall(const std::string&amp; eMsg)</div>
+
+</div><div class="mi pub" id="CreateEntryAlloca">
+<span class="nm">CreateEntryAlloca</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CreateEntryAlloca(const CGType&amp; cgType, const llvm::Twine&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="CreateEntryBasicBlock">
+<span class="nm">CreateEntryBasicBlock</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::BasicBlock* CreateEntryBasicBlock(llvm::Function* parent, const std::string&amp; name) const</div>
+
+</div><div class="mi pub" id="CreateEnumGEP">
+<span class="nm">CreateEnumGEP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateEnumGEP(const CHIR::Field&amp; field)</div>
+
+</div><div class="mi pub" id="CreateEnvDeclare">
+<span class="nm">CreateEnvDeclare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateEnvDeclare(const CHIR::GetElementRef&amp; getEleRef, llvm::Value* gep)</div>
+
+</div><div class="mi pub" id="CreateExecAtExitCallbacksCall">
+<span class="nm">CreateExecAtExitCallbacksCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateExecAtExitCallbacksCall()</div>
+
+</div><div class="mi pub" id="CreateGEP">
+<span class="nm">CreateGEP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CGValue CreateGEP(const CGValue&amp; cgVal, const std::vector&lt;uint64_t&gt;&amp; idxList, const llvm::Twine&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="CreateGenericParaDeclare">
+<span class="nm">CreateGenericParaDeclare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateGenericParaDeclare(const CGFunction&amp; cgFunc)</div>
+
+</div><div class="mi pub" id="CreateGetCommandLineArgsCall">
+<span class="nm">CreateGetCommandLineArgsCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateGetCommandLineArgsCall(const std::vector&lt;llvm::Value*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CreateHandleExceptionCall">
+<span class="nm">CreateHandleExceptionCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateHandleExceptionCall(const std::vector&lt;llvm::Value*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CreateLoad">
+<span class="nm">CreateLoad</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateLoad(llvm::Type* elementType, llvm::Value* addr, const llvm::Twine&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="CreateLoad">
+<span class="nm">CreateLoad</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateLoad(const CGValue&amp; cgVal, const llvm::Twine&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="CreateLoadInstForParameter">
+<span class="nm">CreateLoadInstForParameter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateLoadInstForParameter(const CHIR::Expression&amp; chirExpression)</div>
+
+</div><div class="mi pub" id="CreateLocalVarPointer">
+<span class="nm">CreateLocalVarPointer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateLocalVarPointer(const CHIR::Debug&amp; debugNode, const CGValue&amp; cgValue)</div>
+
+</div><div class="mi pub" id="CreateMemsetStructWith0">
+<span class="nm">CreateMemsetStructWith0</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Use `llvm.memset` to zero initialize the memory where a struct pointer points to</div>
+<div class="sig">llvm::CallInst* CreateMemsetStructWith0(llvm::AllocaInst* addr)</div>
+
+</div><div class="mi pub" id="CreateNegativeArraySizeException">
+<span class="nm">CreateNegativeArraySizeException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateNegativeArraySizeException()</div>
+
+</div><div class="mi pub" id="CreateNullValue">
+<span class="nm">CreateNullValue</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Create a null value of a specific CHIR type</div>
+<div class="sig">llvm::Value* CreateNullValue(const CHIR::Type&amp; ty)</div>
+
+</div><div class="mi pub" id="CreateOutOfBoundException">
+<span class="nm">CreateOutOfBoundException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateOutOfBoundException()</div>
+
+</div><div class="mi pub" id="CreateOverflowOrArithmeticException">
+<span class="nm">CreateOverflowOrArithmeticException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateOverflowOrArithmeticException(const std::string&amp; ident, bool isOverflow = true)</div>
+
+</div><div class="mi pub" id="CreateRefStore">
+<span class="nm">CreateRefStore</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For CJNative, call gc write barrier if store ref to ref object&#x27;s ref field.</div>
+<div class="sig">void CreateRefStore(CGValue* cgValue, llvm::Value* basePtr, llvm::Value* place, bool isBaseObjStruct)</div>
+
+</div><div class="mi pub" id="CreateRunTimeInvalidGenericParamException">
+<span class="nm">CreateRunTimeInvalidGenericParamException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateRunTimeInvalidGenericParamException()</div>
+
+</div><div class="mi pub" id="CreateSetRuntimeCJThreadHandleCall">
+<span class="nm">CreateSetRuntimeCJThreadHandleCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateSetRuntimeCJThreadHandleCall(const std::vector&lt;llvm::Value*&gt;&amp; args)</div>
+
+</div><div class="mi pub" id="CreateSpawnException">
+<span class="nm">CreateSpawnException</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateSpawnException()</div>
+
+</div><div class="mi pub" id="CreateStore">
+<span class="nm">CreateStore</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::StoreInst* CreateStore(llvm::Value* val, const CGValue&amp; cgDestAddr, bool isVolatile = false)</div>
+
+</div><div class="mi pub" id="CreateStore">
+<span class="nm">CreateStore</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CreateStore(const CGValue&amp; cgVal, const CGValue&amp; cgDestAddr, CHIR::Type* boxType = nullptr)</div>
+
+</div><div class="mi pub" id="CreateStringLiteral">
+<span class="nm">CreateStringLiteral</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateStringLiteral(const std::string&amp; str)</div>
+
+</div><div class="mi pub" id="CreateStructGEP">
+<span class="nm">CreateStructGEP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateStructGEP(llvm::Type* ty, llvm::Value* ptr, unsigned idx, const llvm::Twine&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="CreateTypeInfo">
+<span class="nm">CreateTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateTypeInfo(const CHIR::Type&amp; type, bool canChangeBB = true)</div>
+
+</div><div class="mi pub" id="CreateTypeInfo">
+<span class="nm">CreateTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateTypeInfo(const CHIR::Type* type, bool canChangeBB = true)</div>
+
+</div><div class="mi pub" id="CreateTypeInfoArray">
+<span class="nm">CreateTypeInfoArray</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateTypeInfoArray(const std::vector&lt;CHIR::Type*&gt;&amp; types)</div>
+
+</div><div class="mi pub" id="CreateTypeInfoIsReferenceCall">
+<span class="nm">CreateTypeInfoIsReferenceCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateTypeInfoIsReferenceCall(llvm::Value* ti)</div>
+
+</div><div class="mi pub" id="CreateTypeInfoIsReferenceCall">
+<span class="nm">CreateTypeInfoIsReferenceCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateTypeInfoIsReferenceCall(const CHIR::Type&amp; chirType)</div>
+
+</div><div class="mi pub" id="CreateUnBoxDeclare">
+<span class="nm">CreateUnBoxDeclare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateUnBoxDeclare(const CHIR::Debug&amp; debugNode, const CGValue&amp; cgValue)</div>
+
+</div><div class="mi pub" id="CreateVArrayGEP">
+<span class="nm">CreateVArrayGEP</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* CreateVArrayGEP(const CGValue* varrayPtr, std::vector&lt;llvm::Value*&gt;&amp; idxList, const llvm::Twine&amp; name)</div>
+
+</div><div class="mi pub" id="CreateVArrayStore">
+<span class="nm">CreateVArrayStore</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateVArrayStore(CGValue* cgValue, llvm::Value* place)</div>
+
+</div><div class="mi pub" id="CreateValuePointer">
+<span class="nm">CreateValuePointer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateValuePointer(const CHIR::Debug&amp; debugNode, const CGValue&amp; cgValue)</div>
+
+</div><div class="mi pub" id="CreateWriteBarrierForGlobalVariable">
+<span class="nm">CreateWriteBarrierForGlobalVariable</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Instruction* CreateWriteBarrierForGlobalVariable(const CGValue&amp; value, const CGValue&amp; globalVar)</div>
+
+</div><div class="mi pub" id="EmitDeclare">
+<span class="nm">EmitDeclare</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EmitDeclare(const CHIR::Debug&amp; debugNode, bool pointerWrapper = false)</div>
+
+</div><div class="mi pub" id="EmitLocation">
+<span class="nm">EmitLocation</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void EmitLocation(const CHIRExprWrapper&amp; debugNode, const bool removable = false)</div>
+
+</div><div class="mi pub" id="EmitVectorCompare32">
+<span class="nm">EmitVectorCompare32</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Vector operation related --------------------//</div>
+<div class="sig">llvm::Value* EmitVectorCompare32(llvm::Value* arr1, llvm::Value* offset1, llvm::Value* arr2, llvm::Value* offset2)</div>
+
+</div><div class="mi pub" id="EmitVectorIndexByte32">
+<span class="nm">EmitVectorIndexByte32</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* EmitVectorIndexByte32(llvm::Value* arr, llvm::Value* offset, llvm::Value* byte)</div>
+
+</div><div class="mi pub" id="GenerateCallExpectFunction">
+<span class="nm">GenerateCallExpectFunction</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- Runtime related --------------------//</div>
+<div class="sig">llvm::Value* GenerateCallExpectFunction(CGType* cgType, llvm::Value* val, llvm::Value* expectVal)</div>
+
+</div><div class="mi pub" id="GenerateDivLikeCheck">
+<span class="nm">GenerateDivLikeCheck</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GenerateDivLikeCheck(llvm::Value* dividend, llvm::Value* divisor, bool isSigned, bool isDiv)</div>
+
+</div><div class="mi pub" id="GetAlign">
+<span class="nm">GetAlign</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetAlign(const CHIR::Type&amp; type, llvm::Type* targetType)</div>
+
+</div><div class="mi pub" id="GetArrayGenericElemMalloc">
+<span class="nm">GetArrayGenericElemMalloc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Function* GetArrayGenericElemMalloc() const</div>
+
+</div><div class="mi pub" id="GetArrayNonGenericElemMalloc">
+<span class="nm">GetArrayNonGenericElemMalloc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Function* GetArrayNonGenericElemMalloc() const</div>
+
+</div><div class="mi pub" id="GetCGContext">
+<span class="nm">GetCGContext</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CGContext&amp; GetCGContext() const</div>
+
+</div><div class="mi pub" id="GetCGContext">
+<span class="nm">GetCGContext</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">GetCGContext() .SetBasePtr(res, basePtr)</div>
+
+</div><div class="mi pub" id="GetLLVMContext">
+<span class="nm">GetLLVMContext</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::LLVMContext&amp; GetLLVMContext() const</div>
+
+</div><div class="mi pub" id="GetLayoutSize_32">
+<span class="nm">GetLayoutSize_32</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetLayoutSize_32(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="GetLayoutSize_64">
+<span class="nm">GetLayoutSize_64</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetLayoutSize_64(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="GetPayloadFromObject">
+<span class="nm">GetPayloadFromObject</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetPayloadFromObject(llvm::Value* obj)</div>
+
+</div><div class="mi pub" id="GetPayloadOffset">
+<span class="nm">GetPayloadOffset</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetPayloadOffset() const</div>
+
+</div><div class="mi pub" id="GetPtrSize">
+<span class="nm">GetPtrSize</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t GetPtrSize() const</div>
+
+</div><div class="mi pub" id="GetSizeFromTypeInfo">
+<span class="nm">GetSizeFromTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetSizeFromTypeInfo(llvm::Value* typeInfo)</div>
+
+</div><div class="mi pub" id="GetSize_32">
+<span class="nm">GetSize_32</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetSize_32(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="GetSize_64">
+<span class="nm">GetSize_64</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetSize_64(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="GetSize_Native">
+<span class="nm">GetSize_Native</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetSize_Native(const CHIR::Type&amp; type)</div>
+
+</div><div class="mi pub" id="GetSizetLLVMType">
+<span class="nm">GetSizetLLVMType</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Platform dependent</div>
+<div class="sig">llvm::Type* GetSizetLLVMType() const</div>
+
+</div><div class="mi pub" id="GetTypeArgsFromTypeInfo">
+<span class="nm">GetTypeArgsFromTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetTypeArgsFromTypeInfo(llvm::Value* typeInfo)</div>
+
+</div><div class="mi pub" id="GetTypeForTypeParameter">
+<span class="nm">GetTypeForTypeParameter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetTypeForTypeParameter(llvm::Value* typeInfo)</div>
+
+</div><div class="mi pub" id="GetTypeInfoFromObject">
+<span class="nm">GetTypeInfoFromObject</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetTypeInfoFromObject(llvm::Value* obj)</div>
+
+</div><div class="mi pub" id="GetTypeInfoFromTiArray">
+<span class="nm">GetTypeInfoFromTiArray</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetTypeInfoFromTiArray(llvm::Value* tiArray, std::size_t index, const std::string&amp; name = &quot;&quot;)</div>
+
+</div><div class="mi pub" id="GetTypeKindFromType">
+<span class="nm">GetTypeKindFromType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CHIR::Type::TypeKind GetTypeKindFromType(const CHIR::Type&amp; ty) const</div>
+
+</div><div class="mi pub" id="GetTypeKindFromTypeInfo">
+<span class="nm">GetTypeKindFromTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetTypeKindFromTypeInfo(llvm::Value* typeInfo)</div>
+
+</div><div class="mi pub" id="GetUUIDFromTypeInfo">
+<span class="nm">GetUUIDFromTypeInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* GetUUIDFromTypeInfo(llvm::Value* typeInfo)</div>
+
+</div><div class="mi pub" id="HandleArgPointerType">
+<span class="nm">HandleArgPointerType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Type* HandleArgPointerType(const CGType&amp; argType) const</div>
+
+</div><div class="mi pub" id="IRBuilder2">
+<span class="nm">IRBuilder2</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">explicit IRBuilder2(CGModule&amp; cgMod)</div>
+
+</div><div class="mi pub" id="IsGlobalVariableBasePtr">
+<span class="nm">IsGlobalVariableBasePtr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>GC Write Barrier Intrinsics</div>
+<div class="sig">bool IsGlobalVariableBasePtr(llvm::Value* val) const</div>
+
+</div><div class="mi pub" id="ReleaseRawData">
+<span class="nm">ReleaseRawData</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* ReleaseRawData(const CHIRIntrinsicWrapper&amp; intrinsic)</div>
+
+</div><div class="mi pub" id="SetInsertPointForPreparingTypeInfo">
+<span class="nm">SetInsertPointForPreparingTypeInfo</span> <span class="tag tag-pub">public</span>
+<div class='desc'>MOTIVATION:   Yield a specialized basic block as the entry or behind `allocas` to prepare all TypeInfo in advance, to avoid creating the same typeinfo in different blocks repeatedly.   NOTE:   This may seem like an increase in execution time at the beginning of the function, but overall, you have a better chance of getting both code size and performance benefits.   USAGE:   This method is used to set the insert point of a builder to this specialized basic block.</div>
+<div class="sig">void SetInsertPointForPreparingTypeInfo()</div>
+
+</div><div class="mi pub" id="VArrayInitedByItem">
+<span class="nm">VArrayInitedByItem</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">llvm::Value* VArrayInitedByItem(llvm::Value* varrayLen, const CGValue&amp; cgVal, const CHIR::Type&amp; vArrayType)</div>
+
+</div><div class="mi pub" id="VArrayInitedByLambda">
+<span class="nm">VArrayInitedByLambda</span> <span class="tag tag-pub">public</span>
+<div class='desc'>*----------------- VArray related --------------------//</div>
+<div class="sig">llvm::Value* VArrayInitedByLambda(llvm::Value* varrayLen, CGValue&amp; autoEnv, const CHIR::VArrayType&amp; vArrayType)</div>
+
+</div><div class="mi pub" id="setFastMathFlags">
+<span class="nm">setFastMathFlags</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">setFastMathFlags(fmf)</div>
+
+</div></div><h2>Private 方法 (10)</h2><div class="mi priv" id="CallIntrinsicIndexCheck">
+<span class="nm">CallIntrinsicIndexCheck</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CallIntrinsicIndexCheck(llvm::Value* len, llvm::Value* index)</div>
+
+</div><div class="mi priv" id="CreateCall">
+<span class="nm">CreateCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return CreateCall(f, args, name, fpMathTag)</div>
+
+</div><div class="mi priv" id="CreateInvoke">
+<span class="nm">CreateInvoke</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">return CreateInvoke(f, normalDest, unwindDest, args, name)</div>
+
+</div><div class="mi priv" id="CreateOuterTypeInfo">
+<span class="nm">CreateOuterTypeInfo</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create Outer TypeInfo for the given CHIRCallExpr. Return the created Outer TypeInfo.</div>
+<div class="sig">llvm::Value* CreateOuterTypeInfo(const CHIRCallExpr&amp; applyWrapper, llvm::Value* thisTypeInfo)</div>
+
+</div><div class="mi priv" id="CreateSRetForUnknownSize">
+<span class="nm">CreateSRetForUnknownSize</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Create SRet for unknown size return value. Return the created SRet.</div>
+<div class="sig">llvm::Value* CreateSRetForUnknownSize(const CHIR::Type&amp; returnCHIRType, const CHIR::Type&amp; retValType)</div>
+
+</div><div class="mi priv" id="FixFuncArg">
+<span class="nm">FixFuncArg</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Do necessary conversions for one function argument so that the callee can accept the argument. Return the converted argument.</div>
+<div class="sig">llvm::Value* FixFuncArg(const CGValue&amp; srcValue, const CGType&amp; destType)</div>
+
+</div><div class="mi priv" id="GetEnumAssociatedValue">
+<span class="nm">GetEnumAssociatedValue</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::Value* GetEnumAssociatedValue(const CHIR::Field&amp; field)</div>
+
+</div><div class="mi priv" id="GetEnumTag">
+<span class="nm">GetEnumTag</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::Value* GetEnumTag(const CHIR::Field&amp; field)</div>
+
+</div><div class="mi priv" id="GetExceptionIntrinsicThrow">
+<span class="nm">GetExceptionIntrinsicThrow</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">llvm::Function* GetExceptionIntrinsicThrow() const</div>
+
+</div><div class="mi priv" id="SetInsertPointToAllocas">
+<span class="nm">SetInsertPointToAllocas</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SetInsertPointToAllocas(llvm::Function* curFunc)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

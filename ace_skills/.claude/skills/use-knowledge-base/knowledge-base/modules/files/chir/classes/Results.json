@@ -1,0 +1,85 @@
+{
+  "moduleId": "chir",
+  "className": "Results",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/Results.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Results",
+      "signature": "Results() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitBlockWith",
+      "signature": "VisitBlockWith(actionBeforeVisitExpr, actionAfterVisitExpr, actionOnTerminator, *bb, entrySets.get() )",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "actionBeforeVisitExpr",
+      "signature": "actionBeforeVisitExpr(state, expr, i)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SimulatingProcessingSingleExpression",
+      "signature": "SimulatingProcessingSingleExpression(state, expr)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitBlockNonTerminatorExpressionsWith",
+      "signature": "VisitBlockNonTerminatorExpressionsWith(actionBeforeVisitExpr, actionAfterVisitExpr, *innerBlock, state)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "actionAfterVisitExpr",
+      "signature": "actionAfterVisitExpr(state, expr, i)",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VisitBlockNonTerminatorExpressionsWith",
+      "signature": "VisitBlockNonTerminatorExpressionsWith(actionBeforeVisitExpr, actionAfterVisitExpr, block, state)",
+      "description": "",
+      "visibility": "private",
+      "line": 129,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "actionOnTerminator",
+      "signature": "actionOnTerminator(state, terminator, targetSucc)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

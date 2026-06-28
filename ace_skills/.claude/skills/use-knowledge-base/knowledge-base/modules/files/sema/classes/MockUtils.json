@@ -1,0 +1,314 @@
+{
+  "moduleId": "sema",
+  "className": "MockUtils",
+  "type": "class",
+  "headerFile": "src/Sema/Test/MockUtils.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "TestManager",
+    "MockManager",
+    "MockSupportManager"
+  ],
+  "methods": [
+    {
+      "name": "IsMockAccessor",
+      "signature": "static bool IsMockAccessor(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "public",
+      "line": 44,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadStdDecls",
+      "signature": "void LoadStdDecls()",
+      "description": "",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_NULLPTR_CHECK",
+      "signature": "CJC_NULLPTR_CHECK(ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThrowExpr",
+      "signature": "OwnedPtr<AST::Expr> CreateThrowExpr(const std::string& message, Ptr<AST::File> curFile)",
+      "description": "throw Exception([message])",
+      "visibility": "public",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTypeCastOrZeroValue",
+      "signature": "OwnedPtr<AST::Expr> CreateTypeCastOrZeroValue(OwnedPtr<AST::Expr> selector, Ptr<AST::Ty> castTy) const",
+      "description": "match ([selector]) { case v : [castTy] => v case _ => zerValue<[castTy]>() }",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EraseFuncTypes",
+      "signature": "Ptr<AST::FuncTy> EraseFuncTypes(Ptr<AST::FuncTy> funcTy)",
+      "description": "Replaces all argument's types and return type with Any",
+      "visibility": "public",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildArgumentList",
+      "signature": "std::string BuildArgumentList(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOriginalIdentifierOfAccessor",
+      "signature": "std::string GetOriginalIdentifierOfAccessor(const AST::FuncDecl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOriginalIdentifierOfMockAccessor",
+      "signature": "std::string GetOriginalIdentifierOfMockAccessor(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "public",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MayContainInternalTypes",
+      "signature": "bool MayContainInternalTypes(Ptr<AST::Ty> ty) const",
+      "description": "",
+      "visibility": "public",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsMockAccessorRequired",
+      "signature": "static bool IsMockAccessorRequired(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ComputeAccessorKind",
+      "signature": "static AccessorKind ComputeAccessorKind(const AST::FuncDecl& accessorDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGetterForMutField",
+      "signature": "static bool IsGetterForMutField(const AST::FuncDecl& accessorDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FindMockGlobalDecl",
+      "signature": "static Ptr<AST::Decl> FindMockGlobalDecl(const AST::Decl& decl, const std::string& name)",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "BuildGenericSubsts",
+      "signature": "static std::vector<TypeSubst> BuildGenericSubsts(const Ptr<AST::InheritableDecl> decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "GetForeignAccessorName",
+      "signature": "static std::string GetForeignAccessorName(const AST::FuncDecl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "FindAccessor",
+      "signature": "Ptr<AST::Decl> FindAccessor(AST::ClassDecl& outerClass, const Ptr<AST::Decl> member, AccessorKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindTopLevelAccessor",
+      "signature": "Ptr<AST::FuncDecl> FindTopLevelAccessor(Ptr<AST::Decl> member, AccessorKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapCallTypeArgsIntoArray",
+      "signature": "OwnedPtr<AST::Expr> WrapCallTypeArgsIntoArray(const AST::Decl& decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsGeneratedGetter",
+      "signature": "bool IsGeneratedGetter(AccessorKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindAccessor",
+      "signature": "Ptr<AST::FuncDecl> FindAccessor(Ptr<AST::MemberAccess> ma, Ptr<AST::Decl> target, AccessorKind kind) const",
+      "description": "",
+      "visibility": "private",
+      "line": 177,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddGenericIfNeeded",
+      "signature": "std::vector<Ptr<AST::Ty>> AddGenericIfNeeded(AST::Decl& originalDecl, AST::Decl& mockedDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 178,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WrapCallArgsIntoArray",
+      "signature": "OwnedPtr<AST::ArrayLit> WrapCallArgsIntoArray(const AST::FuncDecl& mockedFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedTy",
+      "signature": "Ptr<AST::Ty> GetInstantiatedTy(const Ptr<AST::Ty> ty, std::vector<TypeSubst>& typeSubsts)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetGetTypeForTypeParamDecl",
+      "signature": "void SetGetTypeForTypeParamDecl(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetIsSubtypeTypes",
+      "signature": "void SetIsSubtypeTypes(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateGetTypeForTypeParameterCall",
+      "signature": "OwnedPtr<AST::Expr> CreateGetTypeForTypeParameterCall(const Ptr<AST::GenericParamDecl> genericParam)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateIsSubtypeTypesCall",
+      "signature": "OwnedPtr<AST::Expr> CreateIsSubtypeTypesCall(Ptr<AST::Ty> tyToCheck, Ptr<AST::Ty> ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Mangle",
+      "signature": "std::string Mangle(const AST::Decl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateZeroValue",
+      "signature": "OwnedPtr<AST::CallExpr> CreateZeroValue(Ptr<AST::Ty> ty, AST::File& curFile) const",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOuterDecl",
+      "signature": "Ptr<AST::Decl> GetOuterDecl(AST::Decl& decl) const",
+      "description": "Extracts outer decl if it's class/interfacr/struct decl If outer decl is extend, extracts extended type",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendedTypeDecl",
+      "signature": "Ptr<AST::Decl> GetExtendedTypeDecl(AST::FuncDecl& decl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIndexOfGenericTypeParam",
+      "signature": "int GetIndexOfGenericTypeParam(Ptr<AST::Ty> ty, Ptr<AST::Generic> generic) const",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 39
+}

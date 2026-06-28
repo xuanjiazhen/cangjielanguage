@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "TransformToGeneric",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Cast a concrete type to a generic related type. 1. Bool -> T 2. Class A<Bool>& -> Class A<T>&",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetSourceValue",
+      "signature": "Value* GetSourceValue() const",
+      "description": "Get the source value of this operation",
+      "visibility": "public",
+      "line": 1331,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSourceTy",
+      "signature": "Type* GetSourceTy() const",
+      "description": "Get the source type of this operation",
+      "visibility": "public",
+      "line": 1334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTargetTy",
+      "signature": "Type* GetTargetTy() const",
+      "description": "Get the target type of this operation",
+      "visibility": "public",
+      "line": 1337,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TransformToGeneric",
+      "signature": "explicit TransformToGeneric(Value* operand, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~TransformToGeneric",
+      "signature": "~TransformToGeneric() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1341,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "TransformToGeneric* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1343,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1323
+}

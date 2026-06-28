@@ -1,0 +1,40 @@
+{
+  "moduleId": "driver",
+  "className": "Job",
+  "type": "class",
+  "headerFile": "src/Driver/Job.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "~Job",
+      "signature": "~Job() = default",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Assemble",
+      "signature": "bool Assemble(const DriverOptions& driverOptions, const Driver& driver)",
+      "description": "Assembly the job and toolchain command.",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Execute",
+      "signature": "bool Execute() const",
+      "description": "Execute compilation job.",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

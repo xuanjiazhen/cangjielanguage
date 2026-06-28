@@ -1,0 +1,114 @@
+{
+  "moduleId": "driver",
+  "className": "DriverOptions",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/DriverOptions.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "GlobalOptions"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "DriverOptions",
+      "signature": "DriverOptions() = default",
+      "description": "The constructor of class DriverOptions",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~DriverOptions",
+      "signature": "~DriverOptions() override = default",
+      "description": "The destructor of class DriverOptions",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReprocessObfuseOption",
+      "signature": "bool ReprocessObfuseOption() override",
+      "description": "Reprocess obfuse option",
+      "visibility": "public",
+      "line": 130,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ParseOption",
+      "signature": "virtual std::optional<bool> ParseOption(OptionArgInstance& arg) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PerformPostActions",
+      "signature": "virtual bool PerformPostActions() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "CheckObfuscationOptions",
+      "signature": "bool CheckObfuscationOptions() const",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTargetCPUOption",
+      "signature": "bool CheckTargetCPUOption()",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetupSysroot",
+      "signature": "bool SetupSysroot()",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRuntimeRPath",
+      "signature": "bool CheckRuntimeRPath() const",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSanitizerRPath",
+      "signature": "bool CheckSanitizerRPath() const",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticOption",
+      "signature": "bool CheckStaticOption()",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

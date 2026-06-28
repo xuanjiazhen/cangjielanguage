@@ -1,0 +1,67 @@
+{
+  "moduleId": "utils",
+  "className": "TaskQueue",
+  "type": "class",
+  "headerFile": "include/cangjie/Utils/TaskQueue.h",
+  "implFiles": [],
+  "description": "A heuristic parallel task queue. Each task needs to be created with a specified weight. Each available thread selects the task at the head of the queue from the task queue to execute. This means tasks with higher weights can always be executed with higher priority.  Note that  adding tasks  and  executing tasks  are phased and it is not allowed to add tasks again after TaskQueue starts to execute. Therefore, make sure all tasks have been added before TaskQueue is executed. Otherwise, unintended behavior may occur.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(!isStarted && \"Do not add new tasks while executing.\")",
+      "description": "",
+      "visibility": "public",
+      "line": 85,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThreads",
+      "signature": "CreateThreads()",
+      "description": "",
+      "visibility": "public",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateThreads",
+      "signature": "CreateThreads()",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WaitForAllTasksCompleted",
+      "signature": "WaitForAllTasksCompleted()",
+      "description": "",
+      "visibility": "public",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "lock",
+      "signature": "std::unique_lock<std::mutex> lock(mutex)",
+      "description": "",
+      "visibility": "private",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "task",
+      "signature": "task()",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 61
+}

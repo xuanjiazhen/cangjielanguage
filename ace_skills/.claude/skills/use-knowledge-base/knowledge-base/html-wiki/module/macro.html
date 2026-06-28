@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro (宏展开) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html" class="active">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Macro (宏展开)</div>
+
+<h1>Macro (宏展开)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">22</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">23</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">246</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">105</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (17)</h2><div class="card">
+<h3><a href="../class/macro/NodeWriter.html">NodeWriter</a></h3>
+<div class="desc"></div>
+<div class="meta">119 方法 (1 public) · include/cangjie/Macro/NodeSerialization.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroEvaluation.html">MacroEvaluation</a></h3>
+<div class="desc"></div>
+<div class="meta">46 方法 (7 public) · include/cangjie/Macro/MacroEvaluation.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroEvalMsgSerializer.html">MacroEvalMsgSerializer</a></h3>
+<div class="desc">序列化</div>
+<div class="meta">17 方法 (17 public) · include/cangjie/Macro/MacroEvalMsgSerializer.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroProcMsger.html">MacroProcMsger</a></h3>
+<div class="desc"></div>
+<div class="meta">16 方法 (11 public) · include/cangjie/Macro/InvokeUtil.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroCall.html">MacroCall</a></h3>
+<div class="desc"></div>
+<div class="meta">14 方法 (9 public) · include/cangjie/Macro/MacroCall.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroExpansion.html">MacroExpansion</a></h3>
+<div class="desc"></div>
+<div class="meta">10 方法 (2 public) · include/cangjie/Macro/MacroExpansion.h</div></div><div class="card">
+<h3><a href="../class/macro/TestEntryConstructor.html">TestEntryConstructor</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (3 public) · include/cangjie/Macro/TestEntryConstructor.h</div></div><div class="card">
+<h3><a href="../class/macro/RuntimeInit.html">RuntimeInit</a></h3>
+<div class="desc"></div>
+<div class="meta">6 方法 (4 public) · include/cangjie/Macro/InvokeUtil.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroFormatter.html">MacroFormatter</a></h3>
+<div class="desc">Helper class to convert Tokens to string.</div>
+<div class="meta">5 方法 (2 public) · include/cangjie/Macro/MacroCommon.h</div></div><div class="card">
+<h3><a href="../class/macro/ConcurrencyParam.html">ConcurrencyParam</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/InvokeConfig.h</div></div><div class="card">
+<h3><a href="../class/macro/ConfigParam.html">ConfigParam</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/InvokeConfig.h</div></div><div class="card">
+<h3><a href="../class/macro/HeapParam.html">HeapParam</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/InvokeConfig.h</div></div><div class="card">
+<h3><a href="../class/macro/LogParam.html">LogParam</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/InvokeConfig.h</div></div><div class="card">
+<h3><a href="../class/macro/TestModule.html">TestModule</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/TestEntryConstructor.h</div></div><div class="card">
+<h3><a href="../class/macro/TestPackage.html">TestPackage</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (1 public) · include/cangjie/Macro/TestEntryConstructor.h</div></div><div class="card">
+<h3><a href="../class/macro/MacroCollector.html">MacroCollector</a></h3>
+<div class="desc">Collect macro infos per package.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Macro/MacroCommon.h</div></div><div class="card">
+<h3><a href="../class/macro/ResetNotify.html">ResetNotify</a></h3>
+<div class="desc">For compiled macro, evaluate macrocall by invoking method in runtime.</div>
+<div class="meta">0 方法 (0 public) · src/Macro/MacroEvaluationCJNative.cpp</div></div><h2>自由函数 (105)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/macro/AddSpace.html">AddSpace</a></span>
+<div class="desc"></div>
+<div class="sig">bool AddSpace(TokenVector&amp; line, size_t column)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CalculateEndIdx.html">CalculateEndIdx</a></span>
+<div class="desc"></div>
+<div class="sig">size_t CalculateEndIdx(const TokenVector&amp; tks, const Position&amp; targetPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CheckAddSpace.html">CheckAddSpace</a></span>
+<div class="desc"></div>
+<div class="sig">bool CheckAddSpace(Token curToken, Token nextToken)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CheckMacroCallArgs.html">CheckMacroCallArgs</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckMacroCallArgs(MacroCall&amp; macCall, DiagnosticEngine&amp; diag, bool compileCjd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CheckUnhandledMacroCall.html">CheckUnhandledMacroCall</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckUnhandledMacroCall(Package&amp; package, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CheckWhenAfterMacroExpand.html">CheckWhenAfterMacroExpand</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckWhenAfterMacroExpand(Ptr&lt;const Node&gt; curNode, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CloseBothEndsOfPipe.html">CloseBothEndsOfPipe</a></span>
+<div class="desc"></div>
+<div class="sig">static void CloseBothEndsOfPipe(int* pipe)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CloseSrvPipe.html">CloseSrvPipe</a></span>
+<div class="desc"></div>
+<div class="sig">void CloseSrvPipe()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CollectMacroDebugPosition.html">CollectMacroDebugPosition</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectMacroDebugPosition(MacroInvocation&amp; invocation, const Token&amp; token, unsigned int lastColumn)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CollectMacroEachFile.html">CollectMacroEachFile</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectMacroEachFile(File&amp; file, MacroCollector&amp; collector)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CollectParentMacroName.html">CollectParentMacroName</a></span>
+<div class="desc">Collect parentName for assertParentContext</div>
+<div class="sig">void CollectParentMacroName(MacroCall&amp; mc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreatItmeInfoVec.html">CreatItmeInfoVec</a></span>
+<div class="desc"></div>
+<div class="sig">static auto CreatItmeInfoVec(FlatBufferBuilder&amp; builder, const std::vector&lt;Cangjie::ItemInfo&gt;&amp; items)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateDiagVec.html">CreateDiagVec</a></span>
+<div class="desc">创建</div>
+<div class="sig">static auto CreateDiagVec(FlatBufferBuilder&amp; builder, const std::vector&lt;Cangjie::Diagnostic&gt;&amp; diags)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateItemsVecFromRecordMacroInfo.html">CreateItemsVecFromRecordMacroInfo</a></span>
+<div class="desc">创建</div>
+<div class="sig">static auto CreateItemsVecFromRecordMacroInfo(FlatBufferBuilder&amp; builder, const std::vector&lt;InvokeRuntime::HANDLE&gt;&amp; reco</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateJobObjectForMacroSrv.html">CreateJobObjectForMacroSrv</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateJobObjectForMacroSrv()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateMacroCall.html">CreateMacroCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">static auto CreateMacroCall(FlatBufferBuilder&amp; builder, const Cangjie::MacroCall&amp; macCall)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateMacroMsgPipe.html">CreateMacroMsgPipe</a></span>
+<div class="desc">创建</div>
+<div class="sig">bool CreateMacroMsgPipe()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateMethodCall.html">CreateMethodCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateMethodCall(const std::string&amp; refName, Ptr&lt;FuncDecl&gt; decl, std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt;&amp;&amp; arg</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateSuiteVarDecl.html">CreateSuiteVarDecl</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;VarDecl&gt; CreateSuiteVarDecl(const std::string&amp; varName, const std::string&amp; suiteName, const std::string&amp; suiteK</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/CreateTokenVec.html">CreateTokenVec</a></span>
+<div class="desc">创建</div>
+<div class="sig">static auto CreateTokenVec(FlatBufferBuilder&amp; builder, const std::vector&lt;Cangjie::Token&gt;&amp; tks)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializeDiagFromDiagBuf.html">DeserializeDiagFromDiagBuf</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializeDiagFromDiagBuf(Cangjie::Diagnostic&amp; diag, const MacroMsgFormat::Diagnostic&amp; diagBuffer)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializeDiagsFromOffsetDiagVec.html">DeserializeDiagsFromOffsetDiagVec</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializeDiagsFromOffsetDiagVec(std::vector&lt;Cangjie::Diagnostic&gt;&amp; diags, const Vector&lt;Offset&lt;MacroMsgForma</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializeItemsFromItemsBuf.html">DeserializeItemsFromItemsBuf</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializeItemsFromItemsBuf(std::vector&lt;Cangjie::ItemInfo&gt;&amp; items, const Vector&lt;Offset&lt;MacroMsgFormat::Item</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializePositionFromPositionBuf.html">DeserializePositionFromPositionBuf</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializePositionFromPositionBuf(Cangjie::Position&amp; pos, const MacroMsgFormat::Position&amp; posBuf)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializeTokenFromTokenBuf.html">DeserializeTokenFromTokenBuf</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializeTokenFromTokenBuf(Cangjie::Token&amp; tk, const MacroMsgFormat::Token&amp; tkBuffer)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/DeserializeTokensFromOffsetTokenVec.html">DeserializeTokensFromOffsetTokenVec</a></span>
+<div class="desc">反序列化</div>
+<div class="sig">static void DeserializeTokensFromOffsetTokenVec(std::vector&lt;Cangjie::Token&gt;&amp; tks, const Vector&lt;Offset&lt;MacroMsgFormat::To</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/EraseFirstNLAndLastEndToken.html">EraseFirstNLAndLastEndToken</a></span>
+<div class="desc"></div>
+<div class="sig">void EraseFirstNLAndLastEndToken(std::list&lt;Token&gt;&amp; retTokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/ExpandBuildInMacro.html">ExpandBuildInMacro</a></span>
+<div class="desc"></div>
+<div class="sig">void ExpandBuildInMacro(TokenVector&amp; attrTokens, MacroCall&amp; macCall)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/FindClassModifier.html">FindClassModifier</a></span>
+<div class="desc"></div>
+<div class="sig">bool FindClassModifier(const ClassDecl&amp; cd, const std::string&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/FindFuncModifier.html">FindFuncModifier</a></span>
+<div class="desc"></div>
+<div class="sig">bool FindFuncModifier(const FuncDecl&amp; fd, const std::string&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/FindMacro.html">FindMacro</a></span>
+<div class="desc"></div>
+<div class="sig">bool FindMacro(const MacroExpandDecl&amp; med, const std::string&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/FindMacroDefPkg.html">FindMacroDefPkg</a></span>
+<div class="desc"></div>
+<div class="sig">void FindMacroDefPkg(MacroCall&amp; macCall, CompilerInstance* ci)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/FindTopLevelFunc.html">FindTopLevelFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool FindTopLevelFunc(const std::vector&lt;Ptr&lt;AST::FuncDecl&gt;&gt;&amp; funcs, Ptr&lt;const FuncDecl&gt; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GenerateMacroCallFile.html">GenerateMacroCallFile</a></span>
+<div class="desc">Append to SourceManager and save file.</div>
+<div class="sig">void GenerateMacroCallFile(const std::vector&lt;Ptr&lt;File&gt;&gt;&amp; fileSucVec,
+    std::map&lt;Ptr&lt;File&gt;, std::vector&lt;Ptr&lt;Node&gt;&gt;&gt;&amp; ma</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetChildMessages.html">GetChildMessages</a></span>
+<div class="desc"></div>
+<div class="sig">static void GetChildMessages(std::vector&lt;ChildMessage&gt;&amp; childMessages, const Cangjie::MacroCall&amp; macCall)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetDeclNode.html">GetDeclNode</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Node&gt; GetDeclNode(const MacroExpandDecl&amp; med, ASTKind dclKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetHeapSizeFromEnv.html">GetHeapSizeFromEnv</a></span>
+<div class="desc">Get heap size from environment variable. The unit must be added when configuring &quot;cjHeapSize&quot;, it supports &quot;kb&quot;, &quot;mb&quot;, &quot;gb&quot;. Valid heap size must &gt;= 4MB. for example: export cjHeapSize = 16GB</div>
+<div class="sig">size_t GetHeapSizeFromEnv(std::unordered_map&lt;std::string, std::string&gt;&amp; envs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMacroDecl.html">GetMacroDecl</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;MacroExpandDecl&gt; GetMacroDecl(MacroExpandDecl&amp; med, const std::string&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMacroScopeKind.html">GetMacroScopeKind</a></span>
+<div class="desc"></div>
+<div class="sig">auto GetMacroScopeKind(MacroInvocation&amp; invocation, const Position&amp; mcPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMacroScopeKindReEval.html">GetMacroScopeKindReEval</a></span>
+<div class="desc"></div>
+<div class="sig">auto GetMacroScopeKindReEval(MacroInvocation&amp; invocation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMacroSrvCmd.html">GetMacroSrvCmd</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetMacroSrvCmd(bool enableParallelMacro, std::string&amp; cjcPath)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMacroTaskType.html">GetMacroTaskType</a></span>
+<div class="desc"></div>
+<div class="sig">inline TaskType GetMacroTaskType(const std::vector&lt;uint8_t&gt;&amp; msg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMultiRawStringValue.html">GetMultiRawStringValue</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetMultiRawStringValue(const Token&amp; tk)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetMultiStringValue.html">GetMultiStringValue</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetMultiStringValue(const Token&amp; tk)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetPrimaryName.html">GetPrimaryName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetPrimaryName(const MacroInvocation&amp; invocation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetSizeFromEnv.html">GetSizeFromEnv</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetSizeFromEnv(std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetStackSizeFromEnv.html">GetStackSizeFromEnv</a></span>
+<div class="desc">Get stack size from environment variable. The unit must be added when configuring &quot;cjStackSize&quot;, it supports &quot;kb&quot;, &quot;mb&quot;, &quot;gb&quot;. Valid stack size range is [64KB, 1GB]. for example: export cjStackSize = 128kb</div>
+<div class="sig">size_t GetStackSizeFromEnv(std::unordered_map&lt;std::string, std::string&gt;&amp; envs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetStringFromBytes.html">GetStringFromBytes</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetStringFromBytes(const uint8_t* pBuffer, uint32_t strLen)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetTestSuiteRegisterFunctions.html">GetTestSuiteRegisterFunctions</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;FuncDecl&gt;&gt; GetTestSuiteRegisterFunctions(Node&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetTokenLength.html">GetTokenLength</a></span>
+<div class="desc"></div>
+<div class="sig">inline size_t GetTokenLength(size_t originalSize, TokenKind kind, unsigned delimiterNum)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetTokenLenth.html">GetTokenLenth</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetTokenLenth(const Token&amp; token)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetTokensFromString.html">GetTokensFromString</a></span>
+<div class="desc">Use Lexer to get the tokens from the string.</div>
+<div class="sig">std::vector&lt;Token&gt; GetTokensFromString(const std::string&amp; source, DiagnosticEngine&amp; diag, const Position pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetTopLevelFuncDcl.html">GetTopLevelFuncDcl</a></span>
+<div class="desc"></div>
+<div class="sig">void GetTopLevelFuncDcl(Node&amp; pkg, std::vector&lt;Ptr&lt;AST::FuncDecl&gt;&gt;&amp; results)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/GetUnUsedThread.html">GetUnUsedThread</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetUnUsedThread(std::vector&lt;bool&gt;&amp; isThreadUseds)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HandleBeforeMacroCallEval.html">HandleBeforeMacroCallEval</a></span>
+<div class="desc"></div>
+<div class="sig">bool HandleBeforeMacroCallEval(MacroCall&amp; macCall, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HandleInterplationStringPosMap.html">HandleInterplationStringPosMap</a></span>
+<div class="desc"></div>
+<div class="sig">static void HandleInterplationStringPosMap(Token&amp; strToken, Position newStartPos,
+                                      </div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasChildMacroCall.html">HasChildMacroCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasChildMacroCall(MacroCall&amp; macCall)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasDefAndCallInSamePkg.html">HasDefAndCallInSamePkg</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasDefAndCallInSamePkg(const MacroCollector&amp; macroCollector, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasMacroCallInNode.html">HasMacroCallInNode</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasMacroCallInNode(const OwnedPtr&lt;Node&gt;&amp; node, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasMacroCallToEval.html">HasMacroCallToEval</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasMacroCallToEval(const std::string&amp; moduleName, const TokenVector&amp; inputTokens, size_t curIndex,
+    size_t token</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasNoMacroCalls.html">HasNoMacroCalls</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasNoMacroCalls(const std::vector&lt;MacroCall&gt;&amp; macCalls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/HasNoMacros.html">HasNoMacros</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasNoMacros(const MacroCollector&amp; mc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/InvokeMacro.html">InvokeMacro</a></span>
+<div class="desc"></div>
+<div class="sig">HANDLE InvokeMacro(HANDLE mi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/InvokeMacroFunc.html">InvokeMacroFunc</a></span>
+<div class="desc"></div>
+<div class="sig">HANDLE InvokeMacroFunc(HANDLE mc)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/InvokeMethod.html">InvokeMethod</a></span>
+<div class="desc"></div>
+<div class="sig">bool InvokeMethod(MacroCall&amp; macCall, CompilerInstance* ci)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsCurFile.html">IsCurFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCurFile(const SourceManager&amp; sm, const Token&amp; tk, unsigned int fileID)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsInPrimaryFuncParam.html">IsInPrimaryFuncParam</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsInPrimaryFuncParam(const OwnedPtr&lt;Decl&gt;&amp; decl, const Position&amp; mcPos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsMacroCallReadyForEval.html">IsMacroCallReadyForEval</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMacroCallReadyForEval(MacroCall&amp; macCall, DiagnosticEngine&amp; diag, bool compileCjd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsMacroDefUndeclared.html">IsMacroDefUndeclared</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMacroDefUndeclared(const MacroCall&amp; macCall)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsPreEscapeBackslash.html">IsPreEscapeBackslash</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsPreEscapeBackslash(const std::string&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsPureCustomAnnotation.html">IsPureCustomAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsPureCustomAnnotation(MacroInvocation&amp; invocation, CompilerInstance&amp; ci)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsResultForMacCall.html">IsResultForMacCall</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsResultForMacCall(const std::string&amp; id, const Position&amp; pos, const MacroInvocation&amp; mi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsRightClassConstructor.html">IsRightClassConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsRightClassConstructor(const ClassDecl&amp; cd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsSpecialToken.html">IsSpecialToken</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSpecialToken(TokenKind prevTokenKind, TokenKind curTokenKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsUnitFunction.html">IsUnitFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUnitFunction(const FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/IsValidTestSuiteRegisterFunction.html">IsValidTestSuiteRegisterFunction</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsValidTestSuiteRegisterFunction(Ptr&lt;Decl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/LineToString.html">LineToString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string LineToString(TokenVector&amp; line)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/MacroExpandFailed.html">MacroExpandFailed</a></span>
+<div class="desc">MacroExpand failed with return TokenKind::ILLEGAL, this function is used to check it.</div>
+<div class="sig">bool MacroExpandFailed(const std::vector&lt;Token&gt;&amp; retTokens)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/MakeOwnedNode.html">MakeOwnedNode</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; inline OwnedPtr&lt;T&gt; MakeOwnedNode()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/MakeUniquePtr.html">MakeUniquePtr</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; inline std::unique_ptr&lt;T&gt; MakeUniquePtr()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/PreprocessTokens.html">PreprocessTokens</a></span>
+<div class="desc">Preprocess Tokens to deal with escape for @.</div>
+<div class="sig">bool PreprocessTokens(TokenVector&amp; inputTokens, std::vector&lt;Position&gt;&amp; escapePosVec)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/ProcessCombinedToken.html">ProcessCombinedToken</a></span>
+<div class="desc"></div>
+<div class="sig">void ProcessCombinedToken(std::vector&lt;Token&gt;&amp; newTokens, const Token&amp; tk, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/ProcessQuotaMarksForSingle.html">ProcessQuotaMarksForSingle</a></span>
+<div class="desc"></div>
+<div class="sig">std::string ProcessQuotaMarksForSingle(const std::string&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RedirectStdOutForMarcoSrv.html">RedirectStdOutForMarcoSrv</a></span>
+<div class="desc"></div>
+<div class="sig">void RedirectStdOutForMarcoSrv(STARTUPINFO&amp; si)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RedirectStdOutTOStdErr.html">RedirectStdOutTOStdErr</a></span>
+<div class="desc"></div>
+<div class="sig">inline void RedirectStdOutTOStdErr()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RefreshMacroCallArgs.html">RefreshMacroCallArgs</a></span>
+<div class="desc"></div>
+<div class="sig">void RefreshMacroCallArgs(MacroCall&amp; macCall, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RefreshNewTokensPos.html">RefreshNewTokensPos</a></span>
+<div class="desc">Update positions of generated Tokens after macro expansion.  // Before</div>
+<div class="sig">void RefreshNewTokensPos(Node&amp; node, SourceManager&amp; sm, const CompilerInstance&amp; ci)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RefreshTokensPos.html">RefreshTokensPos</a></span>
+<div class="desc">Refresh the tokens position for nestedMacro, Macro invocation without parentheses: we need to parse if &quot;EvaluateTokens&quot; generates new tokens.</div>
+<div class="sig">void RefreshTokensPos(std::vector&lt;Token&gt;&amp; inputTokens, const Position pos, SourceManager&amp; sm)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RefreshTokensPosMap.html">RefreshTokensPosMap</a></span>
+<div class="desc"></div>
+<div class="sig">void RefreshTokensPosMap(Node&amp; node, SourceManager&amp; sm, CompilerInstance&amp; ci)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RemoveMacroCallFile.html">RemoveMacroCallFile</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveMacroCallFile(File&amp; file)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RenameSrvProcess.html">RenameSrvProcess</a></span>
+<div class="desc"></div>
+<div class="sig">inline void RenameSrvProcess()</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/RepeatString.html">RepeatString</a></span>
+<div class="desc"></div>
+<div class="sig">std::string RepeatString(const std::string str, int times)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/ReportMappingFailedDiag.html">ReportMappingFailedDiag</a></span>
+<div class="desc"></div>
+<div class="sig">void ReportMappingFailedDiag(std::vector&lt;Token&gt;&amp; oldTokens, std::vector&lt;Token&gt;&amp; newTokens, const Position mcPos, Compile</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/ResetVariableFinishNotify.html">ResetVariableFinishNotify</a></span>
+<div class="desc"></div>
+<div class="sig">void ResetVariableFinishNotify(void* mi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/SetExitSignal.html">SetExitSignal</a></span>
+<div class="desc"></div>
+<div class="sig">void SetExitSignal(void)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/SetMacroCallEvalResult.html">SetMacroCallEvalResult</a></span>
+<div class="desc"></div>
+<div class="sig">void SetMacroCallEvalResult(MacroCall&amp; macCall, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/SignalHandler.html">SignalHandler</a></span>
+<div class="desc"></div>
+<div class="sig">void SignalHandler(int)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/UpdateContainer.html">UpdateContainer</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; void UpdateContainer(PtrVector&lt;T&gt;&amp; container, const Ptr&lt;Node&gt; parent, MacroCollector&amp; collector)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/UpdateExpr.html">UpdateExpr</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; void UpdateExpr(OwnedPtr&lt;T&gt;&amp; item, const Ptr&lt;Node&gt; parent, MacroCollector&amp; collector)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/UpdateMacroInfo.html">UpdateMacroInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateMacroInfo(const Ptr&lt;AST::Node&gt; node, MacroCollector&amp; collector)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/UpdateSingleMacroInfo.html">UpdateSingleMacroInfo</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;ASTKind kind&gt;
+void UpdateSingleMacroInfo([[maybe_unused]] Node&amp; curNode, [[maybe_unused]] MacroCollector&amp; coll</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/WaitProcessExit.html">WaitProcessExit</a></span>
+<div class="desc"></div>
+<div class="sig">static void WaitProcessExit(pid_t pid)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/WaitProcessExit.html">WaitProcessExit</a></span>
+<div class="desc"></div>
+<div class="sig">void WaitProcessExit(PROCESS_INFORMATION pi)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/WriteStringToFile.html">WriteStringToFile</a></span>
+<div class="desc"></div>
+<div class="sig">bool WriteStringToFile(const std::string&amp; filePath, const std::string&amp; str)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/macro/refreshNewTokensPosition.html">refreshNewTokensPosition</a></span>
+<div class="desc"></div>
+<div class="sig">void refreshNewTokensPosition(std::vector&lt;Position&gt;&amp; originPos, TokenVector&amp; tokensToParse)</div></div></div><h2>源文件 (22)</h2><div class="fl"><div class="fi">include/cangjie/Macro/InvokeConfig.h</div><div class="fi">include/cangjie/Macro/InvokeUtil.h</div><div class="fi">include/cangjie/Macro/MacroCall.h</div><div class="fi">include/cangjie/Macro/MacroCommon.h</div><div class="fi">include/cangjie/Macro/MacroEvalMsgSerializer.h</div><div class="fi">include/cangjie/Macro/MacroEvaluation.h</div><div class="fi">include/cangjie/Macro/MacroExpansion.h</div><div class="fi">include/cangjie/Macro/NodeSerialization.h</div><div class="fi">include/cangjie/Macro/TestEntryConstructor.h</div><div class="fi">src/Macro/InvokeUtilCJNative.cpp</div><div class="fi">src/Macro/MacroCallResolve.cpp</div><div class="fi">src/Macro/MacroCommon.cpp</div><div class="fi">src/Macro/MacroEvalMsgSerializer.cpp</div><div class="fi">src/Macro/MacroEvaluation.cpp</div><div class="fi">src/Macro/MacroEvaluationCJNative.cpp</div><div class="fi">src/Macro/MacroEvaluationClient.cpp</div><div class="fi">src/Macro/MacroEvaluationSrv.cpp</div><div class="fi">src/Macro/MacroExpansion.cpp</div><div class="fi">src/Macro/MacroProcess.cpp</div><div class="fi">src/Macro/MacroUpdateInfo.h</div><div class="fi">src/Macro/TestEntryConstructor.cpp</div><div class="fi">src/Macro/TokenSerialization.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

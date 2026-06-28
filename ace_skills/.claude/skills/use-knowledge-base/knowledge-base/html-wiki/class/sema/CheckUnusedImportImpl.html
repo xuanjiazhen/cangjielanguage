@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckUnusedImportImpl - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / CheckUnusedImportImpl</div>
+<h1>CheckUnusedImportImpl</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/CheckUnusedImportImpl.cpp</div><h2>Public 方法 (2)</h2><div class="mi pub" id="Check">
+<span class="nm">Check</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void Check()</div>
+<span class="cr">调用 → <span>CollectNeedCheckImports</span>, <span>CollectUsedPackages</span>, <span>ReportUnusedImports</span></span>
+</div><div class="mi pub" id="~CheckUnusedImportImpl">
+<span class="nm">~CheckUnusedImportImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~CheckUnusedImportImpl() = default</div>
+
+</div><h2>Private 方法 (15)</h2><div class="mi priv" id="AddUsedExtendDeclTarget">
+<span class="nm">AddUsedExtendDeclTarget</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddUsedExtendDeclTarget(const Ptr&lt;AST::ExtendDecl&gt; ed, UsedPackageMap&amp; usedMap) const</div>
+<span class="cr">调用 → <span>GetFullPackageName</span>, <span>GetTarget</span>, <span>Val</span>, <span>emplace</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="AddUsedPackage">
+<span class="nm">AddUsedPackage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddUsedPackage(Node&amp; node)</div>
+<span class="cr">调用 → <span>AddUsedTarget</span>, <span>GetTarget</span>, <span>GetTargets</span></span>
+</div><div class="mi priv" id="AddUsedTarget">
+<span class="nm">AddUsedTarget</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddUsedTarget(Node&amp; node, Ptr&lt;Decl&gt; target)</div>
+<span class="cr">调用 → <span>AddUsedTargetWithIdentifier</span>, <a href="../../function/sema/GetRefIdentifier.html">GetRefIdentifier</a>, <span>Val</span>, <span>empty</span></span>
+</div><div class="mi priv" id="AddUsedTargetWithIdentifier">
+<span class="nm">AddUsedTargetWithIdentifier</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddUsedTargetWithIdentifier(Node&amp; node, const std::string&amp; identifier, Ptr&lt;Decl&gt; target)</div>
+<span class="cr">调用 → <span>AddUsedExtendDeclTarget</span>, <span>Val</span>, <span>emplace</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="CheckDeclImportUsed">
+<span class="nm">CheckDeclImportUsed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUnusedImportImpl::CheckDeclImportUsed(ImportSpec&amp; importSpec, const std::string&amp; packageName,
+    UsedPackageMap&amp; usedPackage, UsedPackageMap&amp; cacheUsedPackage,
+    const std::map&lt;std::strin</div>
+<span class="cr">调用 → <span>IsImportAlias</span>, <span>UpdateCacheForDecl</span>, <span>Val</span>, <span>end</span>, <span>find</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="CheckImportAllUsed">
+<span class="nm">CheckImportAllUsed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUnusedImportImpl::CheckImportAllUsed(ImportSpec&amp; importSpec, const std::string&amp; packageName,
+    UsedPackageMap&amp; usedPackage,
+    UsedPackageMap&amp; cacheUsedPackage,
+    const std::map&lt;std::st</div>
+<span class="cr">调用 → <span>UpdateCacheForDecl</span>, <span>Val</span>, <span>empty</span>, <span>end</span>, <span>find</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="CheckPackageImportUsed">
+<span class="nm">CheckPackageImportUsed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckUnusedImportImpl::CheckPackageImportUsed(ImportSpec&amp; importSpec, const std::string&amp; packageName,
+    const std::unordered_set&lt;std::pair&lt;std::string, Ptr&lt;Decl&gt;&gt;, HashPair&gt;&amp; usedDecls)</div>
+<span class="cr">调用 → <span>GetPackageDecl</span>, <span>IsImportAlias</span>, <span>Val</span>, <span>end</span>, <span>find</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="CollectNeedCheckImports">
+<span class="nm">CollectNeedCheckImports</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectNeedCheckImports()</div>
+<span class="cr">调用 → <span>IsImportMulti</span>, <span>IsZero</span>, <span>TestAttr</span>, <span>emplace_back</span>, <a href="../../function/sema/get.html">get</a></span>
+</div><div class="mi priv" id="CollectUsedPackages">
+<span class="nm">CollectUsedPackages</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectUsedPackages(Node&amp; node)</div>
+<span class="cr">调用 → <span>AddUsedPackage</span>, <a href="../../function/chir/Walk.html">Walk</a>, <span>walker</span></span>
+</div><div class="mi priv" id="GetCacheUsedPackageMap">
+<span class="nm">GetCacheUsedPackageMap</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">UsedPackageMap&amp; GetCacheUsedPackageMap(ImportSpec&amp; importSpec)</div>
+<span class="cr">调用 → <span>IsPrivateImport</span></span>
+</div><div class="mi priv" id="GetUsedPackageMap">
+<span class="nm">GetUsedPackageMap</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">UsedPackageMap&amp; GetUsedPackageMap(ImportSpec&amp; importSpec)</div>
+<span class="cr">调用 → <span>IsPrivateImport</span></span>
+</div><div class="mi priv" id="IsImportContentUsed">
+<span class="nm">IsImportContentUsed</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsImportContentUsed(AST::ImportSpec&amp; importSpec)</div>
+<span class="cr">调用 → <span>CheckDeclImportUsed</span>, <span>CheckImportAllUsed</span>, <span>CheckPackageImportUsed</span>, <span>GetCacheUsedPackageMap</span>, <span>GetCjoManager</span>, <span>GetPackage</span>, <span>GetPackageMembers</span>, <span>GetPackageNameByImport</span>, <span>GetUsedPackageMap</span>, <span>IsImportAll</span>, <span>IsImportContentUsedInMacro</span>, <span>empty</span></span>
+</div><div class="mi priv" id="IsImportContentUsedInMacro">
+<span class="nm">IsImportContentUsedInMacro</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsImportContentUsedInMacro(AST::ImportSpec&amp; importSpec)</div>
+<span class="cr">调用 → <span>GetCjoManager</span>, <span>GetPackageMembers</span>, <span>GetPackageNameByImport</span>, <span>GetUsedMacroDecls</span>, <span>IsImportAll</span>, <span>Val</span>, <span>count</span>, <span>emplace</span>, <span>empty</span>, <span>make_pair</span></span>
+</div><div class="mi priv" id="ReportUnusedImports">
+<span class="nm">ReportUnusedImports</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ReportUnusedImports()</div>
+<span class="cr">调用 → <span>DiagnoseRefactor</span>, <span>IsImportContentUsed</span>, <a href="../../function/basic/MakeRange.html">MakeRange</a>, <span>TestAttr</span>, <a href="../../function/chir/ToString.html">ToString</a></span>
+</div><div class="mi priv" id="UpdateCacheForDecl">
+<span class="nm">UpdateCacheForDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckUnusedImportImpl::UpdateCacheForDecl(ImportSpec&amp; importSpec, const std::string&amp; packageName,
+    const std::string&amp; identifier, Ptr&lt;Decl&gt; decl)</div>
+<span class="cr">调用 → <span>emplace</span>, <span>make_pair</span></span>
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

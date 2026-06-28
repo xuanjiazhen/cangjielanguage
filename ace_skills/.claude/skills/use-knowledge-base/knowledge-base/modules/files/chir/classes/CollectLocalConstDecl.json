@@ -1,0 +1,40 @@
+{
+  "moduleId": "chir",
+  "className": "CollectLocalConstDecl",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/AST2CHIR/CollectLocalConstDecl/CollectLocalConstDecl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Collect",
+      "signature": "void Collect(const std::vector<Ptr<const AST::Decl>>& decls, bool rootIsGlobalDecl)",
+      "description": "collect local const decls",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLocalConstVarDecls",
+      "signature": "const std::vector<const AST::VarDecl*>& GetLocalConstVarDecls() const",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetLocalConstFuncDecls",
+      "signature": "const std::vector<const AST::FuncDecl*>& GetLocalConstFuncDecls() const",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 15
+}

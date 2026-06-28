@@ -1,0 +1,128 @@
+{
+  "moduleId": "chir",
+  "className": "Parameter",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/Value.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder",
+    "FuncBody",
+    "Expression",
+    "Lambda"
+  ],
+  "methods": [
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetSrcCodeIdentifier",
+      "signature": "void SetSrcCodeIdentifier(const std::string& newName)",
+      "description": "",
+      "visibility": "public",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOwnerFunc",
+      "signature": "Func* GetOwnerFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOwnerFunc",
+      "signature": "void SetOwnerFunc(Func* owner)",
+      "description": "",
+      "visibility": "public",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOwnerLambda",
+      "signature": "Lambda* GetOwnerLambda() const",
+      "description": "",
+      "visibility": "public",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetOwnerLambda",
+      "signature": "void SetOwnerLambda(Lambda* newParent)",
+      "description": "",
+      "visibility": "public",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTopLevelFunc",
+      "signature": "Func* GetTopLevelFunc() const",
+      "description": "",
+      "visibility": "public",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDebugExpr",
+      "signature": "Debug* GetDebugExpr() const",
+      "description": "",
+      "visibility": "public",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Parameter",
+      "signature": "explicit Parameter(Type* ty, const std::string& id, Func* ownerFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Parameter",
+      "signature": "explicit Parameter(Type* ty, const std::string& id, Lambda& ownerLambda)",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Parameter",
+      "signature": "~Parameter() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 189
+}

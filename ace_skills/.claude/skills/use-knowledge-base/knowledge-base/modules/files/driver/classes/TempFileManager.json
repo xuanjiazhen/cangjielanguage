@@ -1,0 +1,157 @@
+{
+  "moduleId": "driver",
+  "className": "TempFileManager",
+  "type": "class",
+  "headerFile": "include/cangjie/Driver/TempFileManager.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "TempFileManager",
+      "signature": "TempFileManager(TempFileManager const&) = delete",
+      "description": "Disable the copy constructor of class TempFileManager",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Init",
+      "signature": "bool Init(const GlobalOptions& options, bool isFrontend)",
+      "description": "Initialize the constructed TempFileManager",
+      "visibility": "public",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateNewFileInfo",
+      "signature": "TempFileInfo CreateNewFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "Create a new TempFileInfo whose type is kind",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTempFolder",
+      "signature": "std::string GetTempFolder()",
+      "description": "Get the path of the temporary folder. It may be a generated temporary directory or a user specified location",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DeleteTempFiles",
+      "signature": "void DeleteTempFiles(bool isSignalSafe = false)",
+      "description": "Delete all temporary files",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDeleted",
+      "signature": "bool IsDeleted() const",
+      "description": "Check whether temporary files are deleted",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TempFileManager",
+      "signature": "TempFileManager()",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitOutPutDir",
+      "signature": "bool InitOutPutDir()",
+      "description": "",
+      "visibility": "private",
+      "line": 97,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitTempDir",
+      "signature": "bool InitTempDir()",
+      "description": "",
+      "visibility": "private",
+      "line": 98,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateIntermediateFileInfo",
+      "signature": "TempFileInfo CreateIntermediateFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 99,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTempBcFileInfo",
+      "signature": "TempFileInfo CreateTempBcFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 100,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateOutputFileInfo",
+      "signature": "TempFileInfo CreateOutputFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 101,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateTempFileInfo",
+      "signature": "TempFileInfo CreateTempFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CreateLinuxLLVMOptOutputBcFileInfo",
+      "signature": "TempFileInfo CreateLinuxLLVMOptOutputBcFileInfo(const TempFileInfo& info, TempFileKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDylibSuffix",
+      "signature": "std::string GetDylibSuffix() const",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetObjSuffix",
+      "signature": "std::string GetObjSuffix() const",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 25
+}

@@ -1,0 +1,132 @@
+{
+  "moduleId": "codegen",
+  "className": "CHIRSplitter",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CHIRSplitter.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "SubCHIRPackagesCache"
+  ],
+  "methods": [
+    {
+      "name": "CHIRSplitter",
+      "signature": "explicit CHIRSplitter(const CGPkgContext& cgPkgCtx)",
+      "description": "",
+      "visibility": "public",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRPackage",
+      "signature": "std::vector<SubCHIRPackage> SplitCHIRPackage()",
+      "description": "",
+      "visibility": "public",
+      "line": 59,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalcSplitsNum",
+      "signature": "void CalcSplitsNum()",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRFuncs",
+      "signature": "void SplitCHIRFuncs(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRClasses",
+      "signature": "void SplitCHIRClasses(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIREnums",
+      "signature": "void SplitCHIREnums(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRStructs",
+      "signature": "void SplitCHIRStructs(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRExtends",
+      "signature": "void SplitCHIRExtends(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRGlobalVars",
+      "signature": "void SplitCHIRGlobalVars(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SplitCHIRImportedCFuncs",
+      "signature": "void SplitCHIRImportedCFuncs(std::vector<SubCHIRPackage>& subCHIRPackages)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindIdxInCache",
+      "signature": "unsigned long FindIdxInCache(const std::string& key)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LoadSubCHIRPackagesInfo",
+      "signature": "void LoadSubCHIRPackagesInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SaveSubCHIRPackagesInfo",
+      "signature": "void SaveSubCHIRPackagesInfo()",
+      "description": "",
+      "visibility": "private",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 54
+}

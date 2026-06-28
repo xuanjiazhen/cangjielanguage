@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlobalVarInitializer - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a> / GlobalVarInitializer</div>
+<h1>GlobalVarInitializer</h1><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/AST2CHIR/GlobalVarInitializer.h</div><h2>Public 方法 (1)</h2><div class="mi pub" id="Run">
+<span class="nm">Run</span> <span class="tag tag-pub">public</span>
+<div class='desc'>generate global var init function</div>
+<div class="sig">void Run(const AST::Package&amp; pkg, const InitOrder&amp; initOrder)</div>
+
+</div><h2>Private 方法 (27)</h2><div class="mi priv" id="AddGenericInstantiatedInit">
+<span class="nm">AddGenericInstantiatedInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddGenericInstantiatedInit()</div>
+
+</div><div class="mi priv" id="AddImportedPackageInit">
+<span class="nm">AddImportedPackageInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddImportedPackageInit(const AST::Package&amp; curPackage, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div><div class="mi priv" id="CreateImportsInitFunc">
+<span class="nm">CreateImportsInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; CreateImportsInitFunc(const AST::Package&amp; curPackage, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div><div class="mi priv" id="CreatePackageInit">
+<span class="nm">CreatePackageInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreatePackageInit(const AST::Package&amp; curPackage, const InitOrder&amp; initOrder)</div>
+
+</div><div class="mi priv" id="CreatePackageLiteralInit">
+<span class="nm">CreatePackageLiteralInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreatePackageLiteralInit(const AST::Package&amp; curPackage, const InitOrder&amp; initOrder)</div>
+
+</div><div class="mi priv" id="FillGVInitFuncWithApplyAndExit">
+<span class="nm">FillGVInitFuncWithApplyAndExit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void FillGVInitFuncWithApplyAndExit(const std::vector&lt;Ptr&lt;Value&gt;&gt;&amp; varInitFuncs)</div>
+
+</div><div class="mi priv" id="GeneratePackageInitBase">
+<span class="nm">GeneratePackageInitBase</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; GeneratePackageInitBase(const AST::Package&amp; curPackage, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div><div class="mi priv" id="GetGlobalVariable">
+<span class="nm">GetGlobalVariable</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Value&gt; GetGlobalVariable(const AST::VarDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="GetImportsInitFunc">
+<span class="nm">GetImportsInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; GetImportsInitFunc(const AST::Package&amp; curPackage, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div><div class="mi priv" id="InsertAnnotationVarInitInto">
+<span class="nm">InsertAnnotationVarInitInto</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertAnnotationVarInitInto(Func&amp; packageInit)</div>
+
+</div><div class="mi priv" id="InsertInitializerIntoPackageInitializer">
+<span class="nm">InsertInitializerIntoPackageInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertInitializerIntoPackageInitializer(FuncBase&amp; init, Func&amp; packageInit)</div>
+
+</div><div class="mi priv" id="IsIncrementalNoChange">
+<span class="nm">IsIncrementalNoChange</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsIncrementalNoChange(const AST::VarDecl&amp; decl) const</div>
+
+</div><div class="mi priv" id="NeedVarLiteralInitFunc">
+<span class="nm">NeedVarLiteralInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool NeedVarLiteralInitFunc(const AST::Decl&amp; decl)</div>
+
+</div><div class="mi priv" id="PreparePackageInit">
+<span class="nm">PreparePackageInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">inline std::pair&lt;Func*, Block*&gt; PreparePackageInit(const AST::Package&amp; curPackage)</div>
+
+</div><div class="mi priv" id="PreparePackageLiteralInit">
+<span class="nm">PreparePackageLiteralInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">inline std::pair&lt;Func*, Block*&gt; PreparePackageLiteralInit(const AST::Package&amp; curPackage)</div>
+
+</div><div class="mi priv" id="RemoveInitializerForVarDecl">
+<span class="nm">RemoveInitializerForVarDecl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RemoveInitializerForVarDecl(const AST::VarDecl&amp; varDecl, Func&amp; fileInit) const</div>
+
+</div><div class="mi priv" id="TranslateFileInitializer">
+<span class="nm">TranslateFileInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; TranslateFileInitializer(const AST::File&amp; file, const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; decls)</div>
+
+</div><div class="mi priv" id="TranslateFileLiteralInitializer">
+<span class="nm">TranslateFileLiteralInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; TranslateFileLiteralInitializer(const AST::File&amp; file, const std::vector&lt;Ptr&lt;const AST::Decl&gt;&gt;&amp; decls)</div>
+
+</div><div class="mi priv" id="TranslateIncrementalNoChangeVar">
+<span class="nm">TranslateIncrementalNoChangeVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ImportedFunc* TranslateIncrementalNoChangeVar(const AST::VarDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TranslateInitializerToFunction">
+<span class="nm">TranslateInitializerToFunction</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* TranslateInitializerToFunction(const AST::VarDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TranslateSingleInitializer">
+<span class="nm">TranslateSingleInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">FuncBase* TranslateSingleInitializer(const AST::VarDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TranslateTupleOrEnumPatternInitializer">
+<span class="nm">TranslateTupleOrEnumPatternInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* TranslateTupleOrEnumPatternInitializer(const AST::VarWithPatternDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TranslateVarInit">
+<span class="nm">TranslateVarInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">FuncBase* TranslateVarInit(const AST::Decl&amp; var)</div>
+
+</div><div class="mi priv" id="TranslateVarWithPatternInitializer">
+<span class="nm">TranslateVarWithPatternInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* TranslateVarWithPatternInitializer(const AST::VarWithPatternDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TranslateWildcardPatternInitializer">
+<span class="nm">TranslateWildcardPatternInitializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* TranslateWildcardPatternInitializer(const AST::VarWithPatternDecl&amp; decl)</div>
+
+</div><div class="mi priv" id="TryGetFileInitialializer">
+<span class="nm">TryGetFileInitialializer</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Ptr&lt;Func&gt; TryGetFileInitialializer(const AST::File&amp; file, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div><div class="mi priv" id="UpdateImportsInit">
+<span class="nm">UpdateImportsInit</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateImportsInit(const AST::Package&amp; curPackage, Func&amp; importsInitFunc, const std::string&amp; suffix = &quot;&quot;)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

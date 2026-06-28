@@ -1,0 +1,1222 @@
+{
+  "moduleId": "chir",
+  "className": "CHIRChecker",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Checker/CHIRChecker.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Rule",
+    "VirMethodFullContext"
+  ],
+  "methods": [
+    {
+      "name": "CHIRChecker",
+      "signature": "CHIRChecker(const Package& package, const Cangjie::GlobalOptions& opts, CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPackage",
+      "signature": "bool CheckPackage(const std::unordered_set<Rule>& r)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "taskQueue",
+      "signature": "Cangjie::Utils::TaskQueue taskQueue(threadNum)",
+      "description": "",
+      "visibility": "private",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TypeIsExpected",
+      "signature": "bool TypeIsExpected(const Type& srcType, const Type& dstType)",
+      "description": "`srcType` can be set to `dstType` 1. store `srcType` to `dstType` 2. func call from arg type(`srcType`) to param type(`dstType`) 3. get element ref from declared type(`srcType`) to user point type(`dstType`) 4. store element ref from user point type(`srcType`) to declared type(`dstType`)",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InstTypeCanSetToGenericRelatedType",
+      "signature": "bool InstTypeCanSetToGenericRelatedType(Type& instType, const Type& genericRelatedType)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Warningln",
+      "signature": "void Warningln(const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 73,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Errorln",
+      "signature": "void Errorln(const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WarningInFunc",
+      "signature": "void WarningInFunc(const Value& func, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "WarningInExpr",
+      "signature": "void WarningInExpr(const Value& func, const Expression& expr, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ErrorInFunc",
+      "signature": "void ErrorInFunc(const Value& func, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ErrorInLambdaOrFunc",
+      "signature": "void ErrorInLambdaOrFunc(const FuncBase& func, const Lambda* lambda, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ErrorInExpr",
+      "signature": "void ErrorInExpr(const Value& func, const Expression& expr, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ErrorInGlobalVar",
+      "signature": "void ErrorInGlobalVar(const GlobalVarBase& var, const std::string& info)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGlobalValueIdentifier",
+      "signature": "bool CheckGlobalValueIdentifier(const Value& value)",
+      "description": "global identifier must be unique",
+      "visibility": "private",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFunc",
+      "signature": "void CheckFunc(const Func& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGlobalVar",
+      "signature": "void CheckGlobalVar(const GlobalVarBase& var)",
+      "description": "",
+      "visibility": "private",
+      "line": 94,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckImportedVarAndFuncs",
+      "signature": "void CheckImportedVarAndFuncs(const ImportedValue& value)",
+      "description": "",
+      "visibility": "private",
+      "line": 95,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGlobalVarType",
+      "signature": "void CheckGlobalVarType(const GlobalVarBase& var)",
+      "description": "",
+      "visibility": "private",
+      "line": 96,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncType",
+      "signature": "bool CheckFuncType(const Type* type, const Lambda* lambda, const FuncBase& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 102,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckParamTypes",
+      "signature": "bool CheckParamTypes(const std::vector<Type*>& paramTypes, const Lambda* lambda, const FuncBase& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCFuncType",
+      "signature": "bool CheckCFuncType(const FuncType& funcType, const Lambda* lambda, const FuncBase& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRetureTypeIfIsVoid",
+      "signature": "void CheckRetureTypeIfIsVoid(const FuncBase& topLevelFunc, const FuncType& funcType, bool needBeVoid)",
+      "description": "",
+      "visibility": "private",
+      "line": 107,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBlockGroup",
+      "signature": "void CheckBlockGroup(const BlockGroup& blockGroup, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBlock",
+      "signature": "void CheckBlock(const Block& block, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPredecessors",
+      "signature": "void CheckPredecessors(const Block& block, const Func& topLevelFunc)",
+      "description": "the successor of current block's predecessor must be current block",
+      "visibility": "private",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLocalId",
+      "signature": "void CheckLocalId(BlockGroup& blockGroup, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnreachableOpAndGenericTyInFuncBody",
+      "signature": "void CheckUnreachableOpAndGenericTyInFuncBody(const BlockGroup& blockGroup)",
+      "description": "",
+      "visibility": "private",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnreachableOperandInExpr",
+      "signature": "void CheckUnreachableOperandInExpr(const Expression& expr, std::vector<Value*>& reachableValues)",
+      "description": "",
+      "visibility": "private",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnreachableGenericTypeInExpr",
+      "signature": "void CheckUnreachableGenericTypeInExpr(const Expression& expr, std::vector<GenericType*>& reachableGenericTypes)",
+      "description": "",
+      "visibility": "private",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncBase",
+      "signature": "bool CheckFuncBase(const FuncBase& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOriginalLambdaInfo",
+      "signature": "bool CheckOriginalLambdaInfo(const FuncBase& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLiftedLambdaType",
+      "signature": "bool CheckLiftedLambdaType(const FuncBase& func)",
+      "description": "",
+      "visibility": "private",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStructDef",
+      "signature": "void CheckStructDef(const StructDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckParentCustomTypeDef",
+      "signature": "bool CheckParentCustomTypeDef(const FuncBase& func, const CustomTypeDef& def, bool isInDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCustomTypeDef",
+      "signature": "void CheckCustomTypeDef(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCustomTypeDefIdentifier",
+      "signature": "bool CheckCustomTypeDefIdentifier(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCustomType",
+      "signature": "void CheckCustomType(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstanceMemberVar",
+      "signature": "void CheckInstanceMemberVar(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStaticMemberVar",
+      "signature": "void CheckStaticMemberVar(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 137,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVTable",
+      "signature": "void CheckVTable(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 138,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCStruct",
+      "signature": "void CheckCStruct(const StructDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckClassDef",
+      "signature": "void CheckClassDef(const ClassDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAbstractMethod",
+      "signature": "void CheckAbstractMethod(const ClassDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEnumDef",
+      "signature": "void CheckEnumDef(const EnumDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 142,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExtendDef",
+      "signature": "void CheckExtendDef(const ExtendDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 143,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTerminator",
+      "signature": "void CheckTerminator(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGoTo",
+      "signature": "void CheckGoTo(const GoTo& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExit",
+      "signature": "void CheckExit(const Exit& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRaiseException",
+      "signature": "void CheckRaiseException(const RaiseException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 151,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBranch",
+      "signature": "void CheckBranch(const Branch& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMultiBranch",
+      "signature": "void CheckMultiBranch(const MultiBranch& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 153,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckApplyWithException",
+      "signature": "void CheckApplyWithException(const ApplyWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 154,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckApplyBase",
+      "signature": "void CheckApplyBase(const ApplyBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvokeWithException",
+      "signature": "void CheckInvokeWithException(const InvokeWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvokeBase",
+      "signature": "void CheckInvokeBase(const InvokeBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 157,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvokeStaticWithException",
+      "signature": "void CheckInvokeStaticWithException(const InvokeStaticWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 158,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvokeStaticBase",
+      "signature": "void CheckInvokeStaticBase(const InvokeStaticBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 159,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIntOpWithException",
+      "signature": "void CheckIntOpWithException(const IntOpWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnaryExprBase",
+      "signature": "void CheckUnaryExprBase(const UnaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 161,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBinaryExprBase",
+      "signature": "void CheckBinaryExprBase(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 162,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpawnWithException",
+      "signature": "void CheckSpawnWithException(const SpawnWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpawnBase",
+      "signature": "void CheckSpawnBase(const SpawnBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 164,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeCastWithException",
+      "signature": "void CheckTypeCastWithException(const TypeCastWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 165,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIntrinsicWithException",
+      "signature": "void CheckIntrinsicWithException(const IntrinsicWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIntrinsicBase",
+      "signature": "void CheckIntrinsicBase(const IntrinsicBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllocateWithException",
+      "signature": "void CheckAllocateWithException(const AllocateWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 168,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllocateBase",
+      "signature": "void CheckAllocateBase(const AllocateBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 169,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRawArrayAllocateWithException",
+      "signature": "void CheckRawArrayAllocateWithException(const RawArrayAllocateWithException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 170,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRawArrayAllocateBase",
+      "signature": "void CheckRawArrayAllocateBase(const RawArrayAllocateBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 171,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnaryExpression",
+      "signature": "void CheckUnaryExpression(const UnaryExpression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 175,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBinaryExpression",
+      "signature": "void CheckBinaryExpression(const BinaryExpression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCalculExpression",
+      "signature": "void CheckCalculExpression(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExponentiationExpression",
+      "signature": "void CheckExponentiationExpression(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBitExpression",
+      "signature": "void CheckBitExpression(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCompareExpression",
+      "signature": "void CheckCompareExpression(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLogicExpression",
+      "signature": "void CheckLogicExpression(const BinaryExprBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMemoryExpression",
+      "signature": "void CheckMemoryExpression(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 190,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAllocate",
+      "signature": "void CheckAllocate(const Allocate& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 191,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLoad",
+      "signature": "void CheckLoad(const Load& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 192,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStore",
+      "signature": "void CheckStore(const Store& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 193,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetElementRef",
+      "signature": "void CheckGetElementRef(const GetElementRef& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 194,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetElementByName",
+      "signature": "void CheckGetElementByName(const GetElementByName& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 195,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStoreElementRef",
+      "signature": "void CheckStoreElementRef(const StoreElementRef& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 196,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStoreElementByName",
+      "signature": "void CheckStoreElementByName(const StoreElementByName& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 197,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckControlFlowExpression",
+      "signature": "void CheckControlFlowExpression(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckLambda",
+      "signature": "void CheckLambda(const Lambda& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckOtherExpression",
+      "signature": "void CheckOtherExpression(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckConstant",
+      "signature": "void CheckConstant(const Constant& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckDebug",
+      "signature": "void CheckDebug(const Debug& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTuple",
+      "signature": "void CheckTuple(const Tuple& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckEnumTuple",
+      "signature": "void CheckEnumTuple(const Tuple& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckStructTuple",
+      "signature": "void CheckStructTuple(const Tuple& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNormalTuple",
+      "signature": "void CheckNormalTuple(const Tuple& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 214,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckField",
+      "signature": "void CheckField(const Field& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFieldByName",
+      "signature": "void CheckFieldByName(const FieldByName& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckApply",
+      "signature": "void CheckApply(const Apply& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCallee",
+      "signature": "bool CheckCallee(const Value& callee, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckApplyFuncRetValue",
+      "signature": "void CheckApplyFuncRetValue(const Type& instRetType, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvoke",
+      "signature": "void CheckInvoke(const Invoke& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVirtualMethod",
+      "signature": "bool CheckVirtualMethod(const VirMethodFullContext& methodCtx, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVTableExist",
+      "signature": "const std::vector<VirtualMethodInfo>* CheckVTableExist(const BuiltinType& thisType, const ClassType& srcParentType)",
+      "description": "",
+      "visibility": "private",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVTableExist",
+      "signature": "const std::vector<VirtualMethodInfo>* CheckVTableExist(const CustomType& thisType, const ClassType& srcParentType)",
+      "description": "",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVTableExist",
+      "signature": "const std::vector<VirtualMethodInfo>* CheckVTableExist(const ClassType& srcParentType, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVTableExist",
+      "signature": "const std::vector<VirtualMethodInfo>* CheckVTableExist(const GenericType& thisType, const ClassType& srcParentType)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInvokeStatic",
+      "signature": "void CheckInvokeStatic(const InvokeStatic& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 243,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInstanceOf",
+      "signature": "void CheckInstanceOf(const InstanceOf& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTypeCast",
+      "signature": "void CheckTypeCast(const TypeCast& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetException",
+      "signature": "void CheckGetException(const GetException& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckSpawn",
+      "signature": "void CheckSpawn(const Spawn& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRawArrayAllocate",
+      "signature": "void CheckRawArrayAllocate(const RawArrayAllocate& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRawArrayLiteralInit",
+      "signature": "void CheckRawArrayLiteralInit(const RawArrayLiteralInit& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckRawArrayInitByValue",
+      "signature": "void CheckRawArrayInitByValue(const RawArrayInitByValue& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVArray",
+      "signature": "void CheckVArray(const VArray& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVArrayBuilder",
+      "signature": "void CheckVArrayBuilder(const VArrayBuilder& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIntrinsic",
+      "signature": "void CheckIntrinsic(const Intrinsic& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckBox",
+      "signature": "void CheckBox(const Box& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnBox",
+      "signature": "void CheckUnBox(const UnBox& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTransformToGeneric",
+      "signature": "void CheckTransformToGeneric(const TransformToGeneric& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTransformToConcrete",
+      "signature": "void CheckTransformToConcrete(const TransformToConcrete& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetInstantiateValue",
+      "signature": "void CheckGetInstantiateValue(const GetInstantiateValue& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 258,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnBoxToRef",
+      "signature": "void CheckUnBoxToRef(const UnBoxToRef& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 259,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetRTTI",
+      "signature": "void CheckGetRTTI(const GetRTTI& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 260,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetRTTIStatic",
+      "signature": "void CheckGetRTTIStatic(const GetRTTIStatic& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 261,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInout",
+      "signature": "void CheckInout(const IntrinsicBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckInoutOpSrc",
+      "signature": "void CheckInoutOpSrc(const Value& op, const IntrinsicBase& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckExpression",
+      "signature": "void CheckExpression(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckTerminatorJump",
+      "signature": "void CheckTerminatorJump(const Terminator& terminator, const Func& topLevelFunc)",
+      "description": "terminator can't jump to another block group",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OperandNumIsEqual",
+      "signature": "bool OperandNumIsEqual(size_t expectedNum, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OperandNumIsEqual",
+      "signature": "bool OperandNumIsEqual(const std::vector<size_t>& expectedNum, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 284,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SuccessorNumIsEqual",
+      "signature": "bool SuccessorNumIsEqual(size_t expectedNum, const Terminator& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 285,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "OperandNumAtLeast",
+      "signature": "bool OperandNumAtLeast(size_t expectedNum, const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SuccessorNumAtLeast",
+      "signature": "bool SuccessorNumAtLeast(size_t expectedNum, const Terminator& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ShouldNotHaveResult",
+      "signature": "void ShouldNotHaveResult(const Terminator& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckHaveResult",
+      "signature": "bool CheckHaveResult(const Expression& expr, const Func& topLevelFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

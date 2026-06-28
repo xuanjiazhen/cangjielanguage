@@ -1,0 +1,89 @@
+{
+  "moduleId": "chir",
+  "className": "ClassType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomType"
+  ],
+  "nestedTypes": [
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "GetClassDef",
+      "signature": "ClassDef* GetClassDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 781,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuperClassTy",
+      "signature": "ClassType* GetSuperClassTy(CHIRBuilder* builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 783,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 785,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsDirectSuperTypeOf",
+      "signature": "bool IsDirectSuperTypeOf(Type& subType, CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 794,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstAbstractMethodTypes",
+      "signature": "std::vector<AbstractMethodInfo> GetInstAbstractMethodTypes(CHIRBuilder& builder) const",
+      "description": "",
+      "visibility": "public",
+      "line": 796,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClassType",
+      "signature": "explicit ClassType(ClassDef* classDef, const std::vector<Type*>& genericArgs = {})",
+      "description": "",
+      "visibility": "private",
+      "line": 798,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~ClassType",
+      "signature": "~ClassType() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 799,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateSuperClassTy",
+      "signature": "ClassType* CalculateSuperClassTy(CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 802,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 778
+}

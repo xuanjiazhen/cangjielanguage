@@ -1,0 +1,144 @@
+{
+  "moduleId": "chir",
+  "className": "CustomType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Type"
+  ],
+  "nestedTypes": [
+    "CHIRSerializer",
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "GetCustomTypeDef",
+      "signature": "CustomTypeDef* GetCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 604,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericArgs",
+      "signature": "std::vector<Type*> GetGenericArgs() const",
+      "description": "",
+      "visibility": "public",
+      "line": 606,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMap",
+      "signature": "void GetInstMap(std::unordered_map<const GenericType*, Type*>& instMap, CHIRBuilder& builder) const",
+      "description": "Retrieves the instance map for generic types",
+      "visibility": "public",
+      "line": 636,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMemberTypeByPathCheckingReadOnly",
+      "signature": "return GetInstMemberTypeByPathCheckingReadOnly(path, builder) .first",
+      "description": "",
+      "visibility": "public",
+      "line": 647,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMethodTypes",
+      "signature": "std::vector<FuncType*> GetInstMethodTypes(CHIRBuilder& builder) const",
+      "description": "Retrieves the instantiated method types",
+      "visibility": "public",
+      "line": 656,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstantiatedMemberTys",
+      "signature": "std::vector<Type*> GetInstantiatedMemberTys(CHIRBuilder& builder)",
+      "description": "Retrieves all instance member types",
+      "visibility": "public",
+      "line": 674,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetImplementedInterfaceTysWithoutExtend",
+      "signature": "std::vector<ClassType*> GetImplementedInterfaceTysWithoutExtend(CHIRBuilder& builder)",
+      "description": "Retrieves the implemented interface types without extension",
+      "visibility": "public",
+      "line": 691,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclareAndExtendMethods",
+      "signature": "std::vector<FuncBase*> GetDeclareAndExtendMethods(CHIRBuilder& builder) const override",
+      "description": "Retrieves the declared and extended methods",
+      "visibility": "public",
+      "line": 737,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtends",
+      "signature": "const std::vector<ExtendDef*>& GetExtends(CHIRBuilder* builder = nullptr) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 747,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSrcCodeString",
+      "signature": "std::string ToSrcCodeString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 749,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 751,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CustomType",
+      "signature": "explicit CustomType(TypeKind kind, CustomTypeDef* def, const std::vector<Type*>& typeArgs)",
+      "description": "",
+      "visibility": "protected",
+      "line": 756,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~CustomType",
+      "signature": "~CustomType() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 757,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CalculateCurDefInstantiatedMemberTys",
+      "signature": "std::vector<Type*> CalculateCurDefInstantiatedMemberTys(CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "private",
+      "line": 768,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 600
+}

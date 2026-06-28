@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓颉编译器知识库 — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="module/lex.html">Lex (词法分析)</a><a href="module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="module/ast.html">AST (抽象语法树)</a><a href="module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="subdir/sema/CJMP.html">CJMP</a><a href="subdir/sema/Desugar.html">Desugar</a><a href="subdir/sema/FFI.html">FFI</a><a href="subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="subdir/sema/NativeFFI.html">NativeFFI</a><a href="subdir/sema/Plugin.html">Plugin</a></div><a href="module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="subdir/chir/Analysis.html">Analysis</a><a href="subdir/chir/Checker.html">Checker</a><a href="subdir/chir/IR.html">IR</a><a href="subdir/chir/Interpreter.html">Interpreter</a><a href="subdir/chir/Optimization.html">Optimization</a><a href="subdir/chir/Serializer.html">Serializer</a><a href="subdir/chir/Transformation.html">Transformation</a></div><a href="module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="subdir/codegen/Base.html">Base</a><a href="subdir/codegen/CJNative.html">CJNative</a><a href="subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="module/basic.html">Basic (基础设施)</a><a href="module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="subdir/driver/Backend.html">Backend</a><a href="subdir/driver/Toolchains.html">Toolchains</a></div><a href="module/frontend.html">Frontend (前端协调)</a><a href="module/frontend-tool.html">FrontendTool</a><a href="module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="module/macro.html">Macro (宏展开)</a><a href="module/mangle.html">Mangle (名称修饰)</a><a href="module/meta-transformation.html">MetaTransformation (元变换)</a><a href="module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="module/option.html">Option (编译选项)</a><a href="module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc">首页</div>
+
+<h1>仓颉编译器知识库</h1>
+<p>自动从源码生成的交互式知识库，支持双链导航、子目录层级和函数调用链追踪。</p>
+<div class="stats">
+  <div class="stat"><div class="n">18</div><div class="l">模块</div></div>
+  <div class="stat"><div class="n">51</div><div class="l">子目录</div></div>
+  <div class="stat"><div class="n">683</div><div class="l">源文件</div></div>
+  <div class="stat"><div class="n">1075</div><div class="l">类/结构体</div></div>
+  <div class="stat"><div class="n">9371</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">3292</div><div class="l">自由函数</div></div>
+</div>
+<div class="search-box"><input id="search-input" placeholder="搜索函数、类、子目录、功能描述（如：解糖、去虚化、类型检查）..." autocomplete="off"></div>
+<div id="search-results"></div>
+<h2>编译流水线</h2>
+<p><a href="module/lex.html">Lex (词法分析)</a>  →  <a href="module/parse.html">Parse (语法分析)</a>  →  <a href="module/ast.html">AST (抽象语法树)</a>  →  <a href="module/sema.html">Sema (语义分析)</a>  →  <a href="module/chir.html">CHIR (高级IR)</a>  →  <a href="module/codegen.html">CodeGen (代码生成)</a></p>
+<h2>模块一览</h2>
+<table><tr><th>模块</th><th>子目录</th><th>文件</th><th>类</th><th>方法</th><th>函数</th></tr>
+<tr><td><a href="module/ast.html">AST (抽象语法树)</a></td><td>0</td><td>33</td><td>182</td><td>429</td><td>273</td></tr>
+<tr><td><a href="module/basic.html">Basic (基础设施)</a></td><td>0</td><td>20</td><td>39</td><td>390</td><td>66</td></tr>
+<tr><td><a href="module/chir.html">CHIR (高级IR)</a></td><td>16</td><td>199</td><td>386</td><td>3140</td><td>782</td></tr>
+<tr><td><a href="module/codegen.html">CodeGen (代码生成)</a></td><td>7</td><td>81</td><td>96</td><td>730</td><td>383</td></tr>
+<tr><td><a href="module/conditional-compilation.html">ConditionalCompilation (条件编译)</a></td><td>0</td><td>3</td><td>2</td><td>21</td><td>1</td></tr>
+<tr><td><a href="module/driver.html">Driver (编译驱动)</a></td><td>3</td><td>27</td><td>26</td><td>186</td><td>48</td></tr>
+<tr><td><a href="module/frontend.html">Frontend (前端协调)</a></td><td>0</td><td>9</td><td>13</td><td>107</td><td>29</td></tr>
+<tr><td><a href="module/frontend-tool.html">FrontendTool</a></td><td>0</td><td>6</td><td>4</td><td>50</td><td>14</td></tr>
+<tr><td><a href="module/incremental-compilation.html">IncrementalCompilation (增量编译)</a></td><td>0</td><td>17</td><td>38</td><td>136</td><td>54</td></tr>
+<tr><td><a href="module/lex.html">Lex (词法分析)</a></td><td>0</td><td>4</td><td>6</td><td>159</td><td>7</td></tr>
+<tr><td><a href="module/macro.html">Macro (宏展开)</a></td><td>0</td><td>22</td><td>23</td><td>246</td><td>105</td></tr>
+<tr><td><a href="module/mangle.html">Mangle (名称修饰)</a></td><td>0</td><td>10</td><td>13</td><td>62</td><td>111</td></tr>
+<tr><td><a href="module/meta-transformation.html">MetaTransformation (元变换)</a></td><td>0</td><td>1</td><td>4</td><td>2</td><td>2</td></tr>
+<tr><td><a href="module/modules.html">Modules (模块系统)</a></td><td>1</td><td>20</td><td>21</td><td>329</td><td>92</td></tr>
+<tr><td><a href="module/option.html">Option (编译选项)</a></td><td>0</td><td>5</td><td>14</td><td>103</td><td>27</td></tr>
+<tr><td><a href="module/parse.html">Parse (语法分析)</a></td><td>3</td><td>23</td><td>19</td><td>856</td><td>87</td></tr>
+<tr><td><a href="module/sema.html">Sema (语义分析)</a></td><td>20</td><td>175</td><td>161</td><td>2304</td><td>1029</td></tr>
+<tr><td><a href="module/utils.html">Utils (工具库)</a></td><td>1</td><td>28</td><td>28</td><td>121</td><td>182</td></tr>
+</table><h2>模块依赖图</h2><div id="module-graph" class="graph-container"></div>
+</div>
+<script src="app.js"></script>
+<script src="search-data.js"></script>
+<script>
+var searchInput=document.getElementById('search-input');
+var searchResults=document.getElementById('search-results');
+if(searchInput&&typeof SEARCH_DATA!=='undefined'){
+  searchInput.addEventListener('input',function(){
+    var q=this.value.toLowerCase().trim();
+    if(q.length<2){searchResults.innerHTML='';return;}
+    var words=q.split(/\s+/);
+    var hits=[];
+    SEARCH_DATA.forEach(function(item){
+      var text=(item.n+' '+item.d+' '+(item.s||'')).toLowerCase();
+      var score=0;
+      words.forEach(function(w){if(text.indexOf(w)>=0)score++;});
+      if(score>0)hits.push({item:item,score:score});
+    });
+    hits.sort(function(a,b){return b.score-a.score;});
+    var html='';
+    hits.slice(0,40).forEach(function(h){
+      var i=h.item;
+      html+='<div class="card"><h3><a href="'+i.u+'">'+i.n+'</a> <span class="tag">'+i.t+'</span></h3>';
+      if(i.d)html+='<div class="desc">'+i.d+'</div>';
+      if(i.m)html+='<div class="meta">'+i.m+'</div>';
+      html+='</div>';
+    });
+    if(!html)html='<div class="desc">No results</div>';
+    searchResults.innerHTML=html;
+  });
+}
+
+var nodes=new vis.DataSet([{"id": "ast", "label": "AST", "color": "#4CAF50"}, {"id": "basic", "label": "Basic", "color": "#2196F3"}, {"id": "chir", "label": "CHIR", "color": "#4CAF50"}, {"id": "codegen", "label": "CodeGen", "color": "#4CAF50"}, {"id": "conditional-compilation", "label": "ConditionalCompilation", "color": "#2196F3"}, {"id": "driver", "label": "Driver", "color": "#2196F3"}, {"id": "frontend", "label": "Frontend", "color": "#2196F3"}, {"id": "frontend-tool", "label": "FrontendTool", "color": "#2196F3"}, {"id": "incremental-compilation", "label": "IncrementalCompilation", "color": "#2196F3"}, {"id": "lex", "label": "Lex", "color": "#4CAF50"}, {"id": "macro", "label": "Macro", "color": "#2196F3"}, {"id": "mangle", "label": "Mangle", "color": "#2196F3"}, {"id": "meta-transformation", "label": "MetaTransformation", "color": "#2196F3"}, {"id": "modules", "label": "Modules", "color": "#2196F3"}, {"id": "option", "label": "Option", "color": "#2196F3"}, {"id": "parse", "label": "Parse", "color": "#4CAF50"}, {"id": "sema", "label": "Sema", "color": "#4CAF50"}, {"id": "utils", "label": "Utils", "color": "#2196F3"}]);
+var edges=new vis.DataSet([{"from": "ast", "to": "lex"}, {"from": "ast", "to": "basic"}, {"from": "ast", "to": "parse"}, {"from": "ast", "to": "utils"}, {"from": "basic", "to": "lex"}, {"from": "basic", "to": "ast"}, {"from": "basic", "to": "utils"}, {"from": "basic", "to": "option"}, {"from": "chir", "to": "driver"}, {"from": "chir", "to": "basic"}, {"from": "chir", "to": "ast"}, {"from": "chir", "to": "sema"}, {"from": "chir", "to": "utils"}, {"from": "chir", "to": "option"}, {"from": "chir", "to": "modules"}, {"from": "chir", "to": "mangle"}, {"from": "codegen", "to": "basic"}, {"from": "codegen", "to": "frontend"}, {"from": "codegen", "to": "utils"}, {"from": "codegen", "to": "option"}, {"from": "codegen", "to": "chir"}, {"from": "codegen", "to": "mangle"}, {"from": "conditional-compilation", "to": "basic"}, {"from": "conditional-compilation", "to": "ast"}, {"from": "conditional-compilation", "to": "frontend"}, {"from": "conditional-compilation", "to": "utils"}, {"from": "conditional-compilation", "to": "option"}, {"from": "driver", "to": "basic"}, {"from": "driver", "to": "utils"}, {"from": "driver", "to": "option"}, {"from": "frontend", "to": "parse"}, {"from": "frontend", "to": "driver"}, {"from": "frontend", "to": "basic"}, {"from": "frontend", "to": "ast"}, {"from": "frontend", "to": "sema"}, {"from": "frontend", "to": "macro"}, {"from": "frontend", "to": "utils"}, {"from": "frontend", "to": "option"}, {"from": "frontend", "to": "chir"}, {"from": "frontend", "to": "modules"}, {"from": "frontend", "to": "mangle"}, {"from": "frontend-tool", "to": "parse"}, {"from": "frontend-tool", "to": "driver"}, {"from": "frontend-tool", "to": "basic"}, {"from": "frontend-tool", "to": "ast"}, {"from": "frontend-tool", "to": "sema"}, {"from": "frontend-tool", "to": "macro"}, {"from": "frontend-tool", "to": "codegen"}, {"from": "frontend-tool", "to": "frontend"}, {"from": "frontend-tool", "to": "utils"}, {"from": "frontend-tool", "to": "chir"}, {"from": "frontend-tool", "to": "modules"}, {"from": "incremental-compilation", "to": "parse"}, {"from": "incremental-compilation", "to": "basic"}, {"from": "incremental-compilation", "to": "ast"}, {"from": "incremental-compilation", "to": "sema"}, {"from": "incremental-compilation", "to": "utils"}, {"from": "incremental-compilation", "to": "modules"}, {"from": "incremental-compilation", "to": "mangle"}, {"from": "lex", "to": "basic"}, {"from": "lex", "to": "utils"}, {"from": "macro", "to": "lex"}, {"from": "macro", "to": "parse"}, {"from": "macro", "to": "basic"}, {"from": "macro", "to": "ast"}, {"from": "macro", "to": "frontend"}, {"from": "macro", "to": "utils"}, {"from": "macro", "to": "modules"}, {"from": "mangle", "to": "parse"}, {"from": "mangle", "to": "driver"}, {"from": "mangle", "to": "basic"}, {"from": "mangle", "to": "ast"}, {"from": "mangle", "to": "utils"}, {"from": "mangle", "to": "chir"}, {"from": "modules", "to": "lex"}, {"from": "modules", "to": "basic"}, {"from": "modules", "to": "ast"}, {"from": "modules", "to": "sema"}, {"from": "modules", "to": "frontend"}, {"from": "modules", "to": "utils"}, {"from": "modules", "to": "chir"}, {"from": "modules", "to": "mangle"}, {"from": "option", "to": "driver"}, {"from": "option", "to": "basic"}, {"from": "option", "to": "utils"}, {"from": "parse", "to": "lex"}, {"from": "parse", "to": "basic"}, {"from": "parse", "to": "ast"}, {"from": "parse", "to": "utils"}, {"from": "parse", "to": "option"}, {"from": "sema", "to": "parse"}, {"from": "sema", "to": "driver"}, {"from": "sema", "to": "basic"}, {"from": "sema", "to": "ast"}, {"from": "sema", "to": "macro"}, {"from": "sema", "to": "frontend"}, {"from": "sema", "to": "utils"}, {"from": "sema", "to": "option"}, {"from": "sema", "to": "modules"}, {"from": "sema", "to": "mangle"}, {"from": "utils", "to": "lex"}, {"from": "utils", "to": "driver"}, {"from": "utils", "to": "basic"}, {"from": "utils", "to": "parse"}, {"from": "utils", "to": "ast"}, {"from": "utils", "to": "macro"}, {"from": "utils", "to": "frontend"}, {"from": "utils", "to": "chir"}, {"from": "utils", "to": "modules"}]);
+var container=document.getElementById('module-graph');
+if(container){var net=new vis.Network(container,{nodes:nodes,edges:edges},{
+  edges:{arrows:'to',color:{color:'#94a3b8'}},
+  physics:{solver:'forceAtlas2Based',forceAtlas2Based:{gravitationalConstant:-30}},
+  nodes:{shape:'box',font:{size:12},margin:6}
+});
+net.on('click',function(p){if(p.nodes.length)window.location='module/'+p.nodes[0]+'.html';});
+}</script>
+</body>
+</html>

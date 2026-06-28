@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASTFactory - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="../../subdir/sema/NativeFFI.html">NativeFFI</a> / <a href="../../subdir/sema/NativeFFI_ObjC.html">ObjC</a> / <a href="../../subdir/sema/NativeFFI_ObjC_Utils.html">Utils</a> / ASTFactory</div>
+<h1>ASTFactory</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/NativeFFI/ObjC/Utils/ASTFactory.h</div><h2>Public 方法 (71)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub" id="CreateAllocCall">
+<span class="nm">CreateAllocCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>alloc($classHandle)</div>
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateAllocCall(OwnedPtr&lt;AST::Expr&gt; className)</div>
+
+</div><div class="mi pub" id="CreateAllocCall">
+<span class="nm">CreateAllocCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>alloc(decl)</div>
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateAllocCall(AST::Decl&amp; decl, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateAllocInitCall">
+<span class="nm">CreateAllocInitCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Creates alloc-init chain over $fd.outerDecl as native handle with corresponding parameters passed</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateAllocInitCall(AST::FuncDecl&amp; fd)</div>
+
+</div><div class="mi pub" id="CreateAutoreleasePoolScope">
+<span class="nm">CreateAutoreleasePoolScope</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateAutoreleasePoolScope(Ptr&lt;AST::Ty&gt; ty, std::vector&lt;OwnedPtr&lt;AST::Node&gt;&gt; actions)</div>
+
+</div><div class="mi pub" id="CreateBaseCtorDecl">
+<span class="nm">CreateBaseCtorDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateBaseCtorDecl(AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateFinalizer">
+<span class="nm">CreateFinalizer</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateFinalizer(AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateFunc">
+<span class="nm">CreateFunc</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static OwnedPtr&lt;AST::FuncDecl&gt; CreateFunc(const std::string&amp; name, Ptr&lt;AST::FuncTy&gt; fnTy, std::vector&lt;OwnedPtr&lt;AST::FuncParam&gt;&gt;&amp;&amp; params, std::vector&lt;OwnedPtr&lt;AST::Node&gt;&gt;&amp;&amp; nodes)</div>
+
+</div><div class="mi pub" id="CreateGetClassCall">
+<span class="nm">CreateGetClassCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateGetClassCall(const AST::ClassLikeDecl&amp; ty, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetClassCall">
+<span class="nm">CreateGetClassCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateGetClassCall(AST::ClassLikeTy&amp; ty, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateGetFromRegistryByIdCall">
+<span class="nm">CreateGetFromRegistryByIdCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>getFromRegistry&lt;typeArg&gt;(registryId)</div>
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateGetFromRegistryByIdCall(OwnedPtr&lt;AST::Expr&gt; registryId, OwnedPtr&lt;AST::Type&gt; typeArg)</div>
+
+</div><div class="mi pub" id="CreateGetInstanceVariableCall">
+<span class="nm">CreateGetInstanceVariableCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateGetInstanceVariableCall(const AST::PropDecl&amp; field, OwnedPtr&lt;AST::Expr&gt; nativeHandle)</div>
+
+</div><div class="mi pub" id="CreateGetObjCClass">
+<span class="nm">CreateGetObjCClass</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateGetObjCClass(AST::ClassLikeDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateGetObjCClassDecl">
+<span class="nm">CreateGetObjCClassDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateGetObjCClassDecl(AST::ClassLikeDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateGetObjcEntityOrNullCall">
+<span class="nm">CreateGetObjcEntityOrNullCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateGetObjcEntityOrNullCall(AST::VarDecl&amp; entity, Ptr&lt;AST::File&gt; file)</div>
+
+</div><div class="mi pub" id="CreateGetSuperClassExpr">
+<span class="nm">CreateGetSuperClassExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateGetSuperClassExpr(OwnedPtr&lt;AST::Expr&gt; objCSuper, Ptr&lt;AST::File&gt; file)</div>
+
+</div><div class="mi pub" id="CreateGetterWrapper">
+<span class="nm">CreateGetterWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateGetterWrapper(AST::PropDecl&amp; prop)</div>
+
+</div><div class="mi pub" id="CreateGetterWrapper">
+<span class="nm">CreateGetterWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateGetterWrapper(AST::VarDecl&amp; field, const Native::FFI::GenericConfigInfo* genericConfig = nullptr)</div>
+
+</div><div class="mi pub" id="CreateHasInitedField">
+<span class="nm">CreateHasInitedField</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::VarDecl&gt; CreateHasInitedField(AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateImplCtor">
+<span class="nm">CreateImplCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateImplCtor(AST::FuncDecl&amp; from)</div>
+
+</div><div class="mi pub" id="CreateInitCjObjectForEnumNoParams">
+<span class="nm">CreateInitCjObjectForEnumNoParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateInitCjObjectForEnumNoParams(AST::EnumDecl&amp; target, AST::VarDecl&amp; ctor)</div>
+
+</div><div class="mi pub" id="CreateInitCjObjectReturningObjCSelf">
+<span class="nm">CreateInitCjObjectReturningObjCSelf</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateInitCjObjectReturningObjCSelf(const AST::Decl&amp; target, AST::FuncDecl&amp; ctor)</div>
+
+</div><div class="mi pub" id="CreateMethodCallViaMsgSend">
+<span class="nm">CreateMethodCallViaMsgSend</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Creates method call of `fd` passing exact parameters mapping with  unwrapping and `handle`.</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateMethodCallViaMsgSend(AST::FuncDecl&amp; fd, OwnedPtr&lt;AST::Expr&gt; handle)</div>
+
+</div><div class="mi pub" id="CreateMirrorConstructorCall">
+<span class="nm">CreateMirrorConstructorCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateMirrorConstructorCall(OwnedPtr&lt;AST::Expr&gt; entity, Ptr&lt;AST::Ty&gt; mirrorTy)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleExpr">
+<span class="nm">CreateNativeHandleExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns native handle for decl mirror/impl type. If `isStatic`, then returns handle related to class. (objc_getClass) If not `isStatic`, then returns handle related to instance (this.$getObj())</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateNativeHandleExpr(AST::ClassLikeDecl&amp; decl, bool isStatic, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleExpr">
+<span class="nm">CreateNativeHandleExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For mirror/impl `entity`, it returns pointer on obj-c object: `$entity.$getObj()`</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateNativeHandleExpr(OwnedPtr&lt;AST::Expr&gt; entity)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleExpr">
+<span class="nm">CreateNativeHandleExpr</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For mirror/impl type `ty`, it returns this.$getObj(), where `this` is a reference on `ty`</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateNativeHandleExpr(AST::ClassLikeTy&amp; ty, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleField">
+<span class="nm">CreateNativeHandleField</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::VarDecl&gt; CreateNativeHandleField(AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleFieldExpr">
+<span class="nm">CreateNativeHandleFieldExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateNativeHandleFieldExpr(AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateNativeHandleGetterDecl">
+<span class="nm">CreateNativeHandleGetterDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateNativeHandleGetterDecl(AST::ClassLikeDecl&amp; target)</div>
+
+</div><div class="mi pub" id="CreateNativeLambdaForBlockType">
+<span class="nm">CreateNativeLambdaForBlockType</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateNativeLambdaForBlockType(AST::Ty&amp; ty, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateObjCBlockFromLambdaCall">
+<span class="nm">CreateObjCBlockFromLambdaCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateObjCBlockFromLambdaCall(OwnedPtr&lt;AST::Expr&gt; funcExpr)</div>
+
+</div><div class="mi pub" id="CreateObjCReleaseCall">
+<span class="nm">CreateObjCReleaseCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>objCRelease($obj)</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateObjCReleaseCall(OwnedPtr&lt;AST::Expr&gt; nativeHandle)</div>
+
+</div><div class="mi pub" id="CreateObjCRespondsToSelectorCall">
+<span class="nm">CreateObjCRespondsToSelectorCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateObjCRespondsToSelectorCall(OwnedPtr&lt;AST::Expr&gt; id, OwnedPtr&lt;AST::Expr&gt; sel, Ptr&lt;AST::File&gt; file)</div>
+
+</div><div class="mi pub" id="CreateObjCobjectNull">
+<span class="nm">CreateObjCobjectNull</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateObjCobjectNull()</div>
+
+</div><div class="mi pub" id="CreateObjectGetClassCall">
+<span class="nm">CreateObjectGetClassCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateObjectGetClassCall(OwnedPtr&lt;AST::Expr&gt; id, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateOptionCast">
+<span class="nm">CreateOptionCast</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateOptionCast(Ptr&lt;AST::VarDecl&gt; jObjectVar, AST::ClassLikeDecl castDecl)</div>
+
+</div><div class="mi pub" id="CreateOptionNoneRef">
+<span class="nm">CreateOptionNoneRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateOptionNoneRef(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="CreateOptionSomeCall">
+<span class="nm">CreateOptionSomeCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateOptionSomeCall(OwnedPtr&lt;AST::Expr&gt; expr, Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="CreateOptionSomeRef">
+<span class="nm">CreateOptionSomeRef</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateOptionSomeRef(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="CreateParamLists">
+<span class="nm">CreateParamLists</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::vector&lt;OwnedPtr&lt;AST::FuncParamList&gt;&gt; CreateParamLists(std::vector&lt;OwnedPtr&lt;AST::FuncParam&gt;&gt;&amp;&amp; params)</div>
+
+</div><div class="mi pub" id="CreateParenExpr">
+<span class="nm">CreateParenExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static OwnedPtr&lt;AST::ParenExpr&gt; CreateParenExpr(OwnedPtr&lt;AST::Expr&gt; expr)</div>
+
+</div><div class="mi pub" id="CreatePutToRegistryCall">
+<span class="nm">CreatePutToRegistryCall</span> <span class="tag tag-pub">public</span>
+<div class='desc'>putToRegistry(expr)</div>
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreatePutToRegistryCall(OwnedPtr&lt;AST::Expr&gt; expr)</div>
+
+</div><div class="mi pub" id="CreateRegisterNameCall">
+<span class="nm">CreateRegisterNameCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateRegisterNameCall(OwnedPtr&lt;AST::Expr&gt; selectorExpr)</div>
+
+</div><div class="mi pub" id="CreateRegisterNameCall">
+<span class="nm">CreateRegisterNameCall</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateRegisterNameCall(const std::string&amp; selector, Ptr&lt;AST::File&gt; curFile)</div>
+
+</div><div class="mi pub" id="CreateSetterWrapper">
+<span class="nm">CreateSetterWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateSetterWrapper(AST::PropDecl&amp; prop)</div>
+
+</div><div class="mi pub" id="CreateSetterWrapper">
+<span class="nm">CreateSetterWrapper</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::FuncDecl&gt; CreateSetterWrapper(AST::VarDecl&amp; field)</div>
+
+</div><div class="mi pub" id="CreateThrowOptionalMethodUnimplemented">
+<span class="nm">CreateThrowOptionalMethodUnimplemented</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::ThrowExpr&gt; CreateThrowOptionalMethodUnimplemented(AST::File&amp; file)</div>
+
+</div><div class="mi pub" id="CreateThrowStaticMethodCallOnInterfaceExpr">
+<span class="nm">CreateThrowStaticMethodCallOnInterfaceExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::ThrowExpr&gt; CreateThrowStaticMethodCallOnInterfaceExpr(AST::File&amp; file)</div>
+
+</div><div class="mi pub" id="CreateThrowUnreachableCodeExpr">
+<span class="nm">CreateThrowUnreachableCodeExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::ThrowExpr&gt; CreateThrowUnreachableCodeExpr(AST::File&amp; file)</div>
+
+</div><div class="mi pub" id="CreateUnsafePointerCast">
+<span class="nm">CreateUnsafePointerCast</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; CreateUnsafePointerCast(OwnedPtr&lt;AST::Expr&gt; expr, Ptr&lt;AST::Ty&gt; elementType)</div>
+
+</div><div class="mi pub" id="CreateVar">
+<span class="nm">CreateVar</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static OwnedPtr&lt;AST::VarDecl&gt; CreateVar(const std::string&amp; name, Ptr&lt;AST::Ty&gt; ty, bool isVar, OwnedPtr&lt;AST::Expr&gt; initializer = nullptr)</div>
+
+</div><div class="mi pub" id="GetAllParentCtors">
+<span class="nm">GetAllParentCtors</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::set&lt;Ptr&lt;AST::FuncDecl&gt;&gt; GetAllParentCtors(AST::ClassDecl&amp; target) const</div>
+
+</div><div class="mi pub" id="GetGeneratedBaseCtor">
+<span class="nm">GetGeneratedBaseCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; GetGeneratedBaseCtor(AST::Decl&amp; decl)</div>
+
+</div><div class="mi pub" id="GetGeneratedImplCtor">
+<span class="nm">GetGeneratedImplCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::FuncDecl&gt; GetGeneratedImplCtor(const AST::Decl&amp; declArg, const AST::FuncDecl&amp; origin)</div>
+
+</div><div class="mi pub" id="GetObjCTy">
+<span class="nm">GetObjCTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetObjCTy()</div>
+
+</div><div class="mi pub" id="GetOptionDecl">
+<span class="nm">GetOptionDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::EnumDecl&gt; GetOptionDecl()</div>
+
+</div><div class="mi pub" id="GetOptionNoneDecl">
+<span class="nm">GetOptionNoneDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetOptionNoneDecl()</div>
+
+</div><div class="mi pub" id="GetOptionSomeDecl">
+<span class="nm">GetOptionSomeDecl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Decl&gt; GetOptionSomeDecl()</div>
+
+</div><div class="mi pub" id="GetOptionTy">
+<span class="nm">GetOptionTy</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">Ptr&lt;AST::Ty&gt; GetOptionTy(Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="GetParams">
+<span class="nm">GetParams</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::vector&lt;OwnedPtr&lt;AST::FuncParam&gt;&gt;&amp; GetParams(const AST::FuncDecl&amp; fn)</div>
+
+</div><div class="mi pub" id="IsGeneratedBaseCtor">
+<span class="nm">IsGeneratedBaseCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedBaseCtor(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedCtor">
+<span class="nm">IsGeneratedCtor</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedCtor(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedGetObjCClassFunction">
+<span class="nm">IsGeneratedGetObjCClassFunction</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedGetObjCClassFunction(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedHasInitedField">
+<span class="nm">IsGeneratedHasInitedField</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedHasInitedField(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedMember">
+<span class="nm">IsGeneratedMember</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedMember(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedNativeHandleField">
+<span class="nm">IsGeneratedNativeHandleField</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedNativeHandleField(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="IsGeneratedNativeHandleGetter">
+<span class="nm">IsGeneratedNativeHandleGetter</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool IsGeneratedNativeHandleGetter(const AST::Decl&amp; decl) const</div>
+
+</div><div class="mi pub" id="SetDesugarExpr">
+<span class="nm">SetDesugarExpr</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void SetDesugarExpr(Ptr&lt;AST::Expr&gt; original, OwnedPtr&lt;AST::Expr&gt; desugared)</div>
+
+</div><div class="mi pub" id="UnwrapEntity">
+<span class="nm">UnwrapEntity</span> <span class="tag tag-pub">public</span>
+<div class='desc'>For obj-c compatible expression `expr`, it returns corresponding expr over CType: - for mirror/impl: `$expr.$getObj()` - for primitive value: the value itself</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; UnwrapEntity(OwnedPtr&lt;AST::Expr&gt; expr)</div>
+
+</div><div class="mi pub" id="UnwrapObjCMirrorOption">
+<span class="nm">UnwrapObjCMirrorOption</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; UnwrapObjCMirrorOption(OwnedPtr&lt;AST::Expr&gt; entity, Ptr&lt;AST::Ty&gt; ty)</div>
+
+</div><div class="mi pub" id="WrapEntity">
+<span class="nm">WrapEntity</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Returns obj-c compatible expression over `expr` of CType: - for primitive value: the value itself - for CPointer&lt;Unit&gt; (mirror class M): constructor call `M(expr)` - for CPointer&lt;Unit&gt; (mirror interface M): constructor call `M$impl(expr)` - for CPointer&lt;Unit&gt; (impl I): call to retrieve corresponding instance from regirstry for `expr`</div>
+<div class="sig">OwnedPtr&lt;AST::Expr&gt; WrapEntity(OwnedPtr&lt;AST::Expr&gt; expr, AST::Ty&amp; wrapTy)</div>
+
+</div></div><h2>Private 方法 (5)</h2><div class="mi priv" id="CreateRemoveFromRegistryCall">
+<span class="nm">CreateRemoveFromRegistryCall</span> <span class="tag tag-priv">private</span>
+<div class='desc'>removeFromRegistry(registryId)</div>
+<div class="sig">OwnedPtr&lt;AST::CallExpr&gt; CreateRemoveFromRegistryCall(OwnedPtr&lt;AST::Expr&gt; registryId)</div>
+
+</div><div class="mi priv" id="PutDeclToClassBody">
+<span class="nm">PutDeclToClassBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PutDeclToClassBody(AST::Decl&amp; decl, AST::ClassDecl&amp; target)</div>
+
+</div><div class="mi priv" id="PutDeclToClassLikeBody">
+<span class="nm">PutDeclToClassLikeBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PutDeclToClassLikeBody(AST::Decl&amp; decl, AST::ClassLikeDecl&amp; target)</div>
+
+</div><div class="mi priv" id="PutDeclToFile">
+<span class="nm">PutDeclToFile</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PutDeclToFile(AST::Decl&amp; decl, AST::File&amp; target)</div>
+
+</div><div class="mi priv" id="PutDeclToInterfaceBody">
+<span class="nm">PutDeclToInterfaceBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void PutDeclToInterfaceBody(AST::Decl&amp; decl, AST::InterfaceDecl&amp; target)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "moduleId": "chir",
+  "className": "GetOrThrowResultDomain",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "AbstractDomain<GetOrThrowResultDomain>"
+  ],
+  "nestedTypes": [
+    "GetOrThrowResultAnalysis"
+  ],
+  "methods": [
+    {
+      "name": "GetOrThrowResultDomain",
+      "signature": "GetOrThrowResultDomain() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrThrowResultDomain",
+      "signature": "GetOrThrowResultDomain(std::unordered_map<const Value*, size_t>* ArgIdxMap)",
+      "description": "constructor for domain definition of get or throw optimization pass",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "bool Join(const GetOrThrowResultDomain& rhs) override",
+      "description": "join two domains",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "output string of get or throw domain.",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckGetOrThrowResult",
+      "signature": "const Apply* CheckGetOrThrowResult(const Value* location) const",
+      "description": "check location's domain result",
+      "visibility": "public",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}

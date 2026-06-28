@@ -1,0 +1,25 @@
+{
+  "moduleId": "sema",
+  "className": "RewriteObjCFuncCall",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Rewrite pointer access performed by ObjCPointer methods to proper FFI calls",
+  "baseClasses": [
+    "Handler<RewriteObjCFuncCall",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 388,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 386
+}

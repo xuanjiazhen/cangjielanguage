@@ -1,0 +1,78 @@
+{
+  "moduleId": "incremental-compilation",
+  "className": "ImportPackageWalker",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/IncrementalCompilation/IncrementalScopeAnalysis.cpp"
+  ],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(pos != std::string::npos)",
+      "description": "",
+      "visibility": "private",
+      "line": 347,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(funcTy && funcTy->retTy)",
+      "description": "",
+      "visibility": "private",
+      "line": 352,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ASSERT",
+      "signature": "CJC_ASSERT(funcDecl->funcBody)",
+      "description": "",
+      "visibility": "private",
+      "line": 377,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceTypeWithTyInMangleName",
+      "signature": "ReplaceTypeWithTyInMangleName(decl)",
+      "description": "",
+      "visibility": "private",
+      "line": 434,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectSrcImportedDep",
+      "signature": "CollectSrcImportedDep(decl, *d.funcBody->body)",
+      "description": "",
+      "visibility": "private",
+      "line": 443,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectSrcImportedDep",
+      "signature": "CollectSrcImportedDep(decl, *d.initializer)",
+      "description": "",
+      "visibility": "private",
+      "line": 450,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateMangleNameAndCollectDep",
+      "signature": "UpdateMangleNameAndCollectDep(*member)",
+      "description": "",
+      "visibility": "private",
+      "line": 462,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 275
+}

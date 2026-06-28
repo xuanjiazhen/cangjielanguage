@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LocalTypeArgumentSynthesis - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / LocalTypeArgumentSynthesis</div>
+<h1>LocalTypeArgumentSynthesis</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/LocalTypeArgumentSynthesis.h</div><h2>嵌套类型</h2><p>ConstraintWithMemo, Tracked</p><h2>Public 方法 (7)</h2><div class="mi pub" id="CountUnsolvedTyVars">
+<span class="nm">CountUnsolvedTyVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">size_t CountUnsolvedTyVars(const TypeSubst&amp; subst)</div>
+
+</div><div class="mi pub" id="GetErrInfo">
+<span class="nm">GetErrInfo</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">SolvingErrInfo GetErrInfo()</div>
+
+</div><div class="mi pub" id="HasUnsolvedTyVars">
+<span class="nm">HasUnsolvedTyVars</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">bool HasUnsolvedTyVars(const TypeSubst&amp; subst)</div>
+
+</div><div class="mi pub" id="SolveConstraints">
+<span class="nm">SolveConstraints</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static std::optional&lt;TypeSubst&gt; SolveConstraints(TypeManager&amp; tyMgr, const Constraint&amp; cst)</div>
+
+</div><div class="mi pub" id="SynthesizeTypeArguments">
+<span class="nm">SynthesizeTypeArguments</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">std::optional&lt;TypeSubst&gt; SynthesizeTypeArguments(bool allowPartial = false)</div>
+
+</div><div class="mi pub" id="Unify">
+<span class="nm">Unify</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">static bool Unify(TypeManager&amp; tyMgr, Constraint&amp; cst, AST::Ty&amp; argTy, AST::Ty&amp; paramTy)</div>
+
+</div><div class="mi pub" id="~LocalTypeArgumentSynthesis">
+<span class="nm">~LocalTypeArgumentSynthesis</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~LocalTypeArgumentSynthesis()</div>
+
+</div><h2>Private 方法 (33)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="ApplyTypeSubstForCS">
+<span class="nm">ApplyTypeSubstForCS</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Constraint ApplyTypeSubstForCS(const TypeSubst&amp; subst, const Constraint&amp; cs)</div>
+
+</div><div class="mi priv" id="CompareCandidates">
+<span class="nm">CompareCandidates</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CompareCandidates(Ptr&lt;TyVar&gt; tyVar, const std::vector&lt;TypeSubst&gt;&amp; candidates, std::vector&lt;bool&gt;&amp; maximals)</div>
+
+</div><div class="mi priv" id="CopyUpperbound">
+<span class="nm">CopyUpperbound</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CopyUpperbound()</div>
+
+</div><div class="mi priv" id="DoesCSCoverAllTyVars">
+<span class="nm">DoesCSCoverAllTyVars</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool DoesCSCoverAllTyVars(const Constraint&amp; m)</div>
+
+</div><div class="mi priv" id="FindSolution">
+<span class="nm">FindSolution</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::optional&lt;TypeSubst&gt; FindSolution(Constraint&amp; thisM, const bool hasNothingTy, const bool hasAnyTy)</div>
+
+</div><div class="mi priv" id="GetBestIndex">
+<span class="nm">GetBestIndex</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::optional&lt;size_t&gt; GetBestIndex(const std::vector&lt;bool&gt;&amp; maximals) const</div>
+
+</div><div class="mi priv" id="GetBestSolution">
+<span class="nm">GetBestSolution</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::optional&lt;TypeSubst&gt; GetBestSolution(const TypeSubsts&amp; substs, bool allowPartial = false)</div>
+
+</div><div class="mi priv" id="InitConstraints">
+<span class="nm">InitConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Constraint InitConstraints(const TyVars&amp; tyVarsToSolve)</div>
+
+</div><div class="mi priv" id="InsertConstraint">
+<span class="nm">InsertConstraint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertConstraint(Constraint&amp; c, TyVar&amp; tyVar, TyVarBounds&amp; tvb) const</div>
+
+</div><div class="mi priv" id="IsGreedySolution">
+<span class="nm">IsGreedySolution</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsGreedySolution(const TyVar&amp; tv, const AST::Ty&amp; bound, bool isUpperbound)</div>
+
+</div><div class="mi priv" id="IsValidSolution">
+<span class="nm">IsValidSolution</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsValidSolution(const AST::Ty&amp; ty, const bool hasNothingTy, const bool hasAnyTy) const</div>
+
+</div><div class="mi priv" id="MakeMsgMismatchedArg">
+<span class="nm">MakeMsgMismatchedArg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SolvingErrInfo MakeMsgMismatchedArg(const Blame&amp; blame) const</div>
+
+</div><div class="mi priv" id="MakeMsgMismatchedRet">
+<span class="nm">MakeMsgMismatchedRet</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SolvingErrInfo MakeMsgMismatchedRet(const Blame&amp; blame) const</div>
+
+</div><div class="mi priv" id="MakeMsgNoConstraint">
+<span class="nm">MakeMsgNoConstraint</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">SolvingErrInfo MakeMsgNoConstraint(TyVar&amp; v) const</div>
+
+</div><div class="mi priv" id="MaybeSetErrMsg">
+<span class="nm">MaybeSetErrMsg</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void MaybeSetErrMsg(const SolvingErrInfo&amp; s)</div>
+
+</div><div class="mi priv" id="ResetIdealTypesInSubst">
+<span class="nm">ResetIdealTypesInSubst</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">TypeSubst ResetIdealTypesInSubst(TypeSubst&amp; m)</div>
+
+</div><div class="mi priv" id="SolveConstraints">
+<span class="nm">SolveConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::optional&lt;TypeSubst&gt; SolveConstraints(bool allowPartial = false)</div>
+
+</div><div class="mi priv" id="UnifyArgIntersectionTy">
+<span class="nm">UnifyArgIntersectionTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyArgIntersectionTy(const Tracked&lt;AST::IntersectionTy&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyArgUnionTy">
+<span class="nm">UnifyArgUnionTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyArgUnionTy(const Tracked&lt;AST::UnionTy&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyBuiltInExtension">
+<span class="nm">UnifyBuiltInExtension</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyBuiltInExtension(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::InterfaceTy&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyBuiltInTy">
+<span class="nm">UnifyBuiltInTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyBuiltInTy(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyContextTyVar">
+<span class="nm">UnifyContextTyVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyContextTyVar(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyFuncTy">
+<span class="nm">UnifyFuncTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyFuncTy(const Tracked&lt;AST::FuncTy&gt;&amp; argTTy, const Tracked&lt;AST::FuncTy&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyNominal">
+<span class="nm">UnifyNominal</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyNominal(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyOne">
+<span class="nm">UnifyOne</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyOne(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyParamIntersectionTy">
+<span class="nm">UnifyParamIntersectionTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyParamIntersectionTy(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::IntersectionTy&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyParamUnionTy">
+<span class="nm">UnifyParamUnionTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyParamUnionTy(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::UnionTy&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyPrimitiveTy">
+<span class="nm">UnifyPrimitiveTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyPrimitiveTy(AST::PrimitiveTy&amp; argTy, AST::PrimitiveTy&amp; paramTy)</div>
+
+</div><div class="mi priv" id="UnifyTupleTy">
+<span class="nm">UnifyTupleTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyTupleTy(const Tracked&lt;AST::TupleTy&gt;&amp; argTTy, const Tracked&lt;AST::TupleTy&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyTyVar">
+<span class="nm">UnifyTyVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyTyVar(const Tracked&lt;AST::Ty&gt;&amp; argTTy, const Tracked&lt;AST::Ty&gt;&amp; paramTTy)</div>
+
+</div><div class="mi priv" id="UnifyTyVarCollectConstraints">
+<span class="nm">UnifyTyVarCollectConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool UnifyTyVarCollectConstraints(TyVar&amp; tyVar, const Tracked&lt;AST::Ty&gt;&amp; lbTTy, const Tracked&lt;AST::Ty&gt;&amp; ubTTy)</div>
+
+</div><div class="mi priv" id="UpdateIdealTysInConstraints">
+<span class="nm">UpdateIdealTysInConstraints</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void UpdateIdealTysInConstraints(AST::PrimitiveTy&amp; tgtTy)</div>
+
+</div><div class="mi priv" id="VerifyAndSetCMS">
+<span class="nm">VerifyAndSetCMS</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool VerifyAndSetCMS(const ConstraintWithMemos&amp; newCMS)</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacroEvaluation - Macro (宏展开) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html" class="active">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/macro.html">Macro (宏展开)</a> / MacroEvaluation</div>
+<h1>MacroEvaluation</h1><div class="meta">模块: <a href="../../module/macro.html">Macro (宏展开)</a> · 文件: include/cangjie/Macro/MacroEvaluation.h</div><h2>Public 方法 (7)</h2><div class="mi pub" id="ConvertTokensToString">
+<span class="nm">ConvertTokensToString</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Convert tokens to string for .macrocall file</div>
+<div class="sig">std::string ConvertTokensToString(const TokenVector&amp; tokens, int offset = 1)</div>
+
+</div><div class="mi pub" id="CreateMacroSrvProcess">
+<span class="nm">CreateMacroSrvProcess</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">CreateMacroSrvProcess()</div>
+
+</div><div class="mi pub" id="CreateMacroSrvProcess">
+<span class="nm">CreateMacroSrvProcess</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void CreateMacroSrvProcess()</div>
+
+</div><div class="mi pub" id="EvalMacros">
+<span class="nm">EvalMacros</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Help evaluate macro, need used by interpreted evaluation directly</div>
+<div class="sig">void EvalMacros()</div>
+
+</div><div class="mi pub" id="Evaluate">
+<span class="nm">Evaluate</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Evaluate macro in runtime, used by compiled-macro evaluation</div>
+<div class="sig">void Evaluate()</div>
+
+</div><div class="mi pub" id="ExecuteEvalSrvTask">
+<span class="nm">ExecuteEvalSrvTask</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">void ExecuteEvalSrvTask()</div>
+
+</div><div class="mi pub" id="InitThreadNum">
+<span class="nm">InitThreadNum</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">InitThreadNum()</div>
+
+</div><h2>Private 方法 (39)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi priv" id="CheckAttrTokens">
+<span class="nm">CheckAttrTokens</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Check attribute for macrocall.</div>
+<div class="sig">bool CheckAttrTokens(std::vector&lt;Token&gt;&amp; attrTokens, MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="CheckDeprecatedMacrosUsage">
+<span class="nm">CheckDeprecatedMacrosUsage</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CheckDeprecatedMacrosUsage(MacroCall&amp; macCall) const</div>
+
+</div><div class="mi priv" id="CollectMacroLibs">
+<span class="nm">CollectMacroLibs</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CollectMacroLibs()</div>
+
+</div><div class="mi priv" id="CreateMacroCallTree">
+<span class="nm">CreateMacroCallTree</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateMacroCallTree(MacroCall&amp; macCall, bool reEval = false)</div>
+
+</div><div class="mi priv" id="CreateMacroCallsTree">
+<span class="nm">CreateMacroCallsTree</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateMacroCallsTree(bool reEval = false)</div>
+
+</div><div class="mi priv" id="CreateMacroExpand">
+<span class="nm">CreateMacroExpand</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::unique_ptr&lt;AST::MacroExpandDecl&gt; CreateMacroExpand(const MacroMsgFormat::MacroCall&amp; callFmt) const</div>
+
+</div><div class="mi priv" id="CreateThreadToEvalMacroCall">
+<span class="nm">CreateThreadToEvalMacroCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CreateThreadToEvalMacroCall(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="DeSerializeMacroCall">
+<span class="nm">DeSerializeMacroCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void DeSerializeMacroCall(const MacroMsgFormat::MacroCall&amp; callFmt)</div>
+
+</div><div class="mi priv" id="EvalMacroCall">
+<span class="nm">EvalMacroCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool EvalMacroCall(std::vector&lt;uint8_t&gt;&amp; msg)</div>
+
+</div><div class="mi priv" id="EvalMacroCalls">
+<span class="nm">EvalMacroCalls</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EvalMacroCalls()</div>
+
+</div><div class="mi priv" id="EvalMacroCallsAndWaitResult">
+<span class="nm">EvalMacroCallsAndWaitResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool EvalMacroCallsAndWaitResult()</div>
+
+</div><div class="mi priv" id="EvalMacroCallsOnMultiThread">
+<span class="nm">EvalMacroCallsOnMultiThread</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EvalMacroCallsOnMultiThread()</div>
+
+</div><div class="mi priv" id="EvalMacroCallsOnSingleThread">
+<span class="nm">EvalMacroCallsOnSingleThread</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EvalMacroCallsOnSingleThread()</div>
+
+</div><div class="mi priv" id="EvalOneMacroCall">
+<span class="nm">EvalOneMacroCall</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void EvalOneMacroCall(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="EvaluateWithRuntime">
+<span class="nm">EvaluateWithRuntime</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Eval single macro with runtime.</div>
+<div class="sig">void EvaluateWithRuntime(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="ExecMacroSrv">
+<span class="nm">ExecMacroSrv</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ExecMacroSrv(pid_t pid) const</div>
+
+</div><div class="mi priv" id="FindDef">
+<span class="nm">FindDef</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool FindDef(const std::vector&lt;uint8_t&gt;&amp; msg) const</div>
+
+</div><div class="mi priv" id="FreeMacroInfoVecForMacroCall">
+<span class="nm">FreeMacroInfoVecForMacroCall</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Release the memory allocated when using macro with context.</div>
+<div class="sig">void FreeMacroInfoVecForMacroCall(MacroCall&amp; mc) const</div>
+
+</div><div class="mi priv" id="GetMacroDefDynamicFiles">
+<span class="nm">GetMacroDefDynamicFiles</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Obtain macro dynamic library from --macro-lib.</div>
+<div class="sig">std::unordered_set&lt;std::string&gt; GetMacroDefDynamicFiles()</div>
+
+</div><div class="mi priv" id="HasMacroCallInStrInterpolation">
+<span class="nm">HasMacroCallInStrInterpolation</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool HasMacroCallInStrInterpolation(const std::string&amp; str, MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="InitGlobalVariable">
+<span class="nm">InitGlobalVariable</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Init global variable before parallel compiled macro.</div>
+<div class="sig">void InitGlobalVariable()</div>
+
+</div><div class="mi priv" id="NeedCreateMacroCallTree">
+<span class="nm">NeedCreateMacroCallTree</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool NeedCreateMacroCallTree(MacroCall&amp; macCall, bool reEval)</div>
+
+</div><div class="mi priv" id="ProcessNewTokens">
+<span class="nm">ProcessNewTokens</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ProcessNewTokens(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="ReEvalAfterEvalMacroCalls">
+<span class="nm">ReEvalAfterEvalMacroCalls</span> <span class="tag tag-priv">private</span>
+<div class='desc'>ReEvaluate the macrocalls if there are new macrocalls after macro expansion.</div>
+<div class="sig">void ReEvalAfterEvalMacroCalls()</div>
+
+</div><div class="mi priv" id="RefreshBuildInMacroPostionInfo">
+<span class="nm">RefreshBuildInMacroPostionInfo</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Record the inner built-in macro. The expanded position info will use the outer macro&#x27;s position info.</div>
+<div class="sig">void RefreshBuildInMacroPostionInfo()</div>
+
+</div><div class="mi priv" id="ReleaseThreadHandle">
+<span class="nm">ReleaseThreadHandle</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Release threadHandle when used parallel mode</div>
+<div class="sig">void ReleaseThreadHandle(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="ResetForNextEval">
+<span class="nm">ResetForNextEval</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void ResetForNextEval()</div>
+
+</div><div class="mi priv" id="RunMacroSrv">
+<span class="nm">RunMacroSrv</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunMacroSrv()</div>
+
+</div><div class="mi priv" id="SaveUsedMacroPkgs">
+<span class="nm">SaveUsedMacroPkgs</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Save used macro packages for init global variable.</div>
+<div class="sig">void SaveUsedMacroPkgs(const std::string packageName)</div>
+
+</div><div class="mi priv" id="SaveUsedMacros">
+<span class="nm">SaveUsedMacros</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Save used macros for unused import.</div>
+<div class="sig">void SaveUsedMacros(MacroCall&amp; macCall)</div>
+
+</div><div class="mi priv" id="SendExitStgTask">
+<span class="nm">SendExitStgTask</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void SendExitStgTask() const</div>
+
+</div><div class="mi priv" id="SendMacroCallTask">
+<span class="nm">SendMacroCallTask</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SendMacroCallTask(MacroCall&amp; call) const</div>
+
+</div><div class="mi priv" id="SendMacroCallsTask">
+<span class="nm">SendMacroCallsTask</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SendMacroCallsTask(std::list&lt;MacroCall*&gt;&amp; calls) const</div>
+
+</div><div class="mi priv" id="SendMacroDefTask">
+<span class="nm">SendMacroDefTask</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SendMacroDefTask(const std::unordered_set&lt;std::string&gt;&amp; macroLibs) const</div>
+
+</div><div class="mi priv" id="SerializeAndNotifyResult">
+<span class="nm">SerializeAndNotifyResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool SerializeAndNotifyResult(MacroCall&amp; macCall) const</div>
+
+</div><div class="mi priv" id="WaitForOneMacroCallEvalFinish">
+<span class="nm">WaitForOneMacroCallEvalFinish</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool WaitForOneMacroCallEvalFinish(std::list&lt;MacroCall*&gt;&amp; evalMacCalls)</div>
+
+</div><div class="mi priv" id="WaitMacroCallEvalResult">
+<span class="nm">WaitMacroCallEvalResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WaitMacroCallEvalResult(MacroCall&amp; call) const</div>
+
+</div><div class="mi priv" id="WaitMacroCallsEvalResult">
+<span class="nm">WaitMacroCallsEvalResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool WaitMacroCallsEvalResult(std::list&lt;MacroCall*&gt;&amp; calls) const</div>
+
+</div><div class="mi priv" id="WaitMacroDefResult">
+<span class="nm">WaitMacroDefResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void WaitMacroDefResult() const</div>
+
+</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

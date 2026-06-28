@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NativeFFI/ObjC/AfterTypeCheck/Interop - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / <a href="NativeFFI.html">NativeFFI</a> / <a href="NativeFFI_ObjC.html">ObjC</a> / <a href="NativeFFI_ObjC_AfterTypeCheck.html">AfterTypeCheck</a> / Interop</div>
+<h1>NativeFFI/ObjC/AfterTypeCheck/Interop</h1><div class="desc-badge">ObjC 互操作类型检查后处理</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">8</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">32</div><div class="l">类</div></div>
+<div class="stat"><div class="n">26</div><div class="l">函数</div></div>
+</div><h2>类 (32)</h2><div class="card">
+<h3><a href="../../class/sema/CheckCJMappingTypes.html">CheckCJMappingTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on CJMapping declarations.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/CheckImplTypes.html">CheckImplTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/CheckMirrorTypes.html">CheckMirrorTypes</a></h3>
+<div class="desc">Performs all necessary syntax and semantic checks on</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/CheckObjCFuncTypeArguments.html">CheckObjCFuncTypeArguments</a></h3>
+<div class="desc">Report errors on usage of ObjCFunc with ObjC-incompatible types</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/CheckObjCPointerTypeArguments.html">CheckObjCPointerTypeArguments</a></h3>
+<div class="desc">Report errors on usage of ObjCPointer with ObjC-incompatible types</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/DesugarImpls.html">DesugarImpls</a></h3>
+<div class="desc">Desugars all members of every</div>
+<div class="meta">5 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/DesugarMirrors.html">DesugarMirrors</a></h3>
+<div class="desc">Desugars all members of every @ObjCMirror/@ObjCMirror/</div>
+<div class="meta">7 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/DesugarSyntheticWrappers.html">DesugarSyntheticWrappers</a></h3>
+<div class="desc">解糖处理</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/DrainGeneratedDecls.html">DrainGeneratedDecls</a></h3>
+<div class="desc">Drains all declarations generated on the previous step to their corresponding files which finishes the desugaring.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/FindCJMapping.html">FindCJMapping</a></h3>
+<div class="desc">Finds all Cangjie declarations which are mapped to Objective-C side.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/FindCJMappingInterface.html">FindCJMappingInterface</a></h3>
+<div class="desc">Finds all Cangjie interface declarations which are mapped to Objective-C side.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/FindFwdClass.html">FindFwdClass</a></h3>
+<div class="desc">Finds all forward classes previously generated.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/FindMirrors.html">FindMirrors</a></h3>
+<div class="desc">Finds all</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateDeleteCJObjectMethod.html">GenerateDeleteCJObjectMethod</a></h3>
+<div class="desc">Generates top-level `CJImpl_ObjC_{ForeignName}_deleteCJObject($registryId: RegistryId): Unit` method for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateFwdClass.html">GenerateFwdClass</a></h3>
+<div class="desc">Generates forward class for `public open class A` in Cangjie:</div>
+<div class="meta">26 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateGlueCode.html">GenerateGlueCode</a></h3>
+<div class="desc">Generates Objective-C glue code for all</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateInSyntheticWrappers.html">GenerateInSyntheticWrappers</a></h3>
+<div class="desc">Inserts stubs for members of synthetic wrapper classes.</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateInitCJObjectMethods.html">GenerateInitCJObjectMethods</a></h3>
+<div class="desc">Generates top-level `CJImpl_ObjC_{ForeignName}($obj: NativeObjCId, ...): RegistryId` methods for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateObjCImplMembers.html">GenerateObjCImplMembers</a></h3>
+<div class="desc">Does generation inside impl body. Inserts: - A constructor (with extra handle parameter) for each user-defined constructor. It is callable from Objective-C</div>
+<div class="meta">2 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/GenerateWrappers.html">GenerateWrappers</a></h3>
+<div class="desc">Generates top-level function wrappers for: 1. Methods (static included) 2. Props (getter and setter static included) 3. Fields (getter and setter static included)  for each</div>
+<div class="meta">4 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertBaseCtorBody.html">InsertBaseCtorBody</a></h3>
+<div class="desc">Creates and inserts constructors bodies for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertBaseCtorDecl.html">InsertBaseCtorDecl</a></h3>
+<div class="desc">Creates and inserts constructors skeletons for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertFinalizer.html">InsertFinalizer</a></h3>
+<div class="desc">Creates and inserts finalizers (with special private field $hasInited) for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertFwdClasses.html">InsertFwdClasses</a></h3>
+<div class="desc">Generate and insert a forward class for each CJ-Mapping interface</div>
+<div class="meta">2 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertGetObjCClass.html">InsertGetObjCClass</a></h3>
+<div class="desc">Creates and inserts a `$getObjCClass(): NativeObjCClass` function for each @ObjCMirror/</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertNativeHandleField.html">InsertNativeHandleField</a></h3>
+<div class="desc">Creates and inserts a field of type `NativeObjCId` in all hierarchy root</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertNativeHandleGetterBody.html">InsertNativeHandleGetterBody</a></h3>
+<div class="desc">Creates and inserts a body of `$getObj(): NativeObjCId` for each @ObjCMirror/@ObjCImpl(according to inheritance) class:  ```cangjie public func $getObj(): NativeObjCId { // decl was inserted in `InsertNativeHandleGetterDecl` $obj } ```</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InsertNativeHandleGetterDecl.html">InsertNativeHandleGetterDecl</a></h3>
+<div class="desc">Creates and inserts an accessor instance method for `$obj: NativeObjCId` field for each</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/InteropContext.html">InteropContext</a></h3>
+<div class="desc"></div>
+<div class="meta">0 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Context.h</div></div><div class="card">
+<h3><a href="../../class/sema/RewriteObjCBlockConstruction.html">RewriteObjCBlockConstruction</a></h3>
+<div class="desc">Rewrite constructor call of ObjCBlock from lambda expression</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/RewriteObjCFuncCall.html">RewriteObjCFuncCall</a></h3>
+<div class="desc">Rewrite pointer access performed by ObjCPointer methods to proper FFI calls</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><div class="card">
+<h3><a href="../../class/sema/RewriteObjCPointerAccess.html">RewriteObjCPointerAccess</a></h3>
+<div class="desc">Rewrite pointer access performed by ObjCPointer methods to proper FFI calls</div>
+<div class="meta">1 方法 · src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div></div><h2>函数 (26)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CJImpl_ObjC_glue_AFwd_deleteCJObject.html">CJImpl_ObjC_glue_AFwd_deleteCJObject</a></span>
+<div class="desc"></div>
+<div class="sig">* func CJImpl_ObjC_glue_AFwd_deleteCJObject(registryId: RegistryId)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CJImpl_ObjC_glue_A_Fwd_foo.html">CJImpl_ObjC_glue_A_Fwd_foo</a></span>
+<div class="desc"></div>
+<div class="sig">* func CJImpl_ObjC_glue_A_Fwd_foo(registryId: RegistryId, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CJImpl_ObjC_glue_A_Fwd_initCJObject.html">CJImpl_ObjC_glue_A_Fwd_initCJObject</a></span>
+<div class="desc"></div>
+<div class="sig">*
+ * func CJImpl_ObjC_glue_A_Fwd_initCJObject(obj: NativeObjCId, overrideMask: UInt64)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectOpenMemberFuncs.html">CollectOpenMemberFuncs</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectOpenMemberFuncs(ClassDecl&amp; decl, std::vector&lt;Ptr&lt;FuncDecl&gt;&gt;&amp; openMemberFuncs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectTys.html">CollectTys</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::vector&lt;Ptr&lt;Ty&gt;&gt; CollectTys(const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateMemCall.html">CreateMemCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline OwnedPtr&lt;CallExpr&gt; CreateMemCall(OwnedPtr&lt;Expr&gt; base, Ptr&lt;FuncDecl&gt; fd, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateParamsAndArgs.html">CreateParamsAndArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig">inline void CreateParamsAndArgs(const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; origParams, std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; pa</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateParamsAndArgs.html">CreateParamsAndArgs</a></span>
+<div class="desc">创建</div>
+<div class="sig"> CreateParamsAndArgs(origParams, params, call, [](Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateReceiverExpr.html">CreateReceiverExpr</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateReceiverExpr(Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateZero.html">CreateZero</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateZero(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarFieldGetter.html">DesugarFieldGetter</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarFieldGetter(InteropContext&amp; ctx, ClassLikeDecl&amp; mirror, PropDecl&amp; field)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarFieldSetter.html">DesugarFieldSetter</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarFieldSetter(InteropContext&amp; ctx, ClassLikeDecl&amp; mirror, PropDecl&amp; field)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarGetter.html">DesugarGetter</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarGetter(InteropContext&amp; ctx, ClassLikeDecl&amp; mirror, PropDecl&amp; prop)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarSetter.html">DesugarSetter</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarSetter(InteropContext&amp; ctx, ClassLikeDecl&amp; mirror, PropDecl&amp; prop)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarSuperCtorCall.html">DesugarSuperCtorCall</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarSuperCtorCall(InteropContext&amp; ctx, ClassDecl&amp; impl, FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DesugarThisCtorCall.html">DesugarThisCtorCall</a></span>
+<div class="desc">解糖处理</div>
+<div class="sig">void DesugarThisCtorCall(InteropContext&amp; ctx, ClassDecl&amp; impl, FuncDecl&amp; ctor)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FTypeKindByCallPropertyDecl.html">FTypeKindByCallPropertyDecl</a></span>
+<div class="desc"></div>
+<div class="sig">ObjCFTypeKind FTypeKindByCallPropertyDecl(TypeMapper&amp; tm, Ptr&lt;Decl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetDirectlyReferencedMemberDecl.html">GetDirectlyReferencedMemberDecl</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Decl&gt; GetDirectlyReferencedMemberDecl(Ptr&lt;Expr&gt; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HandleObjCPointerRead.html">HandleObjCPointerRead</a></span>
+<div class="desc">if T is CType PTR.read() -&gt; readPointer&lt;T&gt;(CPointer&lt;T&gt;(PTR.ptr))  if T is itself ObjCPointer&lt;U&gt; PTR.read() -&gt; ObjCPointer&lt;U&gt;(readPointer&lt;CPointer&lt;Unit&gt;&gt;(CPointer&lt;CPointer&lt;Unit&gt;&gt;(PTR.ptr)))  if T is @ObjCImpl/@ObjCImpl/</div>
+<div class="sig">void HandleObjCPointerRead(InteropContext&amp; ctx, CallExpr&amp; callExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HandleObjCPointerWrite.html">HandleObjCPointerWrite</a></span>
+<div class="desc">if T is CType PTR.write(V) -&gt; writePointer&lt;T&gt;(CPointer&lt;T&gt;(PTR.ptr), V)  if T is itself ObjCPointer&lt;U&gt; PTR.write(V) -&gt; writePointer&lt;CPointer&lt;Unit&gt;&gt;(CPointer&lt;CPointer&lt;Unit&gt;&gt;(PTR.ptr), V.ptr)  if T is @ObjCImpl/@ObjCImpl/</div>
+<div class="sig">void HandleObjCPointerWrite(InteropContext&amp; ctx, CallExpr&amp; callExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ReportObjCIncompatibleType.html">ReportObjCIncompatibleType</a></span>
+<div class="desc"></div>
+<div class="sig">void ReportObjCIncompatibleType(const InteropContext&amp; ctx, Ptr&lt;Type&gt; typeUsage)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateWrapperAttr.html">UpdateWrapperAttr</a></span>
+<div class="desc"></div>
+<div class="sig">inline void UpdateWrapperAttr(FuncDecl&amp; fn)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/fooImpl.html">fooImpl</a></span>
+<div class="desc"></div>
+<div class="sig">* Create forward class implementation method
+ * func fooImpl(...)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">* Create forward class constructor
+ *
+ * init(obj: NativeObjCId, overrideMask: UInt64, ...)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">* public init($obj: NativeObjCId)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/init.html">init</a></span>
+<div class="desc"></div>
+<div class="sig">* public init($obj: NativeObjCId)</div></div><h2>源文件 (8)</h2><div class="fl"><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/CheckObjCFuncTypeArguments.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Context.h</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarImpls.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/DesugarMirrors.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/GenerateFwdClass.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCFuncCall.cpp</div><div class="fi">src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/RewriteObjCPointerAccess.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

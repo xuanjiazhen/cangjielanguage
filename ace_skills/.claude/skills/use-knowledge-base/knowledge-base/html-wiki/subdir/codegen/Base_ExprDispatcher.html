@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Base/ExprDispatcher - CodeGen (代码生成) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html" class="active">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/codegen.html">CodeGen (代码生成)</a> / <a href="Base.html">Base</a> / ExprDispatcher</div>
+<h1>Base/ExprDispatcher</h1><div class="desc-badge">表达式分发器，将不同类型的表达式路由到对应的代码生成逻辑</div><div class="meta">模块: <a href="../../module/codegen.html">CodeGen (代码生成)</a></div><div class="stats">
+<div class="stat"><div class="n">6</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">0</div><div class="l">类</div></div>
+<div class="stat"><div class="n">39</div><div class="l">函数</div></div>
+</div><h2>函数 (39)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/GetElementRefOfOptionLikeT.html">GetElementRefOfOptionLikeT</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* GetElementRefOfOptionLikeT(IRBuilder2&amp; irBuilder, const CHIR::EnumType&amp; chirEnumType, bool isAntiOptionLike</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleApplyExpr.html">HandleApplyExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleApplyExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleBinaryExpression.html">HandleBinaryExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleBinaryExpression(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleBoxExpr.html">HandleBoxExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleBoxExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleConstantExpression.html">HandleConstantExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleConstantExpression(IRBuilder2&amp; irBuilder, const CHIR::Constant&amp; chirConst)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleDebugExpr.html">HandleDebugExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleDebugExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleExitExpression.html">HandleExitExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleExitExpression(IRBuilder2&amp; irBuilder, const CHIR::Exit&amp; exitExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleFieldExpr.html">HandleFieldExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleFieldExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleGetElementRef.html">HandleGetElementRef</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleGetElementRef(IRBuilder2&amp; irBuilder, const CHIR::GetElementRef&amp; getEleRef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleGetExceptionExpr.html">HandleGetExceptionExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleGetExceptionExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp;)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleGetRTTI.html">HandleGetRTTI</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleGetRTTI(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleGetRTTIStatic.html">HandleGetRTTIStatic</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleGetRTTIStatic(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleInstanceOfExpr.html">HandleInstanceOfExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleInstanceOfExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleIntrinsicExpr.html">HandleIntrinsicExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleIntrinsicExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleInvokeExpr.html">HandleInvokeExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleInvokeExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleInvokeStaticExpr.html">HandleInvokeStaticExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleInvokeStaticExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleLiteralValue.html">HandleLiteralValue</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleLiteralValue(IRBuilder2&amp; irBuilder, const CHIR::LiteralValue&amp; chirLiteral)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleLoadExpr.html">HandleLoadExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleLoadExpr(IRBuilder2&amp; irBuilder, const CHIR::Load&amp; load)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleMemoryExpression.html">HandleMemoryExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleMemoryExpression(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleNegExpression.html">HandleNegExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleNegExpression(IRBuilder2&amp; irBuilder, llvm::Value* value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleNonOverflowBinaryExpression.html">HandleNonOverflowBinaryExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleNonOverflowBinaryExpression(IRBuilder2&amp; irBuilder, const CHIRBinaryExprWrapper&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleNonOverflowUnaryExpression.html">HandleNonOverflowUnaryExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleNonOverflowUnaryExpression(IRBuilder2&amp; irBuilder, const CHIRUnaryExprWrapper&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleOthersExpression.html">HandleOthersExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleOthersExpression(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleRawArrayAllocateExpr.html">HandleRawArrayAllocateExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleRawArrayAllocateExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleRawArrayInitByValueExpr.html">HandleRawArrayInitByValueExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleRawArrayInitByValueExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleRawArrayLiteralInitExpr.html">HandleRawArrayLiteralInitExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleRawArrayLiteralInitExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleSpawnExpr.html">HandleSpawnExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleSpawnExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleStoreElementRef.html">HandleStoreElementRef</a></span>
+<div class="desc"></div>
+<div class="sig">void HandleStoreElementRef(IRBuilder2&amp; irBuilder, const CHIR::StoreElementRef&amp; storeElementRef)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleStoreExpr.html">HandleStoreExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleStoreExpr(IRBuilder2&amp; irBuilder, const CHIR::Store&amp; store)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleTerminatorExpression.html">HandleTerminatorExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleTerminatorExpression(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleTransformToConcreteExpr.html">HandleTransformToConcreteExpr</a></span>
+<div class="desc">变换</div>
+<div class="sig">llvm::Value* HandleTransformToConcreteExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleTransformToGenericExpr.html">HandleTransformToGenericExpr</a></span>
+<div class="desc">变换</div>
+<div class="sig">llvm::Value* HandleTransformToGenericExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleTupleExpr.html">HandleTupleExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleTupleExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleTypecastExpr.html">HandleTypecastExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleTypecastExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleUnBoxExpr.html">HandleUnBoxExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleUnBoxExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleUnBoxToRefExpr.html">HandleUnBoxToRefExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleUnBoxToRefExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleUnaryExpression.html">HandleUnaryExpression</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleUnaryExpression(IRBuilder2&amp; irBuilder, const CHIRUnaryExprWrapper&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleVArrayBuilderExpr.html">HandleVArrayBuilderExpr</a></span>
+<div class="desc">构建器</div>
+<div class="sig">llvm::Value* HandleVArrayBuilderExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/codegen/HandleVArrayExpr.html">HandleVArrayExpr</a></span>
+<div class="desc"></div>
+<div class="sig">llvm::Value* HandleVArrayExpr(IRBuilder2&amp; irBuilder, const CHIR::Expression&amp; chirExpr)</div></div><h2>源文件 (6)</h2><div class="fl"><div class="fi">src/CodeGen/Base/ExprDispatcher/BinaryExprDispatcher.cpp</div><div class="fi">src/CodeGen/Base/ExprDispatcher/ConstantExprDispatcher.cpp</div><div class="fi">src/CodeGen/Base/ExprDispatcher/MemoryExprDispatcher.cpp</div><div class="fi">src/CodeGen/Base/ExprDispatcher/OtherExprDispatcher.cpp</div><div class="fi">src/CodeGen/Base/ExprDispatcher/TerminatorExprDispatcher.cpp</div><div class="fi">src/CodeGen/Base/ExprDispatcher/UnaryExprDispatcher.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

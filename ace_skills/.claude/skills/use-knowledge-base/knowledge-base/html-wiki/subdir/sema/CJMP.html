@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CJMP - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / CJMP</div>
+<h1>CJMP</h1><div class="desc-badge">仓颉宏处理器 (Cangjie Macro Processor)，处理编译期宏展开</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">3</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">1</div><div class="l">类</div></div>
+<div class="stat"><div class="n">35</div><div class="l">函数</div></div>
+</div><h2>类 (1)</h2><div class="card">
+<h3><a href="../../class/sema/MPTypeCheckerImpl.html">MPTypeCheckerImpl</a></h3>
+<div class="desc">类型检查</div>
+<div class="meta">30 方法 · src/Sema/CJMP/MPTypeCheckerImpl.h</div></div><h2>函数 (35)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/AnnotationEquals.html">AnnotationEquals</a></span>
+<div class="desc"></div>
+<div class="sig">bool AnnotationEquals(const AST::Annotation&amp; a, const AST::Annotation&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CalculatedGenericConstraintsStr.html">CalculatedGenericConstraintsStr</a></span>
+<div class="desc"></div>
+<div class="sig">std::string CalculatedGenericConstraintsStr(const std::vector&lt;OwnedPtr&lt;GenericConstraint&gt;&gt;&amp; genericConstraints,
+    cons</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/Check4CommonInstanceVar.html">Check4CommonInstanceVar</a></span>
+<div class="desc"></div>
+<div class="sig">void Check4CommonInstanceVar(DiagnosticEngine&amp; diag, const Decl&amp; specificDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CheckFuncReturnType.html">CheckFuncReturnType</a></span>
+<div class="desc"></div>
+<div class="sig">static Ptr&lt;Ty&gt; CheckFuncReturnType(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectCJMPDecls.html">CollectCJMPDecls</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectCJMPDecls(Package&amp; pkg, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; commonDecls, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; specificDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CollectDecl.html">CollectDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectDecl(Ptr&lt;Decl&gt; decl, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; commonDecls, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; specificDecls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagNotMatchedCommonDecl.html">DiagNotMatchedCommonDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline void DiagNotMatchedCommonDecl(DiagnosticEngine &amp;diag, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagNotMatchedDecl.html">DiagNotMatchedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagNotMatchedDecl(DiagnosticEngine &amp;diag, const AST::Decl&amp; decl, const std::string&amp; p0, const std::string&amp; p2)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagNotMatchedSpecificDecl.html">DiagNotMatchedSpecificDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline void DiagNotMatchedSpecificDecl(DiagnosticEngine &amp;diag, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/DiagNotMatchedSuperType.html">DiagNotMatchedSuperType</a></span>
+<div class="desc"></div>
+<div class="sig">inline void DiagNotMatchedSuperType(DiagnosticEngine &amp;diag, const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FindAnnotation.html">FindAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;const AST::Annotation&gt; FindAnnotation(const AST::Decl&amp; decl, const AST::Annotation&amp; sample,
+    const std::unordered</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FormatAnnotationMismatchNote.html">FormatAnnotationMismatchNote</a></span>
+<div class="desc"></div>
+<div class="sig">std::string FormatAnnotationMismatchNote(const AST::Annotation&amp; anno)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FormatAnnotationMismatchNote.html">FormatAnnotationMismatchNote</a></span>
+<div class="desc"></div>
+<div class="sig">std::string FormatAnnotationMismatchNote(AnnotationKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/FuncArgEquals.html">FuncArgEquals</a></span>
+<div class="desc"></div>
+<div class="sig">bool FuncArgEquals(const AST::FuncArg&amp; a, const AST::FuncArg&amp; b)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GenericsCount.html">GenericsCount</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t GenericsCount(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTypeNameFromTy.html">GetTypeNameFromTy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTypeNameFromTy(const Ptr&lt;Ty&gt;&amp; ty, bool forCJMPMatch, const std::unordered_map&lt;Ptr&lt;Ty&gt;, unsigned&gt;&amp; generic</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/HasGeneralSubClass.html">HasGeneralSubClass</a></span>
+<div class="desc"></div>
+<div class="sig">bool HasGeneralSubClass(const AST::ClassDecl&amp; cls)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCommon.html">IsCommon</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCommon(const AST::Node&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCommonOrSpecific.html">IsCommonOrSpecific</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCommonOrSpecific(const Node&amp; node)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsEnumConstructor.html">IsEnumConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsEnumConstructor(const AST::Node&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsSpecialHandledAnnotation.html">IsSpecialHandledAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSpecialHandledAnnotation(const Annotation&amp; anno)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsUnsupported.html">IsUnsupported</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsUnsupported(const Annotation&amp; anno)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IterateToplevelDecls.html">IterateToplevelDecls</a></span>
+<div class="desc"></div>
+<div class="sig"> IterateToplevelDecls(pkg, [this](auto&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MatchAnnotationsFromSource.html">MatchAnnotationsFromSource</a></span>
+<div class="desc">Matches annotations from source declaration to target declaration.  This helper function performs the core annotation matching logic for one direction (either common→specific or specific→common). It iterates through all annotations on the source declaration and attempts to find matching annotations on the target declaration, reporting mismatches when found</div>
+<div class="sig">bool MatchAnnotationsFromSource(const AST::Decl&amp; source, const AST::Decl&amp; target,
+    std::unordered_set&lt;Ptr&lt;const AST::</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MatchNominativeDecl.html">MatchNominativeDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool MatchNominativeDecl(DiagnosticEngine &amp;diag, Decl &amp;commonDecl, Decl&amp; specificDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MergeCommonIntoSpecific.html">MergeCommonIntoSpecific</a></span>
+<div class="desc"></div>
+<div class="sig">void MergeCommonIntoSpecific(DiagnosticEngine&amp; diag, Decl&amp; commonDecl, Decl&amp; specificDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/MustMatchWithPlatform.html">MustMatchWithPlatform</a></span>
+<div class="desc"></div>
+<div class="sig">bool MustMatchWithPlatform(const Decl&amp; decl, const bool compilingCommon)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/NeedToReportMissingBody.html">NeedToReportMissingBody</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedToReportMissingBody(const Decl&amp; common, const Decl&amp; specific)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PostCheckDeprecatedAnnotation.html">PostCheckDeprecatedAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">bool PostCheckDeprecatedAnnotation(const AST::Decl&amp; specific, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PostCheckNonSerializedAnnotations.html">PostCheckNonSerializedAnnotations</a></span>
+<div class="desc">序列化</div>
+<div class="sig">bool PostCheckNonSerializedAnnotations(const AST::Decl&amp; common, const AST::Decl&amp; specific, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PropagateAttributeAnnotations.html">PropagateAttributeAnnotations</a></span>
+<div class="desc">Propagates @Attribute annotations from common declarations to specific declarations.  @Attribute annotations are handled via propagation rather than matching since they don&#x27;t have corresponding attributes for comparison. This function copies all @Attribute annotations from the common declaration to the specific declaration.  @note Only @Attribute annotations with &quot;TEST_REGISTER&quot; are serialized for now. The other @Attribute annotations are not serialized and will be silently ignored. In order to make it work, the proper serialization support needs to be implemented</div>
+<div class="sig">void PropagateAttributeAnnotations(const AST::Decl&amp; common, AST::Decl&amp; specific)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/PropagateDeprecatedAnnotations.html">PropagateDeprecatedAnnotations</a></span>
+<div class="desc">Propagates deprecation annotations from common declarations to specific declarations.  This function implements the CJMP rule that specific declarations implicitly inherit deprecation annotations from their corresponding common declarations. It only copies the @Deprecated annotation if the common declaration has one and the specific declaration doesn&#x27;t already have one</div>
+<div class="sig">void PropagateDeprecatedAnnotations(const AST::Decl&amp; common, AST::Decl&amp; specific)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ReportAnnotationMismatch.html">ReportAnnotationMismatch</a></span>
+<div class="desc"></div>
+<div class="sig">void ReportAnnotationMismatch(const AST::Annotation&amp; anno, const AST::Decl&amp; decl, DiagnosticEngine&amp; diag)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateDeclMap.html">UpdateDeclMap</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateDeclMap(DiagnosticEngine&amp; diag, ASTContext&amp; ctx, Ptr&lt;ExtendDecl&gt;&amp; ed)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/UpdateVarDependencies.html">UpdateVarDependencies</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateVarDependencies(const Decl&amp; decl)</div></div><h2>源文件 (3)</h2><div class="fl"><div class="fi">src/Sema/CJMP/CheckCJMP.cpp</div><div class="fi">src/Sema/CJMP/CheckCJMPAnnotations.cpp</div><div class="fi">src/Sema/CJMP/MPTypeCheckerImpl.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

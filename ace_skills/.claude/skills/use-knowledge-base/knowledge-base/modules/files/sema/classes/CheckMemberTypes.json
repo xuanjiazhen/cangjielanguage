@@ -1,0 +1,79 @@
+{
+  "moduleId": "sema",
+  "className": "CheckMemberTypes",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/TypeCheck/Handlers.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Handler<CheckMemberTypes",
+    "TypeCheckContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncTypes",
+      "signature": "void CheckFuncTypes(AST::FuncDecl& fd, TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncParamTypes",
+      "signature": "void CheckFuncParamTypes(AST::FuncDecl& fd, TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckFuncRetType",
+      "signature": "void CheckFuncRetType(AST::FuncDecl& fd, TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckPropTypes",
+      "signature": "void CheckPropTypes(AST::PropDecl& pd, TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckVarTypes",
+      "signature": "void CheckVarTypes(AST::VarDecl& vd, TypeCheckContext& ctx)",
+      "description": "",
+      "visibility": "private",
+      "line": 69,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDeclInteropName",
+      "signature": "std::string GetDeclInteropName()",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 55
+}

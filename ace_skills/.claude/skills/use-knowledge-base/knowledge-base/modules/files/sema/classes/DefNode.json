@@ -1,0 +1,14 @@
+{
+  "moduleId": "sema",
+  "className": "DefNode",
+  "type": "struct",
+  "headerFile": "",
+  "implFiles": [
+    "src/Sema/LegalityOfUsage/GlobalVarChecker.cpp"
+  ],
+  "description": "A `DefNode` is a wrapper of `VarDecl` with `UseEdge`s. The `visitOrder` field ensures that: if two variable `a` and `b` are defined in the same file and `a` is defined first; then, `a.visitOrder` < `b.visitOrder`.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [],
+  "line": 142
+}

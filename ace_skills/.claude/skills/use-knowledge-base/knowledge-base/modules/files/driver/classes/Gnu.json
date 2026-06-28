@@ -1,0 +1,195 @@
+{
+  "moduleId": "driver",
+  "className": "Gnu",
+  "type": "class",
+  "headerFile": "src/Driver/Toolchains/Gnu.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ToolChain"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "ToolChain",
+      "signature": ": ToolChain(driver, driverOptions, backendCmds)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Gnu",
+      "signature": "~Gnu() override = default",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGccLibFile",
+      "signature": "std::string GetGccLibFile(const std::string& filename, const std::string& gccLibPath) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEmulation",
+      "signature": "virtual std::string GetEmulation() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetGccCrtFilePair",
+      "signature": "virtual std::pair<std::string, std::string> GetGccCrtFilePair() const",
+      "description": "",
+      "visibility": "protected",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "PrepareDependencyPath",
+      "signature": "bool PrepareDependencyPath() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessGeneration",
+      "signature": "bool ProcessGeneration(std::vector<TempFileInfo>& objFiles) override",
+      "description": "",
+      "visibility": "protected",
+      "line": 43,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PerformPartialLinkAndContinue",
+      "signature": "bool PerformPartialLinkAndContinue(std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateGCCLibPath",
+      "signature": "virtual std::string GenerateGCCLibPath(const std::pair<std::string, std::string>& gccCrtFilePair) const",
+      "description": "",
+      "visibility": "protected",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateArchiveTool",
+      "signature": "virtual void GenerateArchiveTool(const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "SearchClangLibrary",
+      "signature": "std::optional<std::string> SearchClangLibrary(const std::string libName, const std::string libSuffix)",
+      "description": "",
+      "visibility": "protected",
+      "line": 50,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleSanitizer",
+      "signature": "void HandleSanitizer(Tool& tool, const std::string& cangjieLibPath, const std::string& gccLibPath)",
+      "description": "",
+      "visibility": "protected",
+      "line": 51,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleSanitizerDependencies",
+      "signature": "virtual void HandleSanitizerDependencies(Tool& tool)",
+      "description": "",
+      "visibility": "protected",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "HandleLibrarySearchPaths",
+      "signature": "virtual void HandleLibrarySearchPaths(Tool& tool, const std::string& cangjieLibPath)",
+      "description": "",
+      "visibility": "protected",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "InitializeLibraryPaths",
+      "signature": "void InitializeLibraryPaths() override",
+      "description": "",
+      "visibility": "protected",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddCRuntimeLibraryPaths",
+      "signature": "virtual void AddCRuntimeLibraryPaths()",
+      "description": "",
+      "visibility": "protected",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AddSystemLibraryPaths",
+      "signature": "virtual void AddSystemLibraryPaths()",
+      "description": "",
+      "visibility": "protected",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GenerateLinking",
+      "signature": "virtual bool GenerateLinking(const std::vector<TempFileInfo>& objFiles)",
+      "description": "",
+      "visibility": "protected",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "HandleAsanDependencies",
+      "signature": "void HandleAsanDependencies(Tool& tool, const std::string& cangjieLibPath, const std::string& gccLibPath)",
+      "description": "",
+      "visibility": "private",
+      "line": 75,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HandleHwasanDependencies",
+      "signature": "void HandleHwasanDependencies(Tool& tool, const std::string& cangjieLibPath)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

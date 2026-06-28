@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformation - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / Transformation</div>
+<h1>Transformation</h1><div class="desc-badge">CHIR 变换 pass，包括虚表生成、闭包转换等结构变换</div><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a></div><div class="stats">
+<div class="stat"><div class="n">13</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">8</div><div class="l">类</div></div>
+<div class="stat"><div class="n">72</div><div class="l">函数</div></div>
+</div><h2>子目录</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="Transformation_GenerateVTable.html">GenerateVTable</a></h3>
+<div class="desc">虚函数表生成，为类层次结构构建虚表布局</div>
+<div class="meta"><span>10 文件</span><span>8 类</span></div></div></div><h2>类 (8)</h2><div class="card">
+<h3><a href="../../class/chir/BoxRecursionValueType.html">BoxRecursionValueType</a></h3>
+<div class="desc">CHIR Normal Pass: add box and unbox between of several certain expressions, such as GetElementRef, tuple.</div>
+<div class="meta">5 方法 · include/cangjie/CHIR/Transformation/BoxRecursionValueType.h</div></div><div class="card">
+<h3><a href="../../class/chir/ClosureConversion.html">ClosureConversion</a></h3>
+<div class="desc">CHIR Normal Pass: mainly change lambda to normal global func and deal with related issues.</div>
+<div class="meta">68 方法 · include/cangjie/CHIR/Transformation/ClosureConversion.h</div></div><div class="card">
+<h3><a href="../../class/chir/FlatForInExpr.html">FlatForInExpr</a></h3>
+<div class="desc">CHIR normaol Pass: mainly flat ForIn Expression, generate standard CHIR IR to replace ForIn Expr.</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Transformation/FlatForInExpr.h</div></div><div class="card">
+<h3><a href="../../class/chir/MarkClassHasInited.html">MarkClassHasInited</a></h3>
+<div class="desc">CHIR normal Pass: add has invited flag to class which has finalizer, in case of finalize before init.</div>
+<div class="meta">6 方法 · include/cangjie/CHIR/Transformation/MarkClassHasInited.h</div></div><div class="card">
+<h3><a href="../../class/chir/NoSideEffectMarker.html">NoSideEffectMarker</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Transformation/NoSideEffectMarker.h</div></div><div class="card">
+<h3><a href="../../class/chir/ReplaceSrcCodeImportedVal.html">ReplaceSrcCodeImportedVal</a></h3>
+<div class="desc"></div>
+<div class="meta">2 方法 · include/cangjie/CHIR/Transformation/ReplaceSrcCodeImportedVal.h</div></div><div class="card">
+<h3><a href="../../class/chir/SanitizerCoverage.html">SanitizerCoverage</a></h3>
+<div class="desc">CHIR Normal Pass: add sanitizer coverage code to certain code, such as compare, switch, etc.</div>
+<div class="meta">31 方法 · include/cangjie/CHIR/Transformation/SanitizerCoverage.h</div></div><div class="card">
+<h3><a href="../../class/chir/UpdateMemberVarPath.html">UpdateMemberVarPath</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 · include/cangjie/CHIR/Transformation/UpdateMemberVarPath.h</div></div><h2>函数 (72)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/chir/AddTypeCastForOperand.html">AddTypeCastForOperand</a></span>
+<div class="desc"></div>
+<div class="sig">void AddTypeCastForOperand(const std::pair&lt;Expression*, std::vector&lt;size_t&gt;&gt;&amp; e, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ApplyNeedConvertToInvoke.html">ApplyNeedConvertToInvoke</a></span>
+<div class="desc"></div>
+<div class="sig">bool ApplyNeedConvertToInvoke(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ApplyWithExceptionNeedConvertToInvokeWithException.html">ApplyWithExceptionNeedConvertToInvokeWithException</a></span>
+<div class="desc"></div>
+<div class="sig">bool ApplyWithExceptionNeedConvertToInvokeWithException(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BoxNeedConvertToTypeCast.html">BoxNeedConvertToTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">bool BoxNeedConvertToTypeCast(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BoxStoreElementRefSrcValueIfNeed.html">BoxStoreElementRefSrcValueIfNeed</a></span>
+<div class="desc"></div>
+<div class="sig">void BoxStoreElementRefSrcValueIfNeed(StoreElementRef&amp; ser, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/BoxTupleOpIfNeed.html">BoxTupleOpIfNeed</a></span>
+<div class="desc"></div>
+<div class="sig">void BoxTupleOpIfNeed(Tuple&amp; tuple, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CastEnumTypeToTupleWithBoxArg.html">CastEnumTypeToTupleWithBoxArg</a></span>
+<div class="desc"></div>
+<div class="sig">void CastEnumTypeToTupleWithBoxArg(TypeCast&amp; typecast, const std::vector&lt;size_t&gt;&amp; path, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CastTypeFromAutoEnvRefToFuncType.html">CastTypeFromAutoEnvRefToFuncType</a></span>
+<div class="desc"></div>
+<div class="sig">Value* CastTypeFromAutoEnvRefToFuncType(FuncType&amp; srcFuncType, Value&amp; autoEnvObj,
+    Expression&amp; user, const std::vecto</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CollectNestedLambdaExpr.html">CollectNestedLambdaExpr</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectNestedLambdaExpr(const Lambda&amp; root, std::vector&lt;Lambda*&gt;&amp; nestedFuncs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateGenericTypeParamForAutoEnvImplDef.html">CreateGenericTypeParamForAutoEnvImplDef</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;GenericType*&gt; CreateGenericTypeParamForAutoEnvImplDef(const Value&amp; srcFunc, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateMemberApply.html">CreateMemberApply</a></span>
+<div class="desc">创建</div>
+<div class="sig">Ptr&lt;Apply&gt; CreateMemberApply(Ptr&lt;Type&gt; resultTy, Ptr&lt;Value&gt; callee, Ptr&lt;Type&gt; thisType,
+    const std::vector&lt;Value*&gt;&amp; a</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateNonMemberApply.html">CreateNonMemberApply</a></span>
+<div class="desc">创建</div>
+<div class="sig">Ptr&lt;Apply&gt; CreateNonMemberApply(Ptr&lt;Type&gt; resultTy, Ptr&lt;Value&gt; callee, const std::vector&lt;Value*&gt;&amp; args,
+    Ptr&lt;Block&gt; p</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/CreateVirtualFuncInAutoEnvBaseDef.html">CreateVirtualFuncInAutoEnvBaseDef</a></span>
+<div class="desc">创建</div>
+<div class="sig">void CreateVirtualFuncInAutoEnvBaseDef(ClassDef&amp; autoEnvBaseDef,
+    const std::string&amp; funcName, const std::vector&lt;Type</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FieldAndTypeCastNeedUnBox.html">FieldAndTypeCastNeedUnBox</a></span>
+<div class="desc"></div>
+<div class="sig">bool FieldAndTypeCastNeedUnBox(Field&amp; field, std::unordered_map&lt;TypeCast*, std::vector&lt;size_t&gt;&gt;&amp; collected, CHIRBuilder&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FieldRetValNeedWrapper.html">FieldRetValNeedWrapper</a></span>
+<div class="desc"></div>
+<div class="sig">bool FieldRetValNeedWrapper(const Field&amp; e, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/FuncTypeHasGenericT.html">FuncTypeHasGenericT</a></span>
+<div class="desc"></div>
+<div class="sig">bool FuncTypeHasGenericT(const FuncBase&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GenerateSrcCodeIdentifier.html">GenerateSrcCodeIdentifier</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GenerateSrcCodeIdentifier(Value&amp; memberVar)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetAllGenericType.html">GetAllGenericType</a></span>
+<div class="desc"></div>
+<div class="sig">void GetAllGenericType(Type&amp; type, std::vector&lt;Type*&gt;&amp; result)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetEntryBlock.html">GetEntryBlock</a></span>
+<div class="desc"></div>
+<div class="sig">Block* GetEntryBlock(const ForIn&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFieldBaseType.html">GetFieldBaseType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetFieldBaseType(const Value&amp; base)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncGenericTypeParamNum.html">GetFuncGenericTypeParamNum</a></span>
+<div class="desc"></div>
+<div class="sig">size_t GetFuncGenericTypeParamNum(const Value&amp; srcFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetFuncTypeWithoutThisPtrFromAutoEnvType.html">GetFuncTypeWithoutThisPtrFromAutoEnvType</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* GetFuncTypeWithoutThisPtrFromAutoEnvType(ClassType&amp; autoEnvType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetInstTypeParamsForCustomTypeDef.html">GetInstTypeParamsForCustomTypeDef</a></span>
+<div class="desc">`givInstTypes` store all instantiated info, we need to know what CustomTypeDef&#x27;s generic params are instantiated. extend def is different with other CustomTypeDefs, let&#x27;s view some cases case 1: class A&lt;X, Y, Z&gt; {} extend&lt;T1, T2, T3&gt; A&lt;T2, T1, Option&lt;T3&gt;&gt; {} if there is a type `A&lt;Bool, Int32, Option&lt;Unit&gt;&gt;`, we need to know T1 is Int32, T2 is Bool, T3 is Unit so return value is expected to be vector{Int32, Bool, Unit}  case 2: extend CPointer&lt;Bool&gt; {} there isn&#x27;t generic type param in extend def, so if we meet type `CPointer&lt;Bool&gt;`, so return value is expected to be an empty vector  case 3: if extended type in extend def is not matched with input type, core dump will come that means if extend def is `extend CPointer&lt;Bool&gt; {}`, its extended type is `CPointer&lt;Bool&gt;`, but we set `CPointer&lt;Int32&gt;` as input(`givInstTypes` is {Int32, ...}), ir must be wrong</div>
+<div class="sig">std::vector&lt;Type*&gt; GetInstTypeParamsForCustomTypeDef(const std::vector&lt;Type*&gt;&amp; givInstTypes, const Value&amp; srcFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetMethodTypeInAutoEnvGenericDef.html">GetMethodTypeInAutoEnvGenericDef</a></span>
+<div class="desc"></div>
+<div class="sig">FuncType* GetMethodTypeInAutoEnvGenericDef(const ClassDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetStringSanConvFunc.html">GetStringSanConvFunc</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;std::string&gt; GetStringSanConvFunc(MemCmpType cmpType, const std::string&amp; funcName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetTargetType.html">GetTargetType</a></span>
+<div class="desc"></div>
+<div class="sig">Type* GetTargetType(Type&amp; baseType, const std::vector&lt;uint64_t&gt;&amp; path, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetTraceCompareSyscallName.html">GetTraceCompareSyscallName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetTraceCompareSyscallName(const BinaryExpression&amp; binaryOp)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/GetTraceCompareType.html">GetTraceCompareType</a></span>
+<div class="desc"></div>
+<div class="sig">Type::TypeKind GetTraceCompareType(Type::TypeKind kind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InsertUnBoxAfterField.html">InsertUnBoxAfterField</a></span>
+<div class="desc"></div>
+<div class="sig">void InsertUnBoxAfterField(Field&amp; field, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/InstantiateAutoEnvBaseType.html">InstantiateAutoEnvBaseType</a></span>
+<div class="desc"></div>
+<div class="sig">ClassType* InstantiateAutoEnvBaseType(ClassDef&amp; autoEnvBaseDef, const FuncType&amp; funcType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsAutoEnvGenericType.html">IsAutoEnvGenericType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsAutoEnvGenericType(const Type&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCFuncOrInCFunc.html">IsCFuncOrInCFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCFuncOrInCFunc(const Lambda&amp; srcFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsCalleeOfApply.html">IsCalleeOfApply</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCalleeOfApply(const Expression&amp; user, const Value&amp; op)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsEmptyInitFunc.html">IsEmptyInitFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsEmptyInitFunc(Func&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsExpectedValueType.html">IsExpectedValueType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsExpectedValueType(const Type&amp; expectedValueType,
+    Type&amp; curType, CHIRBuilder&amp; builder, bool doCheck, std::unor</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsMutableVarType.html">IsMutableVarType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsMutableVarType(const Value&amp; value)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/IsRecursionType.html">IsRecursionType</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsRecursionType(Type&amp; specifiedType, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LeftIsBoxTypeOfRight.html">LeftIsBoxTypeOfRight</a></span>
+<div class="desc"></div>
+<div class="sig">bool LeftIsBoxTypeOfRight(const Type&amp; left, const Type&amp; right)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/LiftCustomDefType.html">LiftCustomDefType</a></span>
+<div class="desc"></div>
+<div class="sig">void LiftCustomDefType(CustomTypeDef&amp; def, TypeConverterForCC&amp; converter)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MoveBlocksToParentBG.html">MoveBlocksToParentBG</a></span>
+<div class="desc"></div>
+<div class="sig">void MoveBlocksToParentBG(const ForIn&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/MoveExpressionAfterForIn.html">MoveExpressionAfterForIn</a></span>
+<div class="desc">Move expressions in this block after the ForIn to a new block. The new block will serve as the common block to jump to after the ForIn is executed in CFG.</div>
+<div class="sig">Block* MoveExpressionAfterForIn(CHIRBuilder&amp; builder, ExprIt it, ExprIt end)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/NeedAddThisType.html">NeedAddThisType</a></span>
+<div class="desc"></div>
+<div class="sig">bool NeedAddThisType(const Value&amp; srcFunc)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/OperandNeedTypeCast.html">OperandNeedTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;size_t&gt; OperandNeedTypeCast(const std::vector&lt;Value*&gt;&amp; args, const std::vector&lt;Type*&gt;&amp; paramTypes, size_t of</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintGlobalFuncInfo.html">PrintGlobalFuncInfo</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintGlobalFuncInfo(const CHIR::Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintImportedFuncInfo.html">PrintImportedFuncInfo</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintImportedFuncInfo(const ImportedFunc&amp; func)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintMutableVarInfo.html">PrintMutableVarInfo</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintMutableVarInfo(const CHIR::Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/PrintNestedFuncInfo.html">PrintNestedFuncInfo</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintNestedFuncInfo(const CHIR::Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RemoveFromPackage.html">RemoveFromPackage</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveFromPackage(Package&amp; package,
+    const std::unordered_set&lt;Func*&gt;&amp; toBeRemovedFuncs, const std::unordered_set</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/RemoveGetInstantiateValue.html">RemoveGetInstantiateValue</a></span>
+<div class="desc"></div>
+<div class="sig">void RemoveGetInstantiateValue(std::vector&lt;Expression*&gt;&amp; maybeGetInsValue)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceCustomTypeDefAndExtendVtable.html">ReplaceCustomTypeDefAndExtendVtable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">void ReplaceCustomTypeDefAndExtendVtable(CustomTypeDef&amp; def, const std::unordered_map&lt;Value*, Value*&gt;&amp; symbol)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceCustomTypeDefVtable.html">ReplaceCustomTypeDefVtable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">void ReplaceCustomTypeDefVtable(CustomTypeDef&amp; def, const std::unordered_map&lt;Value*, Value*&gt;&amp; symbol)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceEnvVarWithMemberVar.html">ReplaceEnvVarWithMemberVar</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceEnvVarWithMemberVar(const std::vector&lt;Value*&gt;&amp; capturedValues,
+    Expression* firstExpr, Func&amp; globalFunc, </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceExitWithGoto.html">ReplaceExitWithGoto</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceExitWithGoto(CHIRBuilder&amp; builder, const BlockGroup&amp; src, Block&amp; target)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceMethodAndStaticVar.html">ReplaceMethodAndStaticVar</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceMethodAndStaticVar(const std::unordered_map&lt;CustomTypeDef*, std::unordered_map&lt;Value*, Value*&gt;&gt;&amp; replaceTabl</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceOperandWithAutoEnvWrapperClass.html">ReplaceOperandWithAutoEnvWrapperClass</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceOperandWithAutoEnvWrapperClass(Value&amp; op, Value&amp; autoEnvWrapperClass, const std::unordered_set&lt;Expression*&gt;&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceParentAndSubClassVtable.html">ReplaceParentAndSubClassVtable</a></span>
+<div class="desc">虚函数表</div>
+<div class="sig">void ReplaceParentAndSubClassVtable(CustomTypeDef&amp; def, const std::unordered_map&lt;Value*, Value*&gt;&amp; symbol,
+    const std:</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/ReplaceThisTypeInApplyAndInvoke.html">ReplaceThisTypeInApplyAndInvoke</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceThisTypeInApplyAndInvoke(Lambda&amp; nestedFunc, const std::vector&lt;GenericType*&gt;&amp; genericTypeParams, CHIRBuilder</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetAutoEnvBaseDefAttr.html">SetAutoEnvBaseDefAttr</a></span>
+<div class="desc"></div>
+<div class="sig">void SetAutoEnvBaseDefAttr(ClassDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetAutoEnvImplDefAttr.html">SetAutoEnvImplDefAttr</a></span>
+<div class="desc"></div>
+<div class="sig">void SetAutoEnvImplDefAttr(ClassDef&amp; def)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetLiftedLambdaAttr.html">SetLiftedLambdaAttr</a></span>
+<div class="desc"></div>
+<div class="sig">void SetLiftedLambdaAttr(Func&amp; func, Lambda&amp; lambda)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/SetMemberMethodAttr.html">SetMemberMethodAttr</a></span>
+<div class="desc"></div>
+<div class="sig">void SetMemberMethodAttr(Func&amp; func, bool isConst)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TypeCastNeedConvertToBox.html">TypeCastNeedConvertToBox</a></span>
+<div class="desc"></div>
+<div class="sig">bool TypeCastNeedConvertToBox(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/TypeCastNeedConvertToUnBox.html">TypeCastNeedConvertToUnBox</a></span>
+<div class="desc"></div>
+<div class="sig">bool TypeCastNeedConvertToUnBox(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/UnBoxFieldResIfNeed.html">UnBoxFieldResIfNeed</a></span>
+<div class="desc"></div>
+<div class="sig">void UnBoxFieldResIfNeed(Field&amp; field, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/UnBoxGetElementRefResIfNeed.html">UnBoxGetElementRefResIfNeed</a></span>
+<div class="desc"></div>
+<div class="sig">void UnBoxGetElementRefResIfNeed(GetElementRef&amp; ger, CHIRBuilder&amp; builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/UnBoxNeedConvertToTypeCast.html">UnBoxNeedConvertToTypeCast</a></span>
+<div class="desc"></div>
+<div class="sig">bool UnBoxNeedConvertToTypeCast(Expression&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/builder.html">builder</a></span>
+<div class="desc">构建器</div>
+<div class="sig">: builder(builder)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">*     func foo(a: T)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/foo.html">foo</a></span>
+<div class="desc"></div>
+<div class="sig">replaced to types declared in current scope
+            func foo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/goo.html">goo</a></span>
+<div class="desc"></div>
+<div class="sig">*      func goo()</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/srcCodeImportedFuncs.html">srcCodeImportedFuncs</a></span>
+<div class="desc"></div>
+<div class="sig"> srcCodeImportedFuncs(srcCodeImportedFuncs)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/chir/zoo.html">zoo</a></span>
+<div class="desc"></div>
+<div class="sig">*  func zoo(t:autoEnv_inst_Int64_Unit)</div></div><h2>源文件 (13)</h2><div class="fl"><div class="fi">include/cangjie/CHIR/Transformation/BoxRecursionValueType.h</div><div class="fi">include/cangjie/CHIR/Transformation/ClosureConversion.h</div><div class="fi">include/cangjie/CHIR/Transformation/FlatForInExpr.h</div><div class="fi">include/cangjie/CHIR/Transformation/MarkClassHasInited.h</div><div class="fi">include/cangjie/CHIR/Transformation/NoSideEffectMarker.h</div><div class="fi">include/cangjie/CHIR/Transformation/ReplaceSrcCodeImportedVal.h</div><div class="fi">include/cangjie/CHIR/Transformation/SanitizerCoverage.h</div><div class="fi">include/cangjie/CHIR/Transformation/UpdateMemberVarPath.h</div><div class="fi">src/CHIR/Transformation/BoxRecursionValueType.cpp</div><div class="fi">src/CHIR/Transformation/ClosureConversion.cpp</div><div class="fi">src/CHIR/Transformation/FlatForInExpr.cpp</div><div class="fi">src/CHIR/Transformation/ReplaceSrcCodeImportedVal.cpp</div><div class="fi">src/CHIR/Transformation/SanitizerCoverage.cpp</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

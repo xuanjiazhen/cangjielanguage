@@ -1,0 +1,143 @@
+{
+  "moduleId": "chir",
+  "className": "Terminator",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "Terminator class in CHIR. Terminator is also an expression, but it can only be at the end of one block",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "Block"
+  ],
+  "methods": [
+    {
+      "name": "GetOperands",
+      "signature": "std::vector<Value*> GetOperands() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOperand",
+      "signature": "Value* GetOperand(size_t idx) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumOfOperands",
+      "signature": "size_t GetNumOfOperands() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumOfSuccessor",
+      "signature": "size_t GetNumOfSuccessor() const",
+      "description": "",
+      "visibility": "public",
+      "line": 54,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuccessor",
+      "signature": "Block* GetSuccessor(size_t index) const",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceSuccessor",
+      "signature": "void ReplaceSuccessor(Block& oldSuccessor, Block& newSuccessor)",
+      "description": "Replace `oldSuccessor` with `newSuccessor`",
+      "visibility": "public",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceSuccessor",
+      "signature": "void ReplaceSuccessor(size_t index, Block& newSuccessor)",
+      "description": "Replaced the successor of this terminator",
+      "visibility": "public",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuccessors",
+      "signature": "const std::vector<Block*> GetSuccessors() const",
+      "description": "",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceWith",
+      "signature": "void ReplaceWith(Expression& newTerminator) override",
+      "description": "",
+      "visibility": "public",
+      "line": 79,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveSelfFromBlock",
+      "signature": "void RemoveSelfFromBlock() override",
+      "description": "Break all connection with its parent and operands that means you can not get its parent and operands any more, and you can not get this terminator by its parent and its operands, too. But we don't free this terminator's memory",
+      "visibility": "public",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~Terminator",
+      "signature": "~Terminator() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 91,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AppendSuccessor",
+      "signature": "void AppendSuccessor(Block& block)",
+      "description": "",
+      "visibility": "protected",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFirstSuccessorIndex",
+      "signature": "size_t GetFirstSuccessorIndex() const",
+      "description": "Get first successor's index in operands.  in another sense, return the num of operand(does not include successors).  NOTE: because returned value is constant, call this function only after Terminator's full initialization(operand and successor are properly set)",
+      "visibility": "protected",
+      "line": 103,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LetSuccessorsRemoveCurBlock",
+      "signature": "void LetSuccessorsRemoveCurBlock() const",
+      "description": "",
+      "visibility": "private",
+      "line": 106,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 38
+}

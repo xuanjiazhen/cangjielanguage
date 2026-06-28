@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SanitizerCoverage - CHIR (高级IR) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html" class="active">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/chir.html">CHIR (高级IR)</a> / <a href="../../subdir/chir/Transformation.html">Transformation</a> / SanitizerCoverage</div>
+<h1>SanitizerCoverage</h1><p>CHIR Normal Pass: add sanitizer coverage code to certain code, such as compare, switch, etc.</p><div class="meta">模块: <a href="../../module/chir.html">CHIR (高级IR)</a> · 文件: include/cangjie/CHIR/Transformation/SanitizerCoverage.h</div><h2>Public 方法 (2)</h2><div class="mi pub" id="RunOnPackage">
+<span class="nm">RunOnPackage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Main process to insert sanitizer coverage code</div>
+<div class="sig">bool RunOnPackage(const Ptr&lt;const Package&gt;&amp; package, DiagAdapter&amp; diag, bool isDebug)</div>
+
+</div><div class="mi pub" id="SanitizerCoverage">
+<span class="nm">SanitizerCoverage</span> <span class="tag tag-pub">public</span>
+<div class='desc'>constructor to insert sanitizer coverage code</div>
+<div class="sig">explicit SanitizerCoverage(const GlobalOptions&amp; option, CHIRBuilder&amp; builder)</div>
+
+</div><h2>Private 方法 (29)</h2><div class="mi priv" id="CastArrayListToArray">
+<span class="nm">CastArrayListToArray</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;Value*, Value*&gt; CastArrayListToArray(Value&amp; oper1, Value&amp; oper2, Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="CheckSancovOption">
+<span class="nm">CheckSancovOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool CheckSancovOption(DiagAdapter&amp; diag) const</div>
+
+</div><div class="mi priv" id="CreateArrayForSwitchCaseList">
+<span class="nm">CreateArrayForSwitchCaseList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">RawArrayAllocate* CreateArrayForSwitchCaseList(MultiBranch&amp; multiBranch)</div>
+
+</div><div class="mi priv" id="CreateArrayInitFunc">
+<span class="nm">CreateArrayInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* CreateArrayInitFunc(const std::string&amp; initItemName, Type&amp; initType)</div>
+
+</div><div class="mi priv" id="CreateInitFunc">
+<span class="nm">CreateInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* CreateInitFunc(const std::string&amp; name, FuncType&amp; funcType, const DebugLocation&amp; loc)</div>
+
+</div><div class="mi priv" id="CreateOneCPointFromList">
+<span class="nm">CreateOneCPointFromList</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Expression* CreateOneCPointFromList(Value&amp; array, Apply&amp; apply, Type&amp; elementType, Type&amp; startType)</div>
+
+</div><div class="mi priv" id="CreatePCTableInitFunc">
+<span class="nm">CreatePCTableInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Func* CreatePCTableInitFunc()</div>
+
+</div><div class="mi priv" id="CreateRawDataAcquire">
+<span class="nm">CreateRawDataAcquire</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Intrinsic* CreateRawDataAcquire(const Expression&amp; dataList, Type&amp; elementType) const</div>
+
+</div><div class="mi priv" id="CreateRawDataAcquire">
+<span class="nm">CreateRawDataAcquire</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">Intrinsic* CreateRawDataAcquire(Type&amp; type, const std::vector&lt;Value*&gt;&amp; list, Value&amp; size, Block&amp; block)</div>
+
+</div><div class="mi priv" id="CreateTopLevelInitFunc">
+<span class="nm">CreateTopLevelInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void CreateTopLevelInitFunc(const std::vector&lt;Func*&gt;&amp; initFuncs, const Func&amp; globalInitFunc)</div>
+
+</div><div class="mi priv" id="GenerateArrayCmp">
+<span class="nm">GenerateArrayCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Value*&gt; GenerateArrayCmp(const std::string&amp; fuzzName, Value&amp; oper1, Value&amp; oper2, Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="GenerateCStringMemCmp">
+<span class="nm">GenerateCStringMemCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Value*&gt; GenerateCStringMemCmp(const std::string&amp; fuzzName, Value&amp; oper1, Value&amp; oper2, Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="GenerateCoverageCallByOption">
+<span class="nm">GenerateCoverageCallByOption</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GenerateCoverageCallByOption(const DebugLocation&amp; loc, bool isDebug, Block* parent)</div>
+
+</div><div class="mi priv" id="GenerateGlobalVar">
+<span class="nm">GenerateGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">GlobalVar* GenerateGlobalVar(const std::string&amp; globalVarName, const DebugLocation&amp; loc, Type&amp; globalType)</div>
+
+</div><div class="mi priv" id="GenerateInitFunc">
+<span class="nm">GenerateInitFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void GenerateInitFunc(const Func&amp; globalInitFunc, bool isDebug)</div>
+
+</div><div class="mi priv" id="GenerateInline8bitExpr">
+<span class="nm">GenerateInline8bitExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GenerateInline8bitExpr(const DebugLocation&amp; loc, bool isDebug, Block* parent)</div>
+
+</div><div class="mi priv" id="GenerateInlineBoolExpr">
+<span class="nm">GenerateInlineBoolExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GenerateInlineBoolExpr(const DebugLocation&amp; loc, bool isDebug, Block* parent)</div>
+
+</div><div class="mi priv" id="GeneratePCGuardExpr">
+<span class="nm">GeneratePCGuardExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GeneratePCGuardExpr(const DebugLocation&amp; loc, bool isDebug, Block* parent)</div>
+
+</div><div class="mi priv" id="GenerateStackDepthExpr">
+<span class="nm">GenerateStackDepthExpr</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Expression*&gt; GenerateStackDepthExpr(const DebugLocation&amp; loc, bool isDebug, Block* parent)</div>
+
+</div><div class="mi priv" id="GenerateStringMemCmp">
+<span class="nm">GenerateStringMemCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Value*&gt; GenerateStringMemCmp(const std::string&amp; fuzzName, Value&amp; oper1, Value&amp; oper2, Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="GetGlobalVar">
+<span class="nm">GetGlobalVar</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">GlobalVar* GetGlobalVar(const std::string&amp; globalVarName)</div>
+
+</div><div class="mi priv" id="GetImportedFunc">
+<span class="nm">GetImportedFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">ImportedValue* GetImportedFunc(const std::string&amp; mangledName)</div>
+
+</div><div class="mi priv" id="GetMemFuncSymbols">
+<span class="nm">GetMemFuncSymbols</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::pair&lt;std::string, std::vector&lt;Value*&gt;&gt; GetMemFuncSymbols(Value&amp; oper1, Value&amp; oper2, Apply&amp; apply)</div>
+
+</div><div class="mi priv" id="InitFuncBag">
+<span class="nm">InitFuncBag</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InitFuncBag(const Package&amp; package)</div>
+
+</div><div class="mi priv" id="InjectTraceForCmp">
+<span class="nm">InjectTraceForCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InjectTraceForCmp(BinaryExpression&amp; binary, bool isDebug)</div>
+
+</div><div class="mi priv" id="InjectTraceForSwitch">
+<span class="nm">InjectTraceForSwitch</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InjectTraceForSwitch(MultiBranch&amp; mb, bool isDebug)</div>
+
+</div><div class="mi priv" id="InjectTraceMemCmp">
+<span class="nm">InjectTraceMemCmp</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InjectTraceMemCmp(Expression&amp; expr, bool isDebug)</div>
+
+</div><div class="mi priv" id="InsertCoverageAheadBlock">
+<span class="nm">InsertCoverageAheadBlock</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void InsertCoverageAheadBlock(Block&amp; block, bool isDebug)</div>
+
+</div><div class="mi priv" id="RunOnFunc">
+<span class="nm">RunOnFunc</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void RunOnFunc(const Ptr&lt;Func&gt;&amp; func, bool isDebug)</div>
+
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

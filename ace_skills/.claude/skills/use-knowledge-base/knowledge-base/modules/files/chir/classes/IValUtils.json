@@ -1,0 +1,238 @@
+{
+  "moduleId": "chir",
+  "className": "IValUtils",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Interpreter/InterpreterValueUtils.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "Printer",
+      "signature": "static void Printer(const IVal& v, std::ostream& os = std::cout)",
+      "description": "Print Interpreter values",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "static std::string ToString(const IVal& v)",
+      "description": "Transform value to a string  This function is not used by the interpreter directly, but it's necessary when debugging the interpreter runtime",
+      "visibility": "private",
+      "line": 52,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same<T, IInt8>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveInt8",
+      "signature": "return PrimitiveInt8(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveInt16",
+      "signature": "return PrimitiveInt16(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveInt32",
+      "signature": "return PrimitiveInt32(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveInt64",
+      "signature": "return PrimitiveInt64(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveIntNat",
+      "signature": "return PrimitiveIntNat(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 66,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveUInt8",
+      "signature": "return PrimitiveUInt8(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveUInt16",
+      "signature": "return PrimitiveUInt16(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveUInt32",
+      "signature": "return PrimitiveUInt32(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveUInt64",
+      "signature": "return PrimitiveUInt64(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveUIntNat",
+      "signature": "return PrimitiveUIntNat(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 76,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveFloat16",
+      "signature": "return PrimitiveFloat16(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveFloat32",
+      "signature": "return PrimitiveFloat32(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 80,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveFloat64",
+      "signature": "return PrimitiveFloat64(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveBool",
+      "signature": "return PrimitiveBool(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrimitiveRune",
+      "signature": "return PrimitiveRune(value)",
+      "description": "",
+      "visibility": "private",
+      "line": 86,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 88,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 128,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "INullptr",
+      "signature": "return INullptr()",
+      "description": "",
+      "visibility": "private",
+      "line": 131,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same<T, IInt8>::value || std::is_same<T, IUInt8>::value)",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CJC_ABORT",
+      "signature": "CJC_ABORT()",
+      "description": "",
+      "visibility": "private",
+      "line": 167,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintVector",
+      "signature": "static void PrintVector(const std::vector<IVal>& vec, std::ostream& os)",
+      "description": "Auxiliary printing function",
+      "visibility": "private",
+      "line": 174,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintNonNumeric",
+      "signature": "static void PrintNonNumeric(const IVal& v, std::ostream& os)",
+      "description": "Auxiliary printing function",
+      "visibility": "private",
+      "line": 176,
+      "isStatic": true,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

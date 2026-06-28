@@ -1,0 +1,64 @@
+{
+  "moduleId": "chir",
+  "className": "AllocateWithException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "`Allocate` expression wroten in `try` block",
+  "baseClasses": [
+    "ExpressionWithException"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 711,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 716,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AllocateWithException",
+      "signature": "explicit AllocateWithException(Type* ty, Block* normal, Block* exception, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 719,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~AllocateWithException",
+      "signature": "~AllocateWithException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 720,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "AllocateWithException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 722,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 703
+}

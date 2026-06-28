@@ -1,0 +1,283 @@
+{
+  "moduleId": "sema",
+  "className": "MPTypeCheckerImpl",
+  "type": "class",
+  "headerFile": "src/Sema/CJMP/MPTypeCheckerImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "MPTypeCheckerImpl",
+      "signature": "explicit MPTypeCheckerImpl(const CompilerInstance& ci)",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrepareTypeCheck4CJMP",
+      "signature": "void PrepareTypeCheck4CJMP(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheck4CJMP",
+      "signature": "void PreCheck4CJMP(const AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveCommonCandidatesIfHasSpecific",
+      "signature": "void RemoveCommonCandidatesIfHasSpecific(std::vector<Ptr<AST::FuncDecl>>& candidates)",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckReturnAndVariableTypes",
+      "signature": "void CheckReturnAndVariableTypes(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ValidateMatchedAnnotationsAndModifiers",
+      "signature": "void ValidateMatchedAnnotationsAndModifiers(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMatchedFunctionReturnTypes",
+      "signature": "void CheckMatchedFunctionReturnTypes(AST::FuncDecl& specificFunc, AST::FuncDecl& commonFunc)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckMatchedVariableTypes",
+      "signature": "void CheckMatchedVariableTypes(AST::VarDecl& specificVar, AST::VarDecl& commonVar)",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchSpecificWithCommon",
+      "signature": "void MatchSpecificWithCommon(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckNotAllowedAnnotations",
+      "signature": "void CheckNotAllowedAnnotations(AST::Package& pkg)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FilterOutCommonCandidatesIfSpecificExist",
+      "signature": "static void FilterOutCommonCandidatesIfSpecificExist(std::map<Names, std::vector<Ptr<AST::FuncDecl>>>& candidates)",
+      "description": "",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": true,
+      "isVirtual": false
+    },
+    {
+      "name": "MapCJMPGenericTypeArgs",
+      "signature": "void MapCJMPGenericTypeArgs(TypeSubst& genericTyMap, const AST::Decl& commonDecl, const AST::Decl& specificDecl)",
+      "description": "",
+      "visibility": "public",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateGenericTyInMemberFromCommon",
+      "signature": "void UpdateGenericTyInMemberFromCommon(TypeSubst& genericTyMap, Ptr<AST::Decl>& member)",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeCJMPNominalsExceptExtension",
+      "signature": "void MergeCJMPNominalsExceptExtension(AST::Package& pkg)",
+      "description": "",
+      "visibility": "private",
+      "line": 49,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreCheckCJMPClass",
+      "signature": "void PreCheckCJMPClass(const AST::ClassDecl& cls)",
+      "description": "",
+      "visibility": "private",
+      "line": 53,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCommonExtensions",
+      "signature": "void CheckCommonExtensions(std::vector<Ptr<AST::Decl>>& commonDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 55,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPDecls",
+      "signature": "void MatchCJMPDecls(std::vector<Ptr<AST::Decl>>& commonDecls, std::vector<Ptr<AST::Decl>>& specificDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchSpecificDeclWithCommonDecls",
+      "signature": "bool MatchSpecificDeclWithCommonDecls(AST::Decl& specificDecl, const std::vector<Ptr<AST::Decl>>& commonDecls)",
+      "description": "",
+      "visibility": "private",
+      "line": 57,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckAbstractClassMembers",
+      "signature": "void CheckAbstractClassMembers(const AST::InheritableDecl& specificDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchEnumFuncTypes",
+      "signature": "bool MatchEnumFuncTypes(const AST::FuncDecl& specific, const AST::FuncDecl& common)",
+      "description": "",
+      "visibility": "private",
+      "line": 60,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPEnumConstructor",
+      "signature": "bool MatchCJMPEnumConstructor(AST::Decl& specificDecl, AST::Decl& commonDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 61,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPFunction",
+      "signature": "bool MatchCJMPFunction(AST::FuncDecl& specificFunc, AST::FuncDecl& commonFunc)",
+      "description": "",
+      "visibility": "private",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPProp",
+      "signature": "bool MatchCJMPProp(AST::PropDecl& specificProp, AST::PropDecl& commonProp)",
+      "description": "",
+      "visibility": "private",
+      "line": 63,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPVar",
+      "signature": "bool MatchCJMPVar(AST::VarDecl& specificVar, AST::VarDecl& commonVar)",
+      "description": "",
+      "visibility": "private",
+      "line": 64,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCJMPDeclMatchable",
+      "signature": "bool IsCJMPDeclMatchable(AST::Decl& lhsDecl, AST::Decl& rhsDecl) const",
+      "description": "",
+      "visibility": "private",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCJMPDeclAnnotations",
+      "signature": "bool MatchCJMPDeclAnnotations(const AST::Decl& common, AST::Decl& specific) const",
+      "description": "",
+      "visibility": "private",
+      "line": 71,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateCJMPDeclAnnotations",
+      "signature": "void PropagateCJMPDeclAnnotations(const AST::Decl& common, AST::Decl& specific) const",
+      "description": "",
+      "visibility": "private",
+      "line": 72,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TrySetSpecificImpl",
+      "signature": "bool TrySetSpecificImpl(AST::Decl& specificDecl, AST::Decl& commonDecl, const std::string& kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MatchCommonNominalDeclWithSpecific",
+      "signature": "bool MatchCommonNominalDeclWithSpecific(const AST::InheritableDecl& commonDecl)",
+      "description": "Returns `true` if there is not platform declaration, in other cases check that common can me matched with platform(e.g. modifiers conform)",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckCommonSpecificGenericMatch",
+      "signature": "void CheckCommonSpecificGenericMatch(const AST::Decl& specificDecl, const AST::Decl& commonDecl)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 21
+}

@@ -1,0 +1,49 @@
+{
+  "moduleId": "codegen",
+  "className": "CGCFFI",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CGCFFI.h",
+  "implFiles": [],
+  "description": "A class used for generating code related to the CFFI feature.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetCFuncType",
+      "signature": "virtual llvm::FunctionType* GetCFuncType(const CHIR::FuncType& chirFuncTy) = 0",
+      "description": "Get CodeGen function type by CHIR::FuncType. It's platform-related. If any incomplete struct type exists in",
+      "visibility": "public",
+      "line": 40,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "AddFunctionAttr",
+      "signature": "virtual void AddFunctionAttr(const CHIR::FuncType& chirFuncTy, llvm::Function& func) = 0",
+      "description": "Add necessary attributes for function. It's platform-related.",
+      "visibility": "public",
+      "line": 46,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "NeedProcessParam",
+      "signature": "virtual bool NeedProcessParam(const CHIR::FuncType& chirFuncTy, size_t index) = 0",
+      "description": "Determine whether to perform platform-related processing on the i-th parameter.",
+      "visibility": "public",
+      "line": 52,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ProcessRetValue",
+      "signature": "virtual llvm::Value* ProcessRetValue(const llvm::Type& retType, llvm::Value& val, IRBuilder2& builder) = 0",
+      "description": "Process the return value of CFunc on demand.",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": true
+    }
+  ],
+  "line": 27
+}

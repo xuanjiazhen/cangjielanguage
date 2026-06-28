@@ -1,0 +1,94 @@
+{
+  "moduleId": "sema",
+  "className": "Promotion",
+  "type": "class",
+  "headerFile": "src/Sema/Promotion.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetPromoteTypeMapping",
+      "signature": "MultiTypeSubst GetPromoteTypeMapping(AST::Ty& from, AST::Ty& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetDowngradeTypeMapping",
+      "signature": "MultiTypeSubst GetDowngradeTypeMapping(AST::Ty& target, AST::Ty& upfrom)",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Promote",
+      "signature": "std::set<Ptr<AST::Ty>> Promote(AST::Ty& from, AST::Ty& target)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Downgrade",
+      "signature": "std::set<Ptr<AST::Ty>> Downgrade(AST::Ty& target, AST::Ty& upfrom)",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteHandleIdealTys",
+      "signature": "std::set<Ptr<AST::Ty>> PromoteHandleIdealTys(AST::Ty& from, AST::Ty& target) const",
+      "description": "",
+      "visibility": "private",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteHandleFunc",
+      "signature": "std::set<Ptr<AST::Ty>> PromoteHandleFunc(AST::Ty& from, AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteHandleTuple",
+      "signature": "std::set<Ptr<AST::Ty>> PromoteHandleTuple(AST::Ty& from, AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteHandleTyVar",
+      "signature": "std::set<Ptr<AST::Ty>> PromoteHandleTyVar(AST::Ty& from, AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PromoteHandleNominal",
+      "signature": "std::set<Ptr<AST::Ty>> PromoteHandleNominal(AST::Ty& from, const AST::Ty& target)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

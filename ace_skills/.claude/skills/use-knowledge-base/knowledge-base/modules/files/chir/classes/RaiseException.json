@@ -1,0 +1,72 @@
+{
+  "moduleId": "chir",
+  "className": "RaiseException",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Terminator.h",
+  "implFiles": [],
+  "description": "Throw an exception",
+  "baseClasses": [
+    "Terminator"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetExceptionValue",
+      "signature": "Value* GetExceptionValue() const",
+      "description": "Get the exception value of this RaiseException Expression",
+      "visibility": "public",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExceptionBlock",
+      "signature": "Block* GetExceptionBlock() const",
+      "description": "Get the exception block of this RaiseException Expression.  Return exception block if exist, nullptr,  otherwise",
+      "visibility": "public",
+      "line": 242,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseException",
+      "signature": "explicit RaiseException(Value* value, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 245,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RaiseException",
+      "signature": "explicit RaiseException(Value* value, Block* successor, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 246,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~RaiseException",
+      "signature": "~RaiseException() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "RaiseException* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 226
+}

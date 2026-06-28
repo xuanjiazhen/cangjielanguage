@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "RawArrayAllocateBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "RawArrayAllocateBase",
+      "signature": "explicit RawArrayAllocateBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 180,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RawArrayAllocateBase",
+      "signature": "explicit RawArrayAllocateBase(const RawArrayAllocate* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 181,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RawArrayAllocateBase",
+      "signature": "explicit RawArrayAllocateBase(const RawArrayAllocateWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetElementType",
+      "signature": "Type* GetElementType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSize",
+      "signature": "Value* GetSize() const",
+      "description": "",
+      "visibility": "public",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 177
+}

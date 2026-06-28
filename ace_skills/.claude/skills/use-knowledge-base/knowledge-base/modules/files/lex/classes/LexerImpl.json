@@ -1,0 +1,1079 @@
+{
+  "moduleId": "lex",
+  "className": "LexerImpl",
+  "type": "class",
+  "headerFile": "src/Lex/LexerImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "Lexer",
+    "PositionHash32",
+    "LexerContext"
+  ],
+  "methods": [
+    {
+      "name": "EnterNormalMod",
+      "signature": "EnterNormalMod()",
+      "description": "",
+      "visibility": "public",
+      "line": 47,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterNormalMod",
+      "signature": "EnterNormalMod()",
+      "description": "",
+      "visibility": "public",
+      "line": 58,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "tempLexer",
+      "signature": "Lexer tempLexer(tk.Value() , diag, sm, tk.Begin())",
+      "description": "",
+      "visibility": "public",
+      "line": 65,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Next",
+      "signature": "Token Next()",
+      "description": "",
+      "visibility": "public",
+      "line": 82,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReserveToken",
+      "signature": "void ReserveToken(size_t num, bool skipNewline, bool skipComments)",
+      "description": "",
+      "visibility": "public",
+      "line": 84,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookAhead",
+      "signature": "const std::list<Token>& LookAhead(size_t num)",
+      "description": "",
+      "visibility": "public",
+      "line": 87,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Seeing",
+      "signature": "bool Seeing(const std::vector<TokenKind>& kinds, bool skipNewline = false, bool skipComments = true)",
+      "description": "",
+      "visibility": "public",
+      "line": 90,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookAheadSkipNL",
+      "signature": "std::list<Token> LookAheadSkipNL(size_t num)",
+      "description": "",
+      "visibility": "public",
+      "line": 93,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetResetPoint",
+      "signature": "void SetResetPoint()",
+      "description": "",
+      "visibility": "public",
+      "line": 104,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Reset",
+      "signature": "void Reset()",
+      "description": "",
+      "visibility": "public",
+      "line": 105,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetStrParts",
+      "signature": "const std::vector<StringPart>& GetStrParts(const Token& t)",
+      "description": "",
+      "visibility": "public",
+      "line": 122,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetTokens",
+      "signature": "std::vector<Token> GetTokens()",
+      "description": "",
+      "visibility": "public",
+      "line": 123,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCollectTokens",
+      "signature": "std::vector<Token> GetCollectTokens() const",
+      "description": "",
+      "visibility": "public",
+      "line": 124,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StartCollectTokens",
+      "signature": "bool StartCollectTokens()",
+      "description": "",
+      "visibility": "public",
+      "line": 125,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "StopCollectTokens",
+      "signature": "void StopCollectTokens(bool bStart)",
+      "description": "",
+      "visibility": "public",
+      "line": 126,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCurrentToken",
+      "signature": "std::size_t GetCurrentToken() const",
+      "description": "",
+      "visibility": "public",
+      "line": 127,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCurrentCharLineTerminator",
+      "signature": "bool IsCurrentCharLineTerminator() const",
+      "description": "",
+      "visibility": "private",
+      "line": 132,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanInterpolationString",
+      "signature": "bool ScanInterpolationString(const char* pStart, bool allowNewLine)",
+      "description": "",
+      "visibility": "private",
+      "line": 133,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanInterpolationStringLiteralHoleBalancedTextString",
+      "signature": "bool ScanInterpolationStringLiteralHoleBalancedTextString()",
+      "description": "",
+      "visibility": "private",
+      "line": 134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanInterpolationStringLiteralHoleBalancedText",
+      "signature": "bool ScanInterpolationStringLiteralHoleBalancedText(const char* pStart, char endingChar, bool allowNewline = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 135,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPos",
+      "signature": "Position GetPos(const char* current)",
+      "description": "",
+      "visibility": "private",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanInterpolationStringLiteralHoleComment",
+      "signature": "bool ScanInterpolationStringLiteralHoleComment(bool allowNewline)",
+      "description": "",
+      "visibility": "private",
+      "line": 139,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessInterpolationStringLiteralLineBreak",
+      "signature": "bool ProcessInterpolationStringLiteralLineBreak(bool allowNewline)",
+      "description": "",
+      "visibility": "private",
+      "line": 140,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CountTerminator",
+      "signature": "size_t CountTerminator(const std::string& str)",
+      "description": "",
+      "visibility": "private",
+      "line": 141,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadUTF8Char",
+      "signature": "void ReadUTF8Char()",
+      "description": "Get an UTF-8 character, skipping spaces. \\param diagUnsafe when true, issue a diagnostic error on unsafe Unicode values",
+      "visibility": "private",
+      "line": 199,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReadUTF8CharFromMultiBytes",
+      "signature": "void ReadUTF8CharFromMultiBytes(int32_t& ch)",
+      "description": "",
+      "visibility": "private",
+      "line": 200,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnicodeSecurity",
+      "signature": "bool CheckUnicodeSecurity(const int32_t& c) const",
+      "description": "",
+      "visibility": "private",
+      "line": 201,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessXdigit",
+      "signature": "bool ProcessXdigit(const int& base, bool& hasDigit, const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 202,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessDigits",
+      "signature": "bool ProcessDigits(const int& base, bool& hasDigit, const char* reasonPoint, bool* isFloat = nullptr)",
+      "description": "",
+      "visibility": "private",
+      "line": 203,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSuffix",
+      "signature": "std::string GetSuffix(const char* pSuffixStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 204,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessIntegerSuffix",
+      "signature": "void ProcessIntegerSuffix()",
+      "description": "",
+      "visibility": "private",
+      "line": 205,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LookupKeyword",
+      "signature": "TokenKind LookupKeyword(const std::string& literal)",
+      "description": "",
+      "visibility": "private",
+      "line": 206,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessEscape",
+      "signature": "void ProcessEscape(const char* pStart, bool isInString, bool isByteLiteral)",
+      "description": "",
+      "visibility": "private",
+      "line": 207,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessUnicodeEscape",
+      "signature": "void ProcessUnicodeEscape()",
+      "description": "",
+      "visibility": "private",
+      "line": 208,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessIllegalToken",
+      "signature": "Token ProcessIllegalToken(bool needStringParts, bool multiLine, const char* pStart, bool isJString = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 209,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanStringOrJString",
+      "signature": "std::pair<Token, bool> ScanStringOrJString(const char* pStart, bool needStringParts = true, bool isJString = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 210,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanMultiLineString",
+      "signature": "std::pair<Token, bool> ScanMultiLineString(const char* pStart, bool needStringParts = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 211,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConsumeNChar",
+      "signature": "void ConsumeNChar(uint32_t n)",
+      "description": "",
+      "visibility": "private",
+      "line": 212,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanMultiLineRawString",
+      "signature": "std::pair<Token, bool> ScanMultiLineRawString(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 213,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanFromTokens",
+      "signature": "Token ScanFromTokens()",
+      "description": "",
+      "visibility": "private",
+      "line": 215,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanIllegalSymbol",
+      "signature": "Token ScanIllegalSymbol(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanDivOrComment",
+      "signature": "Token ScanDivOrComment(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 217,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanCharDiagUnterminated",
+      "signature": "void ScanCharDiagUnterminated(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 218,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanChar",
+      "signature": "std::pair<Token, bool> ScanChar(const char* pStart, bool isByteLiteral = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 219,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolPlus",
+      "signature": "void ScanSymbolPlus()",
+      "description": "",
+      "visibility": "private",
+      "line": 220,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolHyphen",
+      "signature": "void ScanSymbolHyphen()",
+      "description": "",
+      "visibility": "private",
+      "line": 221,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolAsterisk",
+      "signature": "void ScanSymbolAsterisk()",
+      "description": "",
+      "visibility": "private",
+      "line": 222,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolAmpersand",
+      "signature": "void ScanSymbolAmpersand()",
+      "description": "",
+      "visibility": "private",
+      "line": 223,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolExclamation",
+      "signature": "void ScanSymbolExclamation()",
+      "description": "",
+      "visibility": "private",
+      "line": 224,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolLessThan",
+      "signature": "void ScanSymbolLessThan()",
+      "description": "",
+      "visibility": "private",
+      "line": 225,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolGreaterThan",
+      "signature": "void ScanSymbolGreaterThan()",
+      "description": "",
+      "visibility": "private",
+      "line": 226,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolAt",
+      "signature": "void ScanSymbolAt()",
+      "description": "",
+      "visibility": "private",
+      "line": 227,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolEqual",
+      "signature": "void ScanSymbolEqual()",
+      "description": "",
+      "visibility": "private",
+      "line": 228,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolPercentSign",
+      "signature": "void ScanSymbolPercentSign()",
+      "description": "",
+      "visibility": "private",
+      "line": 229,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolVerticalBar",
+      "signature": "void ScanSymbolVerticalBar()",
+      "description": "",
+      "visibility": "private",
+      "line": 230,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolTilde",
+      "signature": "void ScanSymbolTilde()",
+      "description": "",
+      "visibility": "private",
+      "line": 231,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolCaret",
+      "signature": "void ScanSymbolCaret()",
+      "description": "",
+      "visibility": "private",
+      "line": 232,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolQuest",
+      "signature": "void ScanSymbolQuest()",
+      "description": "",
+      "visibility": "private",
+      "line": 233,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbolColon",
+      "signature": "void ScanSymbolColon()",
+      "description": "",
+      "visibility": "private",
+      "line": 234,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSymbolToken",
+      "signature": "Token GetSymbolToken(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 235,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSymbol",
+      "signature": "Token ScanSymbol(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 236,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanComment",
+      "signature": "std::pair<Token, bool> ScanComment(const char* pStart, bool allowNewLine = true)",
+      "description": "",
+      "visibility": "private",
+      "line": 237,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanMultiLineComment",
+      "signature": "std::pair<Token, bool> ScanMultiLineComment(const char* pStart, bool allowNewLine)",
+      "description": "",
+      "visibility": "private",
+      "line": 238,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessFloatSuffix",
+      "signature": "void ProcessFloatSuffix(char prefix)",
+      "description": "Check if there are f32, f64 after a float literal",
+      "visibility": "private",
+      "line": 240,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessNumberExponentPart",
+      "signature": "void ProcessNumberExponentPart(char prefix, const char* reasonPoint, bool& isFloat)",
+      "description": "",
+      "visibility": "private",
+      "line": 241,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessNumberFloatSuffix",
+      "signature": "void ProcessNumberFloatSuffix(const char& prefix, bool isFloat, bool hasDot)",
+      "description": "Check if there a f32, f64 after a float literal. After that, this float is completed; if there are excessive '.' and chars following it without space between, check whether the following chars are possibly valid. The valid cases are 1.3f32.. -> .. is range operator 1.3f32.什么 -> .什么 is a member prop/func access (in this case Float32/Float64 is extended)",
+      "visibility": "private",
+      "line": 247,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanNumber",
+      "signature": "Token ScanNumber(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 248,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanNumberOrDotPrefixSymbol",
+      "signature": "Token ScanNumberOrDotPrefixSymbol(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 249,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanNumberIntegerPart",
+      "signature": "bool ScanNumberIntegerPart(const char* pStart, int& base, char& prefix, bool& hasDigit, const char*& reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanNumberDecimalPart",
+      "signature": "void ScanNumberDecimalPart(int base, char prefix, bool& hasDigit, bool& isFloat, const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 251,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanNumberExponentPart",
+      "signature": "void ScanNumberExponentPart(const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 252,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanDotPrefixSymbol",
+      "signature": "Token ScanDotPrefixSymbol()",
+      "description": "",
+      "visibility": "private",
+      "line": 253,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanBackquotedIdentifier",
+      "signature": "Token ScanBackquotedIdentifier(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 254,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanIdentifierOrKeyword",
+      "signature": "void ScanIdentifierOrKeyword(Token& res, const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 255,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanSingleOrMultiLineString",
+      "signature": "Token ScanSingleOrMultiLineString(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 256,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIllegalStartDecimalPart",
+      "signature": "bool IsIllegalStartDecimalPart(const char* pStart, const char* pEnd) const",
+      "description": "",
+      "visibility": "private",
+      "line": 257,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterQuoteMod",
+      "signature": "void EnterQuoteMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 264,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitQuoteMod",
+      "signature": "void ExitQuoteMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 265,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "EnterNormalMod",
+      "signature": "void EnterNormalMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 266,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ExitNormalMod",
+      "signature": "void ExitNormalMod()",
+      "description": "",
+      "visibility": "private",
+      "line": 267,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsQuoteContext",
+      "signature": "bool IsQuoteContext() const",
+      "description": "",
+      "visibility": "private",
+      "line": 268,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnexpectedDecimalPoint",
+      "signature": "void DiagUnexpectedDecimalPoint(const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 270,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectedDigit",
+      "signature": "void DiagExpectedDigit(const char base)",
+      "description": "",
+      "visibility": "private",
+      "line": 271,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagSmallExpectedDigit",
+      "signature": "inline void DiagSmallExpectedDigit(const bool& hasDigit, const char base)",
+      "description": "",
+      "visibility": "private",
+      "line": 272,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckIllegalUTF8InStringLiteral",
+      "signature": "inline void CheckIllegalUTF8InStringLiteral(uint32_t byte)",
+      "description": "",
+      "visibility": "private",
+      "line": 273,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckUnsecureUnicodeValue",
+      "signature": "void CheckUnsecureUnicodeValue(const int32_t& ch)",
+      "description": "",
+      "visibility": "private",
+      "line": 274,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnexpectedDigit",
+      "signature": "void DiagUnexpectedDigit(const int& base, const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 275,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnexpectedExponentPart",
+      "signature": "void DiagUnexpectedExponentPart(const char exp, const char prefix, const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectedExponentPart",
+      "signature": "void DiagExpectedExponentPart(const char* reasonPoint)",
+      "description": "",
+      "visibility": "private",
+      "line": 277,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnexpectedDollarIdentifier",
+      "signature": "void DiagUnexpectedDollarIdentifier(const Token& t)",
+      "description": "",
+      "visibility": "private",
+      "line": 278,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagIllegalSymbol",
+      "signature": "void DiagIllegalSymbol(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 279,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnterminatedSingleLineString",
+      "signature": "void DiagUnterminatedSingleLineString(const char* pStart, bool isMatchEnd, bool isJString = false)",
+      "description": "",
+      "visibility": "private",
+      "line": 280,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnterminatedMultiLineString",
+      "signature": "void DiagUnterminatedMultiLineString(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 281,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnterminatedRawString",
+      "signature": "void DiagUnterminatedRawString(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 282,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnrecognizedEscape",
+      "signature": "void DiagUnrecognizedEscape(const char* pStart, bool isInString, bool isByteLiteral)",
+      "description": "",
+      "visibility": "private",
+      "line": 283,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnexpectedFloatLiteralTypeSuffix",
+      "signature": "void DiagUnexpectedFloatLiteralTypeSuffix(const char* pSuffixStart, const std::string& suffix)",
+      "description": "",
+      "visibility": "private",
+      "line": 286,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectedRightBracket",
+      "signature": "void DiagExpectedRightBracket(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 287,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagExpectedRightBracketOrHexadecimal",
+      "signature": "void DiagExpectedRightBracketOrHexadecimal(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 288,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagCharactersOverflow",
+      "signature": "void DiagCharactersOverflow(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 289,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnterminatedInterpolation",
+      "signature": "void DiagUnterminatedInterpolation()",
+      "description": "",
+      "visibility": "private",
+      "line": 290,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagUnknownStartOfToken",
+      "signature": "void DiagUnknownStartOfToken(const Position curPos)",
+      "description": "",
+      "visibility": "private",
+      "line": 291,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConvertCurrentChar",
+      "signature": "std::string ConvertCurrentChar()",
+      "description": "",
+      "visibility": "private",
+      "line": 294,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryRegisterLineOffset",
+      "signature": "void TryRegisterLineOffset()",
+      "description": "",
+      "visibility": "private",
+      "line": 303,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrefixName",
+      "signature": "const char* PrefixName(const char prefix) const",
+      "description": "",
+      "visibility": "private",
+      "line": 305,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Back",
+      "signature": "void Back()",
+      "description": "",
+      "visibility": "private",
+      "line": 314,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsCharOrString",
+      "signature": "bool IsCharOrString() const",
+      "description": "",
+      "visibility": "private",
+      "line": 315,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanCharOrString",
+      "signature": "Token ScanCharOrString(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 316,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanBase",
+      "signature": "Token ScanBase()",
+      "description": "",
+      "visibility": "private",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Scan",
+      "signature": "Token Scan()",
+      "description": "",
+      "visibility": "private",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanByteUInt8",
+      "signature": "Token ScanByteUInt8(const char* pStart)",
+      "description": "",
+      "visibility": "private",
+      "line": 319,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CheckArraySize",
+      "signature": "bool CheckArraySize(size_t len, int32_t& ch)",
+      "description": "",
+      "visibility": "private",
+      "line": 333,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectToken",
+      "signature": "void CollectToken(const Token& token)",
+      "description": "",
+      "visibility": "private",
+      "line": 334,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessIllegalCharValue",
+      "signature": "std::pair<Token, bool> ProcessIllegalCharValue(const char* pStart, size_t beginOffset)",
+      "description": "",
+      "visibility": "private",
+      "line": 335,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanUnicodeIdentifierStart",
+      "signature": "void ScanUnicodeIdentifierStart(Token& res, unsigned codePoint, const char* pStart)",
+      "description": "Scan a unicode identifier at \\p pStart, with first unicode char \\p codePoint. \\p codePoint may not be a valid unicode value, issue a diagnostic in that case.",
+      "visibility": "private",
+      "line": 340,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ScanIdentifierContinue",
+      "signature": "void ScanIdentifierContinue(Token& res, const char* pStart)",
+      "description": "Continue to scan identifier after scanning one ascii id char. \\p pStart points to the next identfier char to scan, which is one unicode character past #pCurrent; #pCurrent points to the start of this identifier.",
+      "visibility": "private",
+      "line": 345,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "DiagIllegalUnicode",
+      "signature": "void DiagIllegalUnicode()",
+      "description": "Diagnose illegal unicode using \\p currentChar",
+      "visibility": "private",
+      "line": 349,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TryConsumeIdentifierUTF8Char",
+      "signature": "bool TryConsumeIdentifierUTF8Char()",
+      "description": "Try to consume a unicode character. Returns true if unicode character read succeeded, and advance #pCurrent and #pNext in this case; otherwise, #pCurrent and #pNext is untouched.",
+      "visibility": "private",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ProcessIllegalRightQuotation",
+      "signature": "bool ProcessIllegalRightQuotation(const char* pStart, int32_t quote)",
+      "description": "",
+      "visibility": "private",
+      "line": 355,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

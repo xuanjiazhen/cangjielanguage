@@ -1,0 +1,75 @@
+{
+  "moduleId": "chir",
+  "className": "InvokeStatic",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "If a static member method calling can trigger dynamic dispatch, we will use `InvokeStatic` to describe  Cangjie Code: interface I { static func goo() {} } class A <: I { static func goo() {} } func foo<T>() where T <: I { T.goo()  // we don't know which `goo` is called in runtime, I.goo or A.goo }",
+  "baseClasses": [
+    "DynamicDispatch"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "PrivateTypeConverterNoInvokeOriginal",
+    "CHIRSerializer",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetArgs",
+      "signature": "std::vector<Value*> GetArgs() const override",
+      "description": "Retrieves the call arguments of this Invoke operation",
+      "visibility": "public",
+      "line": 1148,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetRTTIValue",
+      "signature": "Value* GetRTTIValue() const",
+      "description": "Retrieves the RTTI value",
+      "visibility": "public",
+      "line": 1155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1160,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~InvokeStatic",
+      "signature": "~InvokeStatic() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 1163,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InvokeStatic",
+      "signature": "explicit InvokeStatic(const InvokeCallContext& callContext, Block* parent)",
+      "description": "",
+      "visibility": "private",
+      "line": 1166,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "InvokeStatic* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 1168,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1133
+}

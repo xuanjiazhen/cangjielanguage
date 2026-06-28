@@ -1,0 +1,60 @@
+{
+  "moduleId": "codegen",
+  "className": "StructMetadataInfo",
+  "type": "class",
+  "headerFile": "src/CodeGen/CJNative/CJNativeMetadata.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "MetadataInfo"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GenerateAllStructsMetadata",
+      "signature": "return GenerateAllStructsMetadata()",
+      "description": "",
+      "visibility": "public",
+      "line": 179,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateAllStructsMetadata",
+      "signature": "void GenerateAllStructsMetadata()",
+      "description": "",
+      "visibility": "private",
+      "line": 183,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStructMetadata",
+      "signature": "void GenerateStructMetadata(const CHIR::StructDef& sd, std::set<std::string>& doneSet)",
+      "description": "",
+      "visibility": "private",
+      "line": 184,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStructFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateStructFieldMetadata(const CHIR::StructDef& sd)",
+      "description": "",
+      "visibility": "private",
+      "line": 185,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateStructStaticFieldMetadata",
+      "signature": "llvm::MDTuple* GenerateStructStaticFieldMetadata(const CHIR::StructDef& sd)",
+      "description": "",
+      "visibility": "private",
+      "line": 186,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 170
+}

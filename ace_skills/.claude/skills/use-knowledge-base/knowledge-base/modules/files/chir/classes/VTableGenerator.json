@@ -1,0 +1,121 @@
+{
+  "moduleId": "chir",
+  "className": "VTableGenerator",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Transformation/GenerateVTable/VTableGenerator.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "VTableGenerator",
+      "signature": "explicit VTableGenerator(CHIRBuilder& builder)",
+      "description": "",
+      "visibility": "public",
+      "line": 18,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GenerateVTable",
+      "signature": "void GenerateVTable(CustomTypeDef& customTypeDef)",
+      "description": "generate vtable for CustomTypeDef",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "MergeVtable",
+      "signature": "void MergeVtable(ClassType& instParentTy, VTableInDef& vtable)",
+      "description": "",
+      "visibility": "private",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectCurDefMethodsMayBeInVtable",
+      "signature": "void CollectCurDefMethodsMayBeInVtable(const CustomTypeDef& def, std::vector<FuncBase*>& publicFuncs)",
+      "description": "",
+      "visibility": "private",
+      "line": 28,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllMethods",
+      "signature": "std::vector<FuncBase*> GetAllMethods(const CustomTypeDef& def)",
+      "description": "",
+      "visibility": "private",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetAllMethods",
+      "signature": "std::vector<FuncBase*> GetAllMethods(const Type& ty)",
+      "description": "",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateVtable",
+      "signature": "bool UpdateVtable(VirtualMethodInfo& curFuncInfo, VTableInDef& vtable)",
+      "description": "",
+      "visibility": "private",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsSigTypeMatched",
+      "signature": "bool IsSigTypeMatched(const VirtualMethodInfo& curFuncInfo, const VirtualMethodInfo& funcInfoInVtable)",
+      "description": "",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "VirtualFuncShouldAddToVTableInItsOwnParent",
+      "signature": "bool VirtualFuncShouldAddToVTableInItsOwnParent(ClassType& ownParent, ClassType& alreadyIn)",
+      "description": "",
+      "visibility": "private",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UpdateAbstractMethodInVtable",
+      "signature": "void UpdateAbstractMethodInVtable(VTableInDef& vtable)",
+      "description": "",
+      "visibility": "private",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectAllPublicAndProtectedMethods",
+      "signature": "std::unordered_map<std::string, VirtualMethodInfo> CollectAllPublicAndProtectedMethods(const CustomTypeDef& curDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "CollectMethodsIncludeParentsMayBeInVtable",
+      "signature": "std::vector<FuncBase*> CollectMethodsIncludeParentsMayBeInVtable(const CustomTypeDef& curDef)",
+      "description": "",
+      "visibility": "private",
+      "line": 44,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 16
+}

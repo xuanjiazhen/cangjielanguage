@@ -1,0 +1,94 @@
+{
+  "moduleId": "chir",
+  "className": "Visitor",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Utils/Visitor/Visitor.h",
+  "implFiles": [],
+  "description": "Visitor for CHIR Node  Visit all of the blocksGroups, blocks or expressions nested under (and including) the given block group, basicblock or expression",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "pre",
+      "signature": "return pre(*argTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 216,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "pre",
+      "signature": "return pre(*argTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 244,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "post",
+      "signature": "return post(*argTy)",
+      "description": "",
+      "visibility": "public",
+      "line": 250,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same<RootTy&, ArgT>::value)",
+      "description": "",
+      "visibility": "public",
+      "line": 276,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same<RootTy&, ArgT>::value)",
+      "description": "",
+      "visibility": "public",
+      "line": 308,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_same<RootTy&, ArgT>::value)",
+      "description": "",
+      "visibility": "public",
+      "line": 317,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "post",
+      "signature": "post(static_cast<ArgT>(root) )",
+      "description": "",
+      "visibility": "public",
+      "line": 318,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(*root.GetBody() , pre)",
+      "description": "",
+      "visibility": "public",
+      "line": 336,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Visit",
+      "signature": "Visit(*root.GetBody() , pre, post)",
+      "description": "",
+      "visibility": "public",
+      "line": 354,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 151
+}

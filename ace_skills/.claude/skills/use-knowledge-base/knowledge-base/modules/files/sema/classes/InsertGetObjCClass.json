@@ -1,0 +1,25 @@
+{
+  "moduleId": "sema",
+  "className": "InsertGetObjCClass",
+  "type": "class",
+  "headerFile": "src/Sema/NativeFFI/ObjC/AfterTypeCheck/Interop/Handlers.h",
+  "implFiles": [],
+  "description": "Creates and inserts a `$getObjCClass(): NativeObjCClass` function for each @ObjCMirror/",
+  "baseClasses": [
+    "Handler<InsertGetObjCClass",
+    "InteropContext>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "HandleImpl",
+      "signature": "void HandleImpl(InteropContext& ctx)",
+      "description": "",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 107
+}

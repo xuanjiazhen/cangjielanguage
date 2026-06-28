@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modules (模块系统) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html" class="active">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / Modules (模块系统)</div>
+
+<h1>Modules (模块系统)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">20</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">21</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">329</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">92</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="chir.html">CHIR (高级IR)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="lex.html">Lex (词法分析)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>被依赖</h2><p><a href="chir.html">CHIR (高级IR)</a>, <a href="frontend.html">Frontend (前端协调)</a>, <a href="frontend-tool.html">FrontendTool</a>, <a href="incremental-compilation.html">IncrementalCompilation (增量编译)</a>, <a href="macro.html">Macro (宏展开)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>子目录 (1)</h2><div class="subdir-grid"><div class="subdir-card">
+<h3><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></h3>
+<div class="desc">AST 序列化，将 AST 写入/读取模块文件用于增量编译和模块导入</div>
+<div class="meta"><span>9 文件</span><span>5 类</span><span>54 函数</span></div>
+</div></div><h2>类 (13)</h2><div class="card">
+<h3><a href="../class/modules/ASTLoader.html">ASTLoader</a></h3>
+<div class="desc"></div>
+<div class="meta">105 方法 (9 public) · src/Modules/ASTSerialization/ASTLoaderImpl.h</div></div><div class="card">
+<h3><a href="../class/modules/ASTWriter.html">ASTWriter</a></h3>
+<div class="desc"></div>
+<div class="meta">95 方法 (6 public) · src/Modules/ASTSerialization/ASTWriterImpl.h</div></div><div class="card">
+<h3><a href="../class/modules/ImportManager.html">ImportManager</a></h3>
+<div class="desc">ImportManager is used to manage all imported packages. It can do these things: 1. Load a saved package to a</div>
+<div class="meta">56 方法 (39 public) · include/cangjie/Modules/ImportManager.h</div></div><div class="card">
+<h3><a href="../class/modules/CjoManager.html">CjoManager</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">37 方法 (37 public) · include/cangjie/Modules/CjoManager.h</div></div><div class="card">
+<h3><a href="../class/modules/ASTLoader.html">ASTLoader</a></h3>
+<div class="desc"></div>
+<div class="meta">12 方法 (12 public) · include/cangjie/Modules/ASTSerialization.h</div></div><div class="card">
+<h3><a href="../class/modules/CjoManagerImpl.html">CjoManagerImpl</a></h3>
+<div class="desc">管理器</div>
+<div class="meta">8 方法 (8 public) · src/Modules/CjoManagerImpl.h</div></div><div class="card">
+<h3><a href="../class/modules/ASTWriter.html">ASTWriter</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (7 public) · include/cangjie/Modules/ASTSerialization.h</div></div><div class="card">
+<h3><a href="../class/modules/DependencyGraph.html">DependencyGraph</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (3 public) · include/cangjie/Modules/ImportManager.h</div></div><div class="card">
+<h3><a href="../class/modules/PackageManager.html">PackageManager</a></h3>
+<div class="desc">PackageManager is used to do module compilation by resolving package dependencies and generating build commands.</div>
+<div class="meta">4 方法 (1 public) · include/cangjie/Modules/PackageManager.h</div></div><div class="card">
+<h3><a href="../class/modules/Config.html">Config</a></h3>
+<div class="desc">Constructor. U: Sema, CHIR, Modules.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Modules/CjoManager.h</div></div><div class="card">
+<h3><a href="../class/modules/PackageInfo.html">PackageInfo</a></h3>
+<div class="desc">PackageInfo stores information about the current package, including to packageName, package dir path, source files and dependencies.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Modules/PackageManager.h</div></div><div class="card">
+<h3><a href="../class/modules/PackageInfo.html">PackageInfo</a></h3>
+<div class="desc">PackageInfo stores information about the current package, including to packageName, package dir path, source files and dependencies.</div>
+<div class="meta">0 方法 (0 public) · src/Modules/CjoManagerImpl.h</div></div><div class="card">
+<h3><a href="../class/modules/ParsedPackageContext.html">ParsedPackageContext</a></h3>
+<div class="desc">Parameters for handling already parsed packages</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/Modules/ImportManager.h</div></div><h2>自由函数 (92)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddDeclToMap.html">AddDeclToMap</a></span>
+<div class="desc"></div>
+<div class="sig">void AddDeclToMap(Decl&amp; decl, std::map&lt;std::string, OrderedDeclSet&gt;&amp; declMap)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddImplicitImportAll.html">AddImplicitImportAll</a></span>
+<div class="desc"></div>
+<div class="sig">void AddImplicitImportAll(File&amp; file, const std::string&amp; fullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddImplicitImports.html">AddImplicitImports</a></span>
+<div class="desc"></div>
+<div class="sig">void AddImplicitImports(Package&amp; pkg, const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddImportedDeclToMap.html">AddImportedDeclToMap</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddImportedDeclToMap(const AST::OrderedDeclSet&amp; decls, AST::OrderedDeclSet&amp; targetSet, AST::AccessLevel impo</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddNoteForExtendExportDiag.html">AddNoteForExtendExportDiag</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddNoteForExtendExportDiag(const Ptr&lt;DiagnosticBuilder&gt; builder, const std::string note)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AddNoteForExtendExportDiag.html">AddNoteForExtendExportDiag</a></span>
+<div class="desc"></div>
+<div class="sig">inline void AddNoteForExtendExportDiag(const Ptr&lt;DiagnosticBuilder&gt; builder, const Range range, const std::string note)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/AppendDecl.html">AppendDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void AppendDecl(std::vector&lt;Ptr&lt;const Decl&gt;&gt;&amp; decls, Ptr&lt;const Decl&gt; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CanInline.html">CanInline</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">bool CanInline(const GlobalOptions&amp; opts)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CanSkip4CJMP.html">CanSkip4CJMP</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool CanSkip4CJMP(const Decl&amp; decl, bool serializingCommon)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CheckForConflictExportId.html">CheckForConflictExportId</a></span>
+<div class="desc"></div>
+<div class="sig">void CheckForConflictExportId(const std::vector&lt;Ptr&lt;const Decl&gt;&gt;&amp; decls)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CheckPackageFeatureSpec.html">CheckPackageFeatureSpec</a></span>
+<div class="desc"></div>
+<div class="sig">static void CheckPackageFeatureSpec(DiagnosticEngine&amp; diag, const Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CheckPackageSpecsIdentical.html">CheckPackageSpecsIdentical</a></span>
+<div class="desc"></div>
+<div class="sig">static void CheckPackageSpecsIdentical(DiagnosticEngine&amp; diag, const Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectAnnotations.html">CollectAnnotations</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectAnnotations(const Decl&amp; decl, std::vector&lt;Ptr&lt;Expr&gt;&gt;&amp; fullExportExprs)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectBodyToQueue.html">CollectBodyToQueue</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectBodyToQueue(const Decl&amp; decl, std::queue&lt;Ptr&lt;Decl&gt;&gt;&amp; queue)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectFeaturesFromPackage.html">CollectFeaturesFromPackage</a></span>
+<div class="desc"></div>
+<div class="sig">std::set&lt;std::string&gt; CollectFeaturesFromPackage(AST::Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectFullExportParamDecl.html">CollectFullExportParamDecl</a></span>
+<div class="desc">词法分析</div>
+<div class="sig">void CollectFullExportParamDecl(std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; decls, FuncDecl&amp; fd, std::queue&lt;Ptr&lt;Decl&gt;&gt;&amp; queue, bool serializ</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectInstantiatedTys.html">CollectInstantiatedTys</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectInstantiatedTys(Ty* ty, std::unordered_set&lt;Ty*&gt;&amp; tys)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectInstantiationRecursively.html">CollectInstantiationRecursively</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectInstantiationRecursively(std::unordered_set&lt;Ty*&gt;&amp; instTys)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectInstantiations.html">CollectInstantiations</a></span>
+<div class="desc"></div>
+<div class="sig">std::unordered_set&lt;Ty*&gt; CollectInstantiations(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectInvalidFeatureFiles.html">CollectInvalidFeatureFiles</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectInvalidFeatureFiles(const Package&amp; pkg, std::vector&lt;Ptr&lt;File&gt;&gt;&amp; invalidFeatures,
+    std::unordered_map&lt;std:</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectMembers.html">CollectMembers</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectMembers(const Decl&amp; decl, std::queue&lt;Ptr&lt;Decl&gt;&gt;&amp; searchingQueue, bool serializingCommon)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectRemovedDecl.html">CollectRemovedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectRemovedDecl(const std::string&amp; mangledName, std::unordered_set&lt;std::string&gt;&amp; needRemoved)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/CollectStdDependency.html">CollectStdDependency</a></span>
+<div class="desc"></div>
+<div class="sig">void CollectStdDependency(std::map&lt;std::string, std::set&lt;std::string&gt;&gt;&amp; stdDependencies, const std::string&amp; stdpkg,
+    </div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DeclaredInDifferentFiles.html">DeclaredInDifferentFiles</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool DeclaredInDifferentFiles(const Decl&amp; d1, const Decl&amp; d2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DiagForDifferentPackageFeatureConsistency.html">DiagForDifferentPackageFeatureConsistency</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagForDifferentPackageFeatureConsistency(DiagnosticEngine&amp; diag, const Ptr&lt;FeaturesDirective&gt; feature,
+    const P</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DiagForDifferentPackageNames.html">DiagForDifferentPackageNames</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagForDifferentPackageNames(DiagnosticEngine&amp; diag,
+    const std::map&lt;std::pair&lt;std::string, std::string&gt;, std::p</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DiagForNullPackageFeature.html">DiagForNullPackageFeature</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagForNullPackageFeature(DiagnosticEngine&amp; diag, const Range&amp; current, const Ptr&lt;FeaturesDirective&gt; refFeature)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DiagRootPackageModifier.html">DiagRootPackageModifier</a></span>
+<div class="desc"></div>
+<div class="sig">void DiagRootPackageModifier(DiagnosticEngine&amp; diag, const PackageSpec&amp; packageSpec)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/DoNotLoadCache.html">DoNotLoadCache</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool DoNotLoadCache(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetCallee.html">GetCallee</a></span>
+<div class="desc"></div>
+<div class="sig">inline Ptr&lt;Decl&gt; GetCallee(const CallExpr&amp; ce)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetFileIndexInPkg.html">GetFileIndexInPkg</a></span>
+<div class="desc"></div>
+<div class="sig">inline uint32_t GetFileIndexInPkg(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetImportPackageNameByImportSpec.html">GetImportPackageNameByImportSpec</a></span>
+<div class="desc">Get the import package name by import spec</div>
+<div class="sig">std::string GetImportPackageNameByImportSpec(const AST::ImportSpec&amp; importSpec)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetPackageNameRange.html">GetPackageNameRange</a></span>
+<div class="desc"></div>
+<div class="sig">Range GetPackageNameRange(const CjoManager&amp; cjoManager, const ImportSpec&amp; import)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetPackageRelation.html">GetPackageRelation</a></span>
+<div class="desc"></div>
+<div class="sig">PackageRelation GetPackageRelation(const std::string&amp; srcFullPkgName, const std::string&amp; targetFullPkgName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/GetVisibleDeclToMap.html">GetVisibleDeclToMap</a></span>
+<div class="desc"></div>
+<div class="sig">inline AST::OrderedDeclSet GetVisibleDeclToMap(const AST::OrderedDeclSet&amp; decls, AST::AccessLevel importLevel, PackageRe</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsAllFuncDecl.html">IsAllFuncDecl</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; bool IsAllFuncDecl(T&amp; results)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsChangedDeclMayOmitType.html">IsChangedDeclMayOmitType</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsChangedDeclMayOmitType(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsExportedMemberFunc.html">IsExportedMemberFunc</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsExportedMemberFunc(const AST::FuncDecl&amp; fd)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsExternalNorminalDecl.html">IsExternalNorminalDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsExternalNorminalDecl(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsFullInstantiatedDecl.html">IsFullInstantiatedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsFullInstantiatedDecl(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsGenericInCommonSerialization.html">IsGenericInCommonSerialization</a></span>
+<div class="desc">序列化</div>
+<div class="sig">bool IsGenericInCommonSerialization(bool serializingCommon, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsRootPackage.html">IsRootPackage</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsRootPackage(const PackageSpec&amp; p)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsSamePosition.html">IsSamePosition</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSamePosition(const Position&amp; pos1, const Position&amp; pos2)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsSuperPackage.html">IsSuperPackage</a></span>
+<div class="desc">Return true if &#x27;srcFullPackageName&#x27; is direct parent package of &#x27;targetFullPackageName&#x27;. Eg: 1. srcFullPackageName: a, targetFullPackageName: a.b, return true. 2. srcFullPackageName: a, targetFullPackageName: a.b.c, return false.</div>
+<div class="sig">inline bool IsSuperPackage(const std::string&amp; srcFullPackageName, const std::string&amp; targetFullPackageName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IsVisible.html">IsVisible</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsVisible(const AST::Node&amp; node, PackageRelation relation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/IterateToplevelDecls.html">IterateToplevelDecls</a></span>
+<div class="desc"></div>
+<div class="sig"> IterateToplevelDecls(package, [&amp;searchingQueue, this](auto&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(bool b)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(AccessLevel level)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const std::string&amp; s)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const Position&amp; pos)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const ImportSpec&amp; import, bool exportCJO)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const std::set&lt;Ptr&lt;ImportSpec&gt;, CmpNodeByPos&gt;&amp; imports, bool exportCJO)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const DependencyInfoItem&amp; info, bool exportCJO)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const std::map&lt;std::string, DependencyInfoItem&gt;&amp; dependencies, bool exportCJO)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const std::set&lt;std::string&gt;&amp; features)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Jsonfy.html">Jsonfy</a></span>
+<div class="desc"></div>
+<div class="sig">std::string Jsonfy(const std::map&lt;std::string, std::set&lt;std::string&gt;&gt;&amp; dependencies)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/LoadAnnoTargets.html">LoadAnnoTargets</a></span>
+<div class="desc"></div>
+<div class="sig">static void LoadAnnoTargets(const PackageFormat::ClassInfo&amp; info, Annotation&amp; anno)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/LoadFeaturesDirective.html">LoadFeaturesDirective</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;AST::FeaturesDirective&gt; LoadFeaturesDirective(const PackageFormat::FeaturesDirective* raw)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/MangleExportId.html">MangleExportId</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void MangleExportId(Package&amp; pkg)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/PostLoadReference.html">PostLoadReference</a></span>
+<div class="desc"></div>
+<div class="sig">void PostLoadReference(Expr&amp; expr)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/RelationToString.html">RelationToString</a></span>
+<div class="desc"></div>
+<div class="sig">inline std::string RelationToString(PackageRelation relation)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/ReportPackageMismatch.html">ReportPackageMismatch</a></span>
+<div class="desc"></div>
+<div class="sig">void ReportPackageMismatch(DiagnosticEngine&amp; diag, AST::Package&amp; node, std::string&amp; expectedPackageName, std::string&amp; ac</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SaveDeclBasicInfo.html">SaveDeclBasicInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void SaveDeclBasicInfo(const DeclInfo&amp; declInfo, PackageFormat::DeclBuilder&amp; dbuilder)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SaveInlineLabel.html">SaveInlineLabel</a></span>
+<div class="desc">内联优化</div>
+<div class="sig">inline bool SaveInlineLabel(const FuncDecl&amp; funcDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetDeclBody.html">SetDeclBody</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename DeclT&gt; void SetDeclBody(DeclT&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetFuncParentReference.html">SetFuncParentReference</a></span>
+<div class="desc"></div>
+<div class="sig">void SetFuncParentReference(const FuncDecl&amp; fd, Decl&amp; parentDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetMemberDeclReference.html">SetMemberDeclReference</a></span>
+<div class="desc"></div>
+<div class="sig">void SetMemberDeclReference(Decl&amp; member, Decl&amp; parentDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetOuterDeclForMemberDecl.html">SetOuterDeclForMemberDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOuterDeclForMemberDecl(Decl&amp; member, Decl&amp; parentDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetOuterDeclForParamDecl.html">SetOuterDeclForParamDecl</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOuterDeclForParamDecl(FuncDecl&amp; func, Decl&amp; parentDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/SetOuterDeclForSetterAndGetter.html">SetOuterDeclForSetterAndGetter</a></span>
+<div class="desc"></div>
+<div class="sig">void SetOuterDeclForSetterAndGetter(PropDecl&amp; propDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/ShouldAlwaysExport.html">ShouldAlwaysExport</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool ShouldAlwaysExport(const Decl&amp; decl, bool serializingCommon)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/ShouldExportSource.html">ShouldExportSource</a></span>
+<div class="desc"></div>
+<div class="sig">bool ShouldExportSource(const VarDecl&amp; varDecl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/TryGetSpecificImplementationTy.html">TryGetSpecificImplementationTy</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt;
+std::optional&lt;Ptr&lt;const Ty&gt;&gt; TryGetSpecificImplementationTy(const Ptr&lt;const Ty&gt;&amp; pType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/TryGetSpecificImplementationTy.html">TryGetSpecificImplementationTy</a></span>
+<div class="desc"></div>
+<div class="sig">std::optional&lt;Ptr&lt;const Ty&gt;&gt; TryGetSpecificImplementationTy(const Ptr&lt;const Ty&gt;&amp; pType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/UpdateType.html">UpdateType</a></span>
+<div class="desc"></div>
+<div class="sig">void UpdateType(OwnedPtr&lt;Type&gt;&amp; astType, OwnedPtr&lt;Type&gt; loadedType)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/ValidateCommonSpecificFeatureSetsRelations.html">ValidateCommonSpecificFeatureSetsRelations</a></span>
+<div class="desc"></div>
+<div class="sig">void ValidateCommonSpecificFeatureSetsRelations(const AST::File&amp; commonFile,
+    const std::set&lt;std::string&gt;&amp; specificFe</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/ValidateFileFeatureSpec.html">ValidateFileFeatureSpec</a></span>
+<div class="desc"></div>
+<div class="sig">void ValidateFileFeatureSpec(DiagnosticEngine &amp;diag, const Package&amp; pkg,
+    std::unordered_map&lt;std::string, bool&gt;&amp; refM</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Walker.html">Walker</a></span>
+<div class="desc">遍历器</div>
+<div class="sig"> Walker(nodeToBeWalk, [&amp;queue](auto node)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/WarnConflictImport.html">WarnConflictImport</a></span>
+<div class="desc"></div>
+<div class="sig">void WarnConflictImport(DiagnosticEngine&amp; diag, const std::string&amp; name, const Range&amp; current, const Range&amp; previous)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/WarnRepeatedFeatureName.html">WarnRepeatedFeatureName</a></span>
+<div class="desc"></div>
+<div class="sig">void WarnRepeatedFeatureName(DiagnosticEngine&amp; diag, std::string&amp; name, const Range&amp; current, const Range&amp; previous)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/WarnUselessImport.html">WarnUselessImport</a></span>
+<div class="desc"></div>
+<div class="sig">void WarnUselessImport(DiagnosticEngine&amp; diag, const Range&amp; importRange, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/Wrap2RefType.html">Wrap2RefType</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;RefType&gt; Wrap2RefType(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/WrapType.html">WrapType</a></span>
+<div class="desc">Wrap a semantic type to an AST type node. TypeAliasTy will create a alias type reference.</div>
+<div class="sig">OwnedPtr&lt;Type&gt; WrapType(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/WriteAnnoTargets.html">WriteAnnoTargets</a></span>
+<div class="desc"></div>
+<div class="sig">static void WriteAnnoTargets(PackageFormat::ClassInfoBuilder&amp; builder, AnnotationTargetT targets)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;DeclT, EnumDecl&gt; || std::is_same_v&lt;DeclT, ExtendDecl&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;DeclT, EnumDecl&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_base_of&lt;InheritableDecl, DeclT&gt;::value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(!std::is_same_v&lt;ExprT, Block&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;TypeT, CStringTy&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;TypeT, TypeAliasTy&gt;)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_base_of&lt;InheritableDecl, DeclT&gt;::value)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/modules/constexpr.html">constexpr</a></span>
+<div class="desc"></div>
+<div class="sig">if constexpr(std::is_same_v&lt;DeclT, ExtendDecl&gt;)</div></div></div><h2>源文件 (20)</h2><div class="fl"><div class="fi">include/cangjie/Modules/ASTSerialization.h</div><div class="fi">include/cangjie/Modules/ASTSerializationTypeDef.h</div><div class="fi">include/cangjie/Modules/CjoManager.h</div><div class="fi">include/cangjie/Modules/ImportManager.h</div><div class="fi">include/cangjie/Modules/ModulesUtils.h</div><div class="fi">include/cangjie/Modules/PackageManager.h</div><div class="fi">src/Modules/ASTSerialization/ASTLoader.cpp</div><div class="fi">src/Modules/ASTSerialization/ASTLoaderCJMP.cpp</div><div class="fi">src/Modules/ASTSerialization/ASTLoaderImpl.h</div><div class="fi">src/Modules/ASTSerialization/ASTSerializeUtils.h</div><div class="fi">src/Modules/ASTSerialization/ASTWriter.cpp</div><div class="fi">src/Modules/ASTSerialization/ASTWriterImpl.h</div><div class="fi">src/Modules/ASTSerialization/ExprLoader.cpp</div><div class="fi">src/Modules/ASTSerialization/IncrementalLoader.cpp</div><div class="fi">src/Modules/ASTSerialization/ReferenceLoader.cpp</div><div class="fi">src/Modules/CjoManager.cpp</div><div class="fi">src/Modules/CjoManagerImpl.h</div><div class="fi">src/Modules/ImportManager.cpp</div><div class="fi">src/Modules/ModulesDiag.cpp</div><div class="fi">src/Modules/ModulesUtils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

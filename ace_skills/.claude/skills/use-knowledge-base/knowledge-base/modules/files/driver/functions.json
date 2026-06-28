@@ -1,0 +1,258 @@
+{
+  "moduleId": "driver",
+  "functionCount": 36,
+  "functions": [
+    {
+      "name": "MakeSingleToolBatch",
+      "signature": "inline ToolBatch MakeSingleToolBatch(std::unique_ptr<Tool> tools)",
+      "description": "",
+      "file": "include/cangjie/Driver/Tool.h",
+      "line": 264
+    },
+    {
+      "name": "CheckOutputNameByTrustList",
+      "signature": "bool CheckOutputNameByTrustList(const std::string& file)",
+      "description": "",
+      "file": "src/Driver/Backend/Backend.cpp",
+      "line": 25
+    },
+    {
+      "name": "StartsWith",
+      "signature": "bool StartsWith(const std::string str, const std::string prefix)",
+      "description": "",
+      "file": "src/Driver/Driver.cpp",
+      "line": 50
+    },
+    {
+      "name": "IsWarningArg",
+      "signature": "bool IsWarningArg(const std::string& arg)",
+      "description": "",
+      "file": "src/Driver/Driver.cpp",
+      "line": 54
+    },
+    {
+      "name": "FrontendCmdPrint",
+      "signature": "void FrontendCmdPrint(const GlobalOptions& globalOptions, const std::string& cangjieHome,\n    const std::vector<std::string>& args)",
+      "description": "",
+      "file": "src/Driver/Driver.cpp",
+      "line": 60
+    },
+    {
+      "name": "DeleteInstance",
+      "signature": "bool DeleteInstance(DefaultCompilerInstance* instance)",
+      "description": "",
+      "file": "src/Driver/Driver.cpp",
+      "line": 80
+    },
+    {
+      "name": "CheckExecuteResult",
+      "signature": "bool CheckExecuteResult(std::map<std::string, std::unique_ptr<ToolFuture>>& checklist,\n    bool returnIfAnyToolFinished = false)",
+      "description": "",
+      "file": "src/Driver/Job.cpp",
+      "line": 30
+    },
+    {
+      "name": "TempDirLegalityCheck",
+      "signature": "std::optional<std::string> TempDirLegalityCheck(const std::string& path, bool fromEnvSetting)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 48
+    },
+    {
+      "name": "GetErrMessage",
+      "signature": "std::string GetErrMessage(int error)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 74
+    },
+    {
+      "name": "constexpr",
+      "signature": "if constexpr(std::is_integral_v<T>)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 87
+    },
+    {
+      "name": "SetNowTimeEncodedString",
+      "signature": "std::string SetNowTimeEncodedString()",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 100
+    },
+    {
+      "name": "CreateTempDirName",
+      "signature": "std::string CreateTempDirName(const std::string& tempDir)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 121
+    },
+    {
+      "name": "MakeTempDir",
+      "signature": "std::optional<std::string> MakeTempDir(const std::string& tempDir, bool fromEnvSetting)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 130
+    },
+    {
+      "name": "RemoveDirRecursively",
+      "signature": "void RemoveDirRecursively(const std::wstring& dirPath)",
+      "description": "",
+      "file": "src/Driver/TempFileManager.cpp",
+      "line": 160
+    },
+    {
+      "name": "GetSystemErrorMessage",
+      "signature": "std::string GetSystemErrorMessage(DWORD errCode)",
+      "description": "",
+      "file": "src/Driver/Tool.cpp",
+      "line": 34
+    },
+    {
+      "name": "GetEffectiveOptimizationLevel",
+      "signature": "GlobalOptions::OptimizationLevel GetEffectiveOptimizationLevel(const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 19
+    },
+    {
+      "name": "SetOptionStringArgs",
+      "signature": "void SetOptionStringArgs(SetFuncType setOptionHandler, const std::string& stringArg)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 26
+    },
+    {
+      "name": "SetOptionIf",
+      "signature": "void SetOptionIf(SetFuncType setOptionHandler, bool condition, const std::string& stringArg)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 36
+    },
+    {
+      "name": "SetMtripleOption",
+      "signature": "void SetMtripleOption(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 43
+    },
+    {
+      "name": "SetOptimizationLevelOptions",
+      "signature": "void SetOptimizationLevelOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 51
+    },
+    {
+      "name": "SetNewPassManagerOptions",
+      "signature": "void SetNewPassManagerOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 57
+    },
+    {
+      "name": "SetCodeLayoutObfuscationOptions",
+      "signature": "void SetCodeLayoutObfuscationOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 71
+    },
+    {
+      "name": "SetCodeObfuscationOptions",
+      "signature": "void SetCodeObfuscationOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 97
+    },
+    {
+      "name": "SetLTOOptions",
+      "signature": "void SetLTOOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 132
+    },
+    {
+      "name": "SetVerifyOptions",
+      "signature": "void SetVerifyOptions(SetFuncType setOptionHandler, [[maybe_unused]] const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 141
+    },
+    {
+      "name": "SetOptions",
+      "signature": "void SetOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 146
+    },
+    {
+      "name": "SetTripleOptions",
+      "signature": "void SetTripleOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 161
+    },
+    {
+      "name": "SetTransparentOptions",
+      "signature": "void SetTransparentOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 166
+    },
+    {
+      "name": "SetPgoOptions",
+      "signature": "void SetPgoOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 172
+    },
+    {
+      "name": "SetLTOOptimizationLevelOptions",
+      "signature": "void SetLTOOptimizationLevelOptions(SetFuncType setOptionHandler, const DriverOptions& driverOptions)",
+      "description": "",
+      "file": "src/Driver/ToolOptions.cpp",
+      "line": 255
+    },
+    {
+      "name": "LinkStaticLibrary",
+      "signature": "inline void LinkStaticLibrary(Tool& tool, const std::string& lib)",
+      "description": "",
+      "file": "src/Driver/Toolchains/Gnu.cpp",
+      "line": 28
+    },
+    {
+      "name": "GenericHandleSanitizerRuntime",
+      "signature": " GenericHandleSanitizerRuntime(tool, \"asan\", cangjieLibPath, [&]()",
+      "description": "",
+      "file": "src/Driver/Toolchains/Gnu.cpp",
+      "line": 215
+    },
+    {
+      "name": "GetSingleQuoted",
+      "signature": "std::string GetSingleQuoted(const std::string& str)",
+      "description": "",
+      "file": "src/Driver/Utils.cpp",
+      "line": 22
+    },
+    {
+      "name": "GetCommandLineArgumentQuoted",
+      "signature": "std::string GetCommandLineArgumentQuoted(const std::string& arg)",
+      "description": "",
+      "file": "src/Driver/Utils.cpp",
+      "line": 39
+    },
+    {
+      "name": "PrependToPaths",
+      "signature": "std::vector<std::string> PrependToPaths(const std::string& prefix, const std::vector<std::string>& paths, bool quoted)",
+      "description": "",
+      "file": "src/Driver/Utils.cpp",
+      "line": 48
+    },
+    {
+      "name": "GetDarwinSDKVersion",
+      "signature": "std::optional<std::string> GetDarwinSDKVersion(const std::string& sdkPath)",
+      "description": "",
+      "file": "src/Driver/Utils.cpp",
+      "line": 58
+    }
+  ]
+}

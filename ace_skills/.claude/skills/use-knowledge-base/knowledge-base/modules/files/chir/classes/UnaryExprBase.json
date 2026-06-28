@@ -1,0 +1,78 @@
+{
+  "moduleId": "chir",
+  "className": "UnaryExprBase",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/ExpressionWrapper.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "ExpressionBase"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "UnaryExprBase",
+      "signature": "explicit UnaryExprBase(const Expression* e)",
+      "description": "",
+      "visibility": "public",
+      "line": 108,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnaryExprBase",
+      "signature": "explicit UnaryExprBase(const UnaryExpression* expr)",
+      "description": "",
+      "visibility": "public",
+      "line": 109,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "UnaryExprBase",
+      "signature": "explicit UnaryExprBase(const IntOpWithException* exprE)",
+      "description": "",
+      "visibility": "public",
+      "line": 110,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOpKind",
+      "signature": "ExprKind GetOpKind() const",
+      "description": "",
+      "visibility": "public",
+      "line": 112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExprKindName",
+      "signature": "std::string GetExprKindName() const",
+      "description": "",
+      "visibility": "public",
+      "line": 113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOperand",
+      "signature": "Value* GetOperand() const",
+      "description": "",
+      "visibility": "public",
+      "line": 114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOverflowStrategy",
+      "signature": "OverflowStrategy GetOverflowStrategy() const",
+      "description": "",
+      "visibility": "public",
+      "line": 115,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 105
+}

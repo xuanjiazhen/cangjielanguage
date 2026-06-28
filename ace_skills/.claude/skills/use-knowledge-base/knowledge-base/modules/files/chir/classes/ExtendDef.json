@@ -1,0 +1,100 @@
+{
+  "moduleId": "chir",
+  "className": "ExtendDef",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/ExtendDef.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "CustomTypeDef"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder",
+    "CustomDefTypeConverter"
+  ],
+  "methods": [
+    {
+      "name": "GetType",
+      "signature": "Type* GetType() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetType",
+      "signature": "void SetType(CustomType& ty) override",
+      "description": "",
+      "visibility": "public",
+      "line": 24,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendedType",
+      "signature": "Type* GetExtendedType() const",
+      "description": "",
+      "visibility": "public",
+      "line": 26,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetExtendedType",
+      "signature": "void SetExtendedType(Type& ty)",
+      "description": "",
+      "visibility": "public",
+      "line": 27,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExtendedCustomTypeDef",
+      "signature": "CustomTypeDef* GetExtendedCustomTypeDef() const",
+      "description": "",
+      "visibility": "public",
+      "line": 29,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "virtual std::vector<GenericType*> GetGenericTypeParams() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "RemoveParent",
+      "signature": "void RemoveParent(ClassType& parent)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintAttrAndTitle",
+      "signature": "void PrintAttrAndTitle(std::stringstream& ss) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PrintComment",
+      "signature": "void PrintComment(std::stringstream& ss) const override",
+      "description": "",
+      "visibility": "protected",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 14
+}

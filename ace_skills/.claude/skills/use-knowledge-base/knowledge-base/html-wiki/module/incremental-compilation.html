@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IncrementalCompilation (增量编译) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../module/lex.html">Lex (词法分析)</a><a href="../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../module/ast.html">AST (抽象语法树)</a><a href="../module/sema.html">Sema (语义分析)</a><div class="sub-list"><a href="../subdir/sema/CJMP.html">CJMP</a><a href="../subdir/sema/Desugar.html">Desugar</a><a href="../subdir/sema/FFI.html">FFI</a><a href="../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../subdir/sema/Plugin.html">Plugin</a></div><a href="../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../subdir/chir/Analysis.html">Analysis</a><a href="../subdir/chir/Checker.html">Checker</a><a href="../subdir/chir/IR.html">IR</a><a href="../subdir/chir/Interpreter.html">Interpreter</a><a href="../subdir/chir/Optimization.html">Optimization</a><a href="../subdir/chir/Serializer.html">Serializer</a><a href="../subdir/chir/Transformation.html">Transformation</a></div><a href="../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../subdir/codegen/Base.html">Base</a><a href="../subdir/codegen/CJNative.html">CJNative</a><a href="../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../module/basic.html">Basic (基础设施)</a><a href="../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../subdir/driver/Backend.html">Backend</a><a href="../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../module/frontend.html">Frontend (前端协调)</a><a href="../module/frontend-tool.html">FrontendTool</a><a href="../module/incremental-compilation.html" class="active">IncrementalCompilation (增量编译)</a><a href="../module/macro.html">Macro (宏展开)</a><a href="../module/mangle.html">Mangle (名称修饰)</a><a href="../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../module/option.html">Option (编译选项)</a><a href="../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../index.html">首页</a> / IncrementalCompilation (增量编译)</div>
+
+<h1>IncrementalCompilation (增量编译)</h1>
+<div class="stats">
+  <div class="stat"><div class="n">17</div><div class="l">文件</div></div>
+  <div class="stat"><div class="n">38</div><div class="l">类</div></div>
+  <div class="stat"><div class="n">136</div><div class="l">方法</div></div>
+  <div class="stat"><div class="n">54</div><div class="l">函数</div></div>
+</div><h2>依赖</h2><p><a href="ast.html">AST (抽象语法树)</a>, <a href="basic.html">Basic (基础设施)</a>, <a href="mangle.html">Mangle (名称修饰)</a>, <a href="modules.html">Modules (模块系统)</a>, <a href="parse.html">Parse (语法分析)</a>, <a href="sema.html">Sema (语义分析)</a>, <a href="utils.html">Utils (工具库)</a></p><h2>类 (18)</h2><div class="card">
+<h3><a href="../class/incremental-compilation/PollutionAnalyzer.html">PollutionAnalyzer</a></h3>
+<div class="desc"></div>
+<div class="meta">49 方法 (1 public) · src/IncrementalCompilation/PollutionAnalyzer.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/ASTCacheCalculatorImpl.html">ASTCacheCalculatorImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">23 方法 (1 public) · src/IncrementalCompilation/ASTCacheCalculator.cpp</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/HashedASTWriter.html">HashedASTWriter</a></h3>
+<div class="desc"></div>
+<div class="meta">15 方法 (15 public) · src/IncrementalCompilation/CompilationCacheSerialization.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/ASTDiffImpl.html">ASTDiffImpl</a></h3>
+<div class="desc"></div>
+<div class="meta">11 方法 (3 public) · src/IncrementalCompilation/ASTDiff.cpp</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/HashedASTLoader.html">HashedASTLoader</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (2 public) · src/IncrementalCompilation/CompilationCacheSerialization.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/ImportPackageWalker.html">ImportPackageWalker</a></h3>
+<div class="desc">遍历器</div>
+<div class="meta">7 方法 (0 public) · src/IncrementalCompilation/IncrementalScopeAnalysis.cpp</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/PollutionMapGen.html">PollutionMapGen</a></h3>
+<div class="desc"></div>
+<div class="meta">7 方法 (0 public) · src/IncrementalCompilation/PollutionMapGen.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/OrderDiffCompare.html">OrderDiffCompare</a></h3>
+<div class="desc"></div>
+<div class="meta">5 方法 (0 public) · src/IncrementalCompilation/ASTDiff.cpp</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/ASTCacheCalculator.html">ASTCacheCalculator</a></h3>
+<div class="desc">a class that computes the information necessary to be kept for further incremental compilation, and also data that may later be used to analyse changed decls since last compilation.</div>
+<div class="meta">3 方法 (3 public) · include/cangjie/IncrementalCompilation/ASTCacheCalculator.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/ModifiedDecls.html">ModifiedDecls</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (0 public) · src/IncrementalCompilation/ASTDiff.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/TypeMap.html">TypeMap</a></h3>
+<div class="desc"></div>
+<div class="meta">3 方法 (0 public) · src/IncrementalCompilation/PollutionAnalyzer.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/CachedMangleMap.html">CachedMangleMap</a></h3>
+<div class="desc">Describes which decls are new or removed compared to last compilation. The decls are recorded by their mangled names.</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/IncrementalCompilation/CachedMangleMap.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/IncreResult.html">IncreResult</a></h3>
+<div class="desc"></div>
+<div class="meta">1 方法 (0 public) · include/cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/IncrementalCompilationLogger.html">IncrementalCompilationLogger</a></h3>
+<div class="desc">Log states of incremental compilation into log file</div>
+<div class="meta">1 方法 (0 public) · include/cangjie/IncrementalCompilation/IncrementalCompilationLogger.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/CompilationCache.html">CompilationCache</a></h3>
+<div class="desc">All cache info of an instance of incremental compilation. Some are to be stored for further compilations, and some are used for further analysis of this compilation.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/IncrementalCompilation/CompilationCache.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/DeclCacheBase.html">DeclCacheBase</a></h3>
+<div class="desc">Base class necessary to describe all info of a decl</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/IncrementalCompilation/CompilationCache.h</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/DumpInfo.html">DumpInfo</a></h3>
+<div class="desc">调试输出</div>
+<div class="meta">0 方法 (0 public) · src/IncrementalCompilation/IncrementalScopeAnalysis.cpp</div></div><div class="card">
+<h3><a href="../class/incremental-compilation/GlobalVarIndex.html">GlobalVarIndex</a></h3>
+<div class="desc">Describes the file and decl index of a decl. Used to analyse if the relative order among top leve or member decls are changed since last compilation.</div>
+<div class="meta">0 方法 (0 public) · include/cangjie/IncrementalCompilation/CompilationCache.h</div></div><h2>自由函数 (54)</h2><p class="coll">展开全部</p><div class="cc"><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ASTDiff.html">ASTDiff</a></span>
+<div class="desc"></div>
+<div class="sig">ASTDiffResult ASTDiff(ASTDiffArgs&amp;&amp; args)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/BuildMangleMapForCachedInfo.html">BuildMangleMapForCachedInfo</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void BuildMangleMapForCachedInfo(const MemberDeclCache&amp; memCache, std::unordered_map&lt;RawMangledName, std::string&gt;&amp; mangl</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/BuildMangleMapForCachedInfo.html">BuildMangleMapForCachedInfo</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">void BuildMangleMapForCachedInfo(const std::string&amp; rawMangle, const TopLevelDeclCache&amp; topCache,
+    std::unordered_map</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/CreateAddedRelations.html">CreateAddedRelations</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;TAddedRelationOffset&gt; CreateAddedRelations(flatbuffers::FlatBufferBuilder&amp; builder,
+    const std::unordered</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/CreateNameUsages.html">CreateNameUsages</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;TNameInfoOffset&gt; CreateNameUsages(flatbuffers::FlatBufferBuilder&amp; builder, const std::map&lt;std::string, NameU</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/CreateRelations.html">CreateRelations</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;TRelationOffset&gt; CreateRelations(flatbuffers::FlatBufferBuilder&amp; builder, const std::unordered_map&lt;RawMangle</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/CreateUsages.html">CreateUsages</a></span>
+<div class="desc">创建</div>
+<div class="sig">std::vector&lt;TUsageOffset&gt; CreateUsages(flatbuffers::FlatBufferBuilder&amp; builder,
+    const std::unordered_map&lt;Ptr&lt;const A</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/CreateUseInfos.html">CreateUseInfos</a></span>
+<div class="desc">创建</div>
+<div class="sig">TUseInfoOffset CreateUseInfos(flatbuffers::FlatBufferBuilder&amp; builder, const UseInfo&amp; usage)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/DeleteRecompiledNodesInCHIROptEffectMap.html">DeleteRecompiledNodesInCHIROptEffectMap</a></span>
+<div class="desc"></div>
+<div class="sig">extern void DeleteRecompiledNodesInCHIROptEffectMap(const std::unordered_set&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; recompiledNodes, OptEffect</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/DeleteRemovedNodesInCHIROptEffectMap.html">DeleteRemovedNodesInCHIROptEffectMap</a></span>
+<div class="desc"></div>
+<div class="sig">extern void DeleteRemovedNodesInCHIROptEffectMap(const std::list&lt;std::string&gt;&amp; removedDecls, OptEffectStrMap&amp; effectMap)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/DumpDeclsToRecompile.html">DumpDeclsToRecompile</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpDeclsToRecompile(const std::unordered_set&lt;Ptr&lt;AST::Decl&gt;&gt;&amp; declsToRecompile)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/DumpDeleted.html">DumpDeleted</a></span>
+<div class="desc">调试输出</div>
+<div class="sig">void DumpDeleted(const std::list&lt;RawMangledName&gt;&amp; deleted)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetAllMembers.html">GetAllMembers</a></span>
+<div class="desc"></div>
+<div class="sig">static std::list&lt;Ptr&lt;const Decl&gt;&gt; GetAllMembers(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetCgManglesForDelete.html">GetCgManglesForDelete</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::list&lt;std::string&gt; GetCgManglesForDelete(const CompilationCache&amp; cachedInfo, const std::list&lt;RawMangledName&gt;&amp; delete</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetIdentifierFromTruncatedName.html">GetIdentifierFromTruncatedName</a></span>
+<div class="desc"></div>
+<div class="sig">static std::string GetIdentifierFromTruncatedName(const std::string&amp; mangle)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetMembers.html">GetMembers</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; GetMembers(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetName.html">GetName</a></span>
+<div class="desc"></div>
+<div class="sig">static const std::string GetName(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetNameUsage.html">GetNameUsage</a></span>
+<div class="desc"></div>
+<div class="sig">NameUsage GetNameUsage(const CachedASTFormat::NameInfo* info)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetSetStrings.html">GetSetStrings</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; std::set&lt;std::string&gt; GetSetStrings(const T* data)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/GetUseInfo.html">GetUseInfo</a></span>
+<div class="desc"></div>
+<div class="sig">UseInfo GetUseInfo(const CachedASTFormat::UseInfo* usage)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsCCOutFuncNeedToRecompileOrDelete.html">IsCCOutFuncNeedToRecompileOrDelete</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsCCOutFuncNeedToRecompileOrDelete(const CompilationCache&amp; preCache, const PollutionResult&amp; pollutionRes)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsEnumConstructor.html">IsEnumConstructor</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsEnumConstructor(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsImported.html">IsImported</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsImported(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsInstance.html">IsInstance</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsInstance(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsOOEAffectedDecl.html">IsOOEAffectedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsOOEAffectedDecl(const MemberDeclCache&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsOOEAffectedDecl.html">IsOOEAffectedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">static bool IsOOEAffectedDecl(const TopLevelDeclCache&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsOOEAffectedDecl.html">IsOOEAffectedDecl</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsOOEAffectedDecl(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsTyped.html">IsTyped</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsTyped(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsUntyped.html">IsUntyped</a></span>
+<div class="desc"></div>
+<div class="sig">inline bool IsUntyped(const AST::Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/IsVirtual.html">IsVirtual</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsVirtual(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LoadCCOutFunc.html">LoadCCOutFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void LoadCCOutFunc(const CachedASTFormat::HashedPackage&amp; package, CompilationCache&amp; cached)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LoadCHIROptInfo.html">LoadCHIROptInfo</a></span>
+<div class="desc"></div>
+<div class="sig">void LoadCHIROptInfo(const CachedASTFormat::HashedPackage&amp; package, const RawMangled2DeclMap&amp; mangledName2DeclMap,
+    C</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LoadCacheInfo.html">LoadCacheInfo</a></span>
+<div class="desc"></div>
+<div class="sig">static std::optional&lt;CompilationCache&gt; LoadCacheInfo(const std::string&amp; path, const RawMangled2DeclMap&amp; mangledName2Decl</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LoadVarInitDep.html">LoadVarInitDep</a></span>
+<div class="desc"></div>
+<div class="sig">void LoadVarInitDep(const CachedASTFormat::HashedPackage&amp; package, CompilationCache&amp; cached)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LoadVirtualFuncDep.html">LoadVirtualFuncDep</a></span>
+<div class="desc"></div>
+<div class="sig">void LoadVirtualFuncDep(const CachedASTFormat::HashedPackage&amp; package, CompilationCache&amp; cached)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/LookupSpecialBuiltinType.html">LookupSpecialBuiltinType</a></span>
+<div class="desc"></div>
+<div class="sig">static std::optional&lt;std::string&gt; LookupSpecialBuiltinType(const RefType&amp; type)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/MergeCHIROptEffectMap.html">MergeCHIROptEffectMap</a></span>
+<div class="desc">@{ used by IncrementalCompilerInstance</div>
+<div class="sig">extern void MergeCHIROptEffectMap(const OptEffectStrMap&amp; newMap, OptEffectStrMap&amp; lastCachedMap, const RawMangled2DeclMa</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/OutputDeclInfo.html">OutputDeclInfo</a></span>
+<div class="desc"></div>
+<div class="sig">static const std::string OutputDeclInfo(const RawMangled2DeclMap&amp; rawMangled2Decl, const std::string&amp; rawMangledName)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/PrintCHIROptEffectMap.html">PrintCHIROptEffectMap</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">static void PrintCHIROptEffectMap(const OptEffectStrMap&amp; effectMap, const RawMangled2DeclMap&amp; rawMangled2Decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/PrintDecl.html">PrintDecl</a></span>
+<div class="desc">打印输出</div>
+<div class="sig">void PrintDecl(std::ostream&amp; out, const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/TerminateAnalysisAndRollback.html">TerminateAnalysisAndRollback</a></span>
+<div class="desc"></div>
+<div class="sig">static IncreResult TerminateAnalysisAndRollback(CompilationCache&amp;&amp; cache, IncrementalScopeAnalysisArgs&amp;&amp; args, const std</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ToSorted.html">ToSorted</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::add_pointer_t&lt;T&gt;&gt; ToSorted(const Cont&amp; cont, Cmp&amp;&amp; cmp)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ToSorted.html">ToSorted</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::add_pointer_t&lt;T&gt;&gt; ToSorted(const Cont&amp; cont)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ToSorted.html">ToSorted</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;class T&gt;
+const auto&amp; ToSorted(const std::set&lt;T&gt;&amp; cont)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ToSorted.html">ToSorted</a></span>
+<div class="desc"></div>
+<div class="sig">const auto&amp; ToSorted(const std::map&lt;T, K&gt;&amp; cont)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/ToSortedPointers.html">ToSortedPointers</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;std::decay_t&lt;T&gt;&gt; ToSortedPointers(const Cont&amp; cont, Cmp&amp;&amp; cmp)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/TruncateGeneric.html">TruncateGeneric</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t TruncateGeneric(const std::string&amp; mangle)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/TruncatePackage.html">TruncatePackage</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t TruncatePackage(const std::string&amp; mangle, size_t end)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/TruncatePrecedingNumber.html">TruncatePrecedingNumber</a></span>
+<div class="desc"></div>
+<div class="sig">static size_t TruncatePrecedingNumber(const std::string&amp; mangle, size_t begin, size_t end)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/Write.html">Write</a></span>
+<div class="desc"></div>
+<div class="sig">Offset&lt;MemberDecl&gt; Write(FlatBufferBuilder&amp; builder, MemberDeclCache&amp;&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/Write.html">Write</a></span>
+<div class="desc"></div>
+<div class="sig">Offset&lt;TopDecl&gt; Write(FlatBufferBuilder&amp; builder, const RawMangledName&amp; mangle, TopLevelDeclCache&amp;&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/WriteCache.html">WriteCache</a></span>
+<div class="desc"></div>
+<div class="sig">bool WriteCache(const Package&amp; pkg, CompilationCache&amp;&amp; cachedInfo, std::vector&lt;const AST::Decl*&gt;&amp;&amp; order,
+    const std:</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/WriteCachedAST.html">WriteCachedAST</a></span>
+<div class="desc"></div>
+<div class="sig">Offset&lt;Vector&lt;Offset&lt;TopDecl&gt;&gt;&gt; WriteCachedAST(FlatBufferBuilder&amp; builder, ASTCache&amp;&amp; ast,
+    std::vector&lt;const Decl*&gt;&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../function/incremental-compilation/WriteImported.html">WriteImported</a></span>
+<div class="desc"></div>
+<div class="sig">Offset&lt;Vector&lt;Offset&lt;TopDecl&gt;&gt;&gt; WriteImported(FlatBufferBuilder&amp; builder, ASTCache&amp;&amp; imports)</div></div></div><h2>源文件 (17)</h2><div class="fl"><div class="fi">include/cangjie/IncrementalCompilation/ASTCacheCalculator.h</div><div class="fi">include/cangjie/IncrementalCompilation/CachedMangleMap.h</div><div class="fi">include/cangjie/IncrementalCompilation/CompilationCache.h</div><div class="fi">include/cangjie/IncrementalCompilation/IncrementalCompilationLogger.h</div><div class="fi">include/cangjie/IncrementalCompilation/IncrementalScopeAnalysis.h</div><div class="fi">include/cangjie/IncrementalCompilation/Utils.h</div><div class="fi">src/IncrementalCompilation/ASTCacheCalculator.cpp</div><div class="fi">src/IncrementalCompilation/ASTDiff.cpp</div><div class="fi">src/IncrementalCompilation/ASTDiff.h</div><div class="fi">src/IncrementalCompilation/CachedDataSerialization.cpp</div><div class="fi">src/IncrementalCompilation/CompilationCacheSerialization.h</div><div class="fi">src/IncrementalCompilation/DependencySerialization.cpp</div><div class="fi">src/IncrementalCompilation/IncrementalScopeAnalysis.cpp</div><div class="fi">src/IncrementalCompilation/PollutionAnalyzer.cpp</div><div class="fi">src/IncrementalCompilation/PollutionAnalyzer.h</div><div class="fi">src/IncrementalCompilation/PollutionMapGen.h</div><div class="fi">src/IncrementalCompilation/Utils.cpp</div></div>
+</div>
+<script src="../app.js"></script>
+
+
+</body>
+</html>

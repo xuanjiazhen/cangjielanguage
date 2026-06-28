@@ -1,0 +1,107 @@
+{
+  "moduleId": "chir",
+  "className": "LiteralValue",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "Base class for literals in CHIR",
+  "baseClasses": [
+    "Value"
+  ],
+  "nestedTypes": [
+    "CHIRSerializer"
+  ],
+  "methods": [
+    {
+      "name": "IsBoolLiteral",
+      "signature": "bool IsBoolLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 32,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsFloatLiteral",
+      "signature": "bool IsFloatLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsIntLiteral",
+      "signature": "bool IsIntLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 34,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsNullLiteral",
+      "signature": "bool IsNullLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsRuneLiteral",
+      "signature": "bool IsRuneLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsStringLiteral",
+      "signature": "bool IsStringLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsUnitLiteral",
+      "signature": "bool IsUnitLiteral() const",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "LiteralValue",
+      "signature": "explicit LiteralValue(Type* ty, ConstantValueKind literalKind)",
+      "description": "",
+      "visibility": "protected",
+      "line": 41,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~LiteralValue",
+      "signature": "~LiteralValue() = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetConstantValueKind",
+      "signature": "ConstantValueKind GetConstantValueKind() const",
+      "description": "",
+      "visibility": "private",
+      "line": 45,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 29
+}

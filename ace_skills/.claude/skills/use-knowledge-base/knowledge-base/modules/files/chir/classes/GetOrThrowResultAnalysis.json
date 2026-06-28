@@ -1,0 +1,60 @@
+{
+  "moduleId": "chir",
+  "className": "GetOrThrowResultAnalysis",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/Analysis/GetOrThrowResultAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Analysis<GetOrThrowResultDomain>"
+  ],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "GetOrThrowResultAnalysis",
+      "signature": "GetOrThrowResultAnalysis() = delete",
+      "description": "",
+      "visibility": "public",
+      "line": 56,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetOrThrowResultAnalysis",
+      "signature": "GetOrThrowResultAnalysis(const Func* func, bool isDebug)",
+      "description": "constructor of get or throw analysis",
+      "visibility": "public",
+      "line": 62,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Bottom",
+      "signature": "GetOrThrowResultDomain Bottom() override",
+      "description": "return Bottom of GetOrThrowResultDomain",
+      "visibility": "public",
+      "line": 68,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitializeFuncEntryState",
+      "signature": "void InitializeFuncEntryState(GetOrThrowResultDomain& state) override",
+      "description": "use input state to initialize entry state of functions",
+      "visibility": "public",
+      "line": 74,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PropagateExpressionEffect",
+      "signature": "void PropagateExpressionEffect(GetOrThrowResultDomain& state, const Expression* expression) override",
+      "description": "propagate state to next expression",
+      "visibility": "public",
+      "line": 81,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 54
+}

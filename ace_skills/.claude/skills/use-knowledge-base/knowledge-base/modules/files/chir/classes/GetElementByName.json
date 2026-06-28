@@ -1,0 +1,63 @@
+{
+  "moduleId": "chir",
+  "className": "GetElementByName",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "Compute the reference to the corresponding child element data from the data specified by `Location` base on `Name`.  Cangjie Code: struct S { var a = 1 } var x = S().a  // `S()` is the location, the Name is { \"a\" }  we only get the reference, not take up the memory, unless this reference is loaded",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetLocation",
+      "signature": "Value* GetLocation() const",
+      "description": "which reference to be compute",
+      "visibility": "public",
+      "line": 640,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNames",
+      "signature": "const std::vector<std::string>& GetNames() const",
+      "description": "",
+      "visibility": "public",
+      "line": 642,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 647,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GetElementByName",
+      "signature": "~GetElementByName() override = default",
+      "description": "",
+      "visibility": "protected",
+      "line": 650,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "GetElementByName* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 657,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 628
+}

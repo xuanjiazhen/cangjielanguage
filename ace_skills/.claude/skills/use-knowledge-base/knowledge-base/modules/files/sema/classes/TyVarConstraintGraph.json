@@ -1,0 +1,58 @@
+{
+  "moduleId": "sema",
+  "className": "TyVarConstraintGraph",
+  "type": "class",
+  "headerFile": "src/Sema/TyVarConstraintGraph.h",
+  "implFiles": [],
+  "description": "A graph built from constraints (type variables and their lower and upper bounds). The graph records and analyses the dependency of type variables by a topological sorting.",
+  "baseClasses": [],
+  "nestedTypes": [],
+  "methods": [
+    {
+      "name": "PreProcessConstraintGraph",
+      "signature": "PreProcessConstraintGraph(m, mayUsedTyVars)",
+      "description": "",
+      "visibility": "public",
+      "line": 31,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "PreProcessConstraintGraph",
+      "signature": "void PreProcessConstraintGraph(const Constraint& m, const TyVars& mayUsedTyVars)",
+      "description": "",
+      "visibility": "public",
+      "line": 35,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "TopoOnce",
+      "signature": "Constraint TopoOnce(const Constraint& m)",
+      "description": "",
+      "visibility": "public",
+      "line": 38,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FindLoopConstraints",
+      "signature": "void FindLoopConstraints(const Constraint& m, Ptr<TyVar> start, Constraint& tyVarsInLoop)",
+      "description": "",
+      "visibility": "private",
+      "line": 77,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "HasLoop",
+      "signature": "bool HasLoop(Ptr<TyVar> start, std::stack<Ptr<TyVar>>& loopPath)",
+      "description": "",
+      "visibility": "private",
+      "line": 78,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 26
+}

@@ -1,0 +1,80 @@
+{
+  "moduleId": "chir",
+  "className": "GenericType",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Type/Type.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [
+    "Type"
+  ],
+  "nestedTypes": [
+    "CHIRContext"
+  ],
+  "methods": [
+    {
+      "name": "SetUpperBounds",
+      "signature": "void SetUpperBounds(const std::vector<Type*>& args)",
+      "description": "",
+      "visibility": "public",
+      "line": 1077,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMemberTypeByPathCheckingReadOnly",
+      "signature": "return GetInstMemberTypeByPathCheckingReadOnly(path, builder) .first",
+      "description": "",
+      "visibility": "public",
+      "line": 1093,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetInstMap",
+      "signature": "void GetInstMap(std::unordered_map<const GenericType*, Type*>& instMap, CHIRBuilder& builder) const",
+      "description": "Retrieves the instance map for generic types",
+      "visibility": "public",
+      "line": 1112,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Hash",
+      "signature": "size_t Hash() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1114,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1116,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToSrcCodeString",
+      "signature": "std::string ToSrcCodeString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 1117,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~GenericType",
+      "signature": "~GenericType() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 1128,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1069
+}

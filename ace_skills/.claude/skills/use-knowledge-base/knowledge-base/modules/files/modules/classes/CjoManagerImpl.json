@@ -1,0 +1,88 @@
+{
+  "moduleId": "modules",
+  "className": "CjoManagerImpl",
+  "type": "class",
+  "headerFile": "src/Modules/CjoManagerImpl.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "PackageInfo",
+    "CjoCacheInfo"
+  ],
+  "methods": [
+    {
+      "name": "CjoManagerImpl",
+      "signature": "explicit CjoManagerImpl(const CjoManager::Config& config)",
+      "description": "",
+      "visibility": "public",
+      "line": 22,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetPackageInfo",
+      "signature": "Ptr<CjoManagerImpl::PackageInfo> GetPackageInfo(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 37,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetExportIdDeclMap",
+      "signature": "Ptr<std::unordered_map<std::string, Ptr<AST::Decl>>> GetExportIdDeclMap(const std::string& fullPackageName) const",
+      "description": "",
+      "visibility": "public",
+      "line": 42,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsReExportBy",
+      "signature": "bool IsReExportBy(const std::string& srcPackage, const std::string& reExportPackage) const",
+      "description": "",
+      "visibility": "public",
+      "line": 70,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ClearForReBuildIndex",
+      "signature": "void ClearForReBuildIndex()",
+      "description": "",
+      "visibility": "public",
+      "line": 136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCommonPartCjos",
+      "signature": "std::vector<OwnedPtr<ASTLoader>>& GetCommonPartCjos(std::string expectedName, const CjoManager& cjoManager)",
+      "description": "",
+      "visibility": "public",
+      "line": 145,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SubstituteImportedTypeAliasTy",
+      "signature": "void SubstituteImportedTypeAliasTy(const std::vector<Ptr<AST::Package>>& srcPackages)",
+      "description": "Substitute imported TypeAliasTy in all loaded packages",
+      "visibility": "public",
+      "line": 176,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ReplaceTypeAliasInNode",
+      "signature": "void ReplaceTypeAliasInNode(Ptr<AST::Node> node)",
+      "description": "Replace TypeAliasTy in a node",
+      "visibility": "public",
+      "line": 182,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 20
+}

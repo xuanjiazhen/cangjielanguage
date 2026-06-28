@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NativeFFI - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / NativeFFI</div>
+<h1>NativeFFI</h1><div class="desc-badge">原生外部函数接口，处理与 C/Java/ObjC 的互操作</div><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a></div><div class="stats">
+<div class="stat"><div class="n">2</div><div class="l">文件</div></div>
+<div class="stat"><div class="n">1</div><div class="l">类</div></div>
+<div class="stat"><div class="n">43</div><div class="l">函数</div></div>
+</div><h2>类 (1)</h2><div class="card">
+<h3><a href="../../class/sema/GenericConfigInfo.html">GenericConfigInfo</a></h3>
+<div class="desc">Generic Config Example: generic_object_configuration = [ { name = &quot;GenericClass&quot;, type_arguments = [&quot;Int32&quot;]}, { name = &quot;GenericClass&lt;Int32&gt;&quot;, symbols = [ &quot;getValue&quot;, &quot;GenericClass&quot;, &quot;value&quot;, &quot;setValue&quot; ]} ]</div>
+<div class="meta">0 方法 · src/Sema/NativeFFI/Utils.h</div></div><h2>函数 (43)</h2><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateBoolMatch.html">CreateBoolMatch</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Expr&gt; CreateBoolMatch(OwnedPtr&lt;Expr&gt; selector, OwnedPtr&lt;Expr&gt; trueBranch, OwnedPtr&lt;Expr&gt; falseBranch, Ptr&lt;Ty&gt; t</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateFuncType.html">CreateFuncType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Type&gt; CreateFuncType(Ptr&lt;FuncTy&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateMemberCall.html">CreateMemberCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateMemberCall(OwnedPtr&lt;Expr&gt; receiver, Ptr&lt;FuncDecl&gt; fd, OwnedPtr&lt;Args&gt;&amp;&amp;... args)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateSuperCall.html">CreateSuperCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateSuperCall(Decl&amp; target, FuncDecl&amp; baseTarget, Ptr&lt;Ty&gt; funcTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateSuperRef.html">CreateSuperRef</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateSuperRef(Ptr&lt;Decl&gt; target, Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateThisCall.html">CreateThisCall</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; CreateThisCall(Decl&amp; target, FuncDecl&amp; baseTarget, Ptr&lt;Ty&gt; funcTy, Ptr&lt;File&gt; curFile, std::vector&lt;Own</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateThisRef.html">CreateThisRef</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;RefExpr&gt; CreateThisRef(Ptr&lt;Decl&gt; target, Ptr&lt;Ty&gt; ty, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateType.html">CreateType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;Type&gt; CreateType(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/CreateUnitType.html">CreateUnitType</a></span>
+<div class="desc">创建</div>
+<div class="sig">OwnedPtr&lt;PrimitiveType&gt; CreateUnitType(Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetActualTypeKind.html">GetActualTypeKind</a></span>
+<div class="desc"></div>
+<div class="sig">TypeKind GetActualTypeKind(std::string configType)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetAnnotation.html">GetAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Annotation&gt; GetAnnotation(const Decl&amp; decl, AnnotationKind annotationKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetArgsAndRetGenericActualTyVector.html">GetArgsAndRetGenericActualTyVector</a></span>
+<div class="desc"></div>
+<div class="sig">void GetArgsAndRetGenericActualTyVector(const GenericConfigInfo* config, FuncDecl&amp; ctor,
+    std::unordered_map&lt;std::str</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetCangjieLibName.html">GetCangjieLibName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetCangjieLibName(const std::string&amp; outputLibPath, const std::string&amp; fullPackageName, bool trimmed)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetCjMappingTupleName.html">GetCjMappingTupleName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetCjMappingTupleName(const Ty&amp; tupleTy)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetForeignNameAnnotation.html">GetForeignNameAnnotation</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Annotation&gt; GetForeignNameAnnotation(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGenericActualType.html">GetGenericActualType</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetGenericActualType(const GenericConfigInfo* config, std::string genericName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGenericInstTy.html">GetGenericInstTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetGenericInstTy(const GenericConfigInfo* config, std::string genericName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGenericInstTy.html">GetGenericInstTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetGenericInstTy(const GenericConfigInfo* config, const Ptr&lt;Ty&gt;&amp; genericTy, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGenericInstType.html">GetGenericInstType</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;Type&gt; GetGenericInstType(const GenericConfigInfo* config, std::string genericName)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetGenericInstType.html">GetGenericInstType</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;Type&gt; GetGenericInstType(const GenericConfigInfo* config, const Ptr&lt;Ty&gt;&amp; genericTy, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetInstantyForGenericTy.html">GetInstantyForGenericTy</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetInstantyForGenericTy(Decl&amp; decl, const std::unordered_map&lt;std::string, Ptr&lt;Ty&gt;&gt;&amp; actualTyArgMap, TypeManager&amp;</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetLambdaJavaClassName.html">GetLambdaJavaClassName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetLambdaJavaClassName(LambdaPattern&amp; pattern)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetLambdaJavaClassName.html">GetLambdaJavaClassName</a></span>
+<div class="desc"></div>
+<div class="sig">std::string GetLambdaJavaClassName(Ptr&lt;Ty&gt; ty)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetMangledMethodName.html">GetMangledMethodName</a></span>
+<div class="desc">名称修饰</div>
+<div class="sig">std::string GetMangledMethodName(const BaseMangler&amp; mangler, const std::vector&lt;OwnedPtr&lt;FuncParam&gt;&gt;&amp; params,
+    const s</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetParamTys.html">GetParamTys</a></span>
+<div class="desc"></div>
+<div class="sig">std::vector&lt;Ptr&lt;Ty&gt;&gt; GetParamTys(FuncParamList&amp; params)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetPrimitiveType.html">GetPrimitiveType</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;PrimitiveType&gt; GetPrimitiveType(std::string typeName, AST::TypeKind typekind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetSingleArgumentAnnotationValue.html">GetSingleArgumentAnnotationValue</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;std::string&gt; GetSingleArgumentAnnotationValue(const Decl&amp; target, AnnotationKind annotationKind)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetStringDecl.html">GetStringDecl</a></span>
+<div class="desc"></div>
+<div class="sig">StructDecl&amp; GetStringDecl(const ImportManager&amp; importManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTyByName.html">GetTyByName</a></span>
+<div class="desc"></div>
+<div class="sig">Ptr&lt;Ty&gt; GetTyByName(std::string typeStr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/GetTypeByName.html">GetTypeByName</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;Type&gt; GetTypeByName(std::string typeStr)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/InitGenericConfigs.html">InitGenericConfigs</a></span>
+<div class="desc"></div>
+<div class="sig">void InitGenericConfigs(const File&amp; file, const AST::Decl* decl, std::vector&lt;GenericConfigInfo*&gt;&amp; genericConfigs, bool&amp; </div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsCJMappingGeneric.html">IsCJMappingGeneric</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsCJMappingGeneric(const Decl&amp; decl)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsGenericParam.html">IsGenericParam</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsGenericParam(const Ptr&lt;Ty&gt; ty, const AST::Decl&amp; decl, Native::FFI::GenericConfigInfo* genericConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsSuperConstructorCall.html">IsSuperConstructorCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsSuperConstructorCall(const CallExpr&amp; call)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsThisConstructorCall.html">IsThisConstructorCall</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsThisConstructorCall(const CallExpr&amp; call)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/IsVisibalFunc.html">IsVisibalFunc</a></span>
+<div class="desc"></div>
+<div class="sig">bool IsVisibalFunc(const FuncDecl&amp; funcDecl, const AST::Decl&amp; decl, Native::FFI::GenericConfigInfo* genericConfig)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/JoinVector.html">JoinVector</a></span>
+<div class="desc"></div>
+<div class="sig">std::string JoinVector(const std::vector&lt;std::string&gt;&amp; vec, const std::string&amp; delimiter)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/ReplaceGenericTyForFunc.html">ReplaceGenericTyForFunc</a></span>
+<div class="desc"></div>
+<div class="sig">void ReplaceGenericTyForFunc(Ptr&lt;FuncDecl&gt; funcDecl, GenericConfigInfo* genericConfig, TypeManager&amp; typeManager)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/SplitAndTrim.html">SplitAndTrim</a></span>
+<div class="desc"></div>
+<div class="sig">void SplitAndTrim(std::string str, std::vector&lt;std::string&gt;&amp; types)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/WithinFile.html">WithinFile</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; OwnedPtr&lt;T&gt; WithinFile(OwnedPtr&lt;T&gt; node, Ptr&lt;File&gt; curFile)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/WrapArg.html">WrapArg</a></span>
+<div class="desc"></div>
+<div class="sig">template &lt;typename T&gt; void WrapArg(std::vector&lt;OwnedPtr&lt;FuncArg&gt;&gt;* funcArgs, OwnedPtr&lt;T&gt;&amp;&amp; e)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/WrapReturningLambdaCall.html">WrapReturningLambdaCall</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;CallExpr&gt; WrapReturningLambdaCall(TypeManager&amp; typeManager, std::vector&lt;OwnedPtr&lt;Node&gt;&gt; nodes)</div></div><div class="mi pub">
+<span class="nm"><a href="../../function/sema/WrapReturningLambdaExpr.html">WrapReturningLambdaExpr</a></span>
+<div class="desc"></div>
+<div class="sig">OwnedPtr&lt;LambdaExpr&gt; WrapReturningLambdaExpr(TypeManager&amp; typeManager, std::vector&lt;OwnedPtr&lt;Node&gt;&gt; nodes, std::vector&lt;Ow</div></div><h2>源文件 (2)</h2><div class="fl"><div class="fi">src/Sema/NativeFFI/Utils.cpp</div><div class="fi">src/Sema/NativeFFI/Utils.h</div></div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

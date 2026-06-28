@@ -1,0 +1,53 @@
+{
+  "moduleId": "chir",
+  "className": "FloatLiteral",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Value/LiteralValue.h",
+  "implFiles": [],
+  "description": "FloatLiteral in CHIR.  Define IEEE64 standard float value. The float literal value can be Float16, Float32, Float64 type",
+  "baseClasses": [
+    "LiteralValue"
+  ],
+  "nestedTypes": [
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "GetVal",
+      "signature": "double GetVal() const",
+      "description": "",
+      "visibility": "public",
+      "line": 150,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString() const override",
+      "description": "",
+      "visibility": "public",
+      "line": 152,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "FloatLiteral",
+      "signature": "explicit FloatLiteral(Type* ty, double val)",
+      "description": "",
+      "visibility": "private",
+      "line": 155,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "~FloatLiteral",
+      "signature": "~FloatLiteral() override = default",
+      "description": "",
+      "visibility": "private",
+      "line": 156,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 146
+}

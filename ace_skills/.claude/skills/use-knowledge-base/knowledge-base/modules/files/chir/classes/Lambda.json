@@ -1,0 +1,245 @@
+{
+  "moduleId": "chir",
+  "className": "Lambda",
+  "type": "class",
+  "headerFile": "include/cangjie/CHIR/IR/Expression/Expression.h",
+  "implFiles": [],
+  "description": "An expression to describe lambda and local function in Cangjie.  Cangjie Code: func foo() { var x = { i => 1 }  // this lambda is translated to `Lambda` func goo() {}       // this local function is translated to `Lambda` }",
+  "baseClasses": [
+    "Expression"
+  ],
+  "nestedTypes": [
+    "ExprTypeConverter",
+    "BlockGroup",
+    "CHIRContext",
+    "CHIRBuilder"
+  ],
+  "methods": [
+    {
+      "name": "IsCompileTimeValue",
+      "signature": "bool IsCompileTimeValue() const",
+      "description": "",
+      "visibility": "public",
+      "line": 1982,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetCompileTimeValue",
+      "signature": "void SetCompileTimeValue()",
+      "description": "",
+      "visibility": "public",
+      "line": 1983,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "IsLocalFunc",
+      "signature": "bool IsLocalFunc() const",
+      "description": "Checks if the lambda expression is local",
+      "visibility": "public",
+      "line": 1990,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetFuncType",
+      "signature": "FuncType* GetFuncType() const",
+      "description": "Retrieves the function type of the lambda expression",
+      "visibility": "public",
+      "line": 1997,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifier",
+      "signature": "std::string GetIdentifier() const",
+      "description": "Retrieves the identifier of the lambda expression",
+      "visibility": "public",
+      "line": 2004,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetIdentifierWithoutPrefix",
+      "signature": "std::string GetIdentifierWithoutPrefix() const",
+      "description": "Retrieves the identifier of the lambda expression without the prefix '@'",
+      "visibility": "public",
+      "line": 2011,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetSrcCodeIdentifier",
+      "signature": "std::string GetSrcCodeIdentifier() const",
+      "description": "Retrieves the source code identifier of the lambda expression",
+      "visibility": "public",
+      "line": 2018,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetParamDftValHostFunc",
+      "signature": "void SetParamDftValHostFunc(Lambda& hostFunc)",
+      "description": "Sets the host function for parameter default values",
+      "visibility": "public",
+      "line": 2025,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParamDftValHostFunc",
+      "signature": "Lambda* GetParamDftValHostFunc() const",
+      "description": "Retrieves the host function for parameter default values",
+      "visibility": "public",
+      "line": 2032,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetBody",
+      "signature": "BlockGroup* GetBody() const",
+      "description": "Retrieves the body of the lambda expression",
+      "visibility": "public",
+      "line": 2042,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "InitBody",
+      "signature": "void InitBody(BlockGroup& newBody)",
+      "description": "Initializes the body of the lambda expression",
+      "visibility": "public",
+      "line": 2049,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetEntryBlock",
+      "signature": "Block* GetEntryBlock() const",
+      "description": "Retrieves the entry block of the lambda expression",
+      "visibility": "public",
+      "line": 2056,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "AddParam",
+      "signature": "void AddParam(Parameter& arg)",
+      "description": "Adds a parameter to the lambda expression",
+      "visibility": "public",
+      "line": 2063,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetNumOfParams",
+      "signature": "size_t GetNumOfParams() const",
+      "description": "Retrieves the number of parameters in the lambda expression",
+      "visibility": "public",
+      "line": 2070,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParam",
+      "signature": "Parameter* GetParam(size_t index) const",
+      "description": "Retrieves a parameter at a specific index",
+      "visibility": "public",
+      "line": 2078,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetParams",
+      "signature": "const std::vector<Parameter*>& GetParams() const",
+      "description": "Retrieves all parameters of the lambda expression",
+      "visibility": "public",
+      "line": 2085,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetGenericTypeParams",
+      "signature": "const std::vector<GenericType*>& GetGenericTypeParams() const",
+      "description": "Retrieves the generic type parameters of the lambda expression",
+      "visibility": "public",
+      "line": 2092,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "SetReturnValue",
+      "signature": "void SetReturnValue(LocalVar& ret)",
+      "description": "Sets the return value of the lambda expression",
+      "visibility": "public",
+      "line": 2099,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnValue",
+      "signature": "LocalVar* GetReturnValue() const",
+      "description": "Retrieves the return value of the lambda expression",
+      "visibility": "public",
+      "line": 2106,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetReturnType",
+      "signature": "Type* GetReturnType() const",
+      "description": "Retrieves the return type of the lambda expression",
+      "visibility": "public",
+      "line": 2113,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveSelfFromBlock",
+      "signature": "void RemoveSelfFromBlock() override",
+      "description": "Removes the lambda expression from its block",
+      "visibility": "public",
+      "line": 2121,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "GetCapturedVariables",
+      "signature": "std::vector<Value*> GetCapturedVariables() const",
+      "description": "Retrieves captured variables of the lambda expression. These variables include mutable and immutable variables that declared in local scope, so they must be local variables or parameters, not be global variables. Of course, if there is another lambda calling, we will think that lambda is captured in current lambda",
+      "visibility": "public",
+      "line": 2134,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ToString",
+      "signature": "std::string ToString(size_t indent = 0) const override",
+      "description": "",
+      "visibility": "public",
+      "line": 2136,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "RemoveBody",
+      "signature": "void RemoveBody()",
+      "description": "Removes the body of the lambda expression",
+      "visibility": "private",
+      "line": 2149,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Clone",
+      "signature": "Lambda* Clone(CHIRBuilder& builder, Block& parent) const override",
+      "description": "",
+      "visibility": "private",
+      "line": 2151,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 1973
+}

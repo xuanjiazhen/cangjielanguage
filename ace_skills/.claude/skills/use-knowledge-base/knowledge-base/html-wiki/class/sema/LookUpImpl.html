@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LookUpImpl - Sema (语义分析) — 仓颉编译器知识库</title>
+<link rel="stylesheet" href="../../style.css">
+
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌓</button>
+<div class="sidebar">
+<h2><a href="../../index.html" style="color:var(--sidebar-fg)">仓颉编译器</a></h2>
+<div class="sec"><div class="sec-t">编译流水线</div><a href="../../module/lex.html">Lex (词法分析)</a><a href="../../module/parse.html">Parse (语法分析)</a><div class="sub-list"><a href="../../subdir/parse/NativeFFI.html">NativeFFI</a></div><a href="../../module/ast.html">AST (抽象语法树)</a><a href="../../module/sema.html" class="active">Sema (语义分析)</a><div class="sub-list"><a href="../../subdir/sema/CJMP.html">CJMP</a><a href="../../subdir/sema/Desugar.html">Desugar</a><a href="../../subdir/sema/FFI.html">FFI</a><a href="../../subdir/sema/GenericInstantiation.html">GenericInstantiation</a><a href="../../subdir/sema/InheritanceChecker.html">InheritanceChecker</a><a href="../../subdir/sema/LegalityOfUsage.html">LegalityOfUsage</a><a href="../../subdir/sema/NativeFFI.html">NativeFFI</a><a href="../../subdir/sema/Plugin.html">Plugin</a></div><a href="../../module/chir.html">CHIR (高级IR)</a><div class="sub-list"><a href="../../subdir/chir/AST2CHIR.html">AST2CHIR</a><a href="../../subdir/chir/Analysis.html">Analysis</a><a href="../../subdir/chir/Checker.html">Checker</a><a href="../../subdir/chir/IR.html">IR</a><a href="../../subdir/chir/Interpreter.html">Interpreter</a><a href="../../subdir/chir/Optimization.html">Optimization</a><a href="../../subdir/chir/Serializer.html">Serializer</a><a href="../../subdir/chir/Transformation.html">Transformation</a></div><a href="../../module/codegen.html">CodeGen (代码生成)</a><div class="sub-list"><a href="../../subdir/codegen/Base.html">Base</a><a href="../../subdir/codegen/CJNative.html">CJNative</a><a href="../../subdir/codegen/IncrementalGen.html">IncrementalGen</a><a href="../../subdir/codegen/Utils.html">Utils</a></div></div><div class="sec"><div class="sec-t">支撑模块</div><a href="../../module/basic.html">Basic (基础设施)</a><a href="../../module/conditional-compilation.html">ConditionalCompilation (条件编译)</a><a href="../../module/driver.html">Driver (编译驱动)</a><div class="sub-list"><a href="../../subdir/driver/Backend.html">Backend</a><a href="../../subdir/driver/Toolchains.html">Toolchains</a></div><a href="../../module/frontend.html">Frontend (前端协调)</a><a href="../../module/frontend-tool.html">FrontendTool</a><a href="../../module/incremental-compilation.html">IncrementalCompilation (增量编译)</a><a href="../../module/macro.html">Macro (宏展开)</a><a href="../../module/mangle.html">Mangle (名称修饰)</a><a href="../../module/meta-transformation.html">MetaTransformation (元变换)</a><a href="../../module/modules.html">Modules (模块系统)</a><div class="sub-list"><a href="../../subdir/modules/ASTSerialization.html">ASTSerialization</a></div><a href="../../module/option.html">Option (编译选项)</a><a href="../../module/utils.html">Utils (工具库)</a><div class="sub-list"><a href="../../subdir/utils/StdUtils.html">StdUtils</a></div></div>
+</div>
+<div class="main">
+<div class="bc"><a href="../../index.html">首页</a> / <a href="../../module/sema.html">Sema (语义分析)</a> / LookUpImpl</div>
+<h1>LookUpImpl</h1><div class="meta">模块: <a href="../../module/sema.html">Sema (语义分析)</a> · 文件: src/Sema/LookUpImpl.cpp</div><h2>Public 方法 (2)</h2><div class="mi pub" id="FieldLookup">
+<span class="nm">FieldLookup</span> <span class="tag tag-pub">public</span>
+<div class='desc'>Search target by namespace(like class, interface, struct, enum) and field name. NOTE: decl which has &#x27;IN_REFERENCE_CYCLE&#x27; should only be intercepted during checking &#x27;inheritedTypes&#x27;.</div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; FieldLookup(Ptr&lt;Decl&gt; decl, const std::string&amp; fieldName, const LookupInfo&amp; info = {})</div>
+<span class="cr">调用 → <span>IsTyCorrect</span></span>
+</div><div class="mi pub" id="~LookUpImpl">
+<span class="nm">~LookUpImpl</span> <span class="tag tag-pub">public</span>
+
+<div class="sig">~LookUpImpl() = default</div>
+
+</div><h2>Private 方法 (13)</h2><div class="mi priv" id="AddMemberIfValidForLookup">
+<span class="nm">AddMemberIfValidForLookup</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void AddMemberIfValidForLookup(std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results, Ty&amp; baseTy, bool isSetter, Decl&amp; decl)</div>
+<span class="cr">调用 → <a href="../../function/sema/IsOverrideOrShadow.html">IsOverrideOrShadow</a>, <span>TestAttr</span>, <a href="../../function/sema/UpdatePropOverriddenCache.html">UpdatePropOverriddenCache</a>, <span>begin</span>, <span>empty</span>, <span>end</span>, <span>erase</span>, <span>push_back</span></span>
+</div><div class="mi priv" id="FieldLookup">
+<span class="nm">FieldLookup</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Search target by namespace(like class, interface, struct, enum) and field name. NOTE: decl which has &#x27;IN_REFERENCE_CYCLE&#x27; should only be intercepted during checking &#x27;inheritedTypes&#x27;.</div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; FieldLookup(const EnumDecl&amp; ed, const std::string&amp; fieldName, const LookupInfo&amp; info)</div>
+<span class="cr">调用 → <span>IsTyCorrect</span></span>
+</div><div class="mi priv" id="FieldLookup">
+<span class="nm">FieldLookup</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Search target by namespace(like class, interface, struct, enum) and field name. NOTE: decl which has &#x27;IN_REFERENCE_CYCLE&#x27; should only be intercepted during checking &#x27;inheritedTypes&#x27;.</div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; FieldLookup(const StructDecl&amp; sd, const std::string&amp; fieldName, const LookupInfo&amp; info)</div>
+<span class="cr">调用 → <span>IsTyCorrect</span></span>
+</div><div class="mi priv" id="FieldLookup">
+<span class="nm">FieldLookup</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Search target by namespace(like class, interface, struct, enum) and field name. NOTE: decl which has &#x27;IN_REFERENCE_CYCLE&#x27; should only be intercepted during checking &#x27;inheritedTypes&#x27;.</div>
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; FieldLookup(const PackageDecl&amp; pd, const std::string&amp; fieldName)</div>
+<span class="cr">调用 → <span>IsTyCorrect</span></span>
+</div><div class="mi priv" id="FieldLookupExtend">
+<span class="nm">FieldLookupExtend</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LookUpImpl::FieldLookupExtend(Ty&amp; ty, const std::string&amp; fieldName, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results, const LookupInfo&amp; info)</div>
+<span class="cr">调用 → <span>FieldLookup</span>, <a href="../../function/sema/GenerateTypeMappingByTy.html">GenerateTypeMappingByTy</a>, <span>GetAllExtendsByTy</span>, <span>GetDeclPtrOfTy</span>, <span>GetInstantiatedTy</span>, <span>IsExtendAccessible</span>, <span>TestAttr</span>, <span>begin</span>, <span>emplace</span>, <span>end</span>, <a href="../../function/sema/get.html">get</a>, <span>insert</span>, <span>orderExtends</span></span>
+</div><div class="mi priv" id="FindRealResult">
+<span class="nm">FindRealResult</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool LookUpImpl::FindRealResult(const Node&amp; node, bool isSetter, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results,
+    std::multimap&lt;Position, Ptr&lt;Decl&gt;&gt;&amp; resultsMap, bool isInDeclBody)</div>
+<span class="cr">调用 → <a href="../../function/sema/IgnoredMember.html">IgnoredMember</a>, <a href="../../function/modules/IsAllFuncDecl.html">IsAllFuncDecl</a>, <a href="../../function/sema/IsDefinedAfter.html">IsDefinedAfter</a>, <span>IsFunc</span>, <a href="../../function/sema/IsNodeInDestructed.html">IsNodeInDestructed</a>, <a href="../../function/sema/IsNodeInTypeAliasDecl.html">IsNodeInTypeAliasDecl</a>, <a href="../../function/sema/IsNodeInVarDecl.html">IsNodeInVarDecl</a>, <span>as_const</span>, <span>emplace_back</span>, <span>empty</span></span>
+</div><div class="mi priv" id="InsertResultsWithInstTy">
+<span class="nm">InsertResultsWithInstTy</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">InsertResultsWithInstTy(newIdx, d, interfaceTy)</div>
+
+</div><div class="mi priv" id="IsTargetMemberVisibleToNode">
+<span class="nm">IsTargetMemberVisibleToNode</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool IsTargetMemberVisibleToNode(const Decl&amp; target, const Node&amp; node)</div>
+<span class="cr">调用 → <span>GetCurSymbolByKind</span>, <a href="../../function/sema/IsLegalAccess.html">IsLegalAccess</a></span>
+</div><div class="mi priv" id="Lookup">
+<span class="nm">Lookup</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; LookUpImpl::Lookup(const std::string&amp; name, const std::string&amp; scopeName, const Node&amp; node, bool onlyLookUpTopLevel, bool isSetter)</div>
+<span class="cr">调用 → <span>Diagnose</span>, <span>GetImportedDeclsByName</span>, <a href="../../function/modules/IsAllFuncDecl.html">IsAllFuncDecl</a>, <span>LookupImpl</span>, <span>StdLibFieldLookup</span>, <span>begin</span>, <span>empty</span>, <span>end</span>, <span>erase</span>, <span>insert</span>, <span>symbols</span></span>
+</div><div class="mi priv" id="LookupImpl">
+<span class="nm">LookupImpl</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">bool LookUpImpl::LookupImpl(const std::string&amp; name, std::string scopeName, const Node&amp; node, bool onlyLookUpTopLevel,
+    bool isSetter, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results)</div>
+<span class="cr">调用 → <span>FindRealResult</span>, <span>GetDeclsByName</span>, <span>GetParentScopeName</span>, <span>GetScopeGate</span>, <span>GetScopeGateName</span>, <span>IsNominalDeclBody</span>, <a href="../../function/sema/IsTargetVisibleToNode.html">IsTargetVisibleToNode</a>, <span>ProcessStructDeclBody</span>, <span>TestAttr</span>, <span>emplace</span>, <span>empty</span></span>
+</div><div class="mi priv" id="ProcessStructDeclBody">
+<span class="nm">ProcessStructDeclBody</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">void LookUpImpl::ProcessStructDeclBody(const std::string&amp; name, const std::string&amp; scopeName, const Node&amp; node, std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results)</div>
+<span class="cr">调用 → <span>FieldLookup</span>, <span>FieldLookupExtend</span>, <span>GetDeclPtrOfTy</span>, <span>GetParentScopeName</span>, <span>GetScopeGate</span>, <span>GetScopeGateName</span>, <a href="../../function/sema/IsNodeInVarDecl.html">IsNodeInVarDecl</a>, <span>IsTargetMemberVisibleToNode</span>, <span>emplace_back</span></span>
+</div><div class="mi priv" id="ResolveOverrideOrShadow">
+<span class="nm">ResolveOverrideOrShadow</span> <span class="tag tag-priv">private</span>
+<div class='desc'>Determine whether</div>
+<div class="sig">void ResolveOverrideOrShadow(std::vector&lt;Ptr&lt;Decl&gt;&gt;&amp; results, Decl&amp; decl, Ptr&lt;InterfaceTy&gt; parentTy)</div>
+<span class="cr">调用 → <a href="../../function/sema/EraseIf.html">EraseIf</a>, <a href="../../function/sema/GenerateTypeMappingByTy.html">GenerateTypeMappingByTy</a>, <span>GetDeclPtrOfTy</span>, <span>GetInstantiatedTy</span>, <span>InsertResultsWithInstTy</span>, <span>IsSubtype</span>, <span>PairIsOverrideOrImpl</span>, <span>SwapResultsWithInstTy</span>, <span>TestAttr</span>, <span>begin</span>, <span>emplace_back</span>, <span>erase</span>, <span>size</span></span>
+</div><div class="mi priv" id="StdLibFieldLookup">
+<span class="nm">StdLibFieldLookup</span> <span class="tag tag-priv">private</span>
+
+<div class="sig">std::vector&lt;Ptr&lt;Decl&gt;&gt; StdLibFieldLookup(const Node&amp; node, const std::string&amp; fieldName)</div>
+<span class="cr">调用 → <span>GetAstDecl</span>, <span>GetCoreDecl</span>, <span>TestAttr</span>, <span>emplace_back</span></span>
+</div>
+</div>
+<script src="../../app.js"></script>
+
+
+</body>
+</html>

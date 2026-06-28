@@ -1,0 +1,69 @@
+{
+  "moduleId": "chir",
+  "className": "ConstValue",
+  "type": "struct",
+  "headerFile": "include/cangjie/CHIR/Analysis/ConstAnalysis.h",
+  "implFiles": [],
+  "description": "",
+  "baseClasses": [],
+  "nestedTypes": [
+    "ConstKind"
+  ],
+  "methods": [
+    {
+      "name": "ConstValue",
+      "signature": "ConstValue() = delete",
+      "description": "",
+      "visibility": "private",
+      "line": 23,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "ConstValue",
+      "signature": "ConstValue(ConstKind kind)",
+      "description": "",
+      "visibility": "private",
+      "line": 25,
+      "isStatic": false,
+      "isVirtual": false
+    },
+    {
+      "name": "Join",
+      "signature": "virtual std::optional<std::unique_ptr<ConstValue>> Join(const ConstValue& rhs) const = 0",
+      "description": "join two state of const value, return nullopt if no change happened.",
+      "visibility": "private",
+      "line": 30,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "ToString",
+      "signature": "virtual std::string ToString() const = 0",
+      "description": "output to string of const value.",
+      "visibility": "private",
+      "line": 33,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "Clone",
+      "signature": "virtual std::unique_ptr<ConstValue> Clone() const = 0",
+      "description": "clone a const value.",
+      "visibility": "private",
+      "line": 36,
+      "isStatic": false,
+      "isVirtual": true
+    },
+    {
+      "name": "GetConstKind",
+      "signature": "ConstKind GetConstKind() const",
+      "description": "get const value kind, such as bool, int, float.",
+      "visibility": "private",
+      "line": 39,
+      "isStatic": false,
+      "isVirtual": false
+    }
+  ],
+  "line": 19
+}
